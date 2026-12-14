@@ -80,6 +80,35 @@
     <div class="card">
       <h2><span>1</span>Viết kịch bản bằng AI</h2>
       <p class="muted">Nội dung chuẩn là quan trọng nhất. Dán thông tin chính thức anh có (trang web trường, thông báo của cơ quan nhà nước...), chọn độ dài, chép câu lệnh rồi dán vào ChatGPT hoặc Gemini.</p>
+      <label>Loại video</label>
+      <div class="row" id="kinds">
+        <button class="chip on" data-kind="kienthuc">Kiến thức du học</button>
+        <button class="chip" data-kind="truong">Giới thiệu trường</button>
+      </div>
+      <div id="schoolBox" class="hide" style="margin-top:8px">
+        <label>Trường</label>
+        <div class="row">
+          <select id="school" onchange="pickSchool()" style="flex:1"></select>
+          <input type="text" id="schoolNew" placeholder="Mã trường mới (VD: tw_ming_chuan)" style="flex:1" class="hide">
+        </div>
+        <div id="schoolInfo" class="muted"></div>
+        <div id="schoolPhotos" class="row" style="margin-top:6px"></div>
+        <details style="margin-top:6px">
+          <summary>Thêm ảnh thật của trường</summary>
+          <p class="muted">Chỉ dùng ảnh trường cho phép hoặc anh tự chụp. Ảnh tự thu nhỏ trước khi lưu.</p>
+          <div class="row" style="align-items:center">
+            <select id="photoKind">
+              <option value="anh_cong_truong">Cổng trường</option><option value="anh_khuon_vien">Khuôn viên</option>
+              <option value="anh_toa_nha">Tòa nhà</option><option value="anh_ky_tuc_xa">Ký túc xá</option>
+              <option value="anh_lop_hoc">Lớp học</option><option value="anh_hoat_dong_sinh_vien">Hoạt động sinh viên</option>
+              <option value="anh_logo_truong">Logo trường</option>
+            </select>
+            <input type="file" id="photoFile" accept="image/*">
+            <button class="btn ghost" onclick="upPhoto()">Lưu ảnh</button>
+          </div>
+          <div id="photoMsg" class="muted"></div>
+        </details>
+      </div>
       <label>Chủ đề video</label>
       <input type="text" id="topic" placeholder="Ví dụ: TOPIK 4 được miễn chứng minh tài chính">
       <label>Độ dài</label>
@@ -117,7 +146,7 @@
     <div class="card">
       <h2><span>2</span>Dán kịch bản và kiểm tra</h2>
       <p class="muted">Mỗi Ô cách nhau 1 dòng trống. Dòng đầu là chữ viết lên bảng: <b>chữ to | chữ nhỏ</b>. Các dòng sau là lời đọc. Đánh số ý bằng "1. ", "2. ". Ô cuối thêm <b>@logo</b>.</p>
-      <p class="row"><button class="chip" onclick="useSample()">Dùng kịch bản mẫu</button></p>
+      <p class="row"><button class="chip" onclick="useSample()">Dùng kịch bản mẫu</button> <button class="chip" onclick="useSampleSchool()">Mẫu giới thiệu trường</button></p>
       <textarea id="script" spellcheck="false" oninput="preview()"></textarea>
       <div class="stat" id="stat"></div>
       <div id="warns"></div>
@@ -231,6 +260,57 @@ document.querySelectorAll('#lens .chip').forEach(b => b.onclick = () => {
   $('lenCustom').classList.toggle('hide', LEN !== 0);
   preview();
 });
+let KIND = 'kienthuc';
+document.querySelectorAll('#kinds .chip').forEach(b => b.onclick = () => {
+  KIND = b.dataset.kind; document.querySelectorAll('#kinds .chip').forEach(x => x.classList.toggle('on', x === b));
+  $('schoolBox').classList.toggle('hide', KIND !== 'truong');
+  if (KIND === 'truong') fillSchools();
+});
+function schoolId() { return $('school').value === '_new' ? $('schoolNew').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_') : $('school').value; }
+function fillSchools() {
+  const ids = Object.keys((KHO && KHO.truong) || {}).sort();
+  const cur = $('school').value;
+  $('school').innerHTML = ids.map(i => `<option value="${i}">${i}</option>`).join('') + '<option value="_new">+ Trường mới...</option>';
+  if (cur) $('school').value = cur;
+  pickSchool();
+}
+async function pickSchool() {
+  const isNew = $('school').value === '_new';
+  $('schoolNew').classList.toggle('hide', !isNew);
+  const id = schoolId();
+  const photos = (KHO.truong || {})[id] || [];
+  $('schoolPhotos').innerHTML = photos.map(f => `<img src="/img/a/truong/${id}/${f}" title="${f}" style="width:70px;height:52px;object-fit:cover;border-radius:6px">`).join('') || '<span class="muted">Chưa có ảnh thật, máy sẽ dùng hình vẽ trong kho.</span>';
+  if (!id || isNew) { $('schoolInfo').textContent = 'Trường mới: chưa có dữ liệu nghiên cứu. Dán thông tin từ trang chính thức của trường vào ô bên dưới.'; return; }
+  let d = {}; try { d = await api('/api/truong/' + id); } catch (e) { /* bỏ qua */ }
+  if (d && d.muc) {
+    const lines = Object.entries(d.muc).filter(([k, v]) => v && v.gia_tri).map(([k, v]) => `- ${k}: ${v.gia_tri}${v.nam_hoc ? ' (' + v.nam_hoc + ')' : ''}${v.nguon ? ' [nguồn: ' + v.nguon + ']' : ''}`);
+    $('facts').value = `${d.ten_vi || ''} (${d.ten_en || ''}${d.ten_bd ? ', ' + d.ten_bd : ''})\nDữ liệu nghiên cứu ngày ${d.ngay || '?'}:\n` + lines.join('\n');
+    if (!$('topic').value.trim()) $('topic').value = 'Giới thiệu trường ' + (d.ten_vi || id);
+    $('schoolInfo').textContent = `Đã nạp ${lines.length} mục dữ liệu đã kiểm chứng (ngày ${d.ngay || '?'}) vào ô thông tin bên dưới. Nếu dữ liệu đã cũ, nhờ AI kiểm tra lại trên trang trường.`;
+  } else {
+    $('schoolInfo').textContent = 'Chưa có dữ liệu nghiên cứu cho trường này. Dán thông tin từ trang chính thức vào ô bên dưới.';
+  }
+}
+async function upPhoto() {
+  const f = $('photoFile').files[0], id = schoolId();
+  if (!f || !id) return alert('Chọn trường (hoặc nhập mã trường mới) và chọn ảnh.');
+  $('photoMsg').textContent = 'Đang thu nhỏ và lưu...';
+  const img = await createImageBitmap(f);
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const b64 = c.toDataURL('image/jpeg', 0.86).split(',')[1];
+  const used = (KHO.truong[id] || []).map(x => x.replace(/\.[^.]+$/, ''));
+  let name = $('photoKind').value, n = 2;
+  while (used.includes(name) && name !== 'anh_logo_truong') name = $('photoKind').value + '_' + n++;
+  try {
+    await api('/api/truong-anh', { method: 'POST', body: JSON.stringify({ school: id, name, b64 }) });
+    (KHO.truong[id] = KHO.truong[id] || []).push(name + '.jpg');
+    $('photoMsg').textContent = 'Đã lưu ' + name + '.jpg';
+    if ($('school').value === '_new') { fillSchools(); $('school').value = id; }
+    pickSchool();
+  } catch (e) { $('photoMsg').textContent = e.message; }
+}
 function lenSeconds() { return LEN || Math.max(20, Math.round((+$('lenMin').value || 5) * 60)); }
 
 // ---------------- câu lệnh cho AI ----------------
@@ -257,6 +337,18 @@ Quy tắc lời đọc: viết số bằng chữ khi đọc (bốn mươi nghìn
 Sau kịch bản, viết dòng "KIỂM TRA", rồi với MỖI con số/ngày tháng: ghi con số, link trang nguồn, và trích nguyên văn câu trong trang chứa con số đó (giữ nguyên tiếng Anh/Trung).
 Trước khi trả lời, tự soát: đúng định dạng chưa, số Ô và độ dài đúng yêu cầu chưa, mọi con số đã có câu trích chưa.`;
 
+function schoolPart() {
+  if (KIND !== 'truong') return '';
+  const id = schoolId();
+  const photos = ((KHO && KHO.truong) || {})[id] || [];
+  return `
+
+ĐÂY LÀ VIDEO GIỚI THIỆU TRƯỜNG (series "Mỗi ngày một trường"). Dòng thứ 3 của kịch bản (ngay sau NGUỒN) ghi: TRƯỜNG: ${id}
+Thứ tự gợi ý: câu mở gây tò mò về trường → tên trường (tiếng Việt + tiếng Anh) → vị trí, đi lại → thế mạnh/ngành → hệ dành cho sinh viên Việt Nam → điều kiện tiếng/đầu vào → học phí (ghi rõ áp dụng cho hệ/năm nào) → học bổng → ưu điểm và lưu ý → trường hợp với ai → kêu gọi comment trường muốn xem tập sau.
+Chỉ dùng thông tin từ website chính thức của trường hoặc dữ liệu tôi cung cấp; mục nào không có thì bỏ, không đoán (đặc biệt ký túc xá, chi phí sinh hoạt).` +
+    (photos.length ? `
+Ảnh thật của trường có sẵn (gắn vào Ô phù hợp bằng cách ghi @tên ở cuối dòng chữ to | chữ nhỏ, mỗi ảnh một lần): ${photos.map(f => '@' + f.replace(/\.[^.]+$/, '')).join(', ')}` : '');
+}
 function promptText() {
   const sec = lenSeconds();
   const cells = Math.max(3, Math.round((sec - 4) / 5.6));
@@ -271,7 +363,7 @@ function promptText() {
 ${RULES}
 
 THÔNG TIN:
-${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}`;
+${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}${schoolPart()}`;
 }
 async function aiWrite() {
   if (!$('topic').value.trim()) return alert('Gõ chủ đề video trước.');
@@ -280,7 +372,7 @@ async function aiWrite() {
   const cells = Math.max(3, Math.round((sec - 4) / 5.6));
   const words = Math.round((sec - 4 - cells * 0.35) * 4.2 / 10) * 10;
   const system = `Bạn là biên tập viên kịch bản video vẽ tay (dọc 9:16, TikTok/Reels) của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc).\n\n${RULES}`;
-  const user = `Chủ đề: ${$('topic').value.trim()}\nĐộ dài: khoảng ${sec} giây = ${cells} Ô (gồm Ô kết), tổng lời đọc khoảng ${words} tiếng.\nThông tin/nguồn tôi có:\n${$('facts').value.trim() || '(không có — hãy tự tìm nguồn chính thức)'}`;
+  const user = `Chủ đề: ${$('topic').value.trim()}\nĐộ dài: khoảng ${sec} giây = ${cells} Ô (gồm Ô kết), tổng lời đọc khoảng ${words} tiếng.\nThông tin/nguồn tôi có:\n${$('facts').value.trim() || '(không có — hãy tự tìm nguồn chính thức)'}${schoolPart()}`;
   $('aiBtn').disabled = true;
   $('copyMsg').innerHTML = '<span class="spin"></span>Claude đang tìm nguồn chính thức và viết (khoảng 1–2 phút)...';
   try {
@@ -320,10 +412,10 @@ async function copyPrompt() {
 }
 
 // ---------------- đọc kịch bản (giống engine/kichban.py) ----------------
-const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice' };
+const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school' };
 const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[\u0300-\u036f]/g, '');
 function parse(text) {
-  const out = { title: '', source: '', blocks: [], warnings: [] };
+  const out = { title: '', source: '', school: '', blocks: [], warnings: [] };
   const groups = []; let cur = []; let lastMeta = null;
   for (const raw of text.replace(/\r/g, '').split('\n')) {
     const line = raw.trim();
@@ -338,8 +430,8 @@ function parse(text) {
   if (cur.length) groups.push(cur);
   groups.forEach((g, gi) => {
     let head = g[0];
-    const imgs = [...head.matchAll(/@([A-Za-z0-9_]+)/g)].map(x => x[1]);
-    head = head.replace(/\s*@[A-Za-z0-9_]+/g, '').trim();
+    const imgs = [...head.matchAll(/@([A-Za-z0-9_./-]+)/g)].map(x => x[1]);
+    head = head.replace(/\s*@[A-Za-z0-9_./-]+/g, '').trim();
     let num = null; const m = head.match(/^(\d{1,2})[.)]\s+(.*)$/);
     if (m) { num = m[1]; head = m[2]; }
     const parts = head.split('|').map(x => x.trim());
@@ -369,8 +461,19 @@ function buildIdx() {
 }
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function hasWord(text, kw) { return new RegExp('(^|[^\\p{L}\\p{N}])' + esc(kw) + '($|[^\\p{L}\\p{N}])', 'u').test(text); }
-function pick(b, used) {
+function pick(b, used, school) {
+  const photos = ((KHO && KHO.truong) || {})[school] || [];
+  if (b.img && b.img.includes('/')) return b.img.startsWith('truong/') ? b.img : 'truong/' + b.img;
+  if (b.img) { const f = photos.find(x => x.replace(/\.[^.]+$/, '') === b.img); if (f) return `truong/${school}/${f}`; }
   if (b.img && KIDX[b.img]) return b.img;
+  if (photos.length) {
+    const text = khongDau(b.big + ' ' + b.small + ' ' + b.say);
+    for (const f of photos) {
+      const words = f.replace(/\.[^.]+$/, '').split('_').filter(w => w.length > 2 && w !== 'anh' && w !== 'logo' && w !== 'truong');
+      const p = `truong/${school}/${f}`;
+      if (!/logo/.test(f) && !used.includes(p) && words.some(w => text.includes(w))) return p;
+    }
+  }
   const big = (b.big + ' ' + b.small).toLowerCase(), say = b.say.toLowerCase();
   const words = (khongDau(big + ' ' + say).match(/\w+/g) || []).filter(w => w.length > 2);
   let best = null, score = 0;
@@ -422,7 +525,7 @@ function preview() {
   const words = blocks.reduce((n, b) => n + b.say.split(/\s+/).filter(Boolean).length, 0);
   const sec = Math.round(words / 4.2 + blocks.length * 0.35 + 4);
   $('stat').innerHTML = blocks.length ? `<b>${blocks.length} Ô</b> · khoảng <b>${sec < 60 ? sec + ' giây' : Math.floor(sec / 60) + ' phút ' + (sec % 60) + ' giây'}</b>` +
-    (d.title ? ` · ${d.title}` : '') + (blocks.some(b => b.cta) ? '' : ' · <span class="muted">chưa có Ô kết @logo, máy sẽ tự thêm</span>') : '';
+    (d.title ? ` · ${d.title}` : '') + (d.school ? ` · trường <b>${escH(d.school)}</b>` : '') + (blocks.some(b => b.cta) ? '' : ' · <span class="muted">chưa có Ô kết @logo, máy sẽ tự thêm</span>') : '';
   const target = lenSeconds();
   let lenWarn = '';
   if (blocks.length >= 2 && Math.abs(sec - target) > Math.max(10, target * 0.2)) {
@@ -436,8 +539,9 @@ function preview() {
   if (!KIDX) return;
   const used = [];
   $('cells').innerHTML = blocks.map((b, i) => {
-    const img = b.cta ? null : pick(b, used); used.push(img);
-    return `<div class="cell">${img ? `<img src="/img/kho/${img}.png" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
+    const img = b.cta ? null : pick(b, used, d.school); used.push(img);
+    const src = img && img.startsWith('truong/') ? `/img/a/${img}` : `/img/kho/${img}.png`;
+    return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
       ${img ? `<select onchange="setImg(${i}, this.value)"><option value="">Đổi hình...</option>${KHO.names.map(n => `<option>${n}</option>`).join('')}</select>` : ''}</div></div>`;
@@ -461,6 +565,12 @@ function setImg(i, name) {
   $('script').value = lines.join('\n'); preview();
 }
 function useSample() { $('script').value = SAMPLE; preview(); }
+async function useSampleSchool() {
+  try { const r = await fetch('/api/mau-truong'); $('script').value = await r.text(); preview(); } catch (e) { alert(e.message); }
+}
+async function useSampleSchool() {
+  try { const r = await fetch('/api/mau-truong'); $('script').value = await r.text(); preview(); } catch (e) { alert(e.message); }
+}
 
 // ---------------- tạo video ----------------
 let POLL = null;

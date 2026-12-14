@@ -20,7 +20,7 @@ import json, os, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 KHO = os.path.join(HERE, 'assets', 'kho')
 
-META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice'}
+META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school'}
 
 
 def khong_dau(s):
@@ -31,7 +31,7 @@ def khong_dau(s):
 def parse(text):
     """Trả về dict: title, source, voice, blocks[], warnings[]."""
     text = (text or '').replace('\r\n', '\n').replace('\r', '\n')
-    out = {'title': '', 'source': '', 'voice': '', 'blocks': [], 'warnings': []}
+    out = {'title': '', 'source': '', 'voice': '', 'school': '', 'blocks': [], 'warnings': []}
     groups, cur = [], []
     last_meta = None
     for raw in text.split('\n'):
@@ -56,8 +56,8 @@ def parse(text):
         groups.append(cur)
     for gi, g in enumerate(groups):
         head = g[0]
-        imgs = re.findall(r'@([A-Za-z0-9_]+)', head)
-        head = re.sub(r'\s*@[A-Za-z0-9_]+', '', head).strip()
+        imgs = re.findall(r'@([A-Za-z0-9_./-]+)', head)
+        head = re.sub(r'\s*@[A-Za-z0-9_./-]+', '', head).strip()
         num = None
         m = re.match(r'^(\d{1,2})[.)]\s+(.*)$', head)
         if m:
@@ -127,10 +127,50 @@ CHUNG = {'du học', 'hàn quốc', 'đài loan', 'học sinh', 'sinh viên', 'd
 STOP = set('va la co cho cua the nhung mot cac nhieu khi thi se da duoc de den tu voi trong ban minh nay do ra vao len'.split())
 
 
-def pick_image(block, used=()):
+TRUONG = os.path.join(HERE, 'assets', 'truong')
+
+
+def school_photos(school):
+    """Ảnh thật của trường: {tên: {'file':..., 'kws': [...]}} (logo để riêng)."""
+    d = os.path.join(TRUONG, school or '')
+    if not school or not os.path.isdir(d):
+        return {}
+    try:
+        meta = json.load(open(os.path.join(d, '_anh.json'), encoding='utf-8'))
+    except Exception:
+        meta = {}
+    out = {}
+    for f in sorted(os.listdir(d)):
+        name, ext = os.path.splitext(f)
+        if ext.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
+            continue
+        m = meta.get(name, {})
+        kws = [k.lower() for k in m.get('tu_khoa', [])] + [w for w in name.split('_') if len(w) > 2 and w != 'anh']
+        out[name] = {'file': f'truong/{school}/{f}', 'kws': kws, 'logo': 'logo' in name}
+    return out
+
+
+def pick_image(block, used=(), school=None):
     idx = kho_index()
-    if block.get('img') and block['img'] in idx:
-        return block['img']
+    img = block.get('img')
+    if img and '/' in img:
+        return img if img.startswith('truong/') else 'truong/' + img
+    photos = school_photos(school)
+    if img and img in photos:
+        return photos[img]['file']
+    if img and img in idx:
+        return img
+    if photos:                                                  # video về trường: ưu tiên ảnh thật khớp nội dung
+        text = (block['big'] + ' ' + block['small'] + ' ' + block['say']).lower()
+        best, sc0 = None, 0
+        for name, ph in photos.items():
+            if ph['file'] in used or ph['logo']:                # logo trường chỉ dùng khi ghi rõ @anh_logo_truong
+                continue
+            sc = sum(1 for k in ph['kws'] if k and k in text)
+            if sc > sc0:
+                best, sc0 = ph['file'], sc
+        if best:
+            return best
     big = (block['big'] + ' ' + block['small']).lower()
     say = block['say'].lower()
     words = [w for w in re.findall(r'\w+', khong_dau(big + ' ' + say)) if w not in STOP and len(w) > 2]
@@ -160,7 +200,7 @@ if __name__ == '__main__':
     d = parse(open(sys.argv[1], encoding='utf-8').read())
     used = []
     for b in d['blocks']:
-        im = 'logo' if b['cta'] else pick_image(b, used)
+        im = 'logo' if b['cta'] else pick_image(b, used, d['school'])
         used.append(im)
         print(f"[{im}] {b['num'] or ''} {b['big']} | {b['small']}  ->  {b['say'][:60]}")
     print('Ước lượng', estimate_seconds(d['blocks']), 'giây'); print('\n'.join(d['warnings']))

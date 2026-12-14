@@ -204,6 +204,7 @@ def mk(layer, x, y, mode='img', **kw):
 
 
 def hand_text(text, size, color, maxw=960):
+    text = text.replace('→', '»').replace('⇒', '»').replace('➜', '»').replace('✓', '•').replace('✔', '•')   # font viết tay không có các ký tự này
     f = ImageFont.truetype(HANDF, size)
     while f.getlength(text) > maxw and size > 44:
         size -= 4; f = ImageFont.truetype(HANDF, size)
@@ -305,6 +306,43 @@ def kho_items(name, box=600, color=False):
     return out, (a.shape[1], a.shape[0])
 
 
+def photo_items(path, k=0):
+    """Ảnh thật (trường): ảnh logo trong suốt thì tô hiện dần; ảnh chụp thì in kiểu ảnh polaroid dán băng keo."""
+    src = Image.open(A + path).convert('RGBA')
+    is_logo = 'logo' in os.path.basename(path)
+    if is_logo:
+        src.thumbnail((520, 500))
+        a = np.asarray(src).copy()
+        cm = a[:, :, 3] > 30
+        res = stroke.brush(a, cm) if cm.any() else None
+        crev, cpen = res if res is not None else (np.zeros(cm.shape, np.float32), np.array([[0, 0, 0, 0], [1, 0, 0, 0]], np.float32))
+        return [Item(a, 0, 0, np.where(cm, crev, np.inf).astype(np.float32), cpen, kind='color', weight=1.4)], (a.shape[1], a.shape[0])
+    src = src.convert('RGB')
+    kk = min(600 / src.width, 440 / src.height)
+    src = src.resize((int(src.width * kk), int(src.height * kk)), Image.LANCZOS)
+    bw, bt, bb = 18, 18, 62
+    card = Image.new('RGBA', (src.width + 2 * bw, src.height + bt + bb), (255, 255, 255, 255))
+    card.paste(src, (bw, bt))
+    ang = (-3, 2.5, -2, 3)[k % 4]
+    pad = 60
+    canvas = Image.new('RGBA', (card.width + 2 * pad, card.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new('RGBA', card.size, (30, 28, 26, 70))
+    canvas.alpha_composite(sh, (pad + 10, pad + 14))
+    canvas = Image.fromarray(np.dstack([np.asarray(canvas)[:, :, :3], cv2.GaussianBlur(np.asarray(canvas)[:, :, 3], (0, 0), 9)]))
+    canvas.alpha_composite(card, (pad, pad))
+    d = ImageDraw.Draw(canvas)
+    for tx in (pad + 30, pad + card.width - 150):                 # băng keo
+        d.rectangle((tx, pad - 22, tx + 120, pad + 24), fill=(240, 226, 170, 200))
+    canvas = canvas.rotate(ang, resample=Image.BICUBIC, expand=True)
+    a = np.asarray(canvas).copy()
+    h, w = a.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    rev = (yy / h * 0.8 + xx / w * 0.2).astype(np.float32)        # hiện dần từ trên xuống như đang dán ảnh
+    rev = np.where(a[:, :, 3] > 10, rev, np.inf).astype(np.float32)
+    pen = np.array([[0, w / 2, 0], [1, w / 2, h]], np.float32)
+    return [Item(a, 0, 0, rev, pen, kind='photo', weight=1.0, hand=False)], (w, h)
+
+
 def logo_items():
     lg = Image.open(A + 'logo.png').convert('RGBA'); lg.thumbnail((520, 500))
     a = np.asarray(lg).copy()
@@ -322,6 +360,8 @@ def build_cell(b, k, ox, oy, used_color):
     """Trả về (items, focus_box_items, focus_trigger_items)."""
     if b['cta']:
         its, (iw, ih) = logo_items()
+    elif b['image'].startswith('truong/'):
+        its, (iw, ih) = photo_items(b['image'], k)
     else:
         its, (iw, ih) = kho_items(b['image'], 600, color=used_color)
     ix, iy = ox + (CW - iw) // 2, oy + 40 + (560 - ih) // 2
@@ -523,7 +563,7 @@ class Chapter:
         for k, items in enumerate(self.cells):
             hook = self.first and k == 0
             if hook:                                            # chữ ô đầu hiện sẵn: giữ người xem từ giây đầu
-                txt = [it for it in items[1:] if it.kind == 'line' and it.weight > 0.31 and it.layer.shape[0] > 60]
+                txt = [it for it in items[1:] if it.kind == 'line' and it.weight > 0.31 and it.layer.shape[0] > 60 and it.hand]
                 for it in txt:
                     it.t0 = it.t1 = -1.0
                 draw = [it for it in items if it not in txt]
@@ -629,6 +669,8 @@ def make_cover(b, title, outpath):
     # nhãn chủ đề
     t = KB.khong_dau(title + ' ' + b['say'])
     tag = 'DU HỌC ĐÀI LOAN' if 'dai loan' in t else ('DU HỌC HÀN QUỐC' if ('han quoc' in t or 'topik' in t) else 'CHUYỆN DU HỌC')
+    if b.get('image', '').startswith('truong/') or re.search(r'\btap \d+', t):
+        tag = 'MỖI NGÀY MỘT TRƯỜNG'
     f = F(46, 'ExtraBold'); tw = d.textlength(tag, font=f)
     d.rounded_rectangle(((W - tw) / 2 - 36, 300, (W + tw) / 2 + 36, 376), radius=38, fill=BLUE)
     d.text(((W - tw) / 2, 310), tag, font=f, fill='white')
@@ -641,7 +683,7 @@ def make_cover(b, title, outpath):
         im.alpha_composite(Image.fromarray(sm), ((W - sm.shape[1]) // 2, y)); y += sm.shape[0]
     # hình màu
     if b.get('image') and b['image'] != 'logo':
-        pic = Image.open(A + 'kho/' + b['image'] + '.png').convert('RGBA')
+        pic = Image.open(A + (b['image'] if b['image'].startswith('truong/') else 'kho/' + b['image'] + '.png')).convert('RGBA')
         room = 1560 - y - 20
         k = min(900 / pic.width, room / pic.height)
         if k > 0.2:
@@ -672,9 +714,19 @@ def make(job, outdir):
     cta = [b for b in blocks if b['cta']][-1]
     blocks = [b for b in blocks if not b['cta']] + [cta]           # ô kết luôn ở cuối
     used = []
+    school = d.get('school') or job.get('school') or ''
     for b in blocks:
-        b['image'] = 'logo' if b['cta'] else KB.pick_image(b, used)
+        b['image'] = 'logo' if b['cta'] else KB.pick_image(b, used, school)
         used.append(b['image'])
+    if school:                                                     # ảnh thật chưa dùng: đặt vào các ô chưa có ảnh trường
+        rest = [p['file'] for p in KB.school_photos(school).values() if p['file'] not in used and not p['logo']]
+        if rest and not blocks[0].get('img') and not blocks[0]['image'].startswith('truong/'):
+            blocks[0]['image'] = rest.pop(0)                       # mở đầu bằng ảnh thật của trường
+        for i, b in enumerate(blocks[1:-1], start=1):
+            if not rest:
+                break
+            if not b.get('img') and not b['image'].startswith('truong/') and i % 3 == 1:
+                b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc
     say_txt = [clean_say(b['say']) for b in blocks]

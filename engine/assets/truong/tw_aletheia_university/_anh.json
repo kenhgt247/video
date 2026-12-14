@@ -1,0 +1,72 @@
+{
+ "anh_logo_truong": {
+  "ten": "ảnh logo trường",
+  "chu_de": "logo",
+  "tu_khoa": [
+   "logo trường"
+  ],
+  "url_anh": "https://www.au.edu.tw/var/file/0/1000/img/3385/au_mackay.png",
+  "url_trang": "https://www.au.edu.tw/",
+  "nguon": "au.edu.tw",
+  "ban_quyen": "Ảnh từ website chính thức của trường, ghi nguồn khi đăng",
+  "ngay": "2026-11-28",
+  "w": 600,
+  "h": 84
+ },
+ "anh_cong_truong": {
+  "ten": "ảnh cổng trường",
+  "chu_de": "cong_truong",
+  "tu_khoa": [
+   "cổng trường"
+  ],
+  "url_anh": "https://www.au.edu.tw/var/file/0/1000/pictures/180/m/mczh-tw1500x1500_large15490_93987102971.jpg",
+  "url_trang": "https://www.au.edu.tw/p/404-1000-67631.php?Lang=zh-tw",
+  "nguon": "au.edu.tw",
+  "ban_quyen": "Ảnh từ website chính thức của trường, ghi nguồn khi đăng",
+  "ngay": "2026-11-28",
+  "w": 800,
+  "h": 450
+ },
+ "anh_toan_canh_khuon_vien": {
+  "ten": "ảnh toàn cảnh khuôn viên",
+  "chu_de": "khuon_vien",
+  "tu_khoa": [
+   "toàn cảnh khuôn viên"
+  ],
+  "url_anh": "https://www.au.edu.tw/var/file/0/1000/pictures/180/m/mczh-tw1500x1500_large15473_943816902847.jpg",
+  "url_trang": "https://www.au.edu.tw/p/404-1000-67631.php?Lang=zh-tw",
+  "nguon": "au.edu.tw",
+  "ban_quyen": "Ảnh từ website chính thức của trường, ghi nguồn khi đăng",
+  "ngay": "2026-11-28",
+  "w": 800,
+  "h": 450
+ },
+ "anh_toa_nha": {
+  "ten": "ảnh tòa nhà",
+  "chu_de": "toa_nha",
+  "tu_khoa": [
+   "tòa nhà"
+  ],
+  "url_anh": "https://www.au.edu.tw/var/file/0/1000/pictures/180/m/mczh-tw1500x1500_large15469_144083902847.jpg",
+  "url_trang": "https://www.au.edu.tw/p/404-1000-67631.php?Lang=zh-tw",
+  "nguon": "au.edu.tw",
+  "ban_quyen": "Ảnh từ website chính thức của trường, ghi nguồn khi đăng",
+  "ngay": "2026-11-28",
+  "w": 800,
+  "h": 450
+ },
+ "anh_hoat_dong_sinh_vien": {
+  "ten": "ảnh hoạt động sinh viên",
+  "chu_de": "hoat_dong",
+  "tu_khoa": [
+   "hoạt động sinh viên"
+  ],
+  "url_anh": "https://www.au.edu.tw/var/file/0/1000/pictures/8/m/mczh-tw1000x1000_small119158_933349700953.jpg",
+  "url_trang": "https://www.au.edu.tw/",
+  "nguon": "au.edu.tw",
+  "ban_quyen": "Ảnh từ website chính thức của trường, ghi nguồn khi đăng",
+  "ngay": "2026-11-28",
+  "w": 1000,
+  "h": 563
+ }
+}

@@ -113,7 +113,13 @@ async function khoData(env) {
   if (KHO_MEMO && Date.now() - KHO_MEMO.t < 300000) return KHO_MEMO.d;
   const [list, kw] = await Promise.all([ghJson(env, '/contents/engine/assets/kho'), rawFile(env, 'engine/assets/kho/_tu_khoa.json')]);
   const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4));
-  const d = { names, meta: kw.ok ? await kw.json() : {} };
+  const dirs = (await ghJson(env, '/contents/engine/assets/truong') || []).filter(f => f.type === 'dir').map(f => f.name);
+  const truong = {};
+  await Promise.all(dirs.map(async id => {
+    const files = await ghJson(env, `/contents/engine/assets/truong/${id}`) || [];
+    truong[id] = files.map(f => f.name).filter(n => /\.(jpe?g|png|webp)$/i.test(n));
+  }));
+  const d = { names, meta: kw.ok ? await kw.json() : {}, truong };
   KHO_MEMO = { t: Date.now(), d };
   return d;
 }
@@ -179,7 +185,30 @@ export default {
     }
     try {
       if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY }, 200, { 'cache-control': 'private, max-age=300' });
-      let m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
+      let m = p.match(/^\/img\/a\/truong\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
+      if (m) {
+        const r = await rawFile(env, `engine/assets/truong/${m[1]}/${m[2]}`);
+        if (!r.ok) return new Response('Không có ảnh', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': m[3].toLowerCase() === 'png' ? 'image/png' : 'image/jpeg', 'cache-control': 'private, max-age=604800' } });
+      }
+      m = p.match(/^\/api\/truong\/([a-z0-9_]+)$/);
+      if (m && req.method === 'GET') {
+        const r = await rawFile(env, `truong_data/${m[1]}.json`);
+        return json(r.ok ? await r.json() : {});
+      }
+      if (p === '/api/truong-anh' && req.method === 'POST') {
+        const { school, name, b64 } = await req.json();
+        const sid = String(school || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
+        const nm = String(name || '').toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 40);
+        if (!sid || !nm || !b64) return err('Thiếu trường, tên ảnh hoặc ảnh.');
+        const path = `engine/assets/truong/${sid}/${nm}.jpg`;
+        const old = await ghJson(env, `/contents/${path}`);
+        const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: `Ảnh trường ${sid}: ${nm}`, content: b64, sha: old && old.sha }) });
+        if (!r.ok) return err('Không lưu được ảnh: ' + r.status, 500);
+        KHO_MEMO = null;
+        return json({ ok: true, file: `${nm}.jpg` });
+      }
+      m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
       if (m) {
         const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);
         if (!r.ok) return new Response('Không có hình', { status: 404 });
@@ -217,6 +246,10 @@ export default {
         const sys = system + `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
           '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
         return json(await claudeWrite(env, sys, user));
+      }
+      if (p === '/api/mau-truong') {
+        const r = await rawFile(env, 'KICH_BAN_TRUONG_MAU.txt');
+        return new Response(r.ok ? await r.text() : '', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
       }
       if (p === '/api/phatam' && req.method === 'GET') return json((await phatAm(env)).map);
       if (p === '/api/phatam' && req.method === 'POST') {
