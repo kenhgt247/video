@@ -10,3 +10,12 @@ REPO = "kenhgt247/video"
 type = "Text"
 globs = ["**/*.html"]
 fallthrough = true
+
+# Claude không nhận yêu cầu từ một số nơi (vd Hồng Kông) -> gọi qua máy trung gian đặt ở Mỹ
+[[durable_objects.bindings]]
+name = "AIPROXY"
+class_name = "AiProxy"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AiProxy"]

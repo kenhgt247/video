@@ -51,6 +51,7 @@ Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dư
 | `GH_PAT` | Mã GitHub ở bước 2 |
 | `CF_API_TOKEN` | Mã Cloudflare (dùng lại mã của HDVideos được) |
 | `APP_PASSWORD` | Mật khẩu vào trang web (tự đặt) |
+| `CLAUDE_KEY` | (Tuỳ chọn, tốn phí theo lượt) Khoá Claude API cho nút "Claude viết kịch bản". Cần bật Web search trong Claude Console. Thêm xong chạy lại "Dang trang web". |
 
 4. Vào tab **Actions → Dang trang web → Run workflow**. Xong sẽ có trang `https://hdvetay.<tên-tài-khoản>.workers.dev`.
 

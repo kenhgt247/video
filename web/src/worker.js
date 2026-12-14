@@ -45,6 +45,68 @@ async function rawFile(env, path) {
   return gh(env, `/contents/${path}`, { headers: { accept: 'application/vnd.github.raw' } });
 }
 
+// ---------- Claude viết kịch bản (cần CLAUDE_KEY) ----------
+// Claude không nhận yêu cầu từ vài nơi (vd máy chủ Hồng Kông gần Việt Nam) -> gọi qua Durable Object đặt ở Mỹ
+export class AiProxy {
+  constructor(state, env) { this.env = env; }
+  async fetch(req) {
+    const { body } = await req.json();
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST', body,
+      headers: { 'content-type': 'application/json', 'x-api-key': this.env.CLAUDE_KEY, 'anthropic-version': '2023-06-01' },
+    });
+    return new Response(await r.text(), { status: r.status, headers: { 'content-type': 'application/json' } });
+  }
+}
+function claudeFetch(env, body) {
+  if (env.AIPROXY) {
+    const stub = env.AIPROXY.get(env.AIPROXY.idFromName('ai-wnam'), { locationHint: 'wnam' });
+    return stub.fetch('https://proxy/', { method: 'POST', body: JSON.stringify({ body: JSON.stringify(body) }) });
+  }
+  return fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST', body: JSON.stringify(body),
+    headers: { 'content-type': 'application/json', 'x-api-key': env.CLAUDE_KEY, 'anthropic-version': '2023-06-01' },
+  });
+}
+const OFFICIAL = ['roc-taiwan.org', 'studyintaiwan.org', 'edu.tw', 'gov.tw', 'go.kr', 'ac.kr', 'gov.vn', 'mofa.go.kr', 'studyinkorea.go.kr', 'hikorea.go.kr'];
+async function claudeWrite(env, system, user) {
+  const tool = { type: 'web_search_20250305', name: 'web_search', max_uses: 6 };
+  let domains = true;
+  const blocks = [];
+  const call = async (messages, extra = {}) => {
+    for (let k = 0; k < 2; k++) {
+      const r = await claudeFetch(env, { model: 'claude-sonnet-5-5', max_tokens: 12000, system, messages,
+        tools: [domains ? { ...tool, allowed_domains: OFFICIAL } : tool], ...extra });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok) return d;
+      const msg = (d.error && d.error.message) || ('Claude lỗi ' + r.status);
+      if (r.status === 400 && domains && /domain/i.test(msg)) { domains = false; continue; }
+      if (/credit|balance/i.test(msg)) throw new Error('Tài khoản Claude API đã hết tiền nạp (Claude Console → Billing).');
+      if (/web search/i.test(msg)) throw new Error('Cần bật Web search trong Claude Console → Settings.');
+      throw new Error(msg);
+    }
+    throw new Error('Claude từ chối danh sách trang chính thức');
+  };
+  for (let step = 0; step < 5; step++) {
+    const msgs = blocks.length ? [{ role: 'user', content: user }, { role: 'assistant', content: blocks }] : [{ role: 'user', content: user }];
+    const d = await call(msgs);
+    blocks.push(...(d.content || []));
+    if (d.stop_reason !== 'pause_turn') break;
+  }
+  const textOf = () => blocks.filter(b => b.type === 'text').map(b => b.text).join('');
+  if (!/```/.test(textOf())) {
+    const d = await call([{ role: 'user', content: user }, { role: 'assistant', content: blocks },
+      { role: 'user', content: 'Bạn đã tra đủ. Viết NGAY kịch bản trong một khối ``` theo đúng định dạng, không tìm thêm.' }], { tool_choice: { type: 'none' } });
+    blocks.push(...(d.content || []));
+  }
+  const text = textOf();
+  const m = text.match(/```[a-z]*\n?([\s\S]*?)```/);
+  const script = (m ? m[1] : text).trim();
+  const sources = [];
+  for (const b of blocks) if (b.type === 'text') for (const c of (b.citations || [])) if (c.url && !sources.includes(c.url)) sources.push(c.url);
+  return { script, sources };
+}
+
 // ---------- dữ liệu cho trang: danh sách hình + từ khoá + từ điển phát âm ----------
 let KHO_MEMO = null;
 async function khoData(env) {
@@ -116,7 +178,7 @@ export default {
       return new Response('Không tìm thấy', { status: 404 });
     }
     try {
-      if (p === '/api/kho') return json(await khoData(env), 200, { 'cache-control': 'private, max-age=300' });
+      if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY }, 200, { 'cache-control': 'private, max-age=300' });
       let m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
       if (m) {
         const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);
@@ -145,6 +207,16 @@ export default {
         const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: 'Giọng mẫu: ' + safe, content: b64, sha: old && old.sha }) });
         if (!r.ok) return err('Không lưu được giọng: ' + r.status, 500);
         return json({ ok: true, file: `${safe}.${e}` });
+      }
+      if (p === '/api/viet' && req.method === 'POST') {
+        if (!env.CLAUDE_KEY) return err('Chưa có khoá Claude API (CLAUDE_KEY). Tạm thời anh nhắn chủ đề cho Claude trong khung chat, hoặc dùng nút "Chép câu lệnh" với ChatGPT/Gemini.', 400);
+        const { system, user } = await req.json();
+        if (!system || !user) return err('Thiếu nội dung.');
+        const kho = await khoData(env);
+        const list = kho.names.map(n => `${n}: ${(kho.meta[n] && kho.meta[n].ten) || n.replace(/_/g, ' ')}`).join('\n');
+        const sys = system + `\n\nKHO HÌNH (chọn hình hợp nhất cho mỗi Ô, ghi "@tên_hình" ở cuối dòng chữ to | chữ nhỏ; không lặp hình; Ô cuối dùng @logo):\n` + list +
+          '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
+        return json(await claudeWrite(env, sys, user));
       }
       if (p === '/api/phatam' && req.method === 'GET') return json((await phatAm(env)).map);
       if (p === '/api/phatam' && req.method === 'POST') {

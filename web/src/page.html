@@ -94,6 +94,7 @@
       <label>Thông tin chính thức anh có (dán nguyên văn + link nguồn)</label>
       <textarea id="facts" placeholder="Dán nội dung thông báo, trang web trường, kèm đường link..."></textarea>
       <p class="row">
+        <button class="btn" id="aiBtn" onclick="aiWrite()">Claude viết kịch bản</button>
         <button class="btn or" onclick="copyPrompt()">Chép câu lệnh</button>
         <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a>
         <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini</a>
@@ -269,6 +270,24 @@ ${RULES}
 
 THÔNG TIN:
 ${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}`;
+}
+async function aiWrite() {
+  if (!$('topic').value.trim()) return alert('Gõ chủ đề video trước.');
+  if (KHO && !KHO.ai) { $('copyMsg').innerHTML = '<div class="warn">Chưa gắn khoá Claude API. Tạm thời: nhắn chủ đề + độ dài cho Claude trong khung chat, hoặc bấm "Chép câu lệnh" để dùng ChatGPT/Gemini.</div>'; return; }
+  const sec = lenSeconds();
+  const cells = Math.max(3, Math.round((sec - 4) / 5.6));
+  const words = Math.round((sec - 4 - cells * 0.35) * 4.2 / 10) * 10;
+  const system = `Bạn là biên tập viên kịch bản video vẽ tay (dọc 9:16, TikTok/Reels) của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc).\n\n${RULES}`;
+  const user = `Chủ đề: ${$('topic').value.trim()}\nĐộ dài: khoảng ${sec} giây = ${cells} Ô (gồm Ô kết), tổng lời đọc khoảng ${words} tiếng.\nThông tin/nguồn tôi có:\n${$('facts').value.trim() || '(không có — hãy tự tìm nguồn chính thức)'}`;
+  $('aiBtn').disabled = true;
+  $('copyMsg').innerHTML = '<span class="spin"></span>Claude đang tìm nguồn chính thức và viết (khoảng 1–2 phút)...';
+  try {
+    const j = await api('/api/viet', { method: 'POST', body: JSON.stringify({ system, user }) });
+    $('script').value = j.script; preview();
+    $('copyMsg').innerHTML = '<div class="ok">Đã viết xong và dán vào bước 2. Hãy liếc phần KIỂM TRA ở cuối kịch bản trước khi tạo video.</div>';
+    $('script').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { $('copyMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
+  $('aiBtn').disabled = false;
 }
 async function copyGpt() {
   const t = `Bạn là biên tập viên kịch bản video vẽ tay (dọc 9:16, TikTok/Reels) của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc). Người dùng sẽ gửi chủ đề, độ dài, và có thể kèm thông tin/link. Nhiệm vụ: trả về DUY NHẤT kịch bản đúng định dạng dưới đây để dán thẳng vào phần mềm, không chào hỏi, không giải thích thêm.
