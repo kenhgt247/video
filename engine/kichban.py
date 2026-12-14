@@ -77,9 +77,9 @@ def parse(text):
 
 
 def estimate_seconds(blocks):
-    """Ước lượng thời lượng: giọng đọc ~ 3,2 tiếng/giây + nghỉ giữa các ô."""
+    """Ước lượng thời lượng: giọng đọc ~ 4,2 tiếng/giây (đo từ video thật) + nghỉ giữa các ô + mở/kết."""
     words = sum(len(b['say'].split()) for b in blocks)
-    return round(words / 3.2 + len(blocks) * 0.45 + 4)
+    return round(words / 4.2 + len(blocks) * 0.35 + 4)
 
 
 # ---------------- chọn hình ----------------
