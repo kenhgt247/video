@@ -326,7 +326,7 @@ function pick(b, used) {
       sc += (hasWord(big, kw) ? 4 : 1.6) * it.w[kw] * (1 + Math.min(kw.split(' ').length, 3) * 0.4);
     }
     sc += 0.25 * words.filter(w => it.words.has(w)).length;
-    if (used.includes(name)) sc *= 0.25;
+    if (used.includes(name)) sc *= 0.05;
     if (sc > score) { best = name; score = sc; }
   }
   return best || 'tu_van_giai_thich';

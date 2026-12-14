@@ -144,7 +144,7 @@ def pick_image(block, used=()):
             sc += (4.0 if re.search(r'\b' + re.escape(kw) + r'\b', big) else 1.6) * w
         sc += 0.25 * sum(1 for w in words if w in it['words'])
         if name in used:
-            sc *= 0.25
+            sc *= 0.05
         if sc > score:
             best, score = name, sc
     if best is None:
