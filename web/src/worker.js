@@ -123,6 +123,29 @@ export default {
         if (!r.ok) return new Response('Không có hình', { status: 404 });
         return new Response(r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'private, max-age=604800' } });
       }
+      if (p === '/api/giong' && req.method === 'GET') {
+        const [rels, dir] = await Promise.all([ghJson(env, '/releases?per_page=30'), ghJson(env, '/contents/engine/assets/giong')]);
+        let voices = [];
+        for (const r of rels || []) {
+          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+          if (Array.isArray(info.voices) && info.voices.length) { voices = info.voices; break; }
+        }
+        const clones = (dir || []).map(f => f.name).filter(n => /\.(wav|mp3|m4a|aac|ogg|webm|mp4)$/i.test(n));
+        return json({ voices, clones });
+      }
+      if (p === '/api/giong' && req.method === 'POST') {
+        const { name, b64, ext } = await req.json();
+        const safe = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+          .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+        const e = String(ext || 'm4a').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!safe || !b64) return err('Thiếu tên hoặc file ghi âm.');
+        if (b64.length > 6_000_000) return err('File quá lớn, hãy ghi âm 10–15 giây thôi.');
+        const path = `engine/assets/giong/${safe}.${e}`;
+        const old = await ghJson(env, `/contents/${path}`);
+        const r = await gh(env, `/contents/${path}`, { method: 'PUT', body: JSON.stringify({ message: 'Giọng mẫu: ' + safe, content: b64, sha: old && old.sha }) });
+        if (!r.ok) return err('Không lưu được giọng: ' + r.status, 500);
+        return json({ ok: true, file: `${safe}.${e}` });
+      }
       if (p === '/api/phatam' && req.method === 'GET') return json((await phatAm(env)).map);
       if (p === '/api/phatam' && req.method === 'POST') {
         const body = await req.json();

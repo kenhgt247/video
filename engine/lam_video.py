@@ -106,6 +106,9 @@ def trim(a, sr=44100):
     return a[s:e]
 
 
+VOICES, USED_VOICE = [], ['']
+
+
 def tts_all(texts, voice, work):
     """Đọc từng ô bằng VieNeu-TTS (chạy tiến trình riêng). FAKE_TTS=1: tạo im lặng để thử."""
     outs = [os.path.join(work, f'say_{i:03d}.wav') for i in range(len(texts))]
@@ -118,9 +121,21 @@ def tts_all(texts, voice, work):
                 w.writeframes(tone.tobytes())
         return outs
     jf = os.path.join(work, 'tts.json')
-    json.dump({'texts': texts, 'outs': outs, 'voice': voice or 'auto:nam'}, open(jf, 'w', encoding='utf-8'), ensure_ascii=False)
+    job = {'texts': texts, 'outs': outs, 'voice': voice or 'auto:nam'}
+    if voice and voice.startswith('clone:'):                     # giọng nhân bản từ file ghi âm trong kho
+        src = os.path.join(HERE, 'assets', 'giong', voice[6:])
+        if not os.path.exists(src):
+            raise RuntimeError('Không tìm thấy file giọng mẫu: ' + voice[6:])
+        ref = os.path.join(work, 'giong_mau.wav')
+        subprocess.run([FF, '-v', 'error', '-y', '-i', src, '-ac', '1', '-ar', '24000', '-t', '15', ref], check=True)
+        job = {'texts': texts, 'outs': outs, 'ref_audio': ref}
+    json.dump(job, open(jf, 'w', encoding='utf-8'), ensure_ascii=False)
     p = subprocess.run([sys.executable, os.path.join(HERE, 'vieneu_worker.py'), jf], capture_output=True, text=True)
     log(p.stdout[-2000:])
+    VOICES[:] = [l.split('\t', 1)[1] for l in p.stdout.splitlines() if l.startswith('VOICE\t')]
+    picked = [l.split('\t', 1)[1] for l in p.stdout.splitlines() if l.startswith('PICKED\t')]
+    if picked:
+        USED_VOICE[0] = picked[0]
     if p.returncode != 0 or not all(os.path.exists(o) for o in outs):
         raise RuntimeError('Không tạo được giọng đọc VieNeu.\n' + (p.stderr or '')[-1500:])
     return outs
@@ -741,7 +756,7 @@ def make(job, outdir):
     slug = re.sub(r'[^a-z0-9]+', '-', KB.khong_dau(title)).strip('-')[:60] or 'video'
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),
             'seconds': round(total, 1), 'cells': len(blocks), 'images': [b['image'] for b in blocks],
-            'warnings': d['warnings']}
+            'warnings': d['warnings'], 'voice': USED_VOICE[0] or job.get('voice') or 'auto:nam', 'voices': VOICES}
     json.dump(info, open(os.path.join(outdir, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('Xong', info)
     return info

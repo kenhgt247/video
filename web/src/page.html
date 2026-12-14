@@ -99,6 +99,16 @@
         <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini</a>
       </p>
       <div id="copyMsg" class="muted"></div>
+      <details style="margin-top:10px">
+        <summary><b>Cách nhanh hơn: tạo trợ lý riêng trong ChatGPT hoặc Gemini (làm một lần)</b></summary>
+        <ol class="muted" style="padding-left:18px">
+          <li>Bấm <b>Chép hướng dẫn trợ lý</b> bên dưới.</li>
+          <li><b>ChatGPT</b> (trên máy tính hoặc chatgpt.com): GPTs → <b>Tạo</b> → tab <b>Cấu hình</b> → dán vào ô <b>Hướng dẫn</b>, đặt tên "Kịch bản Du Học Hải Dương", bật <b>Tìm kiếm web</b> → <b>Tạo</b> (chọn "Chỉ mình tôi").</li>
+          <li><b>Gemini</b>: Gems → <b>Gem mới</b> → dán vào ô <b>Hướng dẫn</b> → Lưu.</li>
+          <li>Từ nay chỉ cần gõ: <i>"Chủ đề: học bổng Bộ Giáo dục Đài Loan. Độ dài: 1 phút"</i>, trợ lý tự tìm nguồn và trả kịch bản đúng định dạng để dán vào bước 2.</li>
+        </ol>
+        <button class="btn ghost" onclick="copyGpt()">Chép hướng dẫn trợ lý</button>
+      </details>
     </div>
 
     <div class="card">
@@ -115,7 +125,18 @@
     <div class="card">
       <h2><span>3</span>Tạo video</h2>
       <label>Giọng đọc</label>
-      <select id="voice"><option value="auto:nam">Nam (anh tư vấn)</option><option value="auto:nu">Nữ</option></select>
+      <select id="voice" onchange="localStorage.setItem('hdvt_voice', this.value)"><option value="auto:nam">Nam (tự chọn giọng Bắc)</option><option value="auto:nu">Nữ (tự chọn giọng Bắc)</option></select>
+      <div id="voiceNote" class="muted"></div>
+      <details style="margin-top:8px">
+        <summary>Thêm giọng của anh (nhân bản từ file ghi âm)</summary>
+        <p class="muted">Ghi âm 10–15 giây đọc rõ ràng, phòng yên tĩnh (dùng app Ghi âm của iPhone), rồi chọn file ở đây.</p>
+        <div class="row" style="align-items:center">
+          <input type="text" id="gName" placeholder="Tên giọng (VD: anh Bắc)" style="flex:1">
+          <input type="file" id="gFile" accept="audio/*,.m4a,.mp3,.wav">
+          <button class="btn ghost" onclick="upVoice()">Lưu giọng</button>
+        </div>
+        <div id="gMsg" class="muted"></div>
+      </details>
       <p><button class="btn" id="go" onclick="make()">Tạo video</button></p>
       <div id="job"></div>
     </div>
@@ -210,6 +231,29 @@ document.querySelectorAll('#lens .chip').forEach(b => b.onclick = () => {
 function lenSeconds() { return LEN || Math.max(20, Math.round((+$('lenMin').value || 5) * 60)); }
 
 // ---------------- câu lệnh cho AI ----------------
+const RULES = `QUY TẮC NỘI DUNG (bắt buộc):
+1. BẬT TÌM KIẾM WEB. Mở và đọc trực tiếp trang nguồn chính thức (website trường, Bộ Giáo dục, Bộ Tư pháp, Văn phòng Kinh tế Văn hoá Đài Bắc, Đại sứ quán, Cục Xuất nhập cảnh...). Không dùng trí nhớ cho con số.
+2. Mỗi con số, ngày tháng, số tiền, điều kiện trong kịch bản phải có trong trang bạn đã mở. Không có thì bỏ hẳn, không đoán, không làm tròn khác đi.
+3. Ưu tiên thông tin mới nhất; nếu trang không ghi năm áp dụng thì nói rõ trong phần KIỂM TRA.
+4. Văn nói tự nhiên, câu ngắn, thân thiện với học sinh và phụ huynh. Không hứa hẹn kiểu "chắc chắn đỗ", "100% miễn phí".
+5. Ô đầu là câu hỏi hoặc điều bất ngờ gây tò mò ngay 3 giây đầu. Ô cuối là lời kêu gọi comment hoặc inbox Du Học Hải Dương.
+
+ĐỊNH DẠNG (giữ đúng tuyệt đối; chữ thường; không markdown, không dấu * #, không emoji, không đánh số "Ô 1"):
+TIÊU ĐỀ: (một dòng)
+NGUỒN: (một dòng duy nhất: tên cơ quan + link; nhiều nguồn thì ngăn bằng dấu ;)
+(một dòng trống)
+CHỮ TO | chữ nhỏ
+Lời đọc của Ô, 1–2 câu.
+(một dòng trống)
+... các Ô tiếp theo ...
+Ô cuối: dòng đầu viết "chữ to | chữ nhỏ @logo" (có chữ trước @logo).
+
+Quy tắc chữ trên bảng: chữ to tối đa 18 ký tự, đặt con số hoặc từ khoá quan trọng nhất vào đây (ví dụ "40.000 Đài tệ"); chữ nhỏ tối đa 28 ký tự. Ý liệt kê thì bắt đầu dòng bằng "1. ", "2. ", "3. ". Không lặp ý giữa các Ô.
+Quy tắc lời đọc: viết số bằng chữ khi đọc (bốn mươi nghìn Đài tệ, ngày bảy tháng mười); tên trường nước ngoài viết kèm tên tiếng Việt nếu có.
+
+Sau kịch bản, viết dòng "KIỂM TRA", rồi với MỖI con số/ngày tháng: ghi con số, link trang nguồn, và trích nguyên văn câu trong trang chứa con số đó (giữ nguyên tiếng Anh/Trung).
+Trước khi trả lời, tự soát: đúng định dạng chưa, số Ô và độ dài đúng yêu cầu chưa, mọi con số đã có câu trích chưa.`;
+
 function promptText() {
   const sec = lenSeconds();
   const cells = Math.max(3, Math.round((sec - 4) / 5.6));
@@ -221,29 +265,19 @@ function promptText() {
   return `Bạn là biên tập viên nội dung của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc). Hãy viết kịch bản cho một video vẽ tay dọc (TikTok/Reels) về chủ đề: ${$('topic').value.trim() || '(chủ đề)'}.
 Độ dài: ${plan}.
 
-QUY TẮC NỘI DUNG (bắt buộc):
-1. Chỉ dùng thông tin trong phần THÔNG TIN bên dưới hoặc từ nguồn chính thức (website trường, Bộ Giáo dục, Bộ Tư pháp, Đại sứ quán, Văn phòng Kinh tế Văn hoá...). Tuyệt đối không bịa con số, ngày tháng, học phí, điều kiện.
-2. Thông tin nào không chắc chắn thì bỏ hẳn, không đoán.
-3. Văn nói tự nhiên, thân thiện với học sinh và phụ huynh. Câu ngắn.
-4. Ô đầu tiên là câu hỏi hoặc điều bất ngờ gây tò mò ngay 3 giây đầu.
-5. Ô cuối cùng là lời kêu gọi comment hoặc inbox Du Học Hải Dương, dòng đầu có thêm @logo.
-
-ĐỊNH DẠNG (giữ đúng tuyệt đối, chữ thường, không dùng markdown, không thêm dấu * hay #):
-TIÊU ĐỀ: (tiêu đề video)
-NGUỒN: (tên cơ quan/trường + đường link)
-
-CHỮ TO | chữ nhỏ
-Lời đọc của Ô này, 1–2 câu.
-
-CHỮ TO | chữ nhỏ
-Lời đọc...
-
-Quy tắc chữ trên bảng: chữ to tối đa 18 ký tự (đặt con số hoặc từ khoá quan trọng nhất vào đây), chữ nhỏ tối đa 28 ký tự. Ý liệt kê thì viết "1. ", "2. ", "3. " ở đầu dòng chữ to. Mỗi Ô cách nhau đúng 1 dòng trống.
-
-Sau phần kịch bản, viết một dòng "KIỂM TRA" rồi liệt kê từng con số, ngày tháng có trong kịch bản kèm link nguồn để tôi soát lại.
+${RULES}
 
 THÔNG TIN:
 ${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}`;
+}
+async function copyGpt() {
+  const t = `Bạn là biên tập viên kịch bản video vẽ tay (dọc 9:16, TikTok/Reels) của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc). Người dùng sẽ gửi chủ đề, độ dài, và có thể kèm thông tin/link. Nhiệm vụ: trả về DUY NHẤT kịch bản đúng định dạng dưới đây để dán thẳng vào phần mềm, không chào hỏi, không giải thích thêm.
+
+ĐỘ DÀI: giọng đọc khoảng 4 tiếng mỗi giây. 30 giây ≈ 5 Ô, 1 phút ≈ 10 Ô, 2 phút ≈ 20 Ô, 3 phút ≈ 31 Ô (đã gồm Ô kết). Mỗi Ô có lời đọc khoảng 18–24 tiếng.
+
+${RULES}`;
+  try { await navigator.clipboard.writeText(t); alert('Đã chép hướng dẫn. Dán vào ô "Hướng dẫn" khi tạo GPT (ChatGPT) hoặc Gem (Gemini).'); }
+  catch (e) { prompt('Chép hướng dẫn này:', t); }
 }
 async function copyFix(now, target) {
   const cells = Math.max(3, Math.round((target - 4) / 5.6));
@@ -473,12 +507,38 @@ async function quickAdd(w) {
   if (v && v.trim()) await paSave({ add: { [w]: v.trim() } });
 }
 
+// ---------------- giọng đọc ----------------
+async function loadVoices() {
+  let g; try { g = await api('/api/giong'); } catch (e) { return; }
+  const sel = $('voice'), keep = localStorage.getItem('hdvt_voice') || sel.value;
+  let html = '<optgroup label="Tự chọn"><option value="auto:nam">Nam (tự chọn giọng Bắc)</option><option value="auto:nu">Nữ (tự chọn giọng Bắc)</option></optgroup>';
+  if (g.clones.length) html += '<optgroup label="Giọng của anh (nhân bản)">' + g.clones.map(c => `<option value="clone:${escH(c)}">${escH(c.replace(/\.[^.]+$/, '').replace(/_/g, ' '))}</option>`).join('') + '</optgroup>';
+  if (g.voices.length) html += '<optgroup label="Giọng VieNeu">' + g.voices.map(v => `<option value="${escH(v)}">${escH(v)}</option>`).join('') + '</optgroup>';
+  sel.innerHTML = html;
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+  $('voiceNote').textContent = g.voices.length ? `${g.voices.length} giọng VieNeu` : 'Danh sách đầy đủ các giọng VieNeu sẽ hiện sau khi tạo xong video đầu tiên.';
+}
+async function upVoice() {
+  const f = $('gFile').files[0], name = $('gName').value.trim();
+  if (!f || !name) return alert('Nhập tên giọng và chọn file ghi âm.');
+  if (f.size > 4_000_000) return alert('File quá lớn, hãy ghi âm 10–15 giây thôi.');
+  $('gMsg').textContent = 'Đang lưu...';
+  const buf = new Uint8Array(await f.arrayBuffer()); let bin = '';
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  const ext = (f.name.split('.').pop() || 'm4a');
+  try {
+    const j = await api('/api/giong', { method: 'POST', body: JSON.stringify({ name, b64: btoa(bin), ext }) });
+    localStorage.setItem('hdvt_voice', 'clone:' + j.file);
+    $('gMsg').textContent = 'Đã lưu giọng. Đã chọn giọng này cho video.'; loadVoices();
+  } catch (e) { $('gMsg').textContent = e.message; }
+}
+
 // ---------------- khởi động ----------------
 async function start() {
   try {
     [KHO, PA] = await Promise.all([api('/api/kho'), api('/api/phatam')]);
   } catch (e) { return; }
-  show('app'); buildIdx(); buildPaRx();
+  show('app'); buildIdx(); buildPaRx(); loadVoices();
   $('script').value = localStorage.getItem('hdvt_script') || '';
   preview();
   const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
