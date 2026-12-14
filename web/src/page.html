@@ -50,6 +50,8 @@
   .pa button { border:0; background:none; color:var(--red); font-size:18px; }
   .missing { display:inline-block; background:#fde8e8; color:var(--red); border-radius:8px; padding:4px 8px; margin:3px; font-size:13px; }
   .hide { display:none !important; }
+  .posts textarea { min-height: 160px; font-size: 14px; }
+  .tabs3 { display:flex; gap:6px; margin:8px 0; } .tabs3 .chip { flex:1; text-align:center; }
   #login { max-width:380px; margin:12vh auto; }
   .spin { display:inline-block; width:16px; height:16px; border:3px solid #cfd8f3; border-top-color: var(--blue); border-radius:50%; animation: s 1s linear infinite; vertical-align: -3px; margin-right:6px; }
   @keyframes s { to { transform: rotate(360deg); } }
@@ -482,7 +484,8 @@ function watch(id) {
       clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
       $('job').innerHTML = `<div class="ok">Xong: <b>${escH(s.info.title || '')}</b> · ${Math.round(s.info.seconds)} giây</div>
         <video controls playsinline src="/v/${id}"></video>
-        <p class="row"><a class="btn" href="/v/${id}/tai">Tải về máy</a></p>`;
+        <p class="row"><button class="btn" onclick="saveVideo('${id}', this)">Lưu vào máy / Ảnh</button> <a class="btn ghost" href="/v/${id}/tai">Tải file</a></p>
+        ${postsBox(s.info.script || $('script').value, id)}`;
     } else if (s.state === 'loi') {
       clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
       $('job').innerHTML = `<div class="warn">${escH(s.error || 'Lỗi')}${s.url ? ` – <a href="${s.url}" target="_blank">xem chi tiết</a>` : ''}</div>`;
@@ -493,6 +496,78 @@ function watch(id) {
   tick(); POLL = setInterval(tick, 8000);
 }
 
+// ---------------- lưu video vào máy (Ảnh trên iPhone, Thư viện trên Android) ----------------
+async function saveVideo(id, btn) {
+  const label = btn.textContent; btn.textContent = 'Đang tải video...'; btn.disabled = true;
+  try {
+    const r = await fetch('/v/' + id);
+    if (!r.ok) throw new Error('Chưa tải được video');
+    const blob = await r.blob();
+    const file = new File([blob], 'video-' + id + '.mp4', { type: 'video/mp4' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      btn.textContent = label; btn.disabled = false;
+      await navigator.share({ files: [file] });           // iPhone: chọn "Lưu video"; Android: chọn Thư viện / Drive / Zalo...
+      return;
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { if (e.name !== 'AbortError') alert(e.message); }
+  btn.textContent = label; btn.disabled = false;
+}
+
+// ---------------- bài đăng TikTok / Facebook / YouTube ----------------
+function hashtags(text) {
+  const t = khongDau(text);
+  const tags = ['#duhochaiduong'];
+  if (/dai loan|taiwan/.test(t)) tags.push('#duhocdailoan', '#taiwan');
+  if (/han quoc|korea|topik|tieng han/.test(t)) tags.push('#duhochanquoc', '#korea');
+  if (/hoc bong/.test(t)) tags.push('#hocbong');
+  if (/visa/.test(t)) tags.push('#visa');
+  if (/topik/.test(t)) tags.push('#topik');
+  if (/lam them|vua hoc vua lam/.test(t)) tags.push('#vuahocvualam');
+  tags.push('#duhoc');
+  return [...new Set(tags)];
+}
+function makePosts(scriptText) {
+  const d = parse(scriptText || '');
+  const bl = d.blocks.filter(b => !b.cta);
+  const cta = d.blocks.find(b => b.cta);
+  const title = d.title || (bl[0] ? bl[0].big : 'Video du học');
+  const contact = (localStorage.getItem('hdvt_contact') || '').trim();
+  const tags = hashtags(scriptText);
+  const hook = bl[0] ? bl[0].say : title;
+  const points = bl.slice(1).map(b => (b.num ? b.num + '. ' : '✅ ') + b.big + (b.small ? ' – ' + b.small : ''));
+  const ctaLine = cta ? cta.say : 'Comment hoặc inbox Du Học Hải Dương để được tư vấn nhé!';
+  const src = d.source ? 'Nguồn: ' + d.source : '';
+  const tiktok = [hook, '', points.slice(0, 4).join('\n'), '', ctaLine, contact, '', tags.join(' ')].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n').trim().slice(0, 2200);
+  const facebook = [title.toUpperCase(), '', hook, '', points.join('\n'), '', '👉 ' + ctaLine, contact ? '📞 ' + contact : '', src ? '\n📌 ' + src : '', '', tags.join(' ')].filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  const ytTitle = (title.length > 85 ? title.slice(0, 82) + '...' : title) + ' #Shorts';
+  const youtube = ['TIÊU ĐỀ (dán vào ô Tiêu đề):', ytTitle, '', 'MÔ TẢ (dán vào ô Mô tả):', hook, '', points.join('\n'), '', ctaLine, contact, src, '', tags.join(' ') + ' #shorts'].join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return { tiktok, facebook, youtube };
+}
+const POSTS = {};
+function postsBox(scriptText, id) {
+  POSTS[id] = { ...makePosts(scriptText), src: scriptText };
+  return `<div class="posts card" style="margin-top:10px"><b>Bài đăng kèm video</b>
+    <div class="tabs3"><button class="chip on" onclick="showPost('${id}','tiktok',this)">TikTok</button><button class="chip" onclick="showPost('${id}','facebook',this)">Facebook</button><button class="chip" onclick="showPost('${id}','youtube',this)">YouTube</button></div>
+    <textarea id="pt-${id}">${escH(POSTS[id].tiktok)}</textarea>
+    <p class="row"><button class="btn or" onclick="copyPost('${id}', this)">Chép bài</button></p>
+    <label>SĐT / Zalo thêm vào mọi bài (lưu lại cho lần sau)</label>
+    <input type="text" value="${escH(localStorage.getItem('hdvt_contact') || '')}" placeholder="VD: Hotline/Zalo 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
+  </div>`;
+}
+function showPost(id, k, btn) {
+  btn.parentNode.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === btn));
+  POSTS[id] = { ...makePosts(POSTS[id].src), src: POSTS[id].src };
+  $('pt-' + id).value = POSTS[id][k];
+}
+async function copyPost(id, btn) {
+  const t = $('pt-' + id).value;
+  try { await navigator.clipboard.writeText(t); btn.textContent = 'Đã chép ✓'; setTimeout(() => btn.textContent = 'Chép bài', 1500); }
+  catch (e) { $('pt-' + id).select(); document.execCommand('copy'); }
+}
+function togglePosts(id) { $('pp-' + id).classList.toggle('hide'); }
+
 // ---------------- danh sách ----------------
 async function loadList() {
   $('list').innerHTML = '<p class="muted"><span class="spin"></span>Đang tải...</p>';
@@ -500,7 +575,8 @@ async function loadList() {
     const { items } = await api('/api/ds');
     $('list').innerHTML = items.length ? items.map(it => `<div class="item"><img src="/v/${it.id}/bia" loading="lazy">
       <div class="t"><b>${escH(it.title || it.id)}</b><br><span class="muted">${new Date(it.at).toLocaleString('vi-VN')} · ${Math.round(it.seconds || 0)} giây</span><br>
-      <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="/v/${it.id}/tai">Tải về</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button></div></div>`).join('') : '<p class="muted">Chưa có video nào.</p>';
+      <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="#" onclick="saveVideo('${it.id}', this);return false">Lưu vào máy</a> · <a href="#" onclick="togglePosts('${it.id}');return false">Bài đăng</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button>
+      <div id="pp-${it.id}" class="hide">${postsBox(it.script || '', it.id)}</div></div></div>`).join('') : '<p class="muted">Chưa có video nào.</p>';
   } catch (e) { $('list').innerHTML = `<div class="warn">${e.message}</div>`; }
 }
 async function del(id) { if (!confirm('Xoá video này?')) return; await api('/api/xoa', { method: 'POST', body: JSON.stringify({ id }) }); loadList(); }

@@ -354,7 +354,7 @@ def build_cell(b, k, ox, oy, used_color):
         tgt = big if re.search(r'\d', b['big']) else small
         w, h = tgt.layer.shape[1] + 90, tgt.layer.shape[0] + 40
         extra.append(mk(rough_circle(w, h, RED, 8, k), tgt.x - 45, tgt.y - 20, weight=0.4))
-    elif STRIKE.search(b['big'] + ' ' + b['small']) and not used_color:   # "miễn/không/bỏ" -> gạch chéo lên hình
+    elif STRIKE.match(b['big'].strip()) and not used_color:      # chữ to mở đầu bằng "miễn/không/bỏ" -> gạch chéo lên hình
         extra.append(mk(cross(iw - 120, ih - 80), ix + 60, iy + 40, weight=0.4))
     else:                                                          # còn lại: gạch chân chữ to
         lay = underline(big.layer.shape[1] - 10, RED)
@@ -756,7 +756,8 @@ def make(job, outdir):
     slug = re.sub(r'[^a-z0-9]+', '-', KB.khong_dau(title)).strip('-')[:60] or 'video'
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),
             'seconds': round(total, 1), 'cells': len(blocks), 'images': [b['image'] for b in blocks],
-            'warnings': d['warnings'], 'voice': USED_VOICE[0] or job.get('voice') or 'auto:nam', 'voices': VOICES}
+            'warnings': d['warnings'], 'voice': USED_VOICE[0] or job.get('voice') or 'auto:nam', 'voices': VOICES,
+            'script': job.get('script', '')[:20000]}
     json.dump(info, open(os.path.join(outdir, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('Xong', info)
     return info

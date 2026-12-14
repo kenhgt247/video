@@ -257,7 +257,7 @@ export default {
           if (!r.tag_name.startsWith('job-')) continue;
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
           if (!info.ok) continue;
-          items.push({ id: r.tag_name.slice(4), title: info.title, seconds: info.seconds, at: r.created_at });
+          items.push({ id: r.tag_name.slice(4), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '' });
         }
         return json({ items });
       }
