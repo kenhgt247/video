@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HD Vẽ Tay – Du Học Hải Dương</title>
+<style>
+  :root { --blue:#2046aa; --red:#ce282c; --or:#ec7c16; --ink:#262422; --paper:#f7f3e9; --line:#e2dccf; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--paper); color: var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
+  header b { color: var(--blue); font-size:18px; }
+  nav { display:flex; gap:6px; margin-left:auto; }
+  nav button { border:0; background:none; padding:8px 10px; border-radius:8px; font-size:14px; color:#555; }
+  nav button.on { background: var(--blue); color:#fff; }
+  main { max-width: 760px; margin: 0 auto; padding: 14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:14px; }
+  h2 { font-size:17px; margin:0 0 10px; }
+  h2 span { display:inline-block; width:26px; height:26px; border-radius:50%; background:var(--or); color:#fff; text-align:center; line-height:26px; font-size:14px; margin-right:6px; }
+  label { font-size:13px; color:#666; display:block; margin:10px 0 4px; }
+  input[type=text], input[type=password], textarea, select { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fffdf8; font-family: inherit; }
+  textarea { min-height: 120px; resize: vertical; }
+  #script { min-height: 300px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.5; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:14px; }
+  .chip.on { border-color:var(--blue); background:#e8eeff; color:var(--blue); font-weight:600; }
+  .btn { border:0; border-radius:10px; padding:12px 16px; font-size:16px; font-weight:600; background:var(--blue); color:#fff; }
+  .btn.or { background: var(--or); } .btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  .btn:disabled { opacity:.5; }
+  .muted { color:#777; font-size:13px; }
+  .warn { background:#fff4e5; border:1px solid #f5c98f; color:#8a4b00; border-radius:10px; padding:8px 10px; font-size:13px; margin-top:8px; }
+  .ok { background:#eaf6ea; border:1px solid #a8d5a8; color:#20602a; border-radius:10px; padding:8px 10px; font-size:13px; margin-top:8px; }
+  .cells { display:grid; grid-template-columns: 1fr; gap:8px; margin-top:10px; }
+  .cell { display:flex; gap:10px; border:1px solid var(--line); border-radius:12px; padding:8px; background:#fffdf8; }
+  .cell img { width:92px; height:70px; object-fit:contain; background:#fff; border-radius:8px; flex:none; }
+  .cell .n { font-size:12px; color:#999; }
+  .cell .big { color: var(--red); font-weight:700; font-size:16px; }
+  .cell .small { font-size:14px; }
+  .cell .say { font-size:13px; color:#555; margin-top:3px; }
+  .cell select { font-size:12px; padding:4px; margin-top:4px; width:auto; max-width:100%; }
+  .stat { font-size:15px; margin-top:8px; }
+  .stat b { color: var(--blue); }
+  video { width:100%; max-height:70vh; border-radius:12px; background:#000; margin-top:10px; }
+  .list .item { display:flex; gap:10px; align-items:center; border-bottom:1px solid var(--line); padding:10px 0; }
+  .list .item img { width:54px; height:96px; object-fit:cover; border-radius:6px; background:#ddd; }
+  .list .item .t { flex:1; font-size:14px; }
+  .list .item a, .list .item button { font-size:13px; }
+  .pa { display:flex; gap:6px; align-items:center; border-bottom:1px solid var(--line); padding:6px 0; font-size:14px; }
+  .pa .k { flex:1; font-weight:600; } .pa .v { flex:1; color:#555; }
+  .pa button { border:0; background:none; color:var(--red); font-size:18px; }
+  .missing { display:inline-block; background:#fde8e8; color:var(--red); border-radius:8px; padding:4px 8px; margin:3px; font-size:13px; }
+  .hide { display:none !important; }
+  #login { max-width:380px; margin:12vh auto; }
+  .spin { display:inline-block; width:16px; height:16px; border:3px solid #cfd8f3; border-top-color: var(--blue); border-radius:50%; animation: s 1s linear infinite; vertical-align: -3px; margin-right:6px; }
+  @keyframes s { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="login" class="card hide">
+  <h2>HD Vẽ Tay – Du Học Hải Dương</h2>
+  <label>Mật khẩu</label>
+  <input type="password" id="pw" autocomplete="current-password">
+  <p><button class="btn" onclick="login()">Vào</button> <span id="loginMsg" class="muted"></span></p>
+</div>
+
+<div id="app" class="hide">
+<header>
+  <b>HD Vẽ Tay</b>
+  <nav>
+    <button data-tab="lam" class="on">Làm video</button>
+    <button data-tab="ds">Đã làm</button>
+    <button data-tab="tudien">Từ điển đọc</button>
+  </nav>
+</header>
+<main>
+  <!-- ===================== LÀM VIDEO ===================== -->
+  <section id="tab-lam">
+    <div class="card">
+      <h2><span>1</span>Viết kịch bản bằng AI</h2>
+      <p class="muted">Nội dung chuẩn là quan trọng nhất. Dán thông tin chính thức anh có (trang web trường, thông báo của cơ quan nhà nước...), chọn độ dài, chép câu lệnh rồi dán vào ChatGPT hoặc Gemini.</p>
+      <label>Chủ đề video</label>
+      <input type="text" id="topic" placeholder="Ví dụ: TOPIK 4 được miễn chứng minh tài chính">
+      <label>Độ dài</label>
+      <div class="row" id="lens">
+        <button class="chip" data-len="30">30 giây</button>
+        <button class="chip on" data-len="60">1 phút</button>
+        <button class="chip" data-len="180">3 phút</button>
+      </div>
+      <label>Thông tin chính thức anh có (dán nguyên văn + link nguồn)</label>
+      <textarea id="facts" placeholder="Dán nội dung thông báo, trang web trường, kèm đường link..."></textarea>
+      <p class="row">
+        <button class="btn or" onclick="copyPrompt()">Chép câu lệnh</button>
+        <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a>
+        <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini</a>
+      </p>
+      <div id="copyMsg" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>2</span>Dán kịch bản và kiểm tra</h2>
+      <p class="muted">Mỗi Ô cách nhau 1 dòng trống. Dòng đầu là chữ viết lên bảng: <b>chữ to | chữ nhỏ</b>. Các dòng sau là lời đọc. Đánh số ý bằng "1. ", "2. ". Ô cuối thêm <b>@logo</b>.</p>
+      <p class="row"><button class="chip" onclick="useSample()">Dùng kịch bản mẫu</button></p>
+      <textarea id="script" spellcheck="false" oninput="preview()"></textarea>
+      <div class="stat" id="stat"></div>
+      <div id="warns"></div>
+      <div id="missing"></div>
+      <div class="cells" id="cells"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>3</span>Tạo video</h2>
+      <label>Giọng đọc</label>
+      <select id="voice"><option value="auto:nam">Nam (anh tư vấn)</option><option value="auto:nu">Nữ</option></select>
+      <p><button class="btn" id="go" onclick="make()">Tạo video</button></p>
+      <div id="job"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ĐÃ LÀM ===================== -->
+  <section id="tab-ds" class="hide">
+    <div class="card">
+      <h2>Video đã làm</h2>
+      <p class="muted">Video lưu trên GitHub (mục Releases). Bấm "Tải về" để lưu vào máy.</p>
+      <div class="list" id="list"></div>
+    </div>
+  </section>
+
+  <!-- ===================== TỪ ĐIỂN ===================== -->
+  <section id="tab-tudien" class="hide">
+    <div class="card">
+      <h2>Từ điển cách đọc</h2>
+      <p class="muted">Chỉ đổi cách giọng máy đọc, chữ trên bảng giữ nguyên. Ví dụ: TOPIK → tô pích, Takming → Đức Minh.</p>
+      <div class="row">
+        <input type="text" id="paK" placeholder="Chữ viết (VD: Yonsei)" style="flex:1">
+        <input type="text" id="paV" placeholder="Cách đọc (VD: Yôn Sê)" style="flex:1">
+        <button class="btn" onclick="paAdd()">Thêm</button>
+      </div>
+      <label>Tìm</label>
+      <input type="text" id="paQ" oninput="paRender()" placeholder="Gõ để tìm...">
+      <div id="paList" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+</div>
+
+<script>
+const SAMPLE = `TIÊU ĐỀ: TOPIK 4 khỏi chứng minh tài chính?
+NGUỒN: Bộ Tư pháp Hàn Quốc – thông báo về visa du học sinh
+
+TOPIK 4 | khỏi chứng minh tiền?
+Có TOPIK cấp bốn, sắp không cần chứng minh tài chính khi xin visa du học Hàn?
+
+Bộ Tư pháp Hàn công bố | 7/10/2026 @visa_d_2_hoac_d_10
+Bộ Tư pháp Hàn Quốc đã công bố kế hoạch đổi visa cho du học sinh.
+
+1. Miễn chứng minh | tài chính @so_tiet_kiem_ngan_hang
+Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa du học.
+
+2. Làm thêm | = tiếng Hàn + điểm học
+Hai: điều kiện làm thêm sẽ xét theo trình độ tiếng Hàn và điểm học do trường xác nhận.
+
+3. 1 đến 3 năm | visa tìm việc
+Ba: visa tìm việc sau tốt nghiệp cho ở từ một đến ba năm, tuỳ tiếng Hàn và mức chuẩn bị.
+
+Siết chặt | tiền cọc tăng
+Đi kèm là siết chặt: mở rộng tiền đặt cọc du học với các nước có nguy cơ cư trú trái phép cao.
+
+Áp dụng khi nào? | nửa cuối năm nay
+Bộ cho biết phần tự làm được sẽ áp dụng từ nửa cuối năm nay, nhưng chưa nêu ngày cụ thể.
+
+Có TOPIK sớm | = hồ sơ càng có lợi
+Vì vậy, có TOPIK càng sớm thì làm hồ sơ càng có lợi.
+
+Bạn có TOPIK cấp mấy? | Comment hoặc inbox nhé! @logo
+Bạn đang có TOPIK cấp mấy? Comment nhé, hoặc inbox Du Học Hải Dương để được tư vấn lộ trình.`;
+
+const $ = id => document.getElementById(id);
+let LEN = 60, KHO = null, PA = {}, PA_RX = null;
+
+async function api(path, opt = {}) {
+  const r = await fetch(path, { ...opt, headers: { 'content-type': 'application/json', ...(opt.headers || {}) } });
+  if (r.status === 401) { show('login'); throw new Error('Cần đăng nhập'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ('Lỗi ' + r.status));
+  return j;
+}
+function show(which) { $('login').classList.toggle('hide', which !== 'login'); $('app').classList.toggle('hide', which !== 'app'); }
+async function login() {
+  try { await api('/api/login', { method: 'POST', body: JSON.stringify({ pw: $('pw').value }) }); start(); }
+  catch (e) { $('loginMsg').textContent = e.message; }
+}
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['lam', 'ds', 'tudien'].forEach(t => $('tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+  if (b.dataset.tab === 'ds') loadList();
+  if (b.dataset.tab === 'tudien') paRender();
+});
+document.querySelectorAll('#lens .chip').forEach(b => b.onclick = () => {
+  LEN = +b.dataset.len; document.querySelectorAll('#lens .chip').forEach(x => x.classList.toggle('on', x === b));
+});
+
+// ---------------- câu lệnh cho AI ----------------
+function promptText() {
+  const plan = { 30: 'khoảng 30 giây: 5 Ô (4 Ô nội dung + 1 Ô kết), tổng lời đọc khoảng 80 tiếng',
+                 60: 'khoảng 1 phút: 9 Ô (8 Ô nội dung + 1 Ô kết), tổng lời đọc khoảng 160 tiếng',
+                 180: 'khoảng 3 phút: 22 Ô (21 Ô nội dung + 1 Ô kết), tổng lời đọc khoảng 480 tiếng' }[LEN];
+  const facts = $('facts').value.trim();
+  return `Bạn là biên tập viên nội dung của trung tâm Du Học Hải Dương (du học Đài Loan và Hàn Quốc). Hãy viết kịch bản cho một video vẽ tay dọc (TikTok/Reels) về chủ đề: ${$('topic').value.trim() || '(chủ đề)'}.
+Độ dài: ${plan}.
+
+QUY TẮC NỘI DUNG (bắt buộc):
+1. Chỉ dùng thông tin trong phần THÔNG TIN bên dưới hoặc từ nguồn chính thức (website trường, Bộ Giáo dục, Bộ Tư pháp, Đại sứ quán, Văn phòng Kinh tế Văn hoá...). Tuyệt đối không bịa con số, ngày tháng, học phí, điều kiện.
+2. Thông tin nào không chắc chắn thì bỏ hẳn, không đoán.
+3. Văn nói tự nhiên, thân thiện với học sinh và phụ huynh. Câu ngắn.
+4. Ô đầu tiên là câu hỏi hoặc điều bất ngờ gây tò mò ngay 3 giây đầu.
+5. Ô cuối cùng là lời kêu gọi comment hoặc inbox Du Học Hải Dương, dòng đầu có thêm @logo.
+
+ĐỊNH DẠNG (giữ đúng tuyệt đối, chữ thường, không dùng markdown, không thêm dấu * hay #):
+TIÊU ĐỀ: (tiêu đề video)
+NGUỒN: (tên cơ quan/trường + đường link)
+
+CHỮ TO | chữ nhỏ
+Lời đọc của Ô này, 1–2 câu.
+
+CHỮ TO | chữ nhỏ
+Lời đọc...
+
+Quy tắc chữ trên bảng: chữ to tối đa 18 ký tự (đặt con số hoặc từ khoá quan trọng nhất vào đây), chữ nhỏ tối đa 28 ký tự. Ý liệt kê thì viết "1. ", "2. ", "3. " ở đầu dòng chữ to. Mỗi Ô cách nhau đúng 1 dòng trống.
+
+Sau phần kịch bản, viết một dòng "KIỂM TRA" rồi liệt kê từng con số, ngày tháng có trong kịch bản kèm link nguồn để tôi soát lại.
+
+THÔNG TIN:
+${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}`;
+}
+async function copyPrompt() {
+  const t = promptText();
+  try { await navigator.clipboard.writeText(t); $('copyMsg').textContent = 'Đã chép câu lệnh. Mở ChatGPT/Gemini, dán vào, rồi chép kịch bản trả về dán vào bước 2.'; }
+  catch (e) { prompt('Chép câu lệnh này:', t); }
+}
+
+// ---------------- đọc kịch bản (giống engine/kichban.py) ----------------
+const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice' };
+const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[\u0300-\u036f]/g, '');
+function parse(text) {
+  const out = { title: '', source: '', blocks: [], warnings: [] };
+  const groups = []; let cur = [];
+  for (const raw of text.replace(/\r/g, '').split('\n')) {
+    const line = raw.trim();
+    if (/^(KIỂM TRA|KIEM TRA)\b/i.test(line)) break;
+    const m = line.match(/^([^:|@]{2,12}):\s*(.*)$/);
+    if (m && META[khongDau(m[1]).trim()]) { out[META[khongDau(m[1]).trim()]] = m[2].trim(); continue; }
+    if (!line || /^-{3,}$/.test(line)) { if (cur.length) { groups.push(cur); cur = []; } continue; }
+    cur.push(line);
+  }
+  if (cur.length) groups.push(cur);
+  groups.forEach((g, gi) => {
+    let head = g[0];
+    const imgs = [...head.matchAll(/@([A-Za-z0-9_]+)/g)].map(x => x[1]);
+    head = head.replace(/\s*@[A-Za-z0-9_]+/g, '').trim();
+    let num = null; const m = head.match(/^(\d{1,2})[.)]\s+(.*)$/);
+    if (m) { num = m[1]; head = m[2]; }
+    const parts = head.split('|').map(x => x.trim());
+    const big = parts[0] || '', small = parts.slice(1).filter(Boolean).join(' ');
+    const say = g.slice(1).join(' ').trim() || parts.filter(Boolean).join(' ');
+    if (big.length > 26) out.warnings.push(`Ô ${gi + 1}: chữ to dài ${big.length} ký tự, nên dưới 20.`);
+    if (small.length > 34) out.warnings.push(`Ô ${gi + 1}: chữ nhỏ dài, nên dưới 30 ký tự.`);
+    if (g.length < 2) out.warnings.push(`Ô ${gi + 1}: chưa có lời đọc.`);
+    out.blocks.push({ big, small, say, num, img: imgs[0] || null, cta: !!(imgs[0] && imgs[0].toLowerCase() === 'logo') });
+  });
+  if (text.trim() && !out.source) out.warnings.push('Chưa có dòng NGUỒN: nên ghi nguồn chính thức để nội dung đáng tin.');
+  return out;
+}
+const CHUNG = new Set(['du học', 'hàn quốc', 'đài loan', 'học sinh', 'sinh viên', 'du học sinh', 'nhật bản', 'trung quốc']);
+let KIDX = null;
+function buildIdx() {
+  const df = {}; KIDX = {};
+  for (const name of KHO.names) {
+    const m = KHO.meta[name] || {};
+    const kws = (m.tu_khoa || []).map(k => k.toLowerCase().trim()).filter(k => k.length >= 2);
+    kws.forEach(k => df[k] = (df[k] || 0) + 1);
+    KIDX[name] = { kws, words: new Set([...name.split('_'), ...(khongDau(m.ten || '').match(/\w+/g) || [])]) };
+  }
+  for (const it of Object.values(KIDX)) it.w = Object.fromEntries(it.kws.map(k => [k, (CHUNG.has(k) ? 0.35 : 1) / (1 + df[k] / 14)]));
+}
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function hasWord(text, kw) { return new RegExp('(^|[^\\p{L}\\p{N}])' + esc(kw) + '($|[^\\p{L}\\p{N}])', 'u').test(text); }
+function pick(b, used) {
+  if (b.img && KIDX[b.img]) return b.img;
+  const big = (b.big + ' ' + b.small).toLowerCase(), say = b.say.toLowerCase();
+  const words = (khongDau(big + ' ' + say).match(/\w+/g) || []).filter(w => w.length > 2);
+  let best = null, score = 0;
+  for (const [name, it] of Object.entries(KIDX)) {
+    let sc = 0;
+    for (const kw of it.kws) {
+      if (!hasWord(big + ' | ' + say, kw)) continue;
+      sc += (hasWord(big, kw) ? 4 : 1.6) * it.w[kw] * (1 + Math.min(kw.split(' ').length, 3) * 0.4);
+    }
+    sc += 0.25 * words.filter(w => it.words.has(w)).length;
+    if (used.includes(name)) sc *= 0.25;
+    if (sc > score) { best = name; score = sc; }
+  }
+  return best || 'tu_van_giai_thich';
+}
+const VN_OK = new Set(['Hai', 'Ba', 'Nam', 'Theo', 'Con', 'Cho', 'Khi', 'Thi', 'Tim', 'Vi', 'Do', 'Ai', 'Anh', 'Em', 'Mai', 'Nay', 'Sau', 'Hoa', 'Lan', 'Tin', 'In', 'Bao', 'Hay', 'Ban', 'Toi', 'Chi', 'Co', 'Sang', 'Tu', 'Ca', 'Ra', 'Vao', 'Da', 'Ta', 'Nhu', 'Quang', 'Han', 'Long', 'Minh', 'Linh', 'Phuong', 'Thu', 'Thanh', 'Trung', 'Bac', 'Dong', 'Tay', 'Ninh', 'Giang', 'Yen', 'Ha', 'Hai Duong']);
+function missingWords(text) {
+  // vùng đã có trong từ điển
+  const cov = new Uint8Array(text.length);
+  if (PA_ALL) for (const m of text.matchAll(PA_ALL)) cov.fill(1, m.index + m[1].length, m.index + m[0].length);
+  const out = []; let cur = null, lastEnd = -9;
+  for (const m of text.matchAll(/[A-Za-z][A-Za-z0-9-]*/g)) {
+    const w = m[0], i = m.index;
+    const before = text[i - 1] || '', next = text[i + w.length] || '';
+    const prevW = (text.slice(0, i).match(/(\S+)\s$/) || [])[1] || '', nextW = (text.slice(i + w.length).match(/^\s(\S+)/) || [])[1] || '';
+    const vn = /[\u00C0-\u1EF9\u0110\u0111]/;
+    if (vn.test(next) || vn.test(before) || (!/[A-Z].*[A-Z]/.test(w) && (vn.test(prevW) && /^[A-ZĐ\u00C0-\u1EF9]/.test(prevW) || vn.test(nextW) && /^[A-ZĐ\u00C0-\u1EF9]/.test(nextW)))) { if (cur) { out.push(cur); cur = null; } continue; }
+    const latin = /[A-Z].*[A-Z]/.test(w) || /[fjwz]/i.test(w) || (/^[A-Z]/.test(w) && !VN_OK.has(w));
+    if (!latin || cov[i]) { if (cur) { out.push(cur); cur = null; } continue; }
+    if (cur && i - lastEnd <= 1) cur += ' ' + w; else { if (cur) out.push(cur); cur = w; }
+    lastEnd = i + w.length;
+  }
+  if (cur) out.push(cur);
+  return [...new Set(out)];
+}
+let PA_ALL = null;
+function buildPaRx() {
+  const keys = Object.keys(PA).sort((a, b) => b.length - a.length).map(esc);
+  PA_RX = keys.length ? new RegExp('^(?:' + keys.join('|') + ')$', 'i') : null;
+  PA_ALL = keys.length ? new RegExp('(^|[^\\p{L}\\p{N}])(?:' + keys.join('|') + ')(?=$|[^\\p{L}\\p{N}])', 'giu') : null;
+}
+
+let USED = [];
+function preview() {
+  const txt = $('script').value;
+  localStorage.setItem('hdvt_script', txt);
+  const d = parse(txt);
+  const blocks = d.blocks.filter(b => b.say || b.big);
+  const words = blocks.reduce((n, b) => n + b.say.split(/\s+/).filter(Boolean).length, 0);
+  const sec = Math.round(words / 3.2 + blocks.length * 0.45 + 4);
+  $('stat').innerHTML = blocks.length ? `<b>${blocks.length} Ô</b> · khoảng <b>${sec < 60 ? sec + ' giây' : Math.floor(sec / 60) + ' phút ' + (sec % 60) + ' giây'}</b>` +
+    (d.title ? ` · ${d.title}` : '') + (blocks.some(b => b.cta) ? '' : ' · <span class="muted">chưa có Ô kết @logo, máy sẽ tự thêm</span>') : '';
+  $('warns').innerHTML = d.warnings.map(w => `<div class="warn">${w}</div>`).join('');
+  const miss = missingWords(blocks.map(b => b.say).join(' '));
+  $('missing').innerHTML = miss.length ? `<div class="warn">Từ nước ngoài chưa có cách đọc (bấm để thêm vào từ điển): <br>${miss.map(w => `<a href="#" class="missing" onclick="quickAdd('${w.replace(/'/g, '')}');return false">+ ${w}</a>`).join('')}</div>` : (blocks.length ? '<div class="ok">Từ nước ngoài trong lời đọc đều đã có cách đọc.</div>' : '');
+  if (!KIDX) return;
+  const used = [];
+  $('cells').innerHTML = blocks.map((b, i) => {
+    const img = b.cta ? null : pick(b, used); used.push(img);
+    return `<div class="cell">${img ? `<img src="/img/kho/${img}.png" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
+      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
+      <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
+      ${img ? `<select onchange="setImg(${i}, this.value)"><option value="">Đổi hình...</option>${KHO.names.map(n => `<option>${n}</option>`).join('')}</select>` : ''}</div></div>`;
+  }).join('');
+}
+const escH = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function setImg(i, name) {
+  if (!name) return;
+  const lines = $('script').value.replace(/\r/g, '').split('\n');
+  let gi = -1, inBlock = false;
+  for (let k = 0; k < lines.length; k++) {
+    const l = lines[k].trim();
+    if (/^(KIỂM TRA|KIEM TRA)\b/i.test(l)) break;
+    const m = l.match(/^([^:|@]{2,12}):\s*(.*)$/);
+    if (m && META[khongDau(m[1]).trim()]) continue;
+    if (!l || /^-{3,}$/.test(l)) { inBlock = false; continue; }
+    if (!inBlock) { inBlock = true; gi++; if (gi === i) { lines[k] = lines[k].replace(/\s*@[A-Za-z0-9_]+/g, '') + ' @' + name; break; } }
+  }
+  $('script').value = lines.join('\n'); preview();
+}
+function useSample() { $('script').value = SAMPLE; preview(); }
+
+// ---------------- tạo video ----------------
+let POLL = null;
+async function make() {
+  const script = $('script').value;
+  if (parse(script).blocks.length < 2) { alert('Kịch bản cần ít nhất 2 Ô.'); return; }
+  $('go').disabled = true;
+  try {
+    const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value }) });
+    localStorage.setItem('hdvt_job', j.id);
+    watch(j.id);
+  } catch (e) { $('job').innerHTML = `<div class="warn">${e.message}</div>`; $('go').disabled = false; }
+}
+function watch(id) {
+  clearInterval(POLL);
+  const t0 = Date.now();
+  const tick = async () => {
+    let s; try { s = await api('/api/trangthai/' + id); } catch (e) { return; }
+    const sec = Math.round((Date.now() - t0) / 1000);
+    if (s.state === 'xong') {
+      clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
+      $('job').innerHTML = `<div class="ok">Xong: <b>${escH(s.info.title || '')}</b> · ${Math.round(s.info.seconds)} giây</div>
+        <video controls playsinline src="/v/${id}"></video>
+        <p class="row"><a class="btn" href="/v/${id}/tai">Tải về máy</a></p>`;
+    } else if (s.state === 'loi') {
+      clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
+      $('job').innerHTML = `<div class="warn">${escH(s.error || 'Lỗi')}${s.url ? ` – <a href="${s.url}" target="_blank">xem chi tiết</a>` : ''}</div>`;
+    } else {
+      $('job').innerHTML = `<p><span class="spin"></span>${s.state === 'cho' ? 'Đang chờ máy dựng...' : 'Đang dựng video (đọc giọng, vẽ, ghép)...'} <span class="muted">${sec}s · thường mất 3–8 phút, có thể đóng trang và quay lại sau</span></p>`;
+    }
+  };
+  tick(); POLL = setInterval(tick, 8000);
+}
+
+// ---------------- danh sách ----------------
+async function loadList() {
+  $('list').innerHTML = '<p class="muted"><span class="spin"></span>Đang tải...</p>';
+  try {
+    const { items } = await api('/api/ds');
+    $('list').innerHTML = items.length ? items.map(it => `<div class="item"><img src="/v/${it.id}/bia" loading="lazy">
+      <div class="t"><b>${escH(it.title || it.id)}</b><br><span class="muted">${new Date(it.at).toLocaleString('vi-VN')} · ${Math.round(it.seconds || 0)} giây</span><br>
+      <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="/v/${it.id}/tai">Tải về</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button></div></div>`).join('') : '<p class="muted">Chưa có video nào.</p>';
+  } catch (e) { $('list').innerHTML = `<div class="warn">${e.message}</div>`; }
+}
+async function del(id) { if (!confirm('Xoá video này?')) return; await api('/api/xoa', { method: 'POST', body: JSON.stringify({ id }) }); loadList(); }
+
+// ---------------- từ điển ----------------
+function paRender() {
+  const q = khongDau($('paQ').value.trim());
+  const keys = Object.keys(PA).filter(k => !q || khongDau(k + ' ' + PA[k]).includes(q)).sort((a, b) => a.localeCompare(b));
+  $('paList').innerHTML = `<p class="muted">${keys.length} từ</p>` + keys.slice(0, 300).map(k => `<div class="pa"><span class="k">${escH(k)}</span><span class="v">${escH(PA[k])}</span><button title="Xoá" onclick="paDel('${k.replace(/'/g, "\\'")}')">×</button></div>`).join('');
+}
+async function paSave(body) {
+  const j = await api('/api/phatam', { method: 'POST', body: JSON.stringify(body) });
+  PA = j.map; buildPaRx(); paRender(); preview();
+}
+async function paAdd() {
+  const k = $('paK').value.trim(), v = $('paV').value.trim();
+  if (!k || !v) return alert('Nhập cả chữ viết và cách đọc.');
+  await paSave({ add: { [k]: v } }); $('paK').value = ''; $('paV').value = '';
+}
+async function paDel(k) { if (confirm('Xoá "' + k + '"?')) await paSave({ remove: [k] }); }
+async function quickAdd(w) {
+  const v = prompt(`Máy nên đọc "${w}" thế nào? (viết theo kiểu tiếng Việt, VD: Yonsei → Yôn Sê)`);
+  if (v && v.trim()) await paSave({ add: { [w]: v.trim() } });
+}
+
+// ---------------- khởi động ----------------
+async function start() {
+  try {
+    [KHO, PA] = await Promise.all([api('/api/kho'), api('/api/phatam')]);
+  } catch (e) { return; }
+  show('app'); buildIdx(); buildPaRx();
+  $('script').value = localStorage.getItem('hdvt_script') || '';
+  preview();
+  const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
+}
+fetch('/api/kho').then(r => r.status === 401 ? show('login') : start()).catch(() => show('login'));
+</script>
+</body>
+</html>

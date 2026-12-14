@@ -1,0 +1,156 @@
+# -*- coding: utf-8 -*-
+"""Đọc kịch bản và tự chọn hình trong kho.
+
+Kịch bản (mỗi Ô cách nhau 1 dòng trống):
+
+    TIÊU ĐỀ: TOPIK 4 khỏi chứng minh tài chính?
+    NGUỒN: Bộ Tư pháp Hàn Quốc (moj.go.kr), thông báo 7/10/2026
+
+    TOPIK 4 | khỏi chứng minh tiền?
+    Có TOPIK cấp bốn, sắp không cần chứng minh tài chính khi xin visa du học Hàn?
+
+    1. Miễn chứng minh | tài chính
+    Một: người có TOPIK cấp bốn được miễn chứng minh tài chính khi xin visa.
+
+Dòng đầu của Ô = chữ viết lên bảng ("chữ to | chữ nhỏ"). Các dòng sau = lời đọc.
+Thêm @ten_hinh để tự chọn hình, @logo cho Ô kết (logo + lời kêu gọi).
+"""
+import json, os, re, unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+KHO = os.path.join(HERE, 'assets', 'kho')
+
+META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice'}
+
+
+def khong_dau(s):
+    s = unicodedata.normalize('NFD', s.lower()).replace('đ', 'd')
+    return ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+
+
+def parse(text):
+    """Trả về dict: title, source, voice, blocks[], warnings[]."""
+    text = (text or '').replace('\r\n', '\n').replace('\r', '\n')
+    out = {'title': '', 'source': '', 'voice': '', 'blocks': [], 'warnings': []}
+    groups, cur = [], []
+    for raw in text.split('\n'):
+        line = raw.strip()
+        if re.match(r'^(KIỂM TRA|KIEM TRA)\b', line, re.I):       # phần soát nguồn của AI: không đưa vào video
+            break
+        m = re.match(r'^([^:|@]{2,12}):\s*(.*)$', line)
+        if m and khong_dau(m.group(1)).strip() in META:
+            out[META[khong_dau(m.group(1)).strip()]] = m.group(2).strip()
+            continue
+        if not line or re.fullmatch(r'-{3,}', line):
+            if cur:
+                groups.append(cur); cur = []
+            continue
+        cur.append(line)
+    if cur:
+        groups.append(cur)
+    for gi, g in enumerate(groups):
+        head = g[0]
+        imgs = re.findall(r'@([A-Za-z0-9_]+)', head)
+        head = re.sub(r'\s*@[A-Za-z0-9_]+', '', head).strip()
+        num = None
+        m = re.match(r'^(\d{1,2})[.)]\s+(.*)$', head)
+        if m:
+            num, head = m.group(1), m.group(2)
+        parts = [p.strip() for p in head.split('|')]
+        big = parts[0] if parts else ''
+        small = ' '.join(p for p in parts[1:] if p)
+        say = ' '.join(g[1:]).strip() or ' '.join(p for p in parts if p)
+        b = {'big': big, 'small': small, 'say': say, 'num': num,
+             'img': imgs[0] if imgs else None, 'cta': bool(imgs and imgs[0].lower() == 'logo')}
+        if len(big) > 26:
+            out['warnings'].append(f'Ô {gi + 1}: chữ to dài {len(big)} ký tự, nên dưới 20 để bảng đẹp.')
+        if len(small) > 34:
+            out['warnings'].append(f'Ô {gi + 1}: chữ nhỏ dài, nên dưới 30 ký tự.')
+        if not g[1:]:
+            out['warnings'].append(f'Ô {gi + 1}: chưa có lời đọc, máy sẽ đọc chữ trên bảng.')
+        out['blocks'].append(b)
+    if not out['source']:
+        out['warnings'].append('Chưa có dòng NGUỒN: nên ghi nguồn chính thức để nội dung đáng tin.')
+    if not out['blocks']:
+        out['warnings'].append('Kịch bản trống.')
+    return out
+
+
+def estimate_seconds(blocks):
+    """Ước lượng thời lượng: giọng đọc ~ 3,2 tiếng/giây + nghỉ giữa các ô."""
+    words = sum(len(b['say'].split()) for b in blocks)
+    return round(words / 3.2 + len(blocks) * 0.45 + 4)
+
+
+# ---------------- chọn hình ----------------
+_INDEX = None
+
+
+def kho_index():
+    global _INDEX
+    if _INDEX is not None:
+        return _INDEX
+    try:
+        meta = json.load(open(os.path.join(KHO, '_tu_khoa.json'), encoding='utf-8'))
+    except Exception:
+        meta = {}
+    idx = {}
+    for f in sorted(os.listdir(KHO)):
+        if not f.endswith('.png'):
+            continue
+        name = f[:-4]
+        m = meta.get(name, {})
+        kws = [k.lower().strip() for k in m.get('tu_khoa', []) if len(k.strip()) >= 2]
+        ten = khong_dau(m.get('ten', ''))
+        idx[name] = {'kws': kws, 'ten': ten, 'words': set(name.split('_')) | set(re.findall(r'\w+', ten))}
+    df = {}
+    for it in idx.values():
+        for k in set(it['kws']):
+            df[k] = df.get(k, 0) + 1
+    for it in idx.values():                       # từ khoá phổ biến (du học, Hàn Quốc...) ít giá trị
+        it['w'] = {k: (0.35 if k in CHUNG else 1.0) / (1.0 + df[k] / 14.0) for k in it['kws']}
+    _INDEX = idx
+    return idx
+
+
+CHUNG = {'du học', 'hàn quốc', 'đài loan', 'học sinh', 'sinh viên', 'du học sinh', 'nhật bản', 'trung quốc'}
+STOP = set('va la co cho cua the nhung mot cac nhieu khi thi se da duoc de den tu voi trong ban minh nay do ra vao len'.split())
+
+
+def pick_image(block, used=()):
+    idx = kho_index()
+    if block.get('img') and block['img'] in idx:
+        return block['img']
+    big = (block['big'] + ' ' + block['small']).lower()
+    say = block['say'].lower()
+    words = [w for w in re.findall(r'\w+', khong_dau(big + ' ' + say)) if w not in STOP and len(w) > 2]
+    best, score = None, 0.0
+    for name, it in idx.items():
+        sc = 0.0
+        for kw in it['kws']:
+            if not kw or not re.search(r'\b' + re.escape(kw) + r'\b', big + ' | ' + say):
+                continue
+            w = it['w'][kw] * (1 + min(len(kw.split()), 3) * 0.4)
+            sc += (4.0 if re.search(r'\b' + re.escape(kw) + r'\b', big) else 1.6) * w
+        sc += 0.25 * sum(1 for w in words if w in it['words'])
+        if name in used:
+            sc *= 0.25
+        if sc > score:
+            best, score = name, sc
+    if best is None:
+        for name in ('tu_van_giai_thich', 'ho_so_du_hoc', 'hoc_tieng_han'):
+            if name in idx:
+                return name
+        return next(iter(idx))
+    return best
+
+
+if __name__ == '__main__':
+    import sys
+    d = parse(open(sys.argv[1], encoding='utf-8').read())
+    used = []
+    for b in d['blocks']:
+        im = 'logo' if b['cta'] else pick_image(b, used)
+        used.append(im)
+        print(f"[{im}] {b['num'] or ''} {b['big']} | {b['small']}  ->  {b['say'][:60]}")
+    print('Ước lượng', estimate_seconds(d['blocks']), 'giây'); print('\n'.join(d['warnings']))

@@ -1,0 +1,183 @@
+// HD Vẽ Tay – Du Học Hải Dương.
+// Trang web chỉ nhận kịch bản và chuyển lệnh; video được dựng trên GitHub Actions và lưu ở mục Releases.
+import PAGE from './page.html';
+
+const WF = 'render.yml';
+const enc = new TextEncoder();
+
+async function sha256(s) {
+  const d = await crypto.subtle.digest('SHA-256', enc.encode(s));
+  return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function json(data, status = 200, extra = {}) {
+  return new Response(JSON.stringify(data), {
+    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
+  });
+}
+const err = (msg, status = 400) => json({ error: msg }, status);
+function cookieVal(req, name) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+  return m ? m[1] : null;
+}
+async function authed(req, env) {
+  return !!env.APP_PASSWORD && cookieVal(req, 'hdvt') === await sha256(env.APP_PASSWORD + '|hdvetay');
+}
+
+function gh(env, path, opt = {}) {
+  return fetch(`https://api.github.com/repos/${env.REPO}${path}`, {
+    ...opt,
+    headers: {
+      authorization: `Bearer ${env.GH_TOKEN}`, 'user-agent': 'hdvetay', 'x-github-api-version': '2022-11-28',
+      accept: 'application/vnd.github+json', ...(opt.headers || {}),
+    },
+  });
+}
+async function ghJson(env, path) {
+  const r = await gh(env, path);
+  return r.ok ? r.json() : null;
+}
+function b64utf8(s) {
+  const bytes = enc.encode(s); let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+async function rawFile(env, path) {
+  return gh(env, `/contents/${path}`, { headers: { accept: 'application/vnd.github.raw' } });
+}
+
+// ---------- dữ liệu cho trang: danh sách hình + từ khoá + từ điển phát âm ----------
+let KHO_MEMO = null;
+async function khoData(env) {
+  if (KHO_MEMO && Date.now() - KHO_MEMO.t < 300000) return KHO_MEMO.d;
+  const [list, kw] = await Promise.all([ghJson(env, '/contents/engine/assets/kho'), rawFile(env, 'engine/assets/kho/_tu_khoa.json')]);
+  const names = (list || []).map(f => f.name).filter(n => n.endsWith('.png')).map(n => n.slice(0, -4));
+  const d = { names, meta: kw.ok ? await kw.json() : {} };
+  KHO_MEMO = { t: Date.now(), d };
+  return d;
+}
+async function phatAm(env) {
+  const r = await gh(env, '/contents/engine/phat_am.json');
+  if (!r.ok) return { map: {}, sha: null };
+  const j = await r.json();
+  const txt = new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  return { map: JSON.parse(txt), sha: j.sha };
+}
+
+// ---------- trạng thái một video ----------
+async function status(env, id) {
+  const rel = await ghJson(env, `/releases/tags/job-${id}`);
+  if (rel) {
+    let info = {};
+    try { info = JSON.parse(rel.body || '{}'); } catch (e) { info = {}; }
+    const mp4 = (rel.assets || []).find(a => a.name.endsWith('.mp4'));
+    if (info.ok && mp4) return { state: 'xong', info, name: mp4.name };
+    return { state: 'loi', error: info.error || 'Máy dựng báo lỗi.' };
+  }
+  const runs = await ghJson(env, `/actions/workflows/${WF}/runs?per_page=20`);
+  const run = (runs && runs.workflow_runs || []).find(r => (r.display_title || '') === `job ${id}`);
+  if (!run) return { state: 'cho' };
+  if (run.status === 'completed' && run.conclusion !== 'success') {
+    return { state: 'loi', error: run.conclusion === 'startup_failure' || run.conclusion === 'failure' && !run.run_started_at
+      ? 'GitHub Actions không chạy được (kho riêng tư cần thanh toán, hãy đặt kho ở chế độ Public).'
+      : 'Máy dựng gặp lỗi. Mở mục Actions trên GitHub để xem chi tiết.', url: run.html_url };
+  }
+  return { state: run.status === 'queued' ? 'cho' : 'dang', url: run.html_url, since: run.run_started_at || run.created_at };
+}
+
+async function videoProxy(req, env, id, dl) {
+  const rel = await ghJson(env, `/releases/tags/job-${id}`);
+  const asset = rel && (rel.assets || []).find(a => a.name.endsWith(dl === 'bia' ? '.jpg' : '.mp4'));
+  if (!asset) return new Response('Chưa có video', { status: 404 });
+  const r = await gh(env, `/releases/assets/${asset.id}`, { headers: { accept: 'application/octet-stream' }, redirect: 'manual' });
+  const loc = r.headers.get('location');
+  const range = req.headers.get('range');
+  const src = loc ? await fetch(loc, { headers: range ? { range } : {} }) : r;
+  const h = new Headers({ 'content-type': dl === 'bia' ? 'image/jpeg' : 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=86400' });
+  for (const k of ['content-length', 'content-range', 'etag', 'last-modified']) { const v = src.headers.get(k); if (v) h.set(k, v); }
+  if (dl === '1') h.set('content-disposition', `attachment; filename="${asset.name.replace(/[^A-Za-z0-9_.-]/g, '_')}"`);
+  return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    if (p === '/' || p === '/index.html') {
+      return new Response(PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+    if (p === '/api/login' && req.method === 'POST') {
+      const { pw } = await req.json().catch(() => ({}));
+      if (!env.APP_PASSWORD || pw !== env.APP_PASSWORD) return err('Sai mật khẩu', 401);
+      const v = await sha256(env.APP_PASSWORD + '|hdvetay');
+      return json({ ok: true }, 200, { 'set-cookie': `hdvt=${v}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax` });
+    }
+    if (!await authed(req, env)) {
+      if (p.startsWith('/api/') || p.startsWith('/img/')) return err('Cần đăng nhập', 401);
+      return new Response('Không tìm thấy', { status: 404 });
+    }
+    try {
+      if (p === '/api/kho') return json(await khoData(env), 200, { 'cache-control': 'private, max-age=300' });
+      let m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
+      if (m) {
+        const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);
+        if (!r.ok) return new Response('Không có hình', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'private, max-age=604800' } });
+      }
+      if (p === '/api/phatam' && req.method === 'GET') return json((await phatAm(env)).map);
+      if (p === '/api/phatam' && req.method === 'POST') {
+        const body = await req.json();
+        const { map, sha } = await phatAm(env);
+        for (const [k, v] of Object.entries(body.add || {})) {
+          const kk = String(k).trim(), vv = String(v).trim();
+          if (kk && vv) map[kk] = vv;
+        }
+        for (const k of body.remove || []) delete map[k];
+        const r = await gh(env, '/contents/engine/phat_am.json', {
+          method: 'PUT',
+          body: JSON.stringify({ message: 'Từ điển phát âm: cập nhật', content: b64utf8(JSON.stringify(map, null, 2) + '\n'), sha }),
+        });
+        if (!r.ok) return err('Không lưu được từ điển: ' + r.status, 500);
+        return json({ ok: true, map });
+      }
+      if (p === '/api/tao' && req.method === 'POST') {
+        const { script, voice } = await req.json();
+        if (!script || script.trim().length < 20) return err('Kịch bản quá ngắn.');
+        if (script.length > 40000) return err('Kịch bản quá dài (tối đa khoảng 5 phút).');
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const job = JSON.stringify({ id, script, voice: voice || 'auto:nam' });
+        const r = await gh(env, `/actions/workflows/${WF}/dispatches`, {
+          method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }),
+        });
+        if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
+        return json({ ok: true, id });
+      }
+      m = p.match(/^\/api\/trangthai\/([a-z0-9]+)$/);
+      if (m) return json(await status(env, m[1]));
+      m = p.match(/^\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
+      if (m) return videoProxy(req, env, m[1], m[2] === 'tai' ? '1' : (m[2] === 'bia' ? 'bia' : ''));
+      if (p === '/api/ds') {
+        const rels = await ghJson(env, '/releases?per_page=30') || [];
+        const items = [];
+        for (const r of rels) {
+          if (!r.tag_name.startsWith('job-')) continue;
+          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+          if (!info.ok) continue;
+          items.push({ id: r.tag_name.slice(4), title: info.title, seconds: info.seconds, at: r.created_at });
+        }
+        return json({ items });
+      }
+      if (p === '/api/xoa' && req.method === 'POST') {
+        const { id } = await req.json();
+        const rel = await ghJson(env, `/releases/tags/job-${id}`);
+        if (rel) {
+          await gh(env, `/releases/${rel.id}`, { method: 'DELETE' });
+          await gh(env, `/git/refs/tags/job-${id}`, { method: 'DELETE' });
+        }
+        return json({ ok: true });
+      }
+      return err('Không tìm thấy', 404);
+    } catch (e) {
+      return err('Lỗi máy chủ: ' + (e && e.message || e), 500);
+    }
+  },
+};

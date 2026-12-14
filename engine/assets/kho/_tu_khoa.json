@@ -1,0 +1,3586 @@
+{
+ "chon_han_quoc_dai_loan": {
+  "ten": "Phân vân chọn Hàn Quốc hay Đài Loan",
+  "tu_khoa": [
+   "chọn nước",
+   "Hàn Quốc",
+   "Đài Loan",
+   "học sinh"
+  ],
+  "lo": 1
+ },
+ "tu_van_giai_thich": {
+  "ten": "Tư vấn viên giải thích cho học sinh",
+  "tu_khoa": [
+   "tư vấn",
+   "học sinh",
+   "trường học",
+   "hướng nghiệp"
+  ],
+  "lo": 1
+ },
+ "gia_dinh_ban_du_hoc": {
+  "ten": "Phụ huynh và con bàn chuyện du học",
+  "tu_khoa": [
+   "phụ huynh",
+   "gia đình",
+   "kế hoạch",
+   "du học"
+  ],
+  "lo": 1
+ },
+ "hoi_thao_du_hoc": {
+  "ten": "Buổi hội thảo du học",
+  "tu_khoa": [
+   "hội thảo",
+   "tuyển sinh",
+   "tư vấn",
+   "du học"
+  ],
+  "lo": 1
+ },
+ "tu_van_goi_dien_phu_huynh": {
+  "ten": "Tư vấn viên gọi điện cho phụ huynh",
+  "tu_khoa": [
+   "tư vấn",
+   "gọi điện",
+   "phụ huynh",
+   "du học"
+  ],
+  "lo": 2
+ },
+ "hoc_sinh_tim_thong_tin_dien_thoai": {
+  "ten": "Học sinh tìm thông tin trên điện thoại",
+  "tu_khoa": [
+   "điện thoại",
+   "tìm kiếm",
+   "thông tin",
+   "du học"
+  ],
+  "lo": 2
+ },
+ "ban_do_han_quoc_dai_loan": {
+  "ten": "Bản đồ Hàn Quốc và Đài Loan cạnh nhau",
+  "tu_khoa": [
+   "bản đồ",
+   "Hàn Quốc",
+   "Đài Loan",
+   "so sánh"
+  ],
+  "lo": 2
+ },
+ "hoc_sinh_suy_nghi_chon_nganh": {
+  "ten": "Học sinh suy nghĩ chọn ngành",
+  "tu_khoa": [
+   "chọn ngành",
+   "định hướng",
+   "học sinh",
+   "suy nghĩ"
+  ],
+  "lo": 2
+ },
+ "so_sanh_hai_truong": {
+  "ten": "So sánh hai trường trên bảng",
+  "tu_khoa": [
+   "so sánh",
+   "trường học",
+   "lựa chọn",
+   "du học"
+  ],
+  "lo": 3
+ },
+ "gia_dinh_hop_ban_ke_hoach": {
+  "ten": "Gia đình họp bàn kế hoạch du học",
+  "tu_khoa": [
+   "gia đình",
+   "kế hoạch",
+   "định hướng",
+   "du học"
+  ],
+  "lo": 3
+ },
+ "hoc_sinh_on_thi": {
+  "ten": "Học sinh lớp 12 ôn thi",
+  "tu_khoa": [
+   "ôn thi",
+   "lớp 12",
+   "học tập",
+   "chuẩn bị"
+  ],
+  "lo": 3
+ },
+ "hoc_sinh_doc_tai_lieu": {
+  "ten": "Học sinh đọc tài liệu du học",
+  "tu_khoa": [
+   "tài liệu",
+   "du học",
+   "tìm hiểu",
+   "chuẩn bị"
+  ],
+  "lo": 3
+ },
+ "tu_van_dua_danh_sach_viec_can_lam": {
+  "ten": "Tư vấn viên đưa danh sách việc cần làm",
+  "tu_khoa": [
+   "tư vấn",
+   "danh sách",
+   "chuẩn bị",
+   "du học"
+  ],
+  "lo": 4
+ },
+ "phu_huynh_ky_giay_dong_y": {
+  "ten": "Phụ huynh ký giấy đồng ý",
+  "tu_khoa": [
+   "phụ huynh",
+   "ký giấy",
+   "đồng ý",
+   "hồ sơ"
+  ],
+  "lo": 4
+ },
+ "hoc_sinh_viet_muc_tieu": {
+  "ten": "Học sinh viết mục tiêu lên bảng",
+  "tu_khoa": [
+   "học sinh",
+   "mục tiêu",
+   "kế hoạch",
+   "định hướng"
+  ],
+  "lo": 4
+ },
+ "hoc_sinh_xem_gioi_thieu_truong": {
+  "ten": "Học sinh xem giới thiệu trường trên laptop",
+  "tu_khoa": [
+   "học sinh",
+   "laptop",
+   "trường học",
+   "tìm hiểu"
+  ],
+  "lo": 4
+ },
+ "ho_chieu": {
+  "ten": "Hộ chiếu",
+  "tu_khoa": [
+   "hộ chiếu",
+   "giấy tờ",
+   "xuất nhập cảnh",
+   "du học"
+  ],
+  "lo": 5
+ },
+ "anh_the": {
+  "ten": "Ảnh thẻ",
+  "tu_khoa": [
+   "ảnh thẻ",
+   "chân dung",
+   "học sinh",
+   "hồ sơ"
+  ],
+  "lo": 5
+ },
+ "hoc_ba": {
+  "ten": "Học bạ",
+  "tu_khoa": [
+   "học bạ",
+   "kết quả học tập",
+   "hồ sơ",
+   "nhà trường"
+  ],
+  "lo": 5
+ },
+ "bang_tot_nghiep": {
+  "ten": "Bằng tốt nghiệp",
+  "tu_khoa": [
+   "bằng tốt nghiệp",
+   "văn bằng",
+   "chứng nhận",
+   "hồ sơ"
+  ],
+  "lo": 5
+ },
+ "bang_diem": {
+  "ten": "Bảng điểm",
+  "tu_khoa": [
+   "điểm số",
+   "học tập",
+   "kết quả",
+   "hồ sơ"
+  ],
+  "lo": 6
+ },
+ "giay_khai_sinh": {
+  "ten": "Giấy khai sinh",
+  "tu_khoa": [
+   "khai sinh",
+   "giấy tờ",
+   "nhân thân",
+   "hồ sơ"
+  ],
+  "lo": 6
+ },
+ "can_cuoc_cong_dan": {
+  "ten": "Căn cước công dân",
+  "tu_khoa": [
+   "căn cước",
+   "định danh",
+   "giấy tờ",
+   "cá nhân"
+  ],
+  "lo": 6
+ },
+ "so_tiet_kiem_ngan_hang": {
+  "ten": "Sổ tiết kiệm ngân hàng",
+  "tu_khoa": [
+   "tiết kiệm",
+   "ngân hàng",
+   "tài chính",
+   "số dư"
+  ],
+  "lo": 6
+ },
+ "giay_xac_nhan_so_du": {
+  "ten": "Giấy xác nhận số dư ngân hàng",
+  "tu_khoa": [
+   "ngân hàng",
+   "số dư",
+   "tài chính",
+   "xác nhận"
+  ],
+  "lo": 7
+ },
+ "giay_kham_suc_khoe": {
+  "ten": "Giấy khám sức khỏe",
+  "tu_khoa": [
+   "sức khỏe",
+   "bác sĩ",
+   "khám bệnh",
+   "hồ sơ"
+  ],
+  "lo": 7
+ },
+ "dich_thuat_tu_phap": {
+  "ten": "Dịch thuật tư pháp",
+  "tu_khoa": [
+   "dịch thuật",
+   "công chứng",
+   "ngôn ngữ",
+   "giấy tờ"
+  ],
+  "lo": 7
+ },
+ "con_dau_hop_phap_hoa": {
+  "ten": "Con dấu hợp pháp hóa",
+  "tu_khoa": [
+   "con dấu",
+   "hợp pháp hóa",
+   "lãnh sự",
+   "giấy tờ"
+  ],
+  "lo": 7
+ },
+ "chung_chi_topik": {
+  "ten": "Chứng chỉ TOPIK",
+  "tu_khoa": [
+   "TOPIK",
+   "tiếng Hàn",
+   "chứng chỉ",
+   "năng lực"
+  ],
+  "lo": 8
+ },
+ "chung_chi_tocfl": {
+  "ten": "Chứng chỉ TOCFL",
+  "tu_khoa": [
+   "TOCFL",
+   "tiếng Trung",
+   "chứng chỉ",
+   "năng lực"
+  ],
+  "lo": 8
+ },
+ "thu_moi_nhap_hoc": {
+  "ten": "Thư mời nhập học",
+  "tu_khoa": [
+   "thư mời",
+   "nhập học",
+   "trường đại học",
+   "hồ sơ"
+  ],
+  "lo": 8
+ },
+ "ke_hoach_hoc_tap": {
+  "ten": "Kế hoạch học tập viết tay",
+  "tu_khoa": [
+   "kế hoạch",
+   "học tập",
+   "mục tiêu",
+   "viết tay"
+  ],
+  "lo": 8
+ },
+ "thu_gioi_thieu": {
+  "ten": "Thư giới thiệu",
+  "tu_khoa": [
+   "giới thiệu",
+   "giáo viên",
+   "xác nhận",
+   "hồ sơ"
+  ],
+  "lo": 9
+ },
+ "don_dang_ky_nhap_hoc": {
+  "ten": "Đơn đăng ký nhập học",
+  "tu_khoa": [
+   "đăng ký",
+   "nhập học",
+   "biểu mẫu",
+   "hồ sơ"
+  ],
+  "lo": 9
+ },
+ "bo_ho_so_day_du": {
+  "ten": "Bộ hồ sơ đầy đủ trong bìa",
+  "tu_khoa": [
+   "hồ sơ",
+   "tài liệu",
+   "bìa đựng",
+   "giấy tờ"
+  ],
+  "lo": 9
+ },
+ "danh_sach_kiem_tra_ho_so": {
+  "ten": "Danh sách kiểm tra hồ sơ",
+  "tu_khoa": [
+   "kiểm tra",
+   "danh sách",
+   "chuẩn bị",
+   "hồ sơ"
+  ],
+  "lo": 9
+ },
+ "photo_cong_chung": {
+  "ten": "Photo công chứng giấy tờ",
+  "tu_khoa": [
+   "photocopy",
+   "công chứng",
+   "giấy tờ",
+   "hồ sơ"
+  ],
+  "lo": 10
+ },
+ "gui_ho_so_online": {
+  "ten": "Chụp và gửi hồ sơ online",
+  "tu_khoa": [
+   "hồ sơ",
+   "trực tuyến",
+   "tải lên",
+   "internet"
+  ],
+  "lo": 10
+ },
+ "ho_so_con_thieu": {
+  "ten": "Hồ sơ còn thiếu",
+  "tu_khoa": [
+   "thiếu giấy tờ",
+   "kiểm tra",
+   "bổ sung",
+   "hồ sơ"
+  ],
+  "lo": 10
+ },
+ "ho_so_bi_tra_lai": {
+  "ten": "Hồ sơ bị trả lại",
+  "tu_khoa": [
+   "trả lại",
+   "sai sót",
+   "hồ sơ",
+   "bổ sung"
+  ],
+  "lo": 10
+ },
+ "nop_ho_so_visa": {
+  "ten": "Nộp hồ sơ visa ở quầy",
+  "tu_khoa": [
+   "VISA",
+   "nộp hồ sơ",
+   "giấy tờ",
+   "thủ tục"
+  ],
+  "lo": 11
+ },
+ "xep_hang_van_phong": {
+  "ten": "Xếp hàng ở văn phòng",
+  "tu_khoa": [
+   "xếp hàng",
+   "chờ đợi",
+   "văn phòng",
+   "thủ tục"
+  ],
+  "lo": 11
+ },
+ "luyen_phong_van_visa": {
+  "ten": "Luyện phỏng vấn với tư vấn viên",
+  "tu_khoa": [
+   "luyện tập",
+   "phỏng vấn",
+   "tư vấn",
+   "chuẩn bị"
+  ],
+  "lo": 11
+ },
+ "phong_van_visa_can_bo": {
+  "ten": "Phỏng vấn visa với cán bộ",
+  "tu_khoa": [
+   "VISA",
+   "phỏng vấn",
+   "câu hỏi",
+   "học sinh"
+  ],
+  "lo": 11
+ },
+ "lay_dau_van_tay": {
+  "ten": "Lấy dấu vân tay",
+  "tu_khoa": [
+   "vân tay",
+   "sinh trắc học",
+   "VISA",
+   "thủ tục"
+  ],
+  "lo": 12
+ },
+ "nhan_visa_vui_mung": {
+  "ten": "Nhận visa vui mừng",
+  "tu_khoa": [
+   "VISA",
+   "thành công",
+   "vui mừng",
+   "du học"
+  ],
+  "lo": 12
+ },
+ "visa_bi_tu_choi": {
+  "ten": "Visa bị từ chối",
+  "tu_khoa": [
+   "VISA",
+   "từ chối",
+   "buồn bã",
+   "thất vọng"
+  ],
+  "lo": 12
+ },
+ "cho_ket_qua_visa_lo_lang": {
+  "ten": "Lo lắng chờ kết quả visa",
+  "tu_khoa": [
+   "chờ đợi",
+   "VISA",
+   "kết quả",
+   "lo lắng"
+  ],
+  "lo": 12
+ },
+ "lich_hen_nop_ho_so": {
+  "ten": "Lịch hẹn nộp hồ sơ",
+  "tu_khoa": [
+   "lịch hẹn",
+   "hồ sơ",
+   "thời gian",
+   "visa"
+  ],
+  "lo": 13
+ },
+ "dong_le_phi_do_la": {
+  "ten": "Đóng lệ phí bằng đô la",
+  "tu_khoa": [
+   "lệ phí",
+   "đô la",
+   "thanh toán",
+   "visa"
+  ],
+  "lo": 13
+ },
+ "dien_don_visa_online": {
+  "ten": "Điền đơn visa online",
+  "tu_khoa": [
+   "visa",
+   "biểu mẫu",
+   "trực tuyến",
+   "đăng ký"
+  ],
+  "lo": 13
+ },
+ "nhan_email_ket_qua": {
+  "ten": "Nhận email kết quả",
+  "tu_khoa": [
+   "email",
+   "kết quả",
+   "thông báo",
+   "visa"
+  ],
+  "lo": 13
+ },
+ "the_cu_tru_nguoi_nuoc_ngoai": {
+  "ten": "Thẻ cư trú người nước ngoài",
+  "tu_khoa": [
+   "cư trú",
+   "thẻ",
+   "người nước ngoài",
+   "du học"
+  ],
+  "lo": 14
+ },
+ "gia_han_the_cu_tru": {
+  "ten": "Gia hạn thẻ cư trú",
+  "tu_khoa": [
+   "gia hạn",
+   "cư trú",
+   "hồ sơ",
+   "thủ tục"
+  ],
+  "lo": 14
+ },
+ "thu_tuc_nhap_hoc": {
+  "ten": "Làm thủ tục nhập học tại trường",
+  "tu_khoa": [
+   "nhập học",
+   "trường",
+   "đăng ký",
+   "hồ sơ"
+  ],
+  "lo": 14
+ },
+ "khai_bao_nhap_canh": {
+  "ten": "Khai báo nhập cảnh",
+  "tu_khoa": [
+   "nhập cảnh",
+   "khai báo",
+   "hộ chiếu",
+   "sân bay"
+  ],
+  "lo": 14
+ },
+ "kiem_tra_hai_quan": {
+  "ten": "Kiểm tra hải quan",
+  "tu_khoa": [
+   "hải quan",
+   "hành lý",
+   "kiểm tra",
+   "sân bay"
+  ],
+  "lo": 15
+ },
+ "cua_an_ninh_san_bay": {
+  "ten": "Cửa an ninh sân bay",
+  "tu_khoa": [
+   "an ninh",
+   "soi chiếu",
+   "hành lý",
+   "sân bay"
+  ],
+  "lo": 15
+ },
+ "quay_lam_thu_tuc_bay": {
+  "ten": "Quầy làm thủ tục bay",
+  "tu_khoa": [
+   "check-in",
+   "vé máy bay",
+   "sân bay",
+   "hành lý"
+  ],
+  "lo": 15
+ },
+ "dong_dau_nhap_canh": {
+  "ten": "Đóng dấu nhập cảnh vào hộ chiếu",
+  "tu_khoa": [
+   "nhập cảnh",
+   "con dấu",
+   "hộ chiếu",
+   "thủ tục"
+  ],
+  "lo": 15
+ },
+ "hoc_tieng_han_online": {
+  "ten": "Học tiếng Hàn",
+  "tu_khoa": [
+   "tiếng Hàn",
+   "TOPIK",
+   "ngoại ngữ",
+   "Hàn Quốc"
+  ],
+  "lo": 16
+ },
+ "hoc_tieng_trung_online": {
+  "ten": "Học tiếng Trung",
+  "tu_khoa": [
+   "tiếng Trung",
+   "TOCFL",
+   "ngoại ngữ",
+   "Đài Loan"
+  ],
+  "lo": 16
+ },
+ "lop_hoc_tieng_dong_vien": {
+  "ten": "Lớp học tiếng",
+  "tu_khoa": [
+   "lớp học",
+   "ngoại ngữ",
+   "giáo viên",
+   "học sinh"
+  ],
+  "lo": 16
+ },
+ "giao_vien_ban_ngu": {
+  "ten": "Giáo viên bản ngữ",
+  "tu_khoa": [
+   "giáo viên",
+   "bản ngữ",
+   "giao tiếp",
+   "ngoại ngữ"
+  ],
+  "lo": 16
+ },
+ "luyen_nghe_tai_nghe": {
+  "ten": "Luyện nghe bằng tai nghe",
+  "tu_khoa": [
+   "luyện nghe",
+   "tai nghe",
+   "ngoại ngữ",
+   "học tập"
+  ],
+  "lo": 17
+ },
+ "luyen_noi_cung_ban": {
+  "ten": "Luyện nói cùng bạn",
+  "tu_khoa": [
+   "luyện nói",
+   "bạn bè",
+   "hội thoại",
+   "giao tiếp"
+  ],
+  "lo": 17
+ },
+ "the_tu_vung": {
+  "ten": "Thẻ từ vựng",
+  "tu_khoa": [
+   "thẻ học",
+   "từ vựng",
+   "ghi nhớ",
+   "ngoại ngữ"
+  ],
+  "lo": 17
+ },
+ "hoc_tieng_qua_ung_dung": {
+  "ten": "Học tiếng qua ứng dụng điện thoại",
+  "tu_khoa": [
+   "ứng dụng",
+   "điện thoại",
+   "ngoại ngữ",
+   "học tập"
+  ],
+  "lo": 17
+ },
+ "phong_thi_topik": {
+  "ten": "Phòng thi TOPIK",
+  "tu_khoa": [
+   "TOPIK",
+   "tiếng Hàn",
+   "kỳ thi",
+   "phòng thi"
+  ],
+  "lo": 18
+ },
+ "thi_tocfl_may_tinh": {
+  "ten": "Thi TOCFL trên máy tính",
+  "tu_khoa": [
+   "TOCFL",
+   "tiếng Trung",
+   "máy tính",
+   "kỳ thi"
+  ],
+  "lo": 18
+ },
+ "vui_mung_xem_diem_thi": {
+  "ten": "Vui mừng khi xem điểm thi",
+  "tu_khoa": [
+   "kết quả",
+   "điểm thi",
+   "vui mừng",
+   "thành công"
+  ],
+  "lo": 18
+ },
+ "on_thi_den_khuya": {
+  "ten": "Ôn thi đến khuya",
+  "tu_khoa": [
+   "ôn thi",
+   "ban đêm",
+   "học tập",
+   "chăm chỉ"
+  ],
+  "lo": 18
+ },
+ "nhom_hoc_tieng": {
+  "ten": "Nhóm học tiếng",
+  "tu_khoa": [
+   "học nhóm",
+   "ngoại ngữ",
+   "bạn bè",
+   "hội thoại"
+  ],
+  "lo": 19
+ },
+ "ghi_chep_vao_vo": {
+  "ten": "Ghi chép vào vở",
+  "tu_khoa": [
+   "ghi chép",
+   "vở",
+   "bút",
+   "học tập"
+  ],
+  "lo": 19
+ },
+ "sach_giao_trinh_tieng": {
+  "ten": "Sách giáo trình tiếng",
+  "tu_khoa": [
+   "giáo trình",
+   "sách",
+   "ngoại ngữ",
+   "tài liệu"
+  ],
+  "lo": 19
+ },
+ "luyen_phat_am_truoc_guong": {
+  "ten": "Luyện phát âm trước gương",
+  "tu_khoa": [
+   "phát âm",
+   "gương",
+   "luyện nói",
+   "ngoại ngữ"
+  ],
+  "lo": 19
+ },
+ "tro_chuyen_nguoi_ban_xu": {
+  "ten": "Trò chuyện với người bản xứ",
+  "tu_khoa": [
+   "bản xứ",
+   "giao tiếp",
+   "hội thoại",
+   "ngoại ngữ"
+  ],
+  "lo": 20
+ },
+ "xem_phim_hoc_tieng": {
+  "ten": "Xem phim học tiếng",
+  "tu_khoa": [
+   "phim",
+   "luyện nghe",
+   "ngoại ngữ",
+   "video"
+  ],
+  "lo": 20
+ },
+ "gio_tay_phat_bieu": {
+  "ten": "Giơ tay phát biểu",
+  "tu_khoa": [
+   "phát biểu",
+   "lớp học",
+   "học sinh",
+   "tự tin"
+  ],
+  "lo": 20
+ },
+ "buon_vi_diem_thap": {
+  "ten": "Buồn vì điểm thấp",
+  "tu_khoa": [
+   "điểm thấp",
+   "buồn bã",
+   "bài thi",
+   "thất vọng"
+  ],
+  "lo": 20
+ },
+ "cong_truong_dai_hoc": {
+  "ten": "Cổng trường đại học",
+  "tu_khoa": [
+   "cổng trường",
+   "đại học",
+   "khuôn viên",
+   "trường học"
+  ],
+  "lo": 21
+ },
+ "giang_duong": {
+  "ten": "Giảng đường",
+  "tu_khoa": [
+   "giảng đường",
+   "sinh viên",
+   "bài giảng",
+   "đại học"
+  ],
+  "lo": 21
+ },
+ "thu_vien_doc_sach": {
+  "ten": "Thư viện",
+  "tu_khoa": [
+   "thư viện",
+   "sách",
+   "đọc sách",
+   "học tập"
+  ],
+  "lo": 21
+ },
+ "phong_thi_nghiem": {
+  "ten": "Phòng thí nghiệm",
+  "tu_khoa": [
+   "thí nghiệm",
+   "khoa học",
+   "kính hiển vi",
+   "nghiên cứu"
+  ],
+  "lo": 21
+ },
+ "hoc_nhom": {
+  "ten": "Học nhóm",
+  "tu_khoa": [
+   "học nhóm",
+   "sinh viên",
+   "hợp tác",
+   "học tập"
+  ],
+  "lo": 22
+ },
+ "thuyet_trinh_bieu_do": {
+  "ten": "Thuyết trình",
+  "tu_khoa": [
+   "thuyết trình",
+   "biểu đồ",
+   "trình bày",
+   "tự tin"
+  ],
+  "lo": 22
+ },
+ "giao_su_giang_bai": {
+  "ten": "Giáo sư giảng bài",
+  "tu_khoa": [
+   "giáo sư",
+   "giảng dạy",
+   "bài giảng",
+   "đại học"
+  ],
+  "lo": 22
+ },
+ "lam_bai_thi": {
+  "ten": "Làm bài thi",
+  "tu_khoa": [
+   "bài thi",
+   "kiểm tra",
+   "sinh viên",
+   "học tập"
+  ],
+  "lo": 22
+ },
+ "phong_ky_tuc_xa_hai_nguoi": {
+  "ten": "Phòng ký túc xá hai người",
+  "tu_khoa": [
+   "ký túc xá",
+   "phòng ở",
+   "giường ngủ",
+   "sinh viên"
+  ],
+  "lo": 23
+ },
+ "tu_nau_an_bep_chung": {
+  "ten": "Tự nấu ăn trong bếp chung",
+  "tu_khoa": [
+   "nấu ăn",
+   "bếp chung",
+   "thực phẩm",
+   "sinh hoạt"
+  ],
+  "lo": 23
+ },
+ "giat_do_may_giat_chung": {
+  "ten": "Giặt đồ bằng máy giặt chung",
+  "tu_khoa": [
+   "giặt đồ",
+   "máy giặt",
+   "quần áo",
+   "sinh hoạt"
+  ],
+  "lo": 23
+ },
+ "don_dep_phong": {
+  "ten": "Dọn dẹp phòng",
+  "tu_khoa": [
+   "dọn dẹp",
+   "lau nhà",
+   "vệ sinh",
+   "phòng ở"
+  ],
+  "lo": 23
+ },
+ "di_sieu_thi_mua_do": {
+  "ten": "Đi siêu thị mua đồ",
+  "tu_khoa": [
+   "siêu thị",
+   "mua sắm",
+   "thực phẩm",
+   "sinh hoạt"
+  ],
+  "lo": 24
+ },
+ "di_xe_buyt": {
+  "ten": "Đi xe buýt",
+  "tu_khoa": [
+   "xe buýt",
+   "giao thông",
+   "đi lại",
+   "phương tiện"
+  ],
+  "lo": 24
+ },
+ "mua_the_giao_thong": {
+  "ten": "Mua thẻ giao thông",
+  "tu_khoa": [
+   "thẻ",
+   "giao thông",
+   "đi lại",
+   "thanh toán"
+  ],
+  "lo": 24
+ },
+ "hoi_duong_nguoi_dan": {
+  "ten": "Hỏi đường người dân",
+  "tu_khoa": [
+   "hỏi đường",
+   "bản đồ",
+   "giao tiếp",
+   "người dân"
+  ],
+  "lo": 24
+ },
+ "mo_tai_khoan_ngan_hang": {
+  "ten": "Mở tài khoản ngân hàng",
+  "tu_khoa": [
+   "ngân hàng",
+   "tài khoản",
+   "đăng ký",
+   "tài chính"
+  ],
+  "lo": 25
+ },
+ "mua_sim_dien_thoai": {
+  "ten": "Mua SIM điện thoại",
+  "tu_khoa": [
+   "SIM",
+   "điện thoại",
+   "liên lạc",
+   "mua sắm"
+  ],
+  "lo": 25
+ },
+ "doi_tien_o_quay": {
+  "ten": "Đổi tiền ở quầy",
+  "tu_khoa": [
+   "đổi tiền",
+   "ngoại tệ",
+   "ngân hàng",
+   "tiền mặt"
+  ],
+  "lo": 25
+ },
+ "rut_tien_atm": {
+  "ten": "Rút tiền cây ATM",
+  "tu_khoa": [
+   "ATM",
+   "rút tiền",
+   "ngân hàng",
+   "tiền mặt"
+  ],
+  "lo": 25
+ },
+ "bi_om_nam_giuong": {
+  "ten": "Bị ốm nằm trên giường",
+  "tu_khoa": [
+   "bị ốm",
+   "sốt",
+   "nghỉ ngơi",
+   "sức khỏe"
+  ],
+  "lo": 26
+ },
+ "di_kham_benh_vien": {
+  "ten": "Đi khám ở bệnh viện",
+  "tu_khoa": [
+   "bệnh viện",
+   "bác sĩ",
+   "khám bệnh",
+   "sức khỏe"
+  ],
+  "lo": 26
+ },
+ "the_bao_hiem_y_te": {
+  "ten": "Thẻ bảo hiểm y tế",
+  "tu_khoa": [
+   "bảo hiểm",
+   "thẻ",
+   "y tế",
+   "khám bệnh"
+  ],
+  "lo": 26
+ },
+ "mua_thuoc_hieu_thuoc": {
+  "ten": "Mua thuốc ở hiệu thuốc",
+  "tu_khoa": [
+   "hiệu thuốc",
+   "dược sĩ",
+   "thuốc",
+   "sức khỏe"
+  ],
+  "lo": 26
+ },
+ "lam_them_quan_ca_phe": {
+  "ten": "Làm thêm ở quán cà phê",
+  "tu_khoa": [
+   "làm thêm",
+   "cà phê",
+   "pha chế",
+   "phục vụ"
+  ],
+  "lo": 27
+ },
+ "lam_them_nha_may": {
+  "ten": "Làm thêm ở nhà máy",
+  "tu_khoa": [
+   "làm thêm",
+   "nhà máy",
+   "sản xuất",
+   "công nhân"
+  ],
+  "lo": 27
+ },
+ "giao_hang_xe_dap": {
+  "ten": "Giao hàng bằng xe đạp",
+  "tu_khoa": [
+   "giao hàng",
+   "xe đạp",
+   "làm thêm",
+   "vận chuyển"
+  ],
+  "lo": 27
+ },
+ "linh_luong_cuoi_thang": {
+  "ten": "Lĩnh lương cuối tháng vui vẻ",
+  "tu_khoa": [
+   "tiền lương",
+   "thu nhập",
+   "làm thêm",
+   "vui mừng"
+  ],
+  "lo": 27
+ },
+ "cam_thay_co_don": {
+  "ten": "Cảm thấy cô đơn",
+  "tu_khoa": [
+   "cô đơn",
+   "nhớ nhà",
+   "buồn bã",
+   "cảm xúc"
+  ],
+  "lo": 28
+ },
+ "ket_ban_moi": {
+  "ten": "Kết bạn mới",
+  "tu_khoa": [
+   "kết bạn",
+   "giao tiếp",
+   "hòa nhập",
+   "bạn bè"
+  ],
+  "lo": 28
+ },
+ "di_choi_ban_quoc_te": {
+  "ten": "Đi chơi cùng bạn quốc tế",
+  "tu_khoa": [
+   "bạn quốc tế",
+   "đi chơi",
+   "giao lưu",
+   "du lịch"
+  ],
+  "lo": 28
+ },
+ "sinh_nhat_cung_ban_be": {
+  "ten": "Sinh nhật cùng bạn bè",
+  "tu_khoa": [
+   "sinh nhật",
+   "bạn bè",
+   "bánh kem",
+   "chúc mừng"
+  ],
+  "lo": 28
+ },
+ "don_tet_xa_nha": {
+  "ten": "Đón Tết xa nhà",
+  "tu_khoa": [
+   "Tết",
+   "gia đình",
+   "bánh chưng",
+   "nhớ nhà"
+  ],
+  "lo": 29
+ },
+ "mac_trang_phuc_hanbok": {
+  "ten": "Mặc trang phục truyền thống Hàn Quốc",
+  "tu_khoa": [
+   "hanbok",
+   "Hàn Quốc",
+   "trang phục",
+   "văn hóa"
+  ],
+  "lo": 29
+ },
+ "le_hoi_den_long": {
+  "ten": "Lễ hội đèn lồng",
+  "tu_khoa": [
+   "đèn lồng",
+   "lễ hội",
+   "văn hóa",
+   "tham quan"
+  ],
+  "lo": 29
+ },
+ "di_chua_tham_quan": {
+  "ten": "Đi chùa tham quan",
+  "tu_khoa": [
+   "chùa",
+   "tham quan",
+   "văn hóa",
+   "tâm linh"
+  ],
+  "lo": 29
+ },
+ "troi_mua_cam_o": {
+  "ten": "Trời mưa cầm ô",
+  "tu_khoa": [
+   "mưa",
+   "ô",
+   "thời tiết",
+   "đi học"
+  ],
+  "lo": 30
+ },
+ "troi_nang_nong": {
+  "ten": "Trời nắng nóng",
+  "tu_khoa": [
+   "mùa hè",
+   "nắng nóng",
+   "mồ hôi",
+   "thời tiết"
+  ],
+  "lo": 30
+ },
+ "mua_thu_la_vang": {
+  "ten": "Mùa thu lá vàng",
+  "tu_khoa": [
+   "mùa thu",
+   "lá vàng",
+   "phong cảnh",
+   "thời tiết"
+  ],
+  "lo": 30
+ },
+ "tuyet_roi_mua_dong": {
+  "ten": "Tuyết rơi mùa đông",
+  "tu_khoa": [
+   "tuyết",
+   "mùa đông",
+   "áo khoác",
+   "trời lạnh"
+  ],
+  "lo": 30
+ },
+ "dinh_huong_truoc_khi_bay": {
+  "ten": "Buổi định hướng trước khi bay",
+  "tu_khoa": [
+   "định hướng",
+   "tư vấn",
+   "xuất cảnh",
+   "chuẩn bị"
+  ],
+  "lo": 31
+ },
+ "ky_hop_dong_tu_van": {
+  "ten": "Ký hợp đồng tư vấn",
+  "tu_khoa": [
+   "hợp đồng",
+   "ký kết",
+   "tư vấn",
+   "du học"
+  ],
+  "lo": 31
+ },
+ "bo_me_tien_con": {
+  "ten": "Bố mẹ tiễn con ở cổng nhà",
+  "tu_khoa": [
+   "bố mẹ",
+   "gia đình",
+   "chia tay",
+   "du học"
+  ],
+  "lo": 31
+ },
+ "don_hoc_sinh_tai_san_bay": {
+  "ten": "Tư vấn viên đón học sinh tại sân bay",
+  "tu_khoa": [
+   "đón học sinh",
+   "sân bay",
+   "hỗ trợ",
+   "nhập cảnh"
+  ],
+  "lo": 31
+ },
+ "hoc_sinh_dat_cau_hoi": {
+  "ten": "Học sinh đặt câu hỏi",
+  "tu_khoa": [
+   "câu hỏi",
+   "thắc mắc",
+   "học sinh",
+   "tư vấn"
+  ],
+  "lo": 32
+ },
+ "hoc_sinh_gio_ngon_cai": {
+  "ten": "Học sinh giơ ngón cái hài lòng",
+  "tu_khoa": [
+   "hài lòng",
+   "đồng ý",
+   "tích cực",
+   "vui vẻ"
+  ],
+  "lo": 32
+ },
+ "hoc_sinh_ngac_nhien": {
+  "ten": "Học sinh ngạc nhiên",
+  "tu_khoa": [
+   "bất ngờ",
+   "ngạc nhiên",
+   "biểu cảm",
+   "học sinh"
+  ],
+  "lo": 32
+ },
+ "hoc_sinh_quyet_tam": {
+  "ten": "Học sinh quyết tâm nắm tay",
+  "tu_khoa": [
+   "quyết tâm",
+   "cố gắng",
+   "tự tin",
+   "mục tiêu"
+  ],
+  "lo": 32
+ },
+ "xep_hang_len_ke": {
+  "ten": "Xếp hàng hóa lên kệ",
+  "tu_khoa": [
+   "siêu thị",
+   "hàng hóa",
+   "xếp kệ",
+   "làm thêm"
+  ],
+  "lo": 33
+ },
+ "dong_goi_trong_kho": {
+  "ten": "Đóng gói trong kho",
+  "tu_khoa": [
+   "đóng gói",
+   "kho hàng",
+   "thùng hàng",
+   "làm thêm"
+  ],
+  "lo": 33
+ },
+ "day_chuyen_nha_may": {
+  "ten": "Dây chuyền nhà máy",
+  "tu_khoa": [
+   "nhà máy",
+   "sản xuất",
+   "dây chuyền",
+   "công nhân"
+  ],
+  "lo": 33
+ },
+ "giao_do_an": {
+  "ten": "Giao đồ ăn",
+  "tu_khoa": [
+   "giao hàng",
+   "đồ ăn",
+   "xe đạp",
+   "làm thêm"
+  ],
+  "lo": 33
+ },
+ "phu_bep_nha_hang": {
+  "ten": "Phụ bếp nhà hàng",
+  "tu_khoa": [
+   "phụ bếp",
+   "nhà hàng",
+   "nấu ăn",
+   "làm thêm"
+  ],
+  "lo": 34
+ },
+ "don_phong_khach_san": {
+  "ten": "Dọn phòng khách sạn",
+  "tu_khoa": [
+   "khách sạn",
+   "dọn phòng",
+   "vệ sinh",
+   "làm thêm"
+  ],
+  "lo": 34
+ },
+ "day_kem_tieng_viet": {
+  "ten": "Dạy kèm tiếng Việt",
+  "tu_khoa": [
+   "dạy kèm",
+   "tiếng Việt",
+   "gia sư",
+   "ngôn ngữ"
+  ],
+  "lo": 34
+ },
+ "phien_dich": {
+  "ten": "Phiên dịch",
+  "tu_khoa": [
+   "phiên dịch",
+   "giao tiếp",
+   "ngoại ngữ",
+   "công việc"
+  ],
+  "lo": 34
+ },
+ "lich_ca_lam": {
+  "ten": "Lịch ca làm",
+  "tu_khoa": [
+   "lịch làm việc",
+   "ca làm",
+   "thời gian",
+   "sắp xếp"
+  ],
+  "lo": 35
+ },
+ "di_lam_dung_gio": {
+  "ten": "Đi làm đúng giờ",
+  "tu_khoa": [
+   "đúng giờ",
+   "kỷ luật",
+   "công việc",
+   "thời gian"
+  ],
+  "lo": 35
+ },
+ "giay_phep_lam_them": {
+  "ten": "Giấy phép làm thêm",
+  "tu_khoa": [
+   "giấy phép",
+   "thủ tục",
+   "hợp pháp",
+   "làm thêm"
+  ],
+  "lo": 35
+ },
+ "gioi_han_gio_lam_them": {
+  "ten": "Giới hạn giờ làm thêm",
+  "tu_khoa": [
+   "giới hạn",
+   "giờ làm",
+   "quy định",
+   "thời gian"
+  ],
+  "lo": 35
+ },
+ "quan_ly_nhac_nho": {
+  "ten": "Quản lý nhắc nhở nhân viên",
+  "tu_khoa": [
+   "quản lý",
+   "nhân viên",
+   "nhắc nhở",
+   "công việc"
+  ],
+  "lo": 36
+ },
+ "met_sau_ca_dem": {
+  "ten": "Mệt mỏi sau ca đêm",
+  "tu_khoa": [
+   "ca đêm",
+   "mệt mỏi",
+   "sức khỏe",
+   "làm thêm"
+  ],
+  "lo": 36
+ },
+ "can_bang_hoc_va_lam": {
+  "ten": "Cân bằng học và làm",
+  "tu_khoa": [
+   "học tập",
+   "làm thêm",
+   "cân bằng",
+   "thời gian"
+  ],
+  "lo": 36
+ },
+ "phong_van_xin_viec_lam_them": {
+  "ten": "Phỏng vấn xin việc làm thêm",
+  "tu_khoa": [
+   "phỏng vấn",
+   "xin việc",
+   "tuyển dụng",
+   "làm thêm"
+  ],
+  "lo": 36
+ },
+ "mac_dong_phuc_lam_viec": {
+  "ten": "Mặc đồng phục làm việc",
+  "tu_khoa": [
+   "đồng phục",
+   "công việc",
+   "làm thêm",
+   "sinh viên"
+  ],
+  "lo": 37
+ },
+ "do_bao_ho_lao_dong": {
+  "ten": "Đồ bảo hộ lao động",
+  "tu_khoa": [
+   "bảo hộ",
+   "an toàn",
+   "nhà máy",
+   "làm thêm"
+  ],
+  "lo": 37
+ },
+ "lam_cung_dong_nghiep_ban_xu": {
+  "ten": "Làm cùng đồng nghiệp người bản xứ",
+  "tu_khoa": [
+   "đồng nghiệp",
+   "bản xứ",
+   "hợp tác",
+   "làm thêm"
+  ],
+  "lo": 37
+ },
+ "phong_tro": {
+  "ten": "Phòng trọ",
+  "tu_khoa": [
+   "phòng trọ",
+   "thuê trọ",
+   "chỗ ở",
+   "du học"
+  ],
+  "lo": 38
+ },
+ "dap_xe": {
+  "ten": "Đạp xe",
+  "tu_khoa": [
+   "xe đạp",
+   "đi lại",
+   "sinh hoạt",
+   "du học"
+  ],
+  "lo": 40
+ },
+ "ket_noi_wifi": {
+  "ten": "Kết nối wifi",
+  "tu_khoa": [
+   "wifi",
+   "internet",
+   "laptop",
+   "sinh hoạt"
+  ],
+  "lo": 40
+ },
+ "an_toi_cung_ban": {
+  "ten": "Ăn tối cùng bạn",
+  "tu_khoa": [
+   "bạn bè",
+   "ăn tối",
+   "sinh hoạt",
+   "du học"
+  ],
+  "lo": 41
+ },
+ "sinh_nhat_xa_nha": {
+  "ten": "Sinh nhật xa nhà",
+  "tu_khoa": [
+   "sinh nhật",
+   "xa nhà",
+   "bạn bè",
+   "cảm xúc"
+  ],
+  "lo": 41
+ },
+ "don_tet_li_xi": {
+  "ten": "Đón Tết xa nhà lì xì",
+  "tu_khoa": [
+   "Tết",
+   "lì xì",
+   "xa nhà",
+   "lễ hội",
+   "du học"
+  ],
+  "lo": 41
+ },
+ "om_mot_minh": {
+  "ten": "Ốm một mình",
+  "tu_khoa": [
+   "ốm đau",
+   "một mình",
+   "sức khỏe",
+   "xa nhà"
+  ],
+  "lo": 41
+ },
+ "mua_do_mua_dong": {
+  "ten": "Mua đồ mùa đông",
+  "tu_khoa": [
+   "mua sắm",
+   "áo ấm",
+   "mùa đông",
+   "sinh hoạt"
+  ],
+  "lo": 43
+ },
+ "phan_loai_rac": {
+  "ten": "Phân loại rác",
+  "tu_khoa": [
+   "môi trường",
+   "phân loại rác",
+   "sinh hoạt",
+   "cộng đồng"
+  ],
+  "lo": 43
+ },
+ "chao_hang_xom": {
+  "ten": "Chào hàng xóm",
+  "tu_khoa": [
+   "hàng xóm",
+   "giao tiếp",
+   "cộng đồng",
+   "thân thiện"
+  ],
+  "lo": 43
+ },
+ "du_lich_cuoi_tuan": {
+  "ten": "Du lịch cuối tuần",
+  "tu_khoa": [
+   "cuối tuần",
+   "du lịch",
+   "khám phá",
+   "nghỉ ngơi"
+  ],
+  "lo": 44
+ },
+ "chup_anh_ky_niem": {
+  "ten": "Chụp ảnh kỷ niệm",
+  "tu_khoa": [
+   "chụp ảnh",
+   "kỷ niệm",
+   "du lịch",
+   "bạn bè"
+  ],
+  "lo": 44
+ },
+ "tap_the_duc": {
+  "ten": "Tập thể dục",
+  "tu_khoa": [
+   "thể dục",
+   "sức khỏe",
+   "vận động",
+   "sinh hoạt"
+  ],
+  "lo": 44
+ },
+ "ngu_du_giac": {
+  "ten": "Ngủ đủ giấc",
+  "tu_khoa": [
+   "ngủ nghỉ",
+   "sức khỏe",
+   "sinh hoạt",
+   "thời gian"
+  ],
+  "lo": 45
+ },
+ "quan_ly_thoi_gian": {
+  "ten": "Quản lý thời gian",
+  "tu_khoa": [
+   "kế hoạch",
+   "thời gian",
+   "lịch học",
+   "sinh hoạt"
+  ],
+  "lo": 45
+ },
+ "keo_vali_ve_nuoc": {
+  "ten": "Kéo vali về nước",
+  "tu_khoa": [
+   "về nước",
+   "hành lý",
+   "sân bay",
+   "du học"
+  ],
+  "lo": 45
+ },
+ "gui_qua_ve_nha": {
+  "ten": "Gửi quà về nhà",
+  "tu_khoa": [
+   "quà tặng",
+   "gia đình",
+   "bưu kiện",
+   "du học"
+  ],
+  "lo": 45
+ },
+ "hoc_sinh_hao_huc": {
+  "ten": "Háo hức",
+  "tu_khoa": [
+   "háo hức",
+   "phấn khởi",
+   "mong chờ",
+   "cảm xúc"
+  ],
+  "lo": 46
+ },
+ "hoc_sinh_lo_lang": {
+  "ten": "Lo lắng",
+  "tu_khoa": [
+   "lo lắng",
+   "hồi hộp",
+   "bất an",
+   "cảm xúc"
+  ],
+  "lo": 46
+ },
+ "hoc_sinh_nho_nha": {
+  "ten": "Nhớ nhà",
+  "tu_khoa": [
+   "nhớ nhà",
+   "gia đình",
+   "xa quê",
+   "cảm xúc"
+  ],
+  "lo": 46
+ },
+ "hoc_sinh_co_don": {
+  "ten": "Cô đơn",
+  "tu_khoa": [
+   "cô đơn",
+   "buồn bã",
+   "một mình",
+   "cảm xúc"
+  ],
+  "lo": 46
+ },
+ "bam_may_tinh_chi_phi": {
+  "ten": "Bấm máy tính tính chi phí",
+  "tu_khoa": [
+   "máy tính",
+   "chi phí",
+   "dự toán",
+   "tài chính"
+  ],
+  "lo": 47
+ },
+ "vi_tien_gan_het": {
+  "ten": "Ví tiền gần hết lo lắng",
+  "tu_khoa": [
+   "ví tiền",
+   "hết tiền",
+   "lo lắng",
+   "sinh hoạt"
+  ],
+  "lo": 47
+ },
+ "gia_dinh_chuyen_tien": {
+  "ten": "Gia đình chuyển tiền sang cho con",
+  "tu_khoa": [
+   "gia đình",
+   "chuyển tiền",
+   "hỗ trợ",
+   "du học"
+  ],
+  "lo": 47
+ },
+ "so_chi_tieu_hang_ngay": {
+  "ten": "Ghi sổ chi tiêu hằng ngày",
+  "tu_khoa": [
+   "sổ chi tiêu",
+   "tiết kiệm",
+   "ngân sách",
+   "quản lý tiền"
+  ],
+  "lo": 47
+ },
+ "moi_gioi_hua_hen": {
+  "ten": "Người môi giới hứa hẹn quá mức",
+  "tu_khoa": [
+   "môi giới",
+   "hứa hẹn",
+   "cảnh giác",
+   "tư vấn"
+  ],
+  "lo": 48
+ },
+ "mat_tien_dat_coc": {
+  "ten": "Mất tiền đặt cọc buồn bã",
+  "tu_khoa": [
+   "đặt cọc",
+   "mất tiền",
+   "rủi ro",
+   "buồn bã"
+  ],
+  "lo": 48
+ },
+ "phat_hien_giay_to_gia": {
+  "ten": "Giấy tờ giả bị phát hiện",
+  "tu_khoa": [
+   "giấy tờ giả",
+   "kiểm tra",
+   "hồ sơ",
+   "cảnh báo"
+  ],
+  "lo": 48
+ },
+ "phu_huynh_doc_hop_dong": {
+  "ten": "Phụ huynh đọc kỹ hợp đồng trước khi ký",
+  "tu_khoa": [
+   "phụ huynh",
+   "hợp đồng",
+   "kiểm tra",
+   "ký kết"
+  ],
+  "lo": 48
+ },
+ "bo_hoc_di_lam": {
+  "ten": "Bỏ học đi làm bị nhà trường phát hiện",
+  "tu_khoa": [
+   "bỏ học",
+   "làm thêm",
+   "vi phạm",
+   "nhà trường"
+  ],
+  "lo": 49
+ },
+ "thu_canh_bao_nha_truong": {
+  "ten": "Nhận thư cảnh báo từ trường",
+  "tu_khoa": [
+   "thư cảnh báo",
+   "kỷ luật",
+   "nhà trường",
+   "học tập"
+  ],
+  "lo": 49
+ },
+ "buoc_ve_nuoc": {
+  "ten": "Học sinh buồn bã bị buộc về nước ở sân bay",
+  "tu_khoa": [
+   "sân bay",
+   "về nước",
+   "buồn bã",
+   "hành lý"
+  ],
+  "lo": 49
+ },
+ "lop_hoc_vang": {
+  "ten": "Lớp học vắng ghế trống",
+  "tu_khoa": [
+   "lớp học",
+   "ghế trống",
+   "vắng mặt",
+   "nghỉ học"
+  ],
+  "lo": 49
+ },
+ "nganh_cong_nghe_thong_tin": {
+  "ten": "Ngành công nghệ thông tin",
+  "tu_khoa": [
+   "công nghệ thông tin",
+   "lập trình",
+   "máy tính",
+   "phần mềm"
+  ],
+  "lo": 50
+ },
+ "nganh_dieu_duong": {
+  "ten": "Ngành điều dưỡng",
+  "tu_khoa": [
+   "điều dưỡng",
+   "chăm sóc",
+   "bệnh nhân",
+   "y tế"
+  ],
+  "lo": 50
+ },
+ "nganh_quan_tri_khach_san": {
+  "ten": "Ngành quản trị khách sạn",
+  "tu_khoa": [
+   "khách sạn",
+   "lễ tân",
+   "dịch vụ",
+   "quản trị"
+  ],
+  "lo": 50
+ },
+ "nganh_co_khi_ky_thuat": {
+  "ten": "Ngành cơ khí kỹ thuật",
+  "tu_khoa": [
+   "cơ khí",
+   "kỹ thuật",
+   "máy móc",
+   "thực hành"
+  ],
+  "lo": 50
+ },
+ "nganh_kinh_doanh_quoc_te": {
+  "ten": "Ngành kinh doanh quốc tế",
+  "tu_khoa": [
+   "kinh doanh",
+   "quốc tế",
+   "thương mại",
+   "hợp tác"
+  ],
+  "lo": 51
+ },
+ "nganh_lam_dep": {
+  "ten": "Ngành làm đẹp",
+  "tu_khoa": [
+   "làm đẹp",
+   "trang điểm",
+   "mỹ phẩm",
+   "thẩm mỹ"
+  ],
+  "lo": 51
+ },
+ "nganh_dau_bep": {
+  "ten": "Ngành đầu bếp",
+  "tu_khoa": [
+   "đầu bếp",
+   "nấu ăn",
+   "ẩm thực",
+   "nhà bếp"
+  ],
+  "lo": 51
+ },
+ "nganh_dien_tu_ban_dan": {
+  "ten": "Ngành điện tử bán dẫn",
+  "tu_khoa": [
+   "điện tử",
+   "bán dẫn",
+   "vi mạch",
+   "linh kiện"
+  ],
+  "lo": 51
+ },
+ "lop_hoc_tieng_mot_nam": {
+  "ten": "Lớp học tiếng một năm",
+  "tu_khoa": [
+   "học tiếng",
+   "ngôn ngữ",
+   "lớp học",
+   "giáo viên"
+  ],
+  "lo": 52
+ },
+ "sinh_vien_dai_hoc_bon_nam": {
+  "ten": "Sinh viên đại học bốn năm",
+  "tu_khoa": [
+   "đại học",
+   "sinh viên",
+   "giảng đường",
+   "học tập"
+  ],
+  "lo": 52
+ },
+ "thac_si_lam_luan_van": {
+  "ten": "Học viên thạc sĩ làm luận văn",
+  "tu_khoa": [
+   "thạc sĩ",
+   "luận văn",
+   "nghiên cứu",
+   "học thuật"
+  ],
+  "lo": 52
+ },
+ "hoc_nghe_trong_xuong": {
+  "ten": "Học nghề thực hành trong xưởng",
+  "tu_khoa": [
+   "học nghề",
+   "thực hành",
+   "xưởng",
+   "kỹ năng"
+  ],
+  "lo": 52
+ },
+ "ky_hop_dong_lao_dong": {
+  "ten": "Ký hợp đồng lao động với công ty",
+  "tu_khoa": [
+   "hợp đồng",
+   "lao động",
+   "công ty",
+   "tuyển dụng"
+  ],
+  "lo": 53
+ },
+ "ngay_dau_di_lam": {
+  "ten": "Ngày đầu đi làm văn phòng",
+  "tu_khoa": [
+   "văn phòng",
+   "việc làm",
+   "nhân viên",
+   "đồng nghiệp"
+  ],
+  "lo": 53
+ },
+ "sep_khen_thang_chuc": {
+  "ten": "Được sếp khen thăng chức",
+  "tu_khoa": [
+   "thăng chức",
+   "khen thưởng",
+   "sự nghiệp",
+   "công việc"
+  ],
+  "lo": 53
+ },
+ "the_cu_tru_sau_tot_nghiep": {
+  "ten": "Nhận thẻ cư trú mới sau tốt nghiệp",
+  "tu_khoa": [
+   "thẻ cư trú",
+   "tốt nghiệp",
+   "việc làm",
+   "lưu trú"
+  ],
+  "lo": 53
+ },
+ "tu_van_vien_suy_nghi": {
+  "ten": "Tư vấn viên suy nghĩ",
+  "tu_khoa": [
+   "tư vấn viên",
+   "suy nghĩ",
+   "chống cằm",
+   "cân nhắc"
+  ],
+  "lo": 57
+ },
+ "tu_van_vien_vo_tay": {
+  "ten": "Tư vấn viên vỗ tay khen",
+  "tu_khoa": [
+   "tư vấn viên",
+   "vỗ tay",
+   "khen ngợi",
+   "chúc mừng"
+  ],
+  "lo": 57
+ },
+ "tu_van_vien_xua_tay": {
+  "ten": "Tư vấn viên xua tay không nên",
+  "tu_khoa": [
+   "tư vấn viên",
+   "xua tay",
+   "từ chối",
+   "cảnh báo"
+  ],
+  "lo": 57
+ },
+ "tu_van_vien_moi_lien_he": {
+  "ten": "Tư vấn viên cầm điện thoại mời liên hệ",
+  "tu_khoa": [
+   "tư vấn viên",
+   "điện thoại",
+   "liên hệ",
+   "hỗ trợ"
+  ],
+  "lo": 57
+ },
+ "bo_me_tu_hao_xem_anh_con": {
+  "ten": "Bố mẹ tự hào xem ảnh con",
+  "tu_khoa": [
+   "bố mẹ",
+   "tự hào",
+   "ảnh con",
+   "du học"
+  ],
+  "lo": 54
+ },
+ "bo_me_lo_hoc_phi": {
+  "ten": "Bố mẹ đếm tiền lo học phí",
+  "tu_khoa": [
+   "bố mẹ",
+   "học phí",
+   "tài chính",
+   "lo lắng"
+  ],
+  "lo": 54
+ },
+ "bo_me_sang_tham_con": {
+  "ten": "Bố mẹ sang thăm con",
+  "tu_khoa": [
+   "gia đình",
+   "thăm con",
+   "sân bay",
+   "đoàn tụ"
+  ],
+  "lo": 54
+ },
+ "me_gui_thung_do_an_que": {
+  "ten": "Mẹ gửi thùng đồ ăn quê",
+  "tu_khoa": [
+   "mẹ",
+   "đồ ăn quê",
+   "gửi hàng",
+   "nhớ nhà"
+  ],
+  "lo": 54
+ },
+ "tu_van_vien_livestream": {
+  "ten": "Tư vấn viên livestream trả lời câu hỏi",
+  "tu_khoa": [
+   "livestream",
+   "tư vấn trực tuyến",
+   "giải đáp",
+   "tuyển sinh"
+  ],
+  "lo": 55
+ },
+ "hoc_sinh_dang_ky_dien_thoai": {
+  "ten": "Học sinh đăng ký trên điện thoại",
+  "tu_khoa": [
+   "đăng ký",
+   "điện thoại",
+   "hồ sơ",
+   "trực tuyến"
+  ],
+  "lo": 55
+ },
+ "le_xuat_canh_tap_the": {
+  "ten": "Lễ xuất cảnh tập thể nhiều học sinh",
+  "tu_khoa": [
+   "xuất cảnh",
+   "sân bay",
+   "du học sinh",
+   "tập thể"
+  ],
+  "lo": 55
+ },
+ "tu_van_vien_goi_video_ho_tro": {
+  "ten": "Tư vấn viên gọi video hỗ trợ học sinh ở nước ngoài",
+  "tu_khoa": [
+   "gọi video",
+   "hỗ trợ",
+   "du học sinh",
+   "tư vấn"
+  ],
+  "lo": 55
+ },
+ "tu_van_vien_chi_tay_sang_ben": {
+  "ten": "Tư vấn viên chỉ tay sang bên",
+  "tu_khoa": [
+   "chỉ tay",
+   "giải thích",
+   "tư vấn viên",
+   "hướng dẫn"
+  ],
+  "lo": 56
+ },
+ "tu_van_vien_gio_ngon_tro_canh_bao": {
+  "ten": "Tư vấn viên giơ ngón trỏ cảnh báo",
+  "tu_khoa": [
+   "cảnh báo",
+   "ngón trỏ",
+   "lưu ý",
+   "tư vấn viên"
+  ],
+  "lo": 56
+ },
+ "tu_van_vien_cam_bang_trang": {
+  "ten": "Tư vấn viên cầm bảng trắng trống",
+  "tu_khoa": [
+   "bảng trắng",
+   "minh họa",
+   "trình bày",
+   "tư vấn viên"
+  ],
+  "lo": 56
+ },
+ "tu_van_vien_mim_cuoi_chao": {
+  "ten": "Tư vấn viên mỉm cười chào",
+  "tu_khoa": [
+   "vẫy tay",
+   "chào hỏi",
+   "mỉm cười",
+   "tư vấn viên"
+  ],
+  "lo": 56
+ },
+ "hoc_sinh_tu_tin_phong_van": {
+  "ten": "Học sinh tự tin bước vào phỏng vấn",
+  "tu_khoa": [
+   "tự tin",
+   "phỏng vấn",
+   "học sinh",
+   "chuẩn bị"
+  ],
+  "lo": 58
+ },
+ "hoc_sinh_run_so_phong_van": {
+  "ten": "Học sinh run sợ khi phỏng vấn",
+  "tu_khoa": [
+   "lo lắng",
+   "phỏng vấn",
+   "căng thẳng",
+   "học sinh"
+  ],
+  "lo": 58
+ },
+ "ban_hoc_gon_gang": {
+  "ten": "Bàn học gọn gàng",
+  "tu_khoa": [
+   "bàn học",
+   "ngăn nắp",
+   "sách vở",
+   "học tập"
+  ],
+  "lo": 58
+ },
+ "ban_hoc_bua_bon": {
+  "ten": "Bàn học bừa bộn",
+  "tu_khoa": [
+   "bừa bộn",
+   "bàn học",
+   "giấy tờ",
+   "mất tập trung"
+  ],
+  "lo": 58
+ },
+ "tha_den_troi_dai_loan": {
+  "ten": "Thả đèn trời ở Đài Loan",
+  "tu_khoa": [
+   "đèn trời",
+   "Đài Loan",
+   "du lịch",
+   "trải nghiệm"
+  ],
+  "lo": 60
+ },
+ "tau_cao_toc_dai_loan": {
+  "ten": "Tàu cao tốc Đài Loan",
+  "tu_khoa": [
+   "tàu cao tốc",
+   "Đài Loan",
+   "giao thông",
+   "di chuyển"
+  ],
+  "lo": 60
+ },
+ "tau_rung_a_ly_son": {
+  "ten": "Tàu rừng trên núi A Lý Sơn",
+  "tu_khoa": [
+   "A Lý Sơn",
+   "tàu rừng",
+   "núi",
+   "du lịch"
+  ],
+  "lo": 60
+ },
+ "ho_nhat_nguyet": {
+  "ten": "Hồ Nhật Nguyệt",
+  "tu_khoa": [
+   "Hồ Nhật Nguyệt",
+   "phong cảnh",
+   "Đài Loan",
+   "thiên nhiên"
+  ],
+  "lo": 60
+ },
+ "thap_namsan_seoul": {
+  "ten": "Tháp Namsan Seoul",
+  "tu_khoa": [
+   "Namsan",
+   "Seoul",
+   "tháp truyền hình",
+   "du lịch"
+  ],
+  "lo": 61
+ },
+ "lang_bukchon": {
+  "ten": "Làng nhà mái ngói Bukchon",
+  "tu_khoa": [
+   "Bukchon",
+   "hanok",
+   "nhà truyền thống",
+   "Hàn Quốc"
+  ],
+  "lo": 61
+ },
+ "bien_busan": {
+  "ten": "Biển Busan",
+  "tu_khoa": [
+   "Busan",
+   "bãi biển",
+   "du lịch",
+   "biển"
+  ],
+  "lo": 61
+ },
+ "thit_nuong_han_quoc": {
+  "ten": "Ăn thịt nướng Hàn Quốc",
+  "tu_khoa": [
+   "thịt nướng",
+   "ẩm thực",
+   "bạn bè",
+   "Hàn Quốc"
+  ],
+  "lo": 61
+ },
+ "cua_hang_my_pham_han": {
+  "ten": "Cửa hàng mỹ phẩm Hàn Quốc",
+  "tu_khoa": [
+   "mỹ phẩm",
+   "mua sắm",
+   "làm đẹp",
+   "Hàn Quốc"
+  ],
+  "lo": 62
+ },
+ "an_ga_ran_cung_ban": {
+  "ten": "Ăn gà rán cùng bạn",
+  "tu_khoa": [
+   "gà rán",
+   "bạn bè",
+   "ăn uống",
+   "giải trí"
+  ],
+  "lo": 62
+ },
+ "hat_karaoke_phong_rieng": {
+  "ten": "Hát karaoke phòng riêng",
+  "tu_khoa": [
+   "karaoke",
+   "micro",
+   "ca hát",
+   "giải trí"
+  ],
+  "lo": 62
+ },
+ "truot_tuyet": {
+  "ten": "Trượt tuyết",
+  "tu_khoa": [
+   "trượt tuyết",
+   "mùa đông",
+   "thể thao",
+   "núi tuyết"
+  ],
+  "lo": 62
+ },
+ "ap_luc_hoc_tap": {
+  "ten": "Căng thẳng áp lực học tập",
+  "tu_khoa": [
+   "căng thẳng",
+   "học tập",
+   "áp lực",
+   "mệt mỏi"
+  ],
+  "lo": 63
+ },
+ "tam_su_ban_than": {
+  "ten": "Tâm sự với bạn thân",
+  "tu_khoa": [
+   "tâm sự",
+   "bạn thân",
+   "chia sẻ",
+   "lắng nghe"
+  ],
+  "lo": 63
+ },
+ "ngoi_thien_thu_gian": {
+  "ten": "Ngồi thiền thư giãn",
+  "tu_khoa": [
+   "thiền",
+   "thư giãn",
+   "bình tĩnh",
+   "tinh thần"
+  ],
+  "lo": 63
+ },
+ "tu_van_vien_dong_vien": {
+  "ten": "Tư vấn viên động viên học sinh",
+  "tu_khoa": [
+   "tư vấn viên",
+   "động viên",
+   "học sinh",
+   "hỗ trợ"
+  ],
+  "lo": 63
+ },
+ "di_ve_muon_ban_dem": {
+  "ten": "Đi về muộn ban đêm cẩn thận",
+  "tu_khoa": [
+   "ban đêm",
+   "đi về muộn",
+   "cảnh giác",
+   "an toàn"
+  ],
+  "lo": 64
+ },
+ "cat_ho_chieu_trong_ket": {
+  "ten": "Cất hộ chiếu vào két an toàn",
+  "tu_khoa": [
+   "hộ chiếu",
+   "két sắt",
+   "bảo quản",
+   "giấy tờ"
+  ],
+  "lo": 64
+ },
+ "goi_dien_khan_cap": {
+  "ten": "Gọi điện khẩn cấp",
+  "tu_khoa": [
+   "khẩn cấp",
+   "điện thoại",
+   "trợ giúp",
+   "an toàn"
+  ],
+  "lo": 64
+ },
+ "tru_duoi_ban_khi_dong_dat": {
+  "ten": "Trú dưới gầm bàn khi động đất",
+  "tu_khoa": [
+   "động đất",
+   "gầm bàn",
+   "trú ẩn",
+   "bảo vệ"
+  ],
+  "lo": 64
+ },
+ "o_trong_nha_khi_bao": {
+  "ten": "Ở trong nhà khi có bão lớn",
+  "tu_khoa": [
+   "bão lớn",
+   "mưa gió",
+   "trong nhà",
+   "an toàn"
+  ],
+  "lo": 65
+ },
+ "tu_choi_nguoi_la_ru_lam": {
+  "ten": "Từ chối người lạ rủ đi làm",
+  "tu_khoa": [
+   "người lạ",
+   "từ chối",
+   "làm thêm",
+   "cảnh giác"
+  ],
+  "lo": 65
+ },
+ "giu_vi_tren_tau_dong": {
+  "ten": "Giữ ví cẩn thận trên tàu đông người",
+  "tu_khoa": [
+   "ví tiền",
+   "tàu điện",
+   "đông người",
+   "giữ đồ"
+  ],
+  "lo": 65
+ },
+ "lo_lang_vi_mat_do": {
+  "ten": "Lo lắng vì mất đồ",
+  "tu_khoa": [
+   "mất đồ",
+   "lo lắng",
+   "ví tiền",
+   "thất lạc"
+  ],
+  "lo": 65
+ },
+ "cui_chao_le_phep": {
+  "ten": "Cúi chào lễ phép",
+  "tu_khoa": [
+   "cúi chào",
+   "lễ phép",
+   "tôn trọng",
+   "văn hóa"
+  ],
+  "lo": 66
+ },
+ "xep_hang_trat_tu": {
+  "ten": "Xếp hàng trật tự",
+  "tu_khoa": [
+   "xếp hàng",
+   "trật tự",
+   "chờ đợi",
+   "văn minh"
+  ],
+  "lo": 66
+ },
+ "giu_im_lang_tren_tau": {
+  "ten": "Giữ im lặng trên tàu",
+  "tu_khoa": [
+   "im lặng",
+   "tàu điện",
+   "lịch sự",
+   "công cộng"
+  ],
+  "lo": 66
+ },
+ "dua_do_bang_hai_tay": {
+  "ten": "Đưa đồ bằng hai tay",
+  "tu_khoa": [
+   "hai tay",
+   "trao đồ",
+   "lễ phép",
+   "tôn trọng"
+  ],
+  "lo": 66
+ },
+ "dong_ho_cat_sap_het": {
+  "ten": "Đồng hồ cát sắp hết",
+  "tu_khoa": [
+   "đồng hồ cát",
+   "hết giờ",
+   "thời gian",
+   "gấp rút"
+  ],
+  "lo": 59
+ },
+ "lich_khoanh_han_chot": {
+  "ten": "Lịch khoanh đỏ hạn chót",
+  "tu_khoa": [
+   "hạn chót",
+   "lịch",
+   "deadline",
+   "ngày hẹn"
+  ],
+  "lo": 59
+ },
+ "tiec_nuoi_vi_tre_han": {
+  "ten": "Tiếc nuối vì trễ hạn",
+  "tu_khoa": [
+   "trễ hạn",
+   "tiếc nuối",
+   "lỡ hẹn",
+   "buồn bã"
+  ],
+  "lo": 59
+ },
+ "len_ke_hoach_giay_lon": {
+  "ten": "Lên kế hoạch trên tờ giấy lớn",
+  "tu_khoa": [
+   "lên kế hoạch",
+   "lộ trình",
+   "từng bước",
+   "chuẩn bị"
+  ],
+  "lo": 59
+ },
+ "hoc_online_may_tinh": {
+  "ten": "Học online qua máy tính",
+  "tu_khoa": [
+   "học online",
+   "máy tính",
+   "lớp trực tuyến",
+   "bài giảng"
+  ],
+  "lo": 67
+ },
+ "nop_bai_he_thong_truong": {
+  "ten": "Nộp bài trên hệ thống của trường",
+  "tu_khoa": [
+   "nộp bài",
+   "tải lên",
+   "hệ thống trường",
+   "bài tập"
+  ],
+  "lo": 67
+ },
+ "tra_tu_dien_dien_thoai": {
+  "ten": "Tra từ điển trên điện thoại",
+  "tu_khoa": [
+   "từ điển",
+   "điện thoại",
+   "tra từ",
+   "học ngoại ngữ"
+  ],
+  "lo": 67
+ },
+ "in_tai_lieu_cua_hang": {
+  "ten": "In tài liệu ở cửa hàng",
+  "tu_khoa": [
+   "in tài liệu",
+   "photocopy",
+   "máy in",
+   "cửa hàng"
+  ],
+  "lo": 67
+ },
+ "cau_lac_bo_bong_ro": {
+  "ten": "Câu lạc bộ bóng rổ",
+  "tu_khoa": [
+   "bóng rổ",
+   "câu lạc bộ",
+   "thể thao",
+   "sinh viên"
+  ],
+  "lo": 68
+ },
+ "cau_lac_bo_am_nhac": {
+  "ten": "Câu lạc bộ âm nhạc",
+  "tu_khoa": [
+   "âm nhạc",
+   "guitar",
+   "ca hát",
+   "câu lạc bộ"
+  ],
+  "lo": 68
+ },
+ "tinh_nguyen_nhat_rac": {
+  "ten": "Tình nguyện nhặt rác",
+  "tu_khoa": [
+   "tình nguyện",
+   "nhặt rác",
+   "môi trường",
+   "cộng đồng"
+  ],
+  "lo": 68
+ },
+ "hoi_sinh_vien_ao_dai": {
+  "ten": "Hội sinh viên Việt Nam mặc áo dài",
+  "tu_khoa": [
+   "áo dài",
+   "sinh viên Việt Nam",
+   "văn hóa",
+   "hội sinh viên"
+  ],
+  "lo": 68
+ },
+ "ngay_hoi_chao_tan_sinh_vien": {
+  "ten": "Ngày hội chào tân sinh viên",
+  "tu_khoa": [
+   "tân sinh viên",
+   "chào đón",
+   "ngày hội",
+   "nhập học"
+  ],
+  "lo": 69
+ },
+ "le_hoi_truong_gian_hang": {
+  "ten": "Lễ hội trường có gian hàng",
+  "tu_khoa": [
+   "lễ hội",
+   "gian hàng",
+   "trường học",
+   "sinh viên"
+  ],
+  "lo": 69
+ },
+ "thi_dau_the_thao_giua_cac_khoa": {
+  "ten": "Thi đấu thể thao giữa các khoa",
+  "tu_khoa": [
+   "thi đấu",
+   "bóng đá",
+   "thể thao",
+   "các khoa"
+  ],
+  "lo": 69
+ },
+ "giao_luu_van_hoa_quoc_te": {
+  "ten": "Giao lưu văn hóa quốc tế",
+  "tu_khoa": [
+   "giao lưu",
+   "văn hóa",
+   "quốc tế",
+   "trang phục"
+  ],
+  "lo": 69
+ },
+ "nhan_giay_khen": {
+  "ten": "Nhận giấy khen",
+  "tu_khoa": [
+   "giấy khen",
+   "thành tích",
+   "khen thưởng",
+   "học tập"
+  ],
+  "lo": 70
+ },
+ "bang_diem_cao_vui_mung": {
+  "ten": "Bảng điểm toàn điểm cao vui mừng",
+  "tu_khoa": [
+   "bảng điểm",
+   "điểm cao",
+   "vui mừng",
+   "kết quả học tập"
+  ],
+  "lo": 70
+ },
+ "nhan_cup_nhat_lop": {
+  "ten": "Nhận cúp nhất lớp",
+  "tu_khoa": [
+   "cúp",
+   "nhất lớp",
+   "chiến thắng",
+   "thành tích"
+  ],
+  "lo": 70
+ },
+ "nhan_tien_hoc_bong": {
+  "ten": "Nhận tiền học bổng vui mừng",
+  "tu_khoa": [
+   "học bổng",
+   "tiền thưởng",
+   "vui mừng",
+   "hỗ trợ học phí"
+  ],
+  "lo": 70
+ },
+ "chuyen_truong_mang_thung_do": {
+  "ten": "Chuyển trường mang thùng đồ",
+  "tu_khoa": [
+   "chuyển trường",
+   "thùng đồ",
+   "chuyển nơi học",
+   "sinh viên"
+  ],
+  "lo": 71
+ },
+ "xin_nghi_hoc_tam_thoi": {
+  "ten": "Xin nghỉ học tạm thời",
+  "tu_khoa": [
+   "nghỉ học",
+   "bảo lưu",
+   "đơn xin nghỉ",
+   "tạm thời"
+  ],
+  "lo": 71
+ },
+ "phan_van_doi_nganh_hoc": {
+  "ten": "Phân vân đổi ngành học",
+  "tu_khoa": [
+   "đổi ngành",
+   "lựa chọn",
+   "phân vân",
+   "định hướng"
+  ],
+  "lo": 71
+ },
+ "mac_ao_thac_si_hoc_len_cao": {
+  "ten": "Mặc áo thạc sĩ học lên cao",
+  "tu_khoa": [
+   "thạc sĩ",
+   "học lên cao",
+   "tốt nghiệp",
+   "lễ phục"
+  ],
+  "lo": 71
+ },
+ "leo_bac_thang_muc_tieu": {
+  "ten": "Học sinh leo bậc thang mục tiêu",
+  "tu_khoa": [
+   "bậc thang",
+   "mục tiêu",
+   "nỗ lực",
+   "tiến bộ"
+  ],
+  "lo": 72
+ },
+ "nga_re_hai_con_duong": {
+  "ten": "Đứng trước ngã rẽ hai con đường",
+  "tu_khoa": [
+   "ngã rẽ",
+   "lựa chọn",
+   "định hướng",
+   "quyết định"
+  ],
+  "lo": 72
+ },
+ "nhay_vuot_chuong_ngai_vat": {
+  "ten": "Nhảy vượt chướng ngại vật",
+  "tu_khoa": [
+   "vượt khó",
+   "chướng ngại vật",
+   "kiên trì",
+   "thử thách"
+  ],
+  "lo": 72
+ },
+ "ve_dich_gio_tay_chien_thang": {
+  "ten": "Về đích giơ tay chiến thắng",
+  "tu_khoa": [
+   "về đích",
+   "chiến thắng",
+   "thành công",
+   "mục tiêu"
+  ],
+  "lo": 72
+ },
+ "bong_den_y_tuong": {
+  "ten": "Bóng đèn ý tưởng",
+  "tu_khoa": [
+   "bóng đèn",
+   "ý tưởng",
+   "sáng tạo",
+   "phát kiến"
+  ],
+  "lo": 73
+ },
+ "chia_khoa_vang": {
+  "ten": "Chìa khóa vàng",
+  "tu_khoa": [
+   "chìa khóa",
+   "cơ hội",
+   "giải pháp",
+   "thành công"
+  ],
+  "lo": 73
+ },
+ "tam_khien_bao_ve": {
+  "ten": "Tấm khiên bảo vệ",
+  "tu_khoa": [
+   "tấm khiên",
+   "bảo vệ",
+   "an toàn",
+   "phòng ngừa"
+  ],
+  "lo": 73
+ },
+ "bia_muc_tieu_trung_tam": {
+  "ten": "Bia mục tiêu có mũi tên trúng tâm",
+  "tu_khoa": [
+   "bia mục tiêu",
+   "mũi tên",
+   "trúng tâm",
+   "chính xác"
+  ],
+  "lo": 73
+ },
+ "ong_nhom_nhin_xa": {
+  "ten": "Ống nhòm nhìn xa",
+  "tu_khoa": [
+   "ống nhòm",
+   "tầm nhìn",
+   "tương lai",
+   "quan sát"
+  ],
+  "lo": 74
+ },
+ "la_ban_dinh_huong": {
+  "ten": "La bàn định hướng",
+  "tu_khoa": [
+   "la bàn",
+   "định hướng",
+   "phương hướng",
+   "lựa chọn"
+  ],
+  "lo": 74
+ },
+ "can_hai_dia": {
+  "ten": "Cái cân hai đĩa",
+  "tu_khoa": [
+   "cái cân",
+   "cân bằng",
+   "so sánh",
+   "đánh giá"
+  ],
+  "lo": 74
+ },
+ "dong_ho_bao_thuc": {
+  "ten": "Đồng hồ báo thức",
+  "tu_khoa": [
+   "đồng hồ",
+   "báo thức",
+   "thời gian",
+   "nhắc nhở"
+  ],
+  "lo": 74
+ },
+ "tu_van_vien_vay_tay_tam_biet": {
+  "ten": "Tư vấn viên vẫy tay tạm biệt",
+  "tu_khoa": [
+   "tư vấn viên",
+   "vẫy tay",
+   "tạm biệt",
+   "chào hỏi"
+  ],
+  "lo": 75
+ },
+ "hoc_sinh_bam_thich_dien_thoai": {
+  "ten": "Học sinh bấm thích trên điện thoại",
+  "tu_khoa": [
+   "bấm thích",
+   "điện thoại",
+   "tương tác",
+   "học sinh"
+  ],
+  "lo": 75
+ },
+ "hoc_sinh_viet_binh_luan": {
+  "ten": "Học sinh viết bình luận",
+  "tu_khoa": [
+   "bình luận",
+   "điện thoại",
+   "phản hồi",
+   "tương tác"
+  ],
+  "lo": 75
+ },
+ "hoc_sinh_chia_se_video_cho_ban": {
+  "ten": "Học sinh chia sẻ video cho bạn",
+  "tu_khoa": [
+   "chia sẻ",
+   "video",
+   "bạn bè",
+   "điện thoại"
+  ],
+  "lo": 75
+ },
+ "quan_an_que_huong_gan_truong": {
+  "ten": "Quán ăn quê hương ngay gần trường",
+  "tu_khoa": [
+   "quán ăn quê hương",
+   "gần trường",
+   "món Việt",
+   "ăn uống"
+  ],
+  "lo": 76
+ },
+ "quan_viet": {
+  "ten": "Quán Việt",
+  "tu_khoa": [
+   "quán Việt",
+   "món Việt",
+   "phở",
+   "đồ ăn Việt Nam"
+  ],
+  "lo": 76
+ },
+ "cho_truyen_thong": {
+  "ten": "Chợ truyền thống",
+  "tu_khoa": [
+   "chợ truyền thống",
+   "đi chợ",
+   "rau quả",
+   "mua đồ ăn"
+  ],
+  "lo": 76
+ },
+ "sim_dien_thoai": {
+  "ten": "Sim điện thoại",
+  "tu_khoa": [
+   "sim điện thoại",
+   "thẻ sim",
+   "liên lạc",
+   "số điện thoại"
+  ],
+  "lo": 76
+ },
+ "tiet_kiem_chi_phi": {
+  "ten": "Tiết kiệm chi phí",
+  "tu_khoa": [
+   "tiết kiệm chi phí",
+   "tiết kiệm tiền",
+   "heo đất",
+   "rẻ hơn"
+  ],
+  "lo": 77
+ },
+ "tu_do_gio_giac": {
+  "ten": "Tự do giờ giấc",
+  "tu_khoa": [
+   "tự do giờ giấc",
+   "thoải mái",
+   "không giờ giới nghiêm",
+   "tự do"
+  ],
+  "lo": 77
+ },
+ "khong_gian_rieng_tu": {
+  "ten": "Không gian riêng tư",
+  "tu_khoa": [
+   "không gian riêng tư",
+   "phòng riêng",
+   "yên tĩnh",
+   "tự học"
+  ],
+  "lo": 77
+ },
+ "chi_phi_cao_hon": {
+  "ten": "Chi phí cao hơn",
+  "tu_khoa": [
+   "chi phí cao hơn",
+   "đắt hơn",
+   "tốn kém",
+   "giá tăng"
+  ],
+  "lo": 77
+ },
+ "rac_thong_thuong": {
+  "ten": "Rác thông thường",
+  "tu_khoa": [
+   "rác thông thường",
+   "thùng rác",
+   "vứt rác",
+   "rác sinh hoạt"
+  ],
+  "lo": 78
+ },
+ "rac_tai_che": {
+  "ten": "Rác tái chế",
+  "tu_khoa": [
+   "rác tái chế",
+   "phân loại rác",
+   "chai nhựa",
+   "tái chế"
+  ],
+  "lo": 78
+ },
+ "ngu_quen": {
+  "ten": "Ngủ quên",
+  "tu_khoa": [
+   "ngủ quên",
+   "dậy muộn",
+   "đi học muộn",
+   "báo thức"
+  ],
+  "lo": 78
+ },
+ "om_khong_xin_phep": {
+  "ten": "Ốm không xin phép",
+  "tu_khoa": [
+   "ốm không xin phép",
+   "nghỉ ốm",
+   "bị ốm",
+   "xin phép nghỉ"
+  ],
+  "lo": 78
+ },
+ "xuc_xich_gio_cha_bi_cam": {
+  "ten": "Xúc xích giò chả bị cấm mang theo",
+  "tu_khoa": [
+   "xúc xích",
+   "giò chả",
+   "thịt chế biến",
+   "đồ cấm mang",
+   "hành lý cấm",
+   "mang giò chả",
+   "mang xúc xích",
+   "mang thịt",
+   "giò chả sang"
+  ],
+  "lo": 79
+ },
+ "hai_quan_lap_bien_ban": {
+  "ten": "Hải quan lập biên bản",
+  "tu_khoa": [
+   "hải quan nhắc nhở",
+   "lập biên bản",
+   "bị kiểm tra hành lý",
+   "vi phạm hải quan"
+  ],
+  "lo": 79
+ },
+ "phat_tien_rat_nang": {
+  "ten": "Phạt tiền rất nặng",
+  "tu_khoa": [
+   "bị phạt rất nặng",
+   "phạt tiền",
+   "tiền phạt",
+   "nộp phạt"
+  ],
+  "lo": 79
+ },
+ "nhan_visa_duoc_duyet": {
+  "ten": "Nhận visa được duyệt",
+  "tu_khoa": [
+   "visa được duyệt",
+   "nhận visa",
+   "có visa",
+   "đậu visa"
+  ],
+  "lo": 79
+ },
+ "truong_bi_siet": {
+  "ten": "Hậu quả: trường bị siết",
+  "tu_khoa": [
+   "trường bị siết",
+   "hậu quả",
+   "hạn chế tuyển sinh",
+   "bị cấm tuyển"
+  ],
+  "lo": 80
+ },
+ "giet_mo": {
+  "ten": "Giết mổ",
+  "tu_khoa": [
+   "giết mổ",
+   "lò mổ",
+   "chế biến thịt",
+   "ngành thịt"
+  ],
+  "lo": 80
+ },
+ "buon_ban": {
+  "ten": "Buôn bán",
+  "tu_khoa": [
+   "buôn bán",
+   "thương mại",
+   "xuất nhập khẩu",
+   "hàng hóa"
+  ],
+  "lo": 80
+ },
+ "dao_tao_tu_dau": {
+  "ten": "Đào tạo từ đầu",
+  "tu_khoa": [
+   "đào tạo từ đầu",
+   "đào tạo",
+   "được hướng dẫn",
+   "phát triển"
+  ],
+  "lo": 80
+ },
+ "nhan_luc_xa_hoi_gia_hoa": {
+  "ten": "Nhu cầu nhân lực cao, xã hội già hóa",
+  "tu_khoa": [
+   "già hóa",
+   "xã hội già",
+   "thiếu nhân lực",
+   "nhu cầu nhân lực"
+  ],
+  "lo": 81
+ },
+ "phi_o_viet_nam": {
+  "ten": "Phí Việt Nam",
+  "tu_khoa": [
+   "phí Việt Nam",
+   "chi phí ở Việt Nam",
+   "chi phí chuẩn bị",
+   "vé máy bay"
+  ],
+  "lo": 81
+ },
+ "phi_cho_truong": {
+  "ten": "Phí cho trường",
+  "tu_khoa": [
+   "phí cho trường",
+   "học phí",
+   "đóng tiền trường",
+   "tiền trường"
+  ],
+  "lo": 81
+ },
+ "om_ai_tra_tien": {
+  "ten": "Sang Đài ốm ai trả tiền?",
+  "tu_khoa": [
+   "ốm ai trả tiền",
+   "viện phí",
+   "nằm viện",
+   "truyền dịch"
+  ],
+  "lo": 81
+ },
+ "mang_the_di_vien": {
+  "ten": "Mang thẻ đi viện",
+  "tu_khoa": [
+   "mang thẻ",
+   "đi viện",
+   "thẻ bảo hiểm",
+   "khám bệnh rẻ"
+  ],
+  "lo": 82
+ },
+ "toan_ly_vung": {
+  "ten": "Toán lý vững",
+  "tu_khoa": [
+   "toán lý",
+   "toán",
+   "vật lý",
+   "học khối tự nhiên"
+  ],
+  "lo": 82
+ },
+ "vuot_trung_quoc": {
+  "ten": "Vượt Trung Quốc chiếm gần 38%",
+  "tu_khoa": [
+   "vượt Trung Quốc",
+   "chiếm gần",
+   "tỷ lệ",
+   "đông nhất"
+  ],
+  "lo": 82
+ },
+ "de_tim_ban_moi": {
+  "ten": "Dễ tìm bạn mới",
+  "tu_khoa": [
+   "dễ tìm bạn",
+   "bạn mới",
+   "cộng đồng đông",
+   "làm quen"
+  ],
+  "lo": 82
+ },
+ "tro_ly_khoa": {
+  "ten": "Trợ lý khoa",
+  "tu_khoa": [
+   "trợ lý khoa",
+   "văn phòng khoa",
+   "cô trợ lý",
+   "ghi chép hồ sơ"
+  ],
+  "lo": 83
+ },
+ "yeu_cau_tung_truong": {
+  "ten": "Yêu cầu riêng của từng trường",
+  "tu_khoa": [
+   "yêu cầu riêng",
+   "từng trường",
+   "điều kiện từng trường",
+   "giấy tờ yêu cầu"
+  ],
+  "lo": 83
+ },
+ "yeu_cau_tung_chuong_trinh": {
+  "ten": "Yêu cầu riêng của từng chương trình",
+  "tu_khoa": [
+   "từng chương trình",
+   "chọn chương trình",
+   "chọn ngành",
+   "chương trình học"
+  ],
+  "lo": 83
+ },
+ "diem_ban_the_nao": {
+  "ten": "Điểm bạn thế nào? Inbox",
+  "tu_khoa": [
+   "điểm bạn",
+   "điểm thế nào",
+   "đánh giá hồ sơ",
+   "inbox"
+  ],
+  "lo": 83
+ },
+ "so_thich_choi_dan": {
+  "ten": "Sở thích: chơi đàn",
+  "tu_khoa": [
+   "sở thích",
+   "chơi đàn",
+   "guitar",
+   "âm nhạc"
+  ],
+  "lo": 84
+ },
+ "so_thich_ve_tranh": {
+  "ten": "Sở thích: vẽ tranh",
+  "tu_khoa": [
+   "sở thích",
+   "vẽ tranh",
+   "hội họa",
+   "năng khiếu"
+  ],
+  "lo": 84
+ },
+ "so_thich_the_thao": {
+  "ten": "Sở thích: thể thao",
+  "tu_khoa": [
+   "sở thích",
+   "bóng đá",
+   "thể thao",
+   "vận động"
+  ],
+  "lo": 84
+ },
+ "so_thich_doc_sach": {
+  "ten": "Sở thích: đọc sách",
+  "tu_khoa": [
+   "đọc sách",
+   "nghe nhạc",
+   "thư giãn",
+   "thời gian rảnh"
+  ],
+  "lo": 84
+ },
+ "chua_tung_o_dai_loan": {
+  "ten": "Chưa từng học, làm việc ở Đài",
+  "tu_khoa": [
+   "chưa từng",
+   "chưa từng học",
+   "làm việc ở Đài",
+   "lần đầu sang Đài"
+  ],
+  "lo": 85
+ },
+ "hoc_nganh_gi": {
+  "ten": "Học ngành gì?",
+  "tu_khoa": [
+   "học ngành gì",
+   "ngành nào",
+   "tư vấn chọn ngành",
+   "các ngành"
+  ],
+  "lo": 85
+ },
+ "len_nam_2_can_b1": {
+  "ten": "Lên năm 2: nhiều trường cần B1",
+  "tu_khoa": [
+   "lên năm 2",
+   "B1",
+   "chứng chỉ B1",
+   "cố gắng thi"
+  ],
+  "lo": 85
+ },
+ "he_nay_co_loi_gi": {
+  "ten": "Hệ này có lợi gì?",
+  "tu_khoa": [
+   "có lợi gì",
+   "lợi ích",
+   "ưu điểm",
+   "tương lai tốt"
+  ],
+  "lo": 85
+ },
+ "o_lai_lam_viec_2_nam": {
+  "ten": "Ra trường ở lại làm việc 2 năm",
+  "tu_khoa": [
+   "ra trường",
+   "ở lại làm việc",
+   "sau tốt nghiệp",
+   "đi làm sau khi tốt nghiệp"
+  ],
+  "lo": 86
+ },
+ "tuoi_18_den_22": {
+  "ten": "Tuổi 18 đến 22",
+  "tu_khoa": [
+   "tuổi",
+   "độ tuổi",
+   "18 đến 22",
+   "đủ tuổi"
+  ],
+  "lo": 86
+ },
+ "nganh_logistics": {
+  "ten": "Ngành logistics",
+  "tu_khoa": [
+   "logistics",
+   "ngành logistics",
+   "vận tải",
+   "cảng biển"
+  ],
+  "lo": 86
+ },
+ "logistics_kho_hang": {
+  "ten": "Logistics: làm việc ở kho hàng",
+  "tu_khoa": [
+   "kho hàng",
+   "xe nâng",
+   "quản lý kho",
+   "giao nhận"
+  ],
+  "lo": 86
+ },
+ "hoc_nhu_the_nao": {
+  "ten": "học như thế nào",
+  "tu_khoa": [
+   "học như thế nào",
+   "cách học",
+   "tư vấn cách học",
+   "chương trình học"
+  ]
+ },
+ "nam_1_tieng_hoa_va_chuyen_nganh": {
+  "ten": "năm 1 tiếng hoa và chuyên ngành",
+  "tu_khoa": [
+   "năm 1",
+   "năm nhất",
+   "tiếng hoa và chuyên ngành",
+   "vừa học tiếng vừa học ngành"
+  ]
+ },
+ "toi_da_40_gio_moi_tuan": {
+  "ten": "tối đa 40 giờ mỗi tuần",
+  "tu_khoa": [
+   "40 giờ",
+   "bốn mươi giờ",
+   "giờ làm thêm",
+   "vừa học vừa làm",
+   "làm thêm theo giờ"
+  ]
+ },
+ "nhuoc_diem": {
+  "ten": "nhược điểm",
+  "tu_khoa": [
+   "nhược điểm",
+   "áp lực",
+   "vất vả",
+   "mệt mỏi",
+   "khó khăn"
+  ]
+ },
+ "tuoi_18_den_24": {
+  "ten": "tuổi 18 đến 24",
+  "tu_khoa": [
+   "độ tuổi",
+   "tuổi 18",
+   "18 đến 24 tuổi",
+   "điều kiện tuổi"
+  ]
+ },
+ "tieng_hoa_a1": {
+  "ten": "tiếng hoa A1",
+  "tu_khoa": [
+   "A1",
+   "tiếng hoa a1",
+   "trình độ tiếng",
+   "học tiếng hoa"
+  ]
+ },
+ "chuyen_nganh_hoc": {
+  "ten": "chuyên ngành học",
+  "tu_khoa": [
+   "chọn ngành",
+   "các ngành học",
+   "ngành học",
+   "chuyên ngành"
+  ]
+ },
+ "diem_chuyen_can": {
+  "ten": "điểm chuyên cần",
+  "tu_khoa": [
+   "chuyên cần",
+   "đi học đầy đủ",
+   "điểm danh",
+   "chăm chỉ"
+  ]
+ },
+ "it_nganh": {
+  "ten": "ít ngành",
+  "tu_khoa": [
+   "ít ngành",
+   "ngành hạn chế",
+   "không nhiều ngành",
+   "ít lựa chọn ngành"
+  ]
+ },
+ "do_truong_xep": {
+  "ten": "do trường xếp",
+  "tu_khoa": [
+   "trường xếp",
+   "trường sắp xếp",
+   "phân ngành",
+   "trường chọn ngành"
+  ]
+ },
+ "hoc_thong_qua_du_an": {
+  "ten": "học thông qua dự án",
+  "tu_khoa": [
+   "dự án",
+   "học theo dự án",
+   "làm việc nhóm",
+   "thực hành"
+  ]
+ },
+ "truong_nao_phu_hop": {
+  "ten": "trường nào phù hợp",
+  "tu_khoa": [
+   "trường nào",
+   "chọn trường",
+   "trường phù hợp",
+   "so sánh trường"
+  ]
+ },
+ "chon_truong_theo_nganh": {
+  "ten": "chọn trường theo ngành",
+  "tu_khoa": [
+   "theo ngành",
+   "chọn ngành trước",
+   "ngành quyết định",
+   "chọn trường theo ngành"
+  ]
+ },
+ "dung_chay_theo_danh_tieng": {
+  "ten": "đừng chạy theo danh tiếng",
+  "tu_khoa": [
+   "danh tiếng",
+   "trường nổi tiếng",
+   "trường top",
+   "tên tuổi"
+  ]
+ },
+ "tranh_bi_hut_hoi": {
+  "ten": "tránh bị hụt hơi",
+  "tu_khoa": [
+   "hụt hơi",
+   "đuối sức",
+   "theo không nổi",
+   "quá sức"
+  ]
+ },
+ "tu_dong_hoa": {
+  "ten": "tự động hóa",
+  "tu_khoa": [
+   "tự động hóa",
+   "robot",
+   "dây chuyền",
+   "cơ điện tử",
+   "công nghiệp"
+  ]
+ },
+ "visa_d_2_hoac_d_10": {
+  "ten": "visa D-2 hoặc D-10",
+  "tu_khoa": [
+   "visa d2",
+   "visa d10",
+   "d-2",
+   "d-10",
+   "visa du học hàn",
+   "visa tìm việc"
+  ]
+ },
+ "nghe_trong_danh_muc": {
+  "ten": "nghề trong danh mục",
+  "tu_khoa": [
+   "danh mục nghề",
+   "nghề được phép",
+   "ngành nghề cho phép",
+   "danh sách nghề"
+  ]
+ },
+ "visa_e_7_la_gi": {
+  "ten": "visa E-7 là gì",
+  "tu_khoa": [
+   "visa e7",
+   "e-7",
+   "visa lao động chuyên môn",
+   "visa đi làm"
+  ]
+ },
+ "15_nganh_nen_uu_tien": {
+  "ten": "15 ngành nên ưu tiên",
+  "tu_khoa": [
+   "15 ngành",
+   "ngành nên chọn",
+   "ngành ưu tiên",
+   "ngành hot",
+   "bán dẫn"
+  ]
+ },
+ "cong_nghe_o_to": {
+  "ten": "công nghệ ô tô",
+  "tu_khoa": [
+   "ô tô",
+   "sửa xe",
+   "cơ khí ô tô",
+   "ngành ô tô",
+   "xe điện"
+  ]
+ },
+ "nang_luong_tai_tao": {
+  "ten": "năng lượng tái tạo",
+  "tu_khoa": [
+   "năng lượng",
+   "điện mặt trời",
+   "điện gió",
+   "năng lượng xanh"
+  ]
+ },
+ "hoc_dung_nganh_lam_dung_nghe": {
+  "ten": "học đúng ngành làm đúng nghề",
+  "tu_khoa": [
+   "đúng ngành",
+   "đúng nghề",
+   "ra trường đi làm",
+   "tốt nghiệp đi làm"
+  ]
+ },
+ "dung_chi_chon_truong": {
+  "ten": "đừng chỉ chọn trường",
+  "tu_khoa": [
+   "chỉ chọn trường",
+   "mục tiêu nghề nghiệp",
+   "chọn hướng đi",
+   "định hướng"
+  ]
+ },
+ "chu_dong_nop_them": {
+  "ten": "chủ động nộp thêm",
+  "tu_khoa": [
+   "nộp thêm",
+   "chủ động nộp",
+   "nộp hồ sơ xin việc",
+   "xin việc"
+  ]
+ },
+ "bi_quyt_luong": {
+  "ten": "bị quỵt lương",
+  "tu_khoa": [
+   "quỵt lương",
+   "không trả lương",
+   "mất lương",
+   "ví rỗng",
+   "làm chui"
+  ]
+ },
+ "song_trong_lo_so": {
+  "ten": "sống trong lo sợ",
+  "tu_khoa": [
+   "lo sợ",
+   "bất an",
+   "sợ bị bắt",
+   "cư trú bất hợp pháp",
+   "bỏ trốn"
+  ]
+ },
+ "lam_viec_gi": {
+  "ten": "làm việc gì",
+  "tu_khoa": [
+   "làm việc gì",
+   "việc làm thêm",
+   "công việc",
+   "làm thêm gì",
+   "nhà hàng",
+   "giao hàng"
+  ]
+ },
+ "tro_cap_bao_nhieu": {
+  "ten": "trợ cấp bao nhiêu",
+  "tu_khoa": [
+   "trợ cấp",
+   "tiền trợ cấp",
+   "mức trợ cấp"
+  ]
+ },
+ "nhan_tro_cap_hang_thang": {
+  "ten": "nhận trợ cấp hàng tháng",
+  "tu_khoa": [
+   "hàng tháng",
+   "mỗi tháng",
+   "nhận tiền hàng tháng",
+   "sinh hoạt phí"
+  ]
+ },
+ "ca_nha_vui_mung": {
+  "ten": "cả nhà vui mừng",
+  "tu_khoa": [
+   "gia đình vui",
+   "bố mẹ yên tâm",
+   "phụ huynh vui",
+   "cả nhà"
+  ]
+ },
+ "hoc_tot_thu_nhap_tang": {
+  "ten": "học tốt thu nhập tăng",
+  "tu_khoa": [
+   "thu nhập tăng",
+   "tăng dần",
+   "học tốt",
+   "tương lai tốt"
+  ]
+ }
+}
