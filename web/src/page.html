@@ -7,6 +7,13 @@
 <style>
   :root { --blue:#2046aa; --red:#ce282c; --or:#ec7c16; --ink:#262422; --paper:#f7f3e9; --line:#e2dccf; }
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+  main, .card { overflow-wrap: anywhere; }
+  select, input, textarea, audio, video, img, button, a.btn { max-width: 100%; }
+  .row > * { min-width: 0; }
+  .cell select { width: 100%; }
+  header nav { flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 420px) { header b { font-size: 16px; } nav button { padding: 6px 8px; font-size: 13px; } .btn { font-size: 15px; padding: 11px 13px; } }
   body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--paper); color: var(--ink); }
   header { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:10px; position:sticky; top:0; z-index:5; }
   header b { color: var(--blue); font-size:18px; }
@@ -125,7 +132,7 @@
       <label>Thông tin chính thức anh có (dán nguyên văn + link nguồn)</label>
       <textarea id="facts" placeholder="Dán nội dung thông báo, trang web trường, kèm đường link..."></textarea>
       <p class="row">
-        <button class="btn" id="aiBtn" onclick="aiWrite()">Claude viết kịch bản</button>
+        <button class="btn" id="aiBtn" onclick="aiWrite()">Claude viết kịch bản <small style="opacity:.75;font-weight:400">(cần khoá API)</small></button>
         <button class="btn or" onclick="copyPrompt()">Chép câu lệnh</button>
         <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a>
         <a class="btn ghost" href="https://gemini.google.com/" target="_blank" rel="noopener">Mở Gemini</a>
@@ -371,7 +378,10 @@ ${facts || '(chưa có — hãy dùng nguồn chính thức và ghi link)'}${sch
 }
 async function aiWrite() {
   if (!$('topic').value.trim()) return alert('Gõ chủ đề video trước.');
-  if (KHO && !KHO.ai) { $('copyMsg').innerHTML = '<div class="warn">Chưa gắn khoá Claude API. Tạm thời: nhắn chủ đề + độ dài cho Claude trong khung chat, hoặc bấm "Chép câu lệnh" để dùng ChatGPT/Gemini.</div>'; return; }
+  if (KHO && !KHO.ai) {
+    alert('Nút này cần khoá Claude API (tốn phí theo lượt) nên chưa dùng được.\n\nTạm thời: nhắn chủ đề + độ dài cho Claude trong khung chat, hoặc bấm "Chép câu lệnh" để dùng ChatGPT/Gemini.');
+    return;
+  }
   const sec = lenSeconds();
   const cells = Math.max(3, Math.round((sec - 4) / 5.6));
   const words = Math.round((sec - 4 - cells * 0.35) * 4.2 / 10) * 10;

@@ -184,7 +184,7 @@ export default {
       return new Response('Không tìm thấy', { status: 404 });
     }
     try {
-      if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY }, 200, { 'cache-control': 'private, max-age=300' });
+      if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY });
       let m = p.match(/^\/img\/a\/truong\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
       if (m) {
         const r = await rawFile(env, `engine/assets/truong/${m[1]}/${m[2]}`);
