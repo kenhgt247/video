@@ -620,6 +620,44 @@ class Chapter:
         return fr, hand
 
 
+# =========================================================== ảnh bìa cho TikTok / Reels / Shorts
+def make_cover(b, title, outpath):
+    """Ảnh bìa 9:16. Lưới hồ sơ TikTok chỉ hiện phần giữa 3:4 (y 240..1680), nên chữ và hình đặt gọn trong đó;
+    đáy phần đó tối dần để số lượt xem màu trắng đọc rõ."""
+    im = Image.fromarray(paper(W, H, seed=7)).convert('RGBA')
+    d = ImageDraw.Draw(im)
+    # nhãn chủ đề
+    t = KB.khong_dau(title + ' ' + b['say'])
+    tag = 'DU HỌC ĐÀI LOAN' if 'dai loan' in t else ('DU HỌC HÀN QUỐC' if ('han quoc' in t or 'topik' in t) else 'CHUYỆN DU HỌC')
+    f = F(46, 'ExtraBold'); tw = d.textlength(tag, font=f)
+    d.rounded_rectangle(((W - tw) / 2 - 36, 300, (W + tw) / 2 + 36, 376), radius=38, fill=BLUE)
+    d.text(((W - tw) / 2, 310), tag, font=f, fill='white')
+    # tiêu đề viết tay thật to
+    big = hand_text(b['big'], 190 if len(b['big']) <= 10 else 150, RED, 980)
+    y = 410
+    im.alpha_composite(Image.fromarray(big), ((W - big.shape[1]) // 2, y)); y += int(big.shape[0] * 0.9)
+    if b['small']:
+        sm = hand_text(b['small'], 104, INK, 980)
+        im.alpha_composite(Image.fromarray(sm), ((W - sm.shape[1]) // 2, y)); y += sm.shape[0]
+    # hình màu
+    if b.get('image') and b['image'] != 'logo':
+        pic = Image.open(A + 'kho/' + b['image'] + '.png').convert('RGBA')
+        room = 1560 - y - 20
+        k = min(900 / pic.width, room / pic.height)
+        if k > 0.2:
+            pic = pic.resize((int(pic.width * k), int(pic.height * k)), Image.LANCZOS)
+            im.alpha_composite(pic, ((W - pic.width) // 2, y + 10))
+    # đáy tối dần (chỗ TikTok in số lượt xem) + logo
+    g = np.zeros((H, W, 4), np.uint8); g[:, :, :3] = (24, 34, 70)
+    al = np.zeros(H, np.float32); al[1440:1700] = np.linspace(0, 0.78, 260); al[1700:] = 0.78
+    g[:, :, 3] = (al[:, None] * 255).astype(np.uint8)
+    im.alpha_composite(Image.fromarray(g))
+    logo = Image.open(A + 'logo.png').convert('RGBA'); logo.thumbnail((170, 150))
+    im.alpha_composite(logo, (W - logo.width - 60, 1500))
+    im.convert('RGB').save(outpath, quality=92)
+    return outpath
+
+
 # =========================================================== chính
 def make(job, outdir):
     os.makedirs(outdir, exist_ok=True)
@@ -750,9 +788,13 @@ def make(job, outdir):
         if fi % 300 == 0:
             log(f'Khung {fi}/{n}')
     ff.stdin.close(); ff.wait()
-    if cover is not None:
-        Image.fromarray(cover).save(os.path.join(outdir, 'bia.jpg'), quality=88)
     title = d.get('title') or blocks[0]['big']
+    try:
+        make_cover(blocks[0], title, os.path.join(outdir, 'bia.jpg'))
+    except Exception as e:                                         # bìa lỗi: dùng khung hình trong video
+        log('Không vẽ được bìa:', e)
+        if cover is not None:
+            Image.fromarray(cover).save(os.path.join(outdir, 'bia.jpg'), quality=88)
     slug = re.sub(r'[^a-z0-9]+', '-', KB.khong_dau(title)).strip('-')[:60] or 'video'
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),
             'seconds': round(total, 1), 'cells': len(blocks), 'images': [b['image'] for b in blocks],

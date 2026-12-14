@@ -484,7 +484,8 @@ function watch(id) {
       clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
       $('job').innerHTML = `<div class="ok">Xong: <b>${escH(s.info.title || '')}</b> · ${Math.round(s.info.seconds)} giây</div>
         <video controls playsinline src="/v/${id}"></video>
-        <p class="row"><button class="btn" onclick="saveVideo('${id}', this)">Lưu vào máy / Ảnh</button> <a class="btn ghost" href="/v/${id}/tai">Tải file</a></p>
+        <p class="row"><button class="btn" onclick="saveVideo('${id}', this)">Lưu video vào máy / Ảnh</button> <button class="btn or" onclick="saveVideo('${id}', this, 1)">Lưu ảnh bìa</button> <a class="btn ghost" href="/v/${id}/tai">Tải file</a></p>
+        <p class="muted">Ảnh bìa làm riêng cho lưới kênh TikTok: chữ to nằm giữa, đáy tối để số lượt xem hiện rõ. Khi đăng TikTok: Chỉnh sửa ảnh bìa → Tải lên (từ Ảnh) → chọn ảnh bìa này.</p>
         ${postsBox(s.info.script || $('script').value, id)}`;
     } else if (s.state === 'loi') {
       clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
@@ -497,13 +498,13 @@ function watch(id) {
 }
 
 // ---------------- lưu video vào máy (Ảnh trên iPhone, Thư viện trên Android) ----------------
-async function saveVideo(id, btn) {
-  const label = btn.textContent; btn.textContent = 'Đang tải video...'; btn.disabled = true;
+async function saveVideo(id, btn, bia) {
+  const label = btn.textContent; btn.textContent = 'Đang tải...'; btn.disabled = true;
   try {
-    const r = await fetch('/v/' + id);
-    if (!r.ok) throw new Error('Chưa tải được video');
+    const r = await fetch('/v/' + id + (bia ? '/bia' : ''));
+    if (!r.ok) throw new Error('Chưa tải được');
     const blob = await r.blob();
-    const file = new File([blob], 'video-' + id + '.mp4', { type: 'video/mp4' });
+    const file = bia ? new File([blob], 'bia-' + id + '.jpg', { type: 'image/jpeg' }) : new File([blob], 'video-' + id + '.mp4', { type: 'video/mp4' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       btn.textContent = label; btn.disabled = false;
       await navigator.share({ files: [file] });           // iPhone: chọn "Lưu video"; Android: chọn Thư viện / Drive / Zalo...
@@ -575,7 +576,7 @@ async function loadList() {
     const { items } = await api('/api/ds');
     $('list').innerHTML = items.length ? items.map(it => `<div class="item"><img src="/v/${it.id}/bia" loading="lazy">
       <div class="t"><b>${escH(it.title || it.id)}</b><br><span class="muted">${new Date(it.at).toLocaleString('vi-VN')} · ${Math.round(it.seconds || 0)} giây</span><br>
-      <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="#" onclick="saveVideo('${it.id}', this);return false">Lưu vào máy</a> · <a href="#" onclick="togglePosts('${it.id}');return false">Bài đăng</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button>
+      <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="#" onclick="saveVideo('${it.id}', this);return false">Lưu video</a> · <a href="#" onclick="saveVideo('${it.id}', this, 1);return false">Lưu bìa</a> · <a href="#" onclick="togglePosts('${it.id}');return false">Bài đăng</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button>
       <div id="pp-${it.id}" class="hide">${postsBox(it.script || '', it.id)}</div></div></div>`).join('') : '<p class="muted">Chưa có video nào.</p>';
   } catch (e) { $('list').innerHTML = `<div class="warn">${e.message}</div>`; }
 }
