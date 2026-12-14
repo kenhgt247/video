@@ -269,12 +269,14 @@ const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice' };
 const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[\u0300-\u036f]/g, '');
 function parse(text) {
   const out = { title: '', source: '', blocks: [], warnings: [] };
-  const groups = []; let cur = [];
+  const groups = []; let cur = []; let lastMeta = null;
   for (const raw of text.replace(/\r/g, '').split('\n')) {
     const line = raw.trim();
     if (/^(KIỂM TRA|KIEM TRA)\b/i.test(line)) break;
     const m = line.match(/^([^:|@]{2,12}):\s*(.*)$/);
-    if (m && META[khongDau(m[1]).trim()]) { out[META[khongDau(m[1]).trim()]] = m[2].trim(); continue; }
+    if (m && META[khongDau(m[1]).trim()]) { lastMeta = META[khongDau(m[1]).trim()]; out[lastMeta] = m[2].trim(); continue; }
+    if (line && lastMeta && !cur.length && !line.includes('|')) { out[lastMeta] = (out[lastMeta] + ' ; ' + line).replace(/^ ; /, ''); continue; }
+    lastMeta = null;
     if (!line || /^-{3,}$/.test(line)) { if (cur.length) { groups.push(cur); cur = []; } continue; }
     cur.push(line);
   }
@@ -286,7 +288,9 @@ function parse(text) {
     let num = null; const m = head.match(/^(\d{1,2})[.)]\s+(.*)$/);
     if (m) { num = m[1]; head = m[2]; }
     const parts = head.split('|').map(x => x.trim());
-    const big = parts[0] || '', small = parts.slice(1).filter(Boolean).join(' ');
+    let big = parts[0] || '', small = parts.slice(1).filter(Boolean).join(' ');
+    if (!big) { big = small; small = ''; }
+    if (!big && imgs[0] && imgs[0].toLowerCase() === 'logo') big = 'Inbox ngay nhé!';
     const say = g.slice(1).join(' ').trim() || parts.filter(Boolean).join(' ');
     if (big.length > 26) out.warnings.push(`Ô ${gi + 1}: chữ to dài ${big.length} ký tự, nên dưới 20.`);
     if (small.length > 34) out.warnings.push(`Ô ${gi + 1}: chữ nhỏ dài, nên dưới 30 ký tự.`);
@@ -388,12 +392,14 @@ const escH = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '
 function setImg(i, name) {
   if (!name) return;
   const lines = $('script').value.replace(/\r/g, '').split('\n');
-  let gi = -1, inBlock = false;
+  let gi = -1, inBlock = false, metaCont = false;
   for (let k = 0; k < lines.length; k++) {
     const l = lines[k].trim();
     if (/^(KIỂM TRA|KIEM TRA)\b/i.test(l)) break;
     const m = l.match(/^([^:|@]{2,12}):\s*(.*)$/);
-    if (m && META[khongDau(m[1]).trim()]) continue;
+    if (m && META[khongDau(m[1]).trim()]) { metaCont = true; continue; }
+    if (l && metaCont && !inBlock && !l.includes('|')) continue;
+    metaCont = false;
     if (!l || /^-{3,}$/.test(l)) { inBlock = false; continue; }
     if (!inBlock) { inBlock = true; gi++; if (gi === i) { lines[k] = lines[k].replace(/\s*@[A-Za-z0-9_]+/g, '') + ' @' + name; break; } }
   }

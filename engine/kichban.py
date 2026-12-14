@@ -33,14 +33,20 @@ def parse(text):
     text = (text or '').replace('\r\n', '\n').replace('\r', '\n')
     out = {'title': '', 'source': '', 'voice': '', 'blocks': [], 'warnings': []}
     groups, cur = [], []
+    last_meta = None
     for raw in text.split('\n'):
         line = raw.strip()
         if re.match(r'^(KIỂM TRA|KIEM TRA)\b', line, re.I):       # phần soát nguồn của AI: không đưa vào video
             break
         m = re.match(r'^([^:|@]{2,12}):\s*(.*)$', line)
         if m and khong_dau(m.group(1)).strip() in META:
-            out[META[khong_dau(m.group(1)).strip()]] = m.group(2).strip()
+            last_meta = META[khong_dau(m.group(1)).strip()]
+            out[last_meta] = m.group(2).strip()
             continue
+        if line and last_meta and not cur and '|' not in line:   # dòng nối tiếp của NGUỒN / TIÊU ĐỀ
+            out[last_meta] = (out[last_meta] + ' ; ' + line).strip(' ;')
+            continue
+        last_meta = None
         if not line or re.fullmatch(r'-{3,}', line):
             if cur:
                 groups.append(cur); cur = []
@@ -59,6 +65,10 @@ def parse(text):
         parts = [p.strip() for p in head.split('|')]
         big = parts[0] if parts else ''
         small = ' '.join(p for p in parts[1:] if p)
+        if not big:                                            # "@logo | chữ" -> lấy chữ nhỏ làm chữ to
+            big, small = small, ''
+        if not big and imgs and imgs[0].lower() == 'logo':
+            big = 'Inbox ngay nhé!'
         say = ' '.join(g[1:]).strip() or ' '.join(p for p in parts if p)
         b = {'big': big, 'small': small, 'say': say, 'num': num,
              'img': imgs[0] if imgs else None, 'cta': bool(imgs and imgs[0].lower() == 'logo')}
