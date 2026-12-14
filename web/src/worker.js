@@ -247,6 +247,40 @@ export default {
           '\n\nTrả kịch bản (kể cả phần KIỂM TRA) trong MỘT khối ``` duy nhất.';
         return json(await claudeWrite(env, sys, user));
       }
+      if (p === '/api/nghethu' && req.method === 'GET') {
+        const rel = await ghJson(env, '/releases/tags/giong-mau');
+        if (!rel) {
+          const runs = await ghJson(env, '/actions/workflows/nghe-thu.yml/runs?per_page=1');
+          const run = runs && runs.workflow_runs && runs.workflow_runs[0];
+          return json({ items: [], running: !!(run && run.status !== 'completed'), at: null });
+        }
+        const meta = (rel.assets || []).find(a => a.name === 'giong.json');
+        let list = [];
+        if (meta) {
+          const r = await gh(env, `/releases/assets/${meta.id}`, { headers: { accept: 'application/octet-stream' } });
+          try { list = await r.json(); } catch (e) { list = []; }
+        }
+        const ids = Object.fromEntries((rel.assets || []).map(a => [a.name, a.id]));
+        const runs = await ghJson(env, '/actions/workflows/nghe-thu.yml/runs?per_page=1');
+        const run = runs && runs.workflow_runs && runs.workflow_runs[0];
+        return json({ items: list.filter(x => ids[x.file]).map(x => ({ label: x.label, id: ids[x.file] })), at: rel.created_at,
+          running: !!(run && run.status !== 'completed') });
+      }
+      if (p === '/api/nghethu' && req.method === 'POST') {
+        const r = await gh(env, '/actions/workflows/nghe-thu.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main' }) });
+        if (!r.ok) return err('GitHub không nhận lệnh (' + r.status + ')', 502);
+        return json({ ok: true });
+      }
+      m = p.match(/^\/a\/giong\/(\d+)$/);
+      if (m) {
+        const r = await gh(env, `/releases/assets/${m[1]}`, { headers: { accept: 'application/octet-stream' }, redirect: 'manual' });
+        const loc = r.headers.get('location');
+        const range = req.headers.get('range');
+        const src = loc ? await fetch(loc, { headers: range ? { range } : {} }) : r;
+        const h = new Headers({ 'content-type': 'audio/mp4', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=86400' });
+        for (const k of ['content-length', 'content-range']) { const v = src.headers.get(k); if (v) h.set(k, v); }
+        return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
+      }
       if (p === '/api/mau-truong') {
         const r = await rawFile(env, 'KICH_BAN_TRUONG_MAU.txt');
         return new Response(r.ok ? await r.text() : '', { headers: { 'content-type': 'text/plain; charset=utf-8' } });

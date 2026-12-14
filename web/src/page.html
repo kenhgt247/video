@@ -159,6 +159,10 @@
       <label>Giọng đọc</label>
       <select id="voice" onchange="localStorage.setItem('hdvt_voice', this.value)"><option value="auto:nam">Nam (tự chọn giọng Bắc)</option><option value="auto:nu">Nữ (tự chọn giọng Bắc)</option></select>
       <div id="voiceNote" class="muted"></div>
+      <details id="ntBox" style="margin-top:8px" ontoggle="if(this.open) loadNt()">
+        <summary><b>Nghe thử tất cả giọng rồi chọn</b></summary>
+        <div id="ntList" class="muted" style="margin-top:6px">Đang tải...</div>
+      </details>
       <details style="margin-top:8px">
         <summary>Thêm giọng của anh (nhân bản từ file ghi âm)</summary>
         <p class="muted">Ghi âm 10–15 giây đọc rõ ràng, phòng yên tĩnh (dùng app Ghi âm của iPhone), rồi chọn file ở đây.</p>
@@ -723,6 +727,35 @@ async function loadVoices() {
   sel.innerHTML = html;
   if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
   $('voiceNote').textContent = g.voices.length ? `${g.voices.length} giọng VieNeu` : 'Danh sách đầy đủ các giọng VieNeu sẽ hiện sau khi tạo xong video đầu tiên.';
+}
+let NT_POLL = null;
+async function loadNt() {
+  let j; try { j = await api('/api/nghethu'); } catch (e) { $('ntList').textContent = e.message; return; }
+  const btn = `<p class="row"><button class="btn ghost" onclick="makeNt(this)">${j.items.length ? 'Tạo lại bản nghe thử' : 'Tạo bản nghe thử'}</button></p>
+    <p class="muted">Máy đọc cùng một câu bằng từng giọng (mất khoảng 10–20 phút, chỉ cần làm 1 lần; thêm giọng nhân bản mới thì tạo lại).</p>`;
+  if (j.running) {
+    $('ntList').innerHTML = '<p><span class="spin"></span>Đang tạo bản nghe thử các giọng... có thể đóng trang, lát mở lại.</p>';
+    clearTimeout(NT_POLL); NT_POLL = setTimeout(loadNt, 20000); return;
+  }
+  if (!j.items.length) { $('ntList').innerHTML = '<p>Chưa có bản nghe thử.</p>' + btn; return; }
+  $('ntList').innerHTML = j.items.map(it => {
+    const val = it.label.startsWith('clone:') ? it.label : it.label;
+    const name = it.label.startsWith('clone:') ? 'Giọng của anh: ' + it.label.slice(6).replace(/\.[^.]+$/, '').replace(/_/g, ' ') : it.label;
+    return `<div class="pa" style="flex-wrap:wrap"><span class="k" style="flex:1 1 100%">${escH(name)}</span>
+      <audio controls preload="none" src="/a/giong/${it.id}" style="flex:1;min-width:200px;height:36px"></audio>
+      <button class="chip" onclick="chooseVoice('${escH(val).replace(/'/g, "\\'")}')">Chọn</button></div>`;
+  }).join('') + btn;
+}
+function chooseVoice(v) {
+  const sel = $('voice');
+  if (![...sel.options].some(o => o.value === v)) sel.insertAdjacentHTML('beforeend', `<option value="${escH(v)}">${escH(v)}</option>`);
+  sel.value = v; localStorage.setItem('hdvt_voice', v);
+  $('voiceNote').textContent = 'Đã chọn: ' + v.replace(/^clone:/, 'giọng của anh: ');
+}
+async function makeNt(btn) {
+  btn.disabled = true;
+  try { await api('/api/nghethu', { method: 'POST', body: '{}' }); setTimeout(loadNt, 4000); }
+  catch (e) { alert(e.message); btn.disabled = false; }
 }
 async function upVoice() {
   const f = $('gFile').files[0], name = $('gName').value.trim();
