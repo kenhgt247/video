@@ -142,7 +142,7 @@ export default {
       if (p === '/api/tao' && req.method === 'POST') {
         const { script, voice } = await req.json();
         if (!script || script.trim().length < 20) return err('Kịch bản quá ngắn.');
-        if (script.length > 40000) return err('Kịch bản quá dài (tối đa khoảng 5 phút).');
+        if (script.length > 60000) return err('Kịch bản quá dài (tối đa khoảng 15 phút).');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const job = JSON.stringify({ id, script, voice: voice || 'auto:nam' });
         const r = await gh(env, `/actions/workflows/${WF}/dispatches`, {
