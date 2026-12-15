@@ -1163,6 +1163,18 @@ async function start() {
   const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
 }
 fetch('/api/kho').then(r => r.status === 401 ? show('login') : start()).catch(() => show('login'));
+
+// ---------- iPhone: lưu và xem video ngay trong trang (mở file trực tiếp sẽ kẹt app ở màn hình trắng, không có nút quay lại) ----------
+const APPLE = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1, TEP_DA_LAY = new Map();
+async function layTep(url, bao) { if (TEP_DA_LAY.has(url)) return TEP_DA_LAY.get(url); const r = await fetch(url); if (!r.ok) throw new Error('không tải được'); const tong = +r.headers.get('content-length') || 0, ten = ((r.headers.get('content-disposition') || '').match(/filename="([^"]+)"/) || [])[1] || 'video.mp4', P = []; let co = 0;
+  if (r.body && r.body.getReader) { const d = r.body.getReader(); for (;;) { const { done, value } = await d.read(); if (done) break; P.push(value); co += value.length; if (tong) bao(Math.min(99, Math.round(co / tong * 100))); } } else P.push(await r.blob());
+  const f = new File(P, ten, { type: 'video/mp4' }); if (TEP_DA_LAY.size > 2) TEP_DA_LAY.delete(TEP_DA_LAY.keys().next().value); TEP_DA_LAY.set(url, f); return f; }
+async function chiaTep(f, nut, chu) { // iPhone chỉ cho mở bảng lưu ngay sau một lần chạm; tải lâu quá thì nhờ chạm thêm lần nữa
+  if (!(navigator.canShare && navigator.canShare({ files: [f] }))) { nut.textContent = 'Máy này chưa hỗ trợ, hãy mở trang bằng Safari'; return; }
+  try { await navigator.share({ files: [f] }); nut.textContent = chu; } catch (e) { nut.textContent = e.name === 'AbortError' ? chu : 'Tải xong, bấm để lưu'; } }
+async function luuVideo(a) { if (a.dataset.ban) return; const chu = a.dataset.chu || (a.dataset.chu = a.textContent); a.dataset.ban = 1; try { const f = await layTep(a.getAttribute('href'), p => a.textContent = `Đang tải ${p}%`); await chiaTep(f, a, chu); } catch (e) { a.textContent = 'Lỗi mạng, bấm lại'; } delete a.dataset.ban; }
+function xemPhim(url) { const o = document.createElement('div'); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#14100f;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px)'; const v = document.createElement('video'), n = document.createElement('button'); n.textContent = '✕ Đóng'; n.style.cssText = 'align-self:flex-end;font:700 17px sans-serif;padding:12px 20px;border-radius:12px;border:0;background:#fff;color:#1d1a18'; v.src = url; v.controls = v.playsInline = v.autoplay = true; v.style.cssText = 'flex:1;min-height:0;width:100%;max-width:100%;margin:0;background:transparent;object-fit:contain'; const dong = () => { v.pause(); v.removeAttribute('src'); o.remove(); document.removeEventListener('keydown', phim_); }, phim_ = e => { if (e.key === 'Escape') dong(); }; n.onclick = dong; document.addEventListener('keydown', phim_); o.append(n, v); document.body.append(o); }
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href'); if (/^\/(kc\/)?v\/[a-z0-9]+(\/ngang)?$/.test(h)) { e.preventDefault(); xemPhim(h); } else if (APPLE && /^\/(kc\/)?v\/[a-z0-9]+\/(ngang_)?tai$/.test(h)) { e.preventDefault(); luuVideo(a); } });
 </script>
 </body>
 </html>
