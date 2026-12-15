@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuyện du học – phim người que</title>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1d1a24">
+<style>
+  :root { --ink:#1f1b1a; --red:#d8432b; --yel:#f5b82e; --paper:#faf7f0; --line:#e4dccd; --dem:#1d1a24; }
+  * { box-sizing: border-box; } html, body { margin:0; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+  body { background: var(--paper); color: var(--ink); font-family: "KC Chu", -apple-system, "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.5; }
+  header { position:sticky; top:0; z-index:5; background: var(--dem); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  header b { font-size:18px; font-weight:800; } header a { margin-left:auto; color: var(--yel); font-size:14px; text-decoration:none; font-weight:600; }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  section { border-bottom:3px solid var(--ink); padding:8px 0 22px; margin-bottom:18px; } section:last-child { border:0; }
+  h2 { font-size:21px; font-weight:800; margin:0 0 6px; } p { margin:6px 0 10px; } .mo { color:#6d655c; font-size:14px; }
+  textarea, input[type=text], input[type=password], select { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:2px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); } textarea:focus, input:focus, select:focus { outline:3px solid var(--yel); border-color:var(--ink); }
+  #kb { min-height:320px; font-size:15px; line-height:1.55; } label { display:block; font-weight:600; font-size:14px; margin:12px 0 4px; }
+  button, a.nut { font:inherit; font-weight:700; border:2px solid var(--ink); border-radius:10px; padding:12px 16px; background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; min-height:48px; } button.chinh, a.chinh { background: var(--red); color:#fff; } button.vang { background: var(--yel); } button:disabled { opacity:.5; }
+  .hang { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .hang > * { min-width:0; }
+  #man { width:min(100%, 360px); display:block; margin:10px auto; border:3px solid var(--ink); border-radius:12px; background:#ddd; touch-action:manipulation; }
+  #tua { width:100%; accent-color: var(--red); } .bao { background:#fff0c9; border-left:5px solid var(--yel); padding:8px 12px; font-size:14px; margin-top:8px; } .loi { background:#fde3dd; border-left:5px solid var(--red); padding:8px 12px; margin-top:8px; }
+  .vai { display:grid; grid-template-columns: 1fr 1.4fr; gap:8px; align-items:center; margin-top:8px; } video { width:min(100%, 360px); display:block; margin:12px auto; border-radius:12px; background:#000; }
+  .phim { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); } .phim img { width:72px; aspect-ratio:9/16; object-fit:cover; border-radius:8px; background:#ddd; } .phim div { flex:1; min-width:0; } .phim button, .phim a.nut { padding:7px 11px; font-size:14px; min-height:40px; }
+  details summary { font-weight:700; cursor:pointer; padding:8px 0; } .an { display:none !important; } #vao { max-width:380px; margin:14vh auto; padding:0 16px; }
+  .quay { display:inline-block; width:16px; height:16px; border:3px solid #ddd; border-top-color:var(--red); border-radius:50%; animation:q 1s linear infinite; vertical-align:-3px; margin-right:6px; } @keyframes q { to { transform:rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .quay { animation-duration:4s; } }
+</style>
+</head>
+<body>
+<div id="vao" class="an"><h2>Chuyện du học</h2><label for="mk">Mật khẩu</label><input type="password" id="mk" autocomplete="current-password"><p><button class="chinh" onclick="vao()">Vào</button> <span id="mkLoi" class="mo"></span></p></div>
+<div id="app" class="an">
+<header><b>Chuyện du học</b><a href="/">Vẽ tay ↗</a></header>
+<main>
+  <section>
+    <h2>1. Nhờ AI viết chuyện</h2>
+    <p class="mo">Ghi vài dòng về câu chuyện anh muốn kể. Chuyện thật của anh là hay nhất: hết tiền, bị hiểu lầm, cuộc gọi về nhà…</p>
+    <textarea id="y" rows="4" placeholder="Ví dụ: Tuần đầu ở Đài Loan, tôi lạc đường lúc nửa đêm, không biết nói gì ngoài xin chào…"></textarea>
+    <div class="hang" style="margin-top:10px"><select id="dai" style="width:auto" aria-label="Độ dài"><option value="60">Khoảng 1 phút</option><option value="90" selected>Khoảng 1 phút rưỡi</option><option value="180">Khoảng 3 phút</option></select>
+    <button class="vang" onclick="chep()">Chép câu lệnh cho ChatGPT</button><a class="nut" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a></div>
+    <p id="chepBao" class="mo"></p>
+  </section>
+  <section>
+    <h2>2. Dán kịch bản, xem trước</h2>
+    <p class="hang"><button onclick="mau()">Dùng kịch bản mẫu</button></p>
+    <textarea id="kb" spellcheck="false" aria-label="Kịch bản" placeholder="Dán kịch bản vào đây…"></textarea>
+    <div id="tt" class="mo" style="margin-top:8px"></div><div id="bao"></div>
+    <canvas id="man" width="1080" height="1920" aria-label="Xem trước phim"></canvas>
+    <input type="range" id="tua" min="0" max="1000" value="0" aria-label="Tua phim">
+    <p class="hang" style="justify-content:center"><button class="vang" id="chay" onclick="chay()">▶ Xem trước</button></p>
+    <p class="mo" style="text-align:center">Bản xem trước chưa có tiếng. Nhịp phim thật sẽ theo giọng đọc.</p>
+    <details><summary>Giọng từng nhân vật</summary><p class="mo">Nghe thử các giọng ở trang Vẽ tay, mục "Nghe thử tất cả giọng".</p><div id="vai"></div></details>
+    <details><summary>Cách viết kịch bản</summary><div id="huong" class="mo"></div></details>
+  </section>
+  <section>
+    <h2>3. Tạo video</h2>
+    <label for="kenh">Tên kênh hiện dưới phim</label><input type="text" id="kenh">
+    <label for="ghichu">Dòng ghi chú nhỏ</label><input type="text" id="ghichu">
+    <label for="nhac">Nhạc nền</label><select id="nhac"><option value="">Theo kịch bản</option><option value="tram_lang">Trầm lắng</option><option value="nhe_nhang">Nhẹ nhàng</option><option value="tuoi_sang">Tươi sáng</option><option value="tat">Không nhạc</option></select>
+    <label for="vol">Nhạc to nhỏ</label><input type="range" id="vol" min="0" max="100" step="5" value="50" style="width:100%;accent-color:var(--red)">
+    <p style="margin-top:14px"><button class="chinh" id="tao" onclick="tao()">Tạo video có giọng đọc</button></p><div id="viec"></div>
+  </section>
+  <section><h2>Phim đã làm</h2><div id="ds" class="mo">Đang tải…</div></section>
+</main></div>
+<script>
+const $ = i => document.getElementById(i), L = (k, v) => v === undefined ? localStorage.getItem('kc_' + k) : localStorage.setItem('kc_' + k, v), thoat = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const GIONG = ['Hải Đăng', 'Quốc Tuấn', 'Phạm Tuyên', 'Xuân Vĩnh', 'Thiện Minh', 'Thanh Bình', 'Minh Đức', 'Thiền Tâm Đức', 'Adam bựa', 'Quang Sơn', 'Thái Sơn', 'Minh Triết', 'Đức Trí', 'Adam', 'Đoan Trang', 'Ngọc Huyền', 'Trúc Ly', 'Ngọc Linh', 'Quỳnh Anh', 'Mai Anh', 'Ngọc Trân', 'Thùy Dung', 'Thục Đoan', 'Mỹ Duyên', 'Kim Thanh'];
+let phim = null, dangChay = 0, gio = 0, moc = 0, hen = 0, MAU = '';
+async function api(p, b) { const r = await fetch(p, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}); const d = await r.json().catch(() => ({})); if (r.status === 401 && p !== '/api/login') { $('app').classList.add('an'); $('vao').classList.remove('an'); } if (!r.ok) throw new Error(d.error || 'Lỗi ' + r.status); return d; }
+async function vao() { try { await api('/api/login', { pw: $('mk').value }); $('vao').classList.add('an'); mo(); } catch (e) { $('mkLoi').textContent = e.message; } }
+$('mk').addEventListener('keydown', e => e.key === 'Enter' && vao());
+const nap = s => new Promise((ok, no) => { const x = document.createElement('script'); x.src = s; x.onload = ok; x.onerror = () => no(new Error('Không tải được máy diễn')); document.body.append(x); });
+async function mo() {
+  try { await danhSach(); } catch (e) { return; }
+  $('app').classList.remove('an'); if (!window.KC) await nap('/kc/may_dien.js'); MAU = await (await fetch('/kc/mau.txt')).text();
+  $('kenh').value = L('kenh') ?? 'Bùi Văn Bắc · Chuyện du học'; $('ghichu').value = L('ghichu') ?? 'Nhân vật và câu chuyện được hư cấu'; $('vol').value = L('vol') ?? 50; $('y').value = L('y') || ''; $('kb').value = L('kb') || MAU;
+  const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể.<br><b>Tên (cảm xúc, hành động):</b> lời thoại.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật.<br><b>BẢNG:</b> tên | mục = số | mục = số.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
+  try { const f = new FontFace('KC Chu', 'url(/kc/chu.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); } catch (e) { /* dùng chữ của máy */ }
+  doc(); const v = L('viec'); if (v) theo(v);
+}
+async function doc() {
+  L('kb', $('kb').value); const kb = KC.parse($('kb').value); if (!kb.canh.length) { $('tt').textContent = 'Chưa có cảnh nào.'; $('bao').innerHTML = ''; phim = null; return; }
+  KC.dat({ kenh: $('kenh').value, ghichu: $('ghichu').value }); const tl = KC.build(kb), n = KC.loiCua(kb).length; $('tt').innerHTML = `<b>${thoat(kb.ten)}</b>: ${kb.canh.length} cảnh, ${n} câu đọc, khoảng ${Math.round(tl.T)} giây.`;
+  const b = [...kb.bao]; if (!/^\s*CẢNH\s*:/im.test($('kb').value)) b.unshift('Đây là văn xuôi, máy tự đoán cảnh nên diễn còn đơn giản. Muốn hay hơn, nhờ ChatGPT viết lại bằng câu lệnh ở bước 1.'); KC.loiCua(kb).forEach(l => { if (l.loi.split(/\s+/).length > 26) b.push('Câu dài, nên tách đôi: "' + l.loi.slice(0, 50) + '…"'); });
+  $('bao').innerHTML = [...new Set(b)].slice(0, 6).map(x => `<div class="bao">${thoat(x)}</div>`).join('');
+  $('vai').innerHTML = ['Người kể', ...Object.keys(kb.vai)].map((t, i) => { const g = i ? kb.vai[t].giong : kb.ke; return `<div class="vai"><span>${thoat(t)}</span><select data-t="${i ? thoat(t) : ''}" aria-label="Giọng ${thoat(t)}">${GIONG.map(x => `<option${x === g ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`; }).join('');
+  try { await KC.load(tl.canh.map(c => c.nen), '/kc/nen/'); } catch (e) { $('bao').innerHTML += '<div class="loi">Không tải được hình nền, thử mở lại trang.</div>'; return; }
+  phim = tl; gio = Math.min(gio, tl.T - .1); ve();
+}
+$('vai').addEventListener('change', e => { const t = e.target.dataset.t, g = e.target.value; let s = $('kb').value; if (!t) s = /^GIỌNG KỂ\s*:/im.test(s) ? s.replace(/^GIỌNG KỂ\s*:.*$/im, 'GIỌNG KỂ: ' + g) : s.replace(/^(T(?:ÊN|IÊU ĐỀ)\s*:.*)$/im, '$1\nGIỌNG KỂ: ' + g); else { const r = new RegExp('^VAI\\s*:\\s*' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*=(.*)$', 'im'), m = s.match(r); s = m ? s.replace(r, 'VAI: ' + t + ' =' + (/giọng/i.test(m[1]) ? m[1].replace(/giọng\s+[^,]+/i, 'giọng ' + g) : m[1] + ', giọng ' + g)) : s.replace(/^(T(?:ÊN|IÊU ĐỀ)\s*:.*)$/im, '$1\nVAI: ' + t + ' = giọng ' + g); } $('kb').value = s; doc(); });
+const ve = () => { if (phim) { KC.draw($('man').getContext('2d', { alpha: false }), phim, gio); $('tua').value = gio / phim.T * 1000; } };
+function vong(n) { if (!dangChay) return; gio = moc + (n - dangChay) / 1000; if (!phim || gio >= phim.T) { dung(); gio = 0; ve(); return; } ve(); requestAnimationFrame(vong); }
+const dung = () => { dangChay = 0; $('chay').textContent = '▶ Xem trước'; };
+function chay() { if (dangChay) return dung(); if (!phim) return; moc = gio; $('chay').textContent = '❚❚ Dừng'; requestAnimationFrame(n => { dangChay = n; vong(n); }); }
+$('man').onclick = chay; $('tua').oninput = e => { dung(); if (phim) { gio = e.target.value / 1000 * phim.T; ve(); } };
+$('kb').oninput = () => { dung(); clearTimeout(hen); hen = setTimeout(doc, 500); }; for (const i of ['kenh', 'ghichu']) $(i).onchange = () => { L(i, $(i).value); doc(); }; $('vol').onchange = () => L('vol', $('vol').value); $('y').oninput = () => L('y', $('y').value);
+function mau() { if ($('kb').value.trim() && $('kb').value !== MAU && !confirmNhe('mau')) return; $('kb').value = MAU; gio = 0; doc(); }
+const hoi = {}; function confirmNhe(k) { if (hoi[k]) { hoi[k] = 0; $('tt').textContent = ''; return true; } hoi[k] = 1; $('tt').innerHTML = '<b>Kịch bản đang có sẽ bị thay. Bấm lần nữa để đồng ý.</b>'; setTimeout(() => hoi[k] = 0, 5000); return false; }
+function cauLenh() { const t = KC.tuDien(), s = +$('dai').value; return `Bạn là biên kịch phim ngắn cho kênh "Bùi Văn Bắc – Chuyện du học". Viết kịch bản phim người que khoảng ${s} giây (${Math.round(s * 2.9)} đến ${Math.round(s * 3.3)} tiếng, tính cả lời kể và lời thoại).
+
+Ý CÂU CHUYỆN:
+${$('y').value.trim() || '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)'}
+
+CÁCH KỂ:
+- Mở đầu ngay giữa chuyện, trong 3 giây đầu phải có hình ảnh hoặc câu nói khiến người xem tò mò. Không chào hỏi, không giới thiệu.
+- Người kể xưng "tôi". Câu ngắn, dưới 16 tiếng, như nói chuyện.
+- Cho thấy bằng hành động và đồ vật, đừng giảng giải. Người xem phải tự hiểu.
+- Một đồ vật hoặc câu nói xuất hiện ở đầu, quay lại ở cuối với ý nghĩa khác.
+- Có một chỗ im lặng hoặc cú lật ở khoảng hai phần ba phim.
+- Kết bằng một hình ảnh hoặc một câu đọng lại. Không rút bài học, không kêu gọi.
+- Không tô hồng du học, không hứa thu nhập, không nói xấu trung tâm nào. Không bịa số liệu; nếu có số tiền, luật, visa thì ghi nguồn ở dòng NGUỒN: cuối kịch bản.
+- Mỗi cảnh 1 đến 4 dòng, cả phim 8 đến 14 cảnh, đổi nơi chốn thường xuyên.
+
+ĐỊNH DẠNG BẮT BUỘC (không dùng dấu sao, không đánh số cảnh):
+TÊN: tên phim, dưới 7 tiếng
+NHẠC: trầm / nhẹ / tươi
+CẢNH: nơi, lúc | người có mặt (tối đa 3 người)
+[Tên: hành động, cảm xúc]   (diễn không lời, đặt TRƯỚC câu đi kèm)
+KỂ: lời người kể
+Tên (cảm xúc, hành động): lời thoại
+CẬN: đồ vật   (đặt TRƯỚC câu kể đi kèm)
+BẢNG: tên bảng | mục = số | mục = số   (chỉ khi cần tính tiền, đặt TRƯỚC câu kể)
+CHỮ (Tên): một câu thật ngắn, dùng tối đa 1 lần, ở cao trào
+
+CHỈ ĐƯỢC DÙNG:
+Nơi: ${t.canh.join(', ')}. Có thể thêm: đêm, chiều, mưa, cắt thẳng.
+Cảm xúc: ${t.cam.join(', ')}.
+Hành động: ${t.hanh.join(', ')}.
+Đồ vật: ${t.vat.join(', ')}.
+
+VÍ DỤ ĐÚNG ĐỊNH DẠNG (chỉ học cách viết, đừng chép nội dung):
+${MAU}
+
+Trả về duy nhất kịch bản trong một khối chữ.`; }
+async function chep() { const s = cauLenh(); try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } $('chepBao').textContent = 'Đã chép. Dán vào ChatGPT, rồi dán kịch bản nó trả về vào bước 2.'; }
+async function tao() { const n = $('tao'); if (!phim) { $('viec').innerHTML = '<div class="loi">Chưa có kịch bản.</div>'; return; } n.disabled = true; try { const d = await api('/api/kc/tao', { script: $('kb').value, nhac: $('nhac').value, nhac_vol: +$('vol').value, kenh: $('kenh').value, ghichu: $('ghichu').value }); L('viec', d.id); theo(d.id); } catch (e) { $('viec').innerHTML = `<div class="loi">${thoat(e.message)}</div>`; n.disabled = false; } }
+async function theo(id) { const t0 = Date.now(); $('tao').disabled = true; for (;;) { let d; try { d = await api('/api/kc/trangthai/' + id); } catch (e) { d = { state: 'dang' }; }
+  if (d.state === 'xong') { localStorage.removeItem('kc_viec'); $('tao').disabled = false; const c = (d.info.doc_chua_ro || []).map(k => `<div class="bao">Nên nghe lại câu: "${thoat(k.cau)}"</div>`).join(''); $('viec').innerHTML = `<p><b>Xong: ${thoat(d.info.title || '')}</b></p><video src="/kc/v/${id}" controls playsinline preload="metadata"></video><p class="hang" style="justify-content:center"><a class="nut chinh" href="/kc/v/${id}/tai">Tải về máy</a></p>${c}`; danhSach(); return; }
+  if (d.state === 'loi') { localStorage.removeItem('kc_viec'); $('tao').disabled = false; $('viec').innerHTML = `<div class="loi">${thoat(d.error || 'Có lỗi.')}</div>`; return; }
+  $('viec').innerHTML = `<p><span class="quay"></span>${d.state === 'cho' ? 'Đang chờ máy dựng' : 'Đang đọc lời và dựng hình'}… Thường mất khoảng 8 đến 15 phút. Có thể đóng trang, mở lại vẫn xem được.</p>`; await new Promise(r => setTimeout(r, Date.now() - t0 > 600000 ? 20000 : 9000)); } }
+async function danhSach() { const d = await api('/api/kc/ds'); window.DS = d.items; $('ds').innerHTML = d.items.length ? d.items.map((v, i) => `<div class="phim"><img src="/kc/v/${v.id}/bia" alt="" loading="lazy"><div><b>${thoat(v.title || 'Phim')}</b><br>${Math.round(v.seconds || 0)} giây, ${new Date(v.at).toLocaleDateString('vi-VN')}<div class="hang" style="margin-top:6px"><a class="nut" href="/kc/v/${v.id}" target="_blank" rel="noopener">Xem</a><a class="nut" href="/kc/v/${v.id}/tai">Tải về</a><button onclick="lai(${i})">Lấy kịch bản</button><button onclick="xoa(this,${i})">Xoá</button></div></div></div>`).join('') : 'Chưa có phim nào.'; }
+function lai(i) { $('kb').value = DS[i].script; gio = 0; doc(); $('kb').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+async function xoa(n, i) { if (n.dataset.ok !== '1') { n.dataset.ok = '1'; n.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { n.dataset.ok = ''; n.textContent = 'Xoá'; }, 4000); return; } await api('/api/kc/xoa', { id: DS[i].id }); danhSach(); }
+mo();
+</script>
+</body></html>

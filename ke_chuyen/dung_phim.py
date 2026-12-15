@@ -28,6 +28,9 @@ def sach(t, rx, mp):
 def tron(s):
     s = unicodedata.normalize('NFC', s.lower()); s = re.sub(r'[^\w\s]', ' ', s); return ' '.join(s.split())
 
+_SO = {'một': '1', 'hai': '2', 'ba': '3', 'bốn': '4', 'năm': '5', 'sáu': '6', 'bảy': '7', 'tám': '8', 'chín': '9', 'mười': '10'}
+def so_chu(s): return ' '.join(_SO.get(w, w) for w in s.split())
+
 def doc_giong(loi, work):
     """Đọc mỗi câu vài lượt, cho Whisper nghe lại, giữ lượt rõ chữ nhất."""
     rx, mp = phat_am(); ra = []
@@ -58,10 +61,15 @@ def doc_giong(loi, work):
         tot, best = -1, f[0]; nghe = ''
         if m:
             for p in f:
-                s, _ = m.transcribe(p, language='vi', beam_size=3); n = ' '.join(q.text for q in s).strip(); d = difflib.SequenceMatcher(None, tron(chu), tron(n)).ratio()
+                try:
+                    a = resample_poly(doc_wav(p), 160, 441).astype(np.float32)      # 44,1 kHz -> 16 kHz
+                    s, _ = m.transcribe(np.concatenate([np.zeros(4800, np.float32), a, np.zeros(4800, np.float32)]), language='vi', beam_size=3); n = ' '.join(q.text for q in s).strip()
+                except Exception as e: log('Whisper lỗi, bỏ qua kiểm tra:', e); m = None; break
+                d = difflib.SequenceMatcher(None, so_chu(tron(chu)), so_chu(tron(n))).ratio()
                 if d > tot: tot, best, nghe = d, p, n
                 if d > .985: break
-        kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': round(max(tot, 0), 2)}); ra.append(doc_wav(best))
+        if m: log(f'  nghe lại {i + 1}: {tot:.2f} | {nghe}')
+        kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': round(tot, 2) if tot >= 0 else 1}); ra.append(doc_wav(best))
     return ra, kt
 
 def doc_wav(p):

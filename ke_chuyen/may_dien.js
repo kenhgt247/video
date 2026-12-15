@@ -469,5 +469,6 @@ function draw(ctx, tl, t, env) { // env(t) 0..1: độ to của giọng
   if (CH) TX(CH, W / 2, PY + PH + 62, 42, { w: 800 }); if (GC) TX(GC, W / 2, PY + PH + 112, 28, { w: 500, col: '#857c73' });
   if (t > tl.T - .5) { g.globalAlpha = ez((t - tl.T + .5) / .5); FR(0, PY, W, PH, '#1d1a24'); g.globalAlpha = 1; }
 }
-window.KC = { parse, build, load, draw, loiCua, NEN, DANG, VE_VAT, HD, uoc, W, H, dat: o => { if (o.kenh != null) CH = o.kenh; if (o.ghichu != null) GC = o.ghichu; }, KHO };
+const tuDien = () => ({ canh: Object.values(NEN).map(n => n.ten), cam: CAM.map(c => c[0].split('|')[0]), hanh: HANH.map(c => c[0].split('|')[0]), vat: VAT.map(c => c[0].split('|')[0]) });
+window.KC = { tuDien, parse, build, load, draw, loiCua, NEN, DANG, VE_VAT, HD, uoc, W, H, dat: o => { if (o.kenh != null) CH = o.kenh; if (o.ghichu != null) GC = o.ghichu; }, KHO };
 })();

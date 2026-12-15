@@ -1,8 +1,10 @@
 // HD Vẽ Tay – Du Học Hải Dương.
 // Trang web chỉ nhận kịch bản và chuyển lệnh; video được dựng trên GitHub Actions và lưu ở mục Releases.
 import PAGE from './page.html';
+import KC_PAGE from './ke_chuyen.html';
 
 const WF = 'render.yml';
+const KC_WF = 'ke-chuyen.yml';        // phim người que (kênh Chuyện du học)
 const enc = new TextEncoder();
 
 async function sha256(s) {
@@ -160,8 +162,8 @@ async function phatAm(env) {
 }
 
 // ---------- trạng thái một video ----------
-async function status(env, id) {
-  const rel = await ghJson(env, `/releases/tags/job-${id}`);
+async function status(env, id, loai = 'job', wf = WF) {
+  const rel = await ghJson(env, `/releases/tags/${loai}-${id}`);
   if (rel) {
     let info = {};
     try { info = JSON.parse(rel.body || '{}'); } catch (e) { info = {}; }
@@ -169,8 +171,8 @@ async function status(env, id) {
     if (info.ok && mp4) return { state: 'xong', info, name: mp4.name };
     return { state: 'loi', error: info.error || 'Máy dựng báo lỗi.' };
   }
-  const runs = await ghJson(env, `/actions/workflows/${WF}/runs?per_page=20`);
-  const run = (runs && runs.workflow_runs || []).find(r => (r.display_title || '') === `job ${id}`);
+  const runs = await ghJson(env, `/actions/workflows/${wf}/runs?per_page=20`);
+  const run = (runs && runs.workflow_runs || []).find(r => (r.display_title || '') === `${loai} ${id}`);
   if (!run) return { state: 'cho' };
   if (run.status === 'completed' && run.conclusion !== 'success') {
     return { state: 'loi', error: run.conclusion === 'startup_failure' || run.conclusion === 'failure' && !run.run_started_at
@@ -180,8 +182,8 @@ async function status(env, id) {
   return { state: run.status === 'queued' ? 'cho' : 'dang', url: run.html_url, since: run.run_started_at || run.created_at };
 }
 
-async function videoProxy(req, env, id, dl) {
-  const rel = await ghJson(env, `/releases/tags/job-${id}`);
+async function videoProxy(req, env, id, dl, loai = 'job') {
+  const rel = await ghJson(env, `/releases/tags/${loai}-${id}`);
   const asset = rel && (rel.assets || []).find(a => a.name.endsWith(dl === 'bia' ? '.jpg' : '.mp4'));
   if (!asset) return new Response('Chưa có video', { status: 404 });
   const r = await gh(env, `/releases/assets/${asset.id}`, { headers: { accept: 'application/octet-stream' }, redirect: 'manual' });
@@ -200,6 +202,9 @@ export default {
     const p = url.pathname;
     if (p === '/' || p === '/index.html') {
       return new Response(PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+    if (p === '/ke-chuyen' || p === '/ke-chuyen/') {
+      return new Response(KC_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
     // ---------- biểu tượng ứng dụng (thêm vào màn hình chính) ----------
     if (p === '/apple-touch-icon.png' || p === '/apple-touch-icon-precomposed.png' || p === '/icon-180.png' || p === '/icon-512.png' || p === '/favicon.ico') {
@@ -224,6 +229,52 @@ export default {
       return new Response('Không tìm thấy', { status: 404 });
     }
     try {
+      // ---------- KỂ CHUYỆN (phim người que) ----------
+      if (p === '/kc/may_dien.js' || p === '/kc/mau.txt' || p === '/kc/chu.ttf') {
+        const [f, ct, age] = { '/kc/may_dien.js': ['ke_chuyen/may_dien.js', 'text/javascript; charset=utf-8', 300], '/kc/mau.txt': ['ke_chuyen/MAU_DONG_TIEN_ME.txt', 'text/plain; charset=utf-8', 300], '/kc/chu.ttf': ['engine/assets/fonts/Montserrat.ttf', 'font/ttf', 604800] }[p];
+        const r = await rawFile(env, f);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=' + age } });
+      }
+      let k = p.match(/^\/kc\/nen\/([a-z0-9_]+\.jpg)$/);
+      if (k) {
+        const r = await rawFile(env, `ke_chuyen/nen/${k[1]}`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=604800' } });
+      }
+      if (p === '/api/kc/tao' && req.method === 'POST') {
+        const { script, nhac, nhac_vol, kenh, ghichu } = await req.json();
+        if (!script || script.trim().length < 20) return err('Kịch bản quá ngắn.');
+        if (script.length > 30000) return err('Kịch bản quá dài.');
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const job = JSON.stringify({ id, script, nhac: String(nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: Math.max(0, Math.min(100, Number(nhac_vol ?? 50) || 0)),
+          kenh: String(kenh ?? '').slice(0, 60), ghichu: String(ghichu ?? '').slice(0, 80) });
+        const r = await gh(env, `/actions/workflows/${KC_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
+        if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
+        return json({ ok: true, id });
+      }
+      k = p.match(/^\/api\/kc\/trangthai\/([a-z0-9]+)$/);
+      if (k) return json(await status(env, k[1], 'kc', KC_WF));
+      k = p.match(/^\/kc\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
+      if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : (k[2] === 'bia' ? 'bia' : ''), 'kc');
+      if (p === '/api/kc/ds') {
+        const items = [];
+        for (const r of await ghJson(env, '/releases?per_page=60') || []) {
+          if (!r.tag_name.startsWith('kc-')) continue;
+          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '' });
+        }
+        return json({ items });
+      }
+      if (p === '/api/kc/xoa' && req.method === 'POST') {
+        const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
+        const rel = id && await ghJson(env, `/releases/tags/kc-${id}`);
+        if (rel) {
+          await gh(env, `/releases/${rel.id}`, { method: 'DELETE' });
+          await gh(env, `/git/refs/tags/kc-${id}`, { method: 'DELETE' });
+        }
+        return json({ ok: true });
+      }
       if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY, link: !!env.SUPADATA_KEY });
       let m = p.match(/^\/img\/a\/truong\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
       if (m) {
