@@ -469,6 +469,50 @@ def subtitle_img(words, wi):
 
 
 # =========================================================== khung cố định
+def _icon(kind, size=96, color=RED):
+    im = Image.new('RGBA', (size, size), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.ellipse((0, 0, size - 1, size - 1), fill=(255, 255, 255, 255), outline=(226, 220, 208), width=3)
+    c, r = size / 2, size * 0.26
+    if kind == 'tim':
+        d.ellipse((c - r, c - r * 0.75, c, c + r * 0.25), fill=color); d.ellipse((c, c - r * 0.75, c + r, c + r * 0.25), fill=color)
+        d.polygon([(c - r * 0.97, c - r * 0.1), (c + r * 0.97, c - r * 0.1), (c, c + r * 1.05)], fill=color)
+    elif kind == 'luu':
+        d.polygon([(c - r * 0.7, c - r), (c + r * 0.7, c - r), (c + r * 0.7, c + r), (c, c + r * 0.45), (c - r * 0.7, c + r)], fill=OR)
+    elif kind == 'chiase':
+        d.polygon([(c + r, c - r * 0.1), (c + r * 0.1, c - r * 0.9), (c + r * 0.1, c + r * 0.7)], fill=BLUE)
+        d.line([(c + r * 0.2, c - r * 0.1), (c - r * 0.3, c - r * 0.05), (c - r * 0.8, c + r * 0.5), (c - r * 0.9, c + r)], fill=BLUE, width=int(size * 0.09), joint='curve')
+    else:                                                      # theo dõi: người + dấu cộng
+        d.ellipse((c - r * 0.9, c - r * 0.95, c - r * 0.1, c - r * 0.15), fill=INK)
+        d.pieslice((c - r * 1.3, c - r * 0.05, c + r * 0.3, c + r * 1.55), 180, 360, fill=INK)
+        d.rectangle((c + r * 0.35, c - r * 0.12, c + r * 1.15, c + r * 0.12), fill=RED)
+        d.rectangle((c + r * 0.62, c - r * 0.4, c + r * 0.88, c + r * 0.4), fill=RED)
+    return im
+
+
+def end_card(phone):
+    """Thẻ cuối video: biểu tượng tim / lưu / chia sẻ / theo dõi + số điện thoại."""
+    w, h = 940, 300 if phone else 190
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=34, fill=(255, 255, 255, 245), outline=(226, 220, 208), width=3)
+    f = F(28, 'Bold')
+    items = [('tim', 'Thả tim'), ('luu', 'Lưu lại xem sau'), ('chiase', 'Gửi cho bạn'), ('theodoi', 'Theo dõi kênh')]
+    cw = w / len(items)
+    for i, (k, lab) in enumerate(items):
+        ic = _icon(k)
+        x = int(cw * i + (cw - ic.width) / 2)
+        im.alpha_composite(ic, (x, 22))
+        tw = d.textlength(lab, font=f)
+        d.text((cw * i + (cw - tw) / 2, 128), lab, font=f, fill=INK)
+    if phone:
+        d.line((40, 182, w - 40, 182), fill=(230, 225, 215), width=2)
+        f2 = F(54, 'ExtraBold'); t = phone
+        while d.textlength(t, font=f2) > w - 80 and f2.size > 30:
+            f2 = F(f2.size - 4, 'ExtraBold')
+        tw = d.textlength(t, font=f2)
+        d.text(((w - tw) / 2, 205), t, font=f2, fill=BLUE)
+    return np.asarray(im).copy()
+
+
 def top_band():
     band = np.zeros((300, W, 4), np.uint8); band[:, :, :3] = PAPER
     al = np.ones(300, np.float32); al[230:] = np.linspace(1, 0, 70)
@@ -729,6 +773,13 @@ def make(job, outdir):
                 b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc
+    phone = (job.get('phone') or '').strip()
+    want_cta = job.get('cta', True)
+    if want_cta:                                                   # tự thêm lời kêu gọi lưu / theo dõi nếu kịch bản chưa có
+        last = blocks[-1]
+        low = last['say'].lower()
+        if 'theo dõi' not in low and 'lưu' not in low:
+            last['say'] = last['say'].rstrip() + ' Lưu video lại để xem khi cần, và theo dõi kênh để không bỏ lỡ nhé.'
     say_txt = [clean_say(b['say']) for b in blocks]
     wavs = tts_all(say_txt, job.get('voice') or d.get('voice') or 'auto:nam', work)
     clips = [trim(read_wav(w)) for w in wavs]
@@ -765,8 +816,9 @@ def make(job, outdir):
         ch.times = times
         ch.t_end = t
         log(f'Chương {ci + 1}: {ch.t_begin:.1f}s → {t:.1f}s')
-    total = t + 1.4
-    audio.append(np.zeros(int(1.4 * sr), np.float32))
+    TAIL = 3.6 if (phone or want_cta) else 1.4                     # đủ chỗ cho thẻ cuối (tim / lưu / SĐT)
+    total = t + TAIL
+    audio.append(np.zeros(int(TAIL * sr), np.float32))
     pcm = (np.concatenate(audio).clip(-1, 1) * 32767).astype(np.int16)
     voice_wav = os.path.join(work, 'voice.wav')
     with wave.open(voice_wav, 'wb') as w:
@@ -809,7 +861,8 @@ def make(job, outdir):
                            '-shortest', '-movflags', '+faststart', out_mp4], stdin=subprocess.PIPE)
     only = job.get('_frames')
     cover = None
-    for fi in (only if only else range(n)):
+    END = None
+    for fi in ([x if x >= 0 else n + x for x in only] if only else range(n)):
         tm = fi / FPS
         ci = max(i for i, ch in enumerate(chapters) if ch.t_begin <= tm + 1e-6)
         ch = chapters[ci]
@@ -829,6 +882,12 @@ def make(job, outdir):
         if s:
             sb = subtitle_img(*s)
             over(fr, sb, 520 - sb.shape[1] // 2, SUB_Y)
+        if (phone or want_cta) and tm > total - 3.0:              # thẻ cuối trượt lên
+            if END is None:
+                END = end_card(phone)
+            u = ease((tm - (total - 3.0)) / 0.45)
+            ey = int(1380 - END.shape[0] + (1 - u) * 160)
+            over(fr, END, (W - END.shape[1]) // 2, ey, mult=u)
         cv2.rectangle(fr, (80, 1600), (960, 1612), (230, 225, 215), -1)
         cv2.rectangle(fr, (80, 1600), (80 + max(12, int(880 * min(1, tm / total))), 1612), OR, -1)
         if only:

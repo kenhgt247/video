@@ -107,6 +107,34 @@ async function claudeWrite(env, system, user) {
   return { script, sources };
 }
 
+// ---------- chép lời video (TikTok / Facebook / YouTube) qua Supadata (cần SUPADATA_KEY) ----------
+async function getTranscript(env, link) {
+  const H = { 'x-api-key': env.SUPADATA_KEY };
+  let r = await fetch('https://api.supadata.ai/v1/transcript?text=true&mode=auto&lang=vi&url=' + encodeURIComponent(link), { headers: H });
+  let d = await r.json().catch(() => ({}));
+  if (r.status === 202 && d.jobId) {
+    for (let k = 0; k < 40; k++) {
+      await new Promise(ok => setTimeout(ok, 1500));
+      r = await fetch('https://api.supadata.ai/v1/transcript/' + encodeURIComponent(d.jobId), { headers: H });
+      const j = await r.json().catch(() => ({}));
+      if (j.status === 'completed') { d = j; break; }
+      if (j.status === 'failed') throw new Error('Không lấy được lời video này.');
+      if (k === 39) throw new Error('Video dài, lấy lời quá lâu. Thử lại sau hoặc tự dán lời vào ô.');
+    }
+  } else if (!r.ok || r.status === 206) {
+    if (r.status === 404) throw new Error('Không tìm thấy video (riêng tư hoặc đã xoá).');
+    if (r.status === 403) throw new Error('Video bị giới hạn, cần đăng nhập mới xem được.');
+    if (r.status === 206) throw new Error('Video này không có lời nói để lấy.');
+    if (r.status === 401) throw new Error('Khoá Supadata sai.');
+    if (r.status === 429) throw new Error('Hết lượt lấy lời miễn phí tháng này (Supadata).');
+    throw new Error((d && (d.message || d.error)) || ('Lấy lời lỗi ' + r.status));
+  }
+  const c = d.content;
+  const text = (Array.isArray(c) ? c.map(x => x.text).join(' ') : String(c || '')).replace(/\s+/g, ' ').trim();
+  if (text.length < 20) throw new Error('Video này gần như không có lời nói.');
+  return { text: text.slice(0, 12000) };
+}
+
 // ---------- dữ liệu cho trang: danh sách hình + từ khoá + từ điển phát âm ----------
 let KHO_MEMO = null;
 async function khoData(env) {
@@ -184,7 +212,7 @@ export default {
       return new Response('Không tìm thấy', { status: 404 });
     }
     try {
-      if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY });
+      if (p === '/api/kho') return json({ ...(await khoData(env)), ai: !!env.CLAUDE_KEY, link: !!env.SUPADATA_KEY });
       let m = p.match(/^\/img\/a\/truong\/([a-z0-9_]+)\/([a-z0-9_]+\.(jpe?g|png|webp))$/i);
       if (m) {
         const r = await rawFile(env, `engine/assets/truong/${m[1]}/${m[2]}`);
@@ -281,6 +309,14 @@ export default {
         for (const k of ['content-length', 'content-range']) { const v = src.headers.get(k); if (v) h.set(k, v); }
         return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
       }
+      if (p === '/api/chep-loi' && req.method === 'POST') {
+        const { url } = await req.json();
+        const link = String(url || '').trim();
+        if (!/^https?:\/\/([a-z0-9-]+\.)*(tiktok\.com|facebook\.com|fb\.watch|youtube\.com|youtu\.be|instagram\.com)\//i.test(link))
+          return err('Hãy dán link video TikTok, Facebook, YouTube hoặc Instagram.');
+        if (!env.SUPADATA_KEY) return err('Chưa gắn khoá lấy lời video (SUPADATA_KEY). Tạm thời anh tự dán lời video vào ô bên dưới (hoặc nhờ Claude trong chat chép lời từ file video).');
+        try { return json(await getTranscript(env, link)); } catch (e) { return err(String(e.message || e), 502); }
+      }
       if (p === '/api/mau-truong') {
         const r = await rawFile(env, 'KICH_BAN_TRUONG_MAU.txt');
         return new Response(r.ok ? await r.text() : '', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -302,11 +338,11 @@ export default {
         return json({ ok: true, map });
       }
       if (p === '/api/tao' && req.method === 'POST') {
-        const { script, voice } = await req.json();
+        const { script, voice, phone, cta } = await req.json();
         if (!script || script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 60000) return err('Kịch bản quá dài (tối đa khoảng 15 phút).');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, voice: voice || 'auto:nam' });
+        const job = JSON.stringify({ id, script, voice: voice || 'auto:nam', phone: String(phone || '').slice(0, 60), cta: cta !== false });
         const r = await gh(env, `/actions/workflows/${WF}/dispatches`, {
           method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }),
         });

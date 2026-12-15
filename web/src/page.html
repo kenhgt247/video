@@ -88,6 +88,14 @@
     <div class="card">
       <h2><span>1</span>Viết kịch bản bằng AI</h2>
       <p class="muted">Nội dung chuẩn là quan trọng nhất. Dán thông tin chính thức anh có (trang web trường, thông báo của cơ quan nhà nước...), chọn độ dài, chép câu lệnh rồi dán vào ChatGPT hoặc Gemini.</p>
+      <details id="hotBox" style="margin-bottom:6px">
+        <summary><b>Học từ video hot của kênh khác</b> (chép lời rồi viết lại của mình)</summary>
+        <p class="muted">Dán link TikTok/Facebook/YouTube để lấy lời, hoặc tự dán lời vào ô. Chỉ học ý tưởng: AI sẽ viết mới hoàn toàn, kiểm tra lại số liệu, bỏ lời quảng cáo của bên kia.</p>
+        <div class="row"><input type="text" id="hotUrl" placeholder="https://www.tiktok.com/@.../video/..." style="flex:1"><button class="btn ghost" id="hotGet" onclick="hotFetch()">Lấy lời</button></div>
+        <textarea id="hotText" placeholder="Lời của video gốc..." style="margin-top:8px;min-height:100px" oninput="localStorage.setItem('hdvt_hot', this.value); preview()"></textarea>
+        <p class="row"><button class="btn or" onclick="copyRemix()">Chép câu lệnh viết lại</button></p>
+        <div id="hotMsg" class="muted"></div>
+      </details>
       <label>Loại video</label>
       <div class="row" id="kinds">
         <button class="chip on" data-kind="kienthuc">Kiến thức du học</button>
@@ -181,6 +189,9 @@
         </div>
         <div id="gMsg" class="muted"></div>
       </details>
+      <label>SĐT / Zalo hiện ở cuối video và trong bài đăng</label>
+      <input type="text" id="phone" placeholder="VD: Hotline/Zalo: 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
+      <label style="display:flex;gap:8px;align-items:center;color:#333;font-size:15px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Tự thêm thẻ cuối: thả tim · lưu lại xem sau · gửi cho bạn · theo dõi kênh (và câu nhắc lưu, theo dõi trong lời đọc nếu kịch bản chưa có)</label>
       <p><button class="btn" id="go" onclick="make()">Tạo video</button></p>
       <div id="job"></div>
     </div>
@@ -548,7 +559,14 @@ function preview() {
     lenWarn = `<div class="warn">Kịch bản này khoảng <b>${fmt(sec)}</b>, còn mục tiêu ở bước 1 là <b>${fmt(target)}</b>. Video sẽ dài đúng theo kịch bản (vẫn khớp lời và hình). Nếu muốn đúng mục tiêu:
       <p class="row" style="margin:6px 0 0"><button class="chip" onclick="copyFix(${sec}, ${target})">Chép câu lệnh ${sec < target ? 'viết thêm' : 'rút gọn'}</button></p></div>`;
   }
-  $('warns').innerHTML = lenWarn + d.warnings.map(w => `<div class="warn">${w}</div>`).join('');
+  let copyWarn = '';
+  const hot = ($('hotText') && $('hotText').value.trim()) || '';
+  if (hot.length > 50 && blocks.length) {
+    const sc = copyScore(hot, blocks.map(b => b.say).join(' '));
+    if (sc.pct >= 15 || sc.longest >= 10) copyWarn = `<div class="warn">Kịch bản còn <b>giống video gốc ${sc.pct}%</b> (đoạn giống dài nhất ${sc.longest} chữ). Nên viết lại cho khác hẳn để không bị TikTok coi là nội dung sao chép.</div>`;
+    else copyWarn = `<div class="ok">Đã so với video gốc: giống ${sc.pct}%, đủ khác để đăng.</div>`;
+  }
+  $('warns').innerHTML = copyWarn + lenWarn + d.warnings.map(w => `<div class="warn">${w}</div>`).join('');
   const miss = missingWords(blocks.map(b => b.say).join(' '));
   $('missing').innerHTML = miss.length ? `<div class="warn">Từ nước ngoài chưa có cách đọc (bấm để thêm vào từ điển): <br>${miss.map(w => `<a href="#" class="missing" onclick="quickAdd('${w.replace(/'/g, '')}');return false">+ ${w}</a>`).join('')}</div>` : (blocks.length ? '<div class="ok">Từ nước ngoài trong lời đọc đều đã có cách đọc.</div>' : '');
   if (!KIDX) return;
@@ -594,7 +612,7 @@ async function make() {
   if (parse(script).blocks.length < 2) { alert('Kịch bản cần ít nhất 2 Ô.'); return; }
   $('go').disabled = true;
   try {
-    const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value }) });
+    const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value, phone: $('phone').value.trim(), cta: $('cta').checked }) });
     localStorage.setItem('hdvt_job', j.id);
     watch(j.id);
   } catch (e) { $('job').innerHTML = `<div class="warn">${e.message}</div>`; $('go').disabled = false; }
@@ -728,6 +746,49 @@ async function quickAdd(w) {
   if (v && v.trim()) await paSave({ add: { [w]: v.trim() } });
 }
 
+// ---------------- học từ video hot ----------------
+async function hotFetch() {
+  const url = $('hotUrl').value.trim();
+  if (!/^https?:\/\//.test(url)) return alert('Dán link video trước.');
+  if (KHO && !KHO.link) { $('hotMsg').innerHTML = '<div class="warn">Chưa gắn khoá lấy lời video (Supadata, có gói miễn phí). Tạm thời: tự dán lời vào ô, hoặc gửi file video cho Claude trong chat để chép lời.</div>'; return; }
+  const b = $('hotGet'); b.disabled = true; b.textContent = 'Đang lấy...';
+  try {
+    const d = await api('/api/chep-loi', { method: 'POST', body: JSON.stringify({ url }) });
+    $('hotText').value = d.text; localStorage.setItem('hdvt_hot', d.text);
+    $('hotMsg').textContent = `Đã lấy ${d.text.split(/\s+/).length} chữ. Bấm "Chép câu lệnh viết lại".`;
+  } catch (e) { $('hotMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
+  b.disabled = false; b.textContent = 'Lấy lời';
+}
+async function copyRemix() {
+  const src = $('hotText').value.trim();
+  if (src.length < 20) return alert('Chưa có lời video gốc.');
+  const sec = lenSeconds(), cells = Math.max(3, Math.round((sec - 4) / 5.6));
+  const t = `Bạn là biên tập viên kịch bản video vẽ tay của Du Học Hải Dương. Dưới đây là LỜI CỦA MỘT VIDEO CỦA KÊNH KHÁC. Chỉ HỌC Ý TƯỞNG / CHỦ ĐỀ rồi VIẾT MỚI HOÀN TOÀN kịch bản của Du Học Hải Dương, khoảng ${sec} giây (${cells} Ô).
+- CẤM SAO CHÉP: không chép lại câu nào, không có cụm 6 chữ liên tiếp giống bài gốc. Câu mở khác hẳn, đổi thứ tự trình bày, đổi ví dụ, đổi cách kết.
+- Bỏ hết tên kênh, tên trung tâm, số điện thoại, link, lời quảng cáo của bên kia. Không nhắc tới video gốc.
+- Bài gốc có thông tin sai, phóng đại hoặc hứa hẹn kiểu môi giới (bao đậu visa, chắc chắn có việc...) thì KHÔNG lặp lại.
+- Mọi con số, quy định lấy từ bài gốc PHẢI kiểm tra trên trang chính thức (bật tìm kiếm web). Đúng thì dùng theo số chính thức, không thấy thì bỏ.
+
+${RULES}
+
+LỜI VIDEO GỐC:
+${src}`;
+  try { await navigator.clipboard.writeText(t); $('hotMsg').textContent = 'Đã chép câu lệnh. Dán vào ChatGPT/Gemini, rồi dán kịch bản trả về vào bước 2. Trang sẽ báo nếu kịch bản còn giống bài gốc.'; }
+  catch (e) { prompt('Chép câu lệnh này:', t); }
+}
+function wordsOf(t) { return String(t || '').toLowerCase().normalize('NFC').split(/[^\p{L}\p{N}]+/u).filter(Boolean); }
+function copyScore(src, said) {
+  const a = wordsOf(src), b = wordsOf(said), N = 6;
+  if (b.length < N || a.length < N) return { pct: 0, longest: 0 };
+  const set = new Set();
+  for (let i = 0; i + N <= a.length; i++) set.add(a.slice(i, i + N).join(' '));
+  let hit = 0, run = 0, longest = 0;
+  for (let i = 0; i + N <= b.length; i++) {
+    if (set.has(b.slice(i, i + N).join(' '))) { hit++; run++; longest = Math.max(longest, run + N - 1); } else run = 0;
+  }
+  return { pct: Math.round(100 * hit / (b.length - N + 1)), longest };
+}
+
 // ---------------- giọng đọc ----------------
 async function loadVoices() {
   let g; try { g = await api('/api/giong'); } catch (e) { return; }
@@ -790,6 +851,9 @@ async function start() {
   } catch (e) { return; }
   show('app'); buildIdx(); buildPaRx(); loadVoices();
   $('script').value = localStorage.getItem('hdvt_script') || '';
+  $('hotText').value = localStorage.getItem('hdvt_hot') || '';
+  $('phone').value = localStorage.getItem('hdvt_contact') || '';
+  $('cta').checked = localStorage.getItem('hdvt_cta') !== '0';
   preview();
   const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
 }
