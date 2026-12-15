@@ -1,0 +1,70 @@
+TÊN: Đồng tiền mẹ dành dụm
+NHẠC: trầm
+
+CẢNH: phòng khách, đêm | Mẹ
+[Mẹ: mở tủ, buồn]
+KỂ: Đêm trước hôm đóng tiền, tôi thấy mẹ mở chiếc tủ cũ.
+CẬN: tiền
+KỂ: Trong đó là tiền mẹ dành dụm mười mấy năm làm ruộng.
+[Mẹ: đếm tiền, lo]
+KỂ (cận): Mẹ đếm đi, đếm lại. Ba lần. Vẫn thiếu.
+
+CẢNH: sân nhà quê | Bố, Nam
+[Nam: lo]
+Bố (nghiêm): Còn thiếu bao nhiêu, để bố đi vay.
+CẬN: sổ nợ
+KỂ: Sổ vay thêm một dòng. Người đứng tên là bố.
+Nam (lo, cúi đầu): Con sang đó, con đi làm trả nợ ngay.
+Bố (ấm áp, gật đầu): Sang đó thì lo mà học.
+
+CẢNH: sân bay | Mẹ, Nam
+[Nam: kéo vali, buồn]
+KỂ: Ra sân bay, mẹ dúi vào tay tôi một chiếc phong bì.
+Mẹ (đưa tiền, ấm áp): Cầm lấy con. Tiền ăn quà.
+KỂ (cận): Tôi biết, đấy là những đồng cuối cùng mẹ giữ lại.
+[Nam: đi ra]
+[Mẹ: vẫy tay, khóc]
+KỂ: Vali thì nhẹ. Mà sao bước chân nặng thế.
+
+CẢNH: máy bay
+KỂ: Trên mạng người ta bảo, sang Đài mỗi tháng kiếm vài chục triệu.
+
+CẢNH: phố Đài Loan, mưa | Ông chủ, Nam
+[Ông chủ: khoanh tay, nghiêm]
+[Nam: lo]
+KỂ: Còn tôi, tháng đầu đi xin việc, gõ cửa chỗ nào cũng lắc đầu.
+Ông chủ (lắc đầu, nghiêm): Tiếng Trung chưa được. Về học thêm đi!
+
+CẢNH: lớp học | Nam
+[Nam: học bài]
+KỂ: Thế là tôi học. Học trước đã.
+
+CẢNH: bếp quán ăn | Nam
+[Nam: rửa bát, mệt]
+KỂ: Ba tháng sau, tôi mới có chân rửa bát. Làm đúng số giờ luật cho phép.
+
+CẢNH: ký túc xá, đêm | Nam
+[Nam: đếm tiền, vui]
+KỂ: Tháng lương đầu tiên, trừ ăn, trừ ở, còn đủ mua cho mẹ một chiếc áo ấm.
+CẬN: điện thoại
+KỂ: Đúng lúc ấy, mẹ gọi.
+
+CẢNH: phòng khách, cắt thẳng | Mẹ
+Mẹ (gọi điện, lo): Bên đó có vất vả không con?
+
+CẢNH: ký túc xá, cắt thẳng | Nam
+Nam (gọi điện, cười): Con ổn mẹ ạ!
+KỂ (buồn, cận): Tôi không kể, tay mình nứt nẻ vì nước rửa bát.
+
+CẢNH: phòng khách, cắt thẳng | Mẹ
+[Mẹ: gọi điện, buồn]
+KỂ: Mẹ cũng không kể, ở nhà vẫn đang trả nợ từng tháng.
+
+CẢNH: phòng ngủ, đêm | Nam
+[Nam: ngồi, buồn]
+KỂ (trung): Đêm đó, tôi mở chiếc phong bì ở sân bay. Cất mãi, chưa dám tiêu.
+CẬN: phong bì
+KỂ: Bên trong, kẹp giữa mấy tờ tiền lẻ, là một mẩu giấy.
+CHỮ (Mẹ): Mệt quá thì về, con nhé.
+[Nam: khóc]
+KỂ (cận, lặng): Tôi chưa về. Nhưng từ hôm ấy, tôi hết thấy mình đi một mình.
