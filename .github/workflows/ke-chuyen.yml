@@ -72,6 +72,8 @@ jobs:
           ASSETS="out/info.json"
           if [ -f out/video.mp4 ] && grep -q '"ok": true' out/info.json; then
             mv out/video.mp4 "out/$FILE"; ASSETS="$ASSETS out/$FILE out/bia.jpg out/kiem_tra_giong.json"
+            NGANG=$(python3 -c "import json;print(json.load(open('out/info.json')).get('file_ngang') or '')")
+            if [ -n "$NGANG" ] && [ -f out/video_ngang.mp4 ]; then mv out/video_ngang.mp4 "out/$NGANG"; ASSETS="$ASSETS out/$NGANG"; fi
           fi
           gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$TAG" $ASSETS --title "$TAG" --notes-file out/info.json --prerelease
