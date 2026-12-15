@@ -91,3 +91,6 @@ ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu, đủ các loại dòng
 
 Thêm bối cảnh: bỏ ảnh ngang 2420×1351 vào `ke_chuyen/nen/` rồi thêm một dòng trong bảng `NEN` ở `may_dien.js`.
 Cách kể chuyện và đổi cỡ cảnh học từ dự án mở stickman-video-director (MIT); mã và hình ở đây là tự làm, không chép.
+
+Bước 4 trên trang: ảnh bìa dọc 1080×1920 và ngang 1920×1080 (vẽ bằng chính nhân vật của phim), bài đăng Facebook / TikTok / YouTube, bình luận ghim, tải trọn bộ .zip.
+Có thể viết sẵn ở cuối kịch bản các mục `CHỮ BÌA:`, `BÀI FACEBOOK:`, `BÀI TIKTOK:`, `BÀI YOUTUBE:`, `BÌNH LUẬN GHIM:`.

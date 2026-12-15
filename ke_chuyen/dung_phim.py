@@ -188,7 +188,7 @@ def dung(job, out):
             for u in pg.evaluate('([a,n])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d));return r}' % FPS, [i, min(n, i + 10)]): f.stdin.write(base64.b64decode(u.split(',')[1]))
             if i % 600 == 0: log(f'  hình {i}/{n} ({time.time() - t0:.0f}s)')
         f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
-        bia = pg.evaluate("()=>KH(tl.shots[0].t0+Math.min(2,(tl.shots[0].t1-tl.shots[0].t0)*.7))"); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        bia = pg.evaluate("o=>{const c=document.getElementById('c');KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", job.get('bia') or {}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
         if loi_js: raise RuntimeError('Lỗi vẽ: ' + loi_js[0])
     video = os.path.join(out, 'video.mp4')
     subprocess.run([FF, '-v', 'error', '-y', '-i', hinh_f, '-i', tieng_f, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', video], check=True)
