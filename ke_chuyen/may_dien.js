@@ -171,7 +171,7 @@ function parse(src) {
 }
 
 // chia phụ đề theo dấu câu, câu dài thì chẻ đều để không rớt chữ lẻ
-function chiaPhu(loi) { const MAX = 50, vu = loi.match(/[^.!?…,;:]+[.!?…,;:]*["”]?/g) || [loi], ra = []; for (let v of vu) { v = v.trim(); if (!v) continue; const c = ra[ra.length - 1]; if (c && (c + ' ' + v).length <= MAX && !/[.!?…]$/.test(c) || c && (v.length < 9 || c.length < 9) && (c + ' ' + v).length <= MAX + 6) { ra[ra.length - 1] = c + ' ' + v; continue; } if (v.length <= MAX) { ra.push(v); continue; } const t = v.split(/\s+/), n = Math.ceil(v.length / MAX), d = v.length / n; let cur = ''; for (const w of t) { if (cur && cur.length + w.length / 2 > d && ra.length >= 0) { ra.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; } if (cur) { if (cur.length < 12 && ra.length) ra[ra.length - 1] += ' ' + cur; else ra.push(cur); } } return ra; }
+function chiaPhu(loi) { const MAX = 50, vu = loi.match(/[^.!?…,;:]+[.!?…,;:]*["”]?/g) || [loi], ra = []; for (let v of vu) { v = v.trim(); if (!v) continue; const c = ra[ra.length - 1]; if (c && (c + ' ' + v).length <= MAX && !/[.!?…]$/.test(c) || c && !/[.!?…]$/.test(c) && (v.length < 9 || c.length < 9) && (c + ' ' + v).length <= MAX + 6) { ra[ra.length - 1] = c + ' ' + v; continue; } if (v.length <= MAX) { ra.push(v); continue; } const t = v.split(/\s+/), n = Math.ceil(v.length / MAX), d = v.length / n; let cur = ''; for (const w of t) { if (cur && cur.length + w.length / 2 > d && ra.length >= 0) { ra.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; } if (cur) { if (cur.length < 12 && ra.length) ra[ra.length - 1] += ' ' + cur; else ra.push(cur); } } return ra; }
 
 /* ================= DÒNG THỜI GIAN ================= */
 const soTieng = s => String(s).split(/\s+/).filter(Boolean).length;
