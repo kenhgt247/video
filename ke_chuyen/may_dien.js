@@ -60,7 +60,7 @@ const DANG = {
   chu: { toc: 'hoi', ao: '#4b5563', quan: '#2b2f38', ria: 1, giong: 'Quang Sơn' },
   nhan_vien: { toc: 'mu', muMau: '#3f8f6b', ao: '#3f8f6b', quan: '#3d4656', giong: 'Quang Sơn' },
 };
-const VAI = [['em gai|be gai|chau be|con gai nho', 'em_gai'], ['ba noi|ba ngoai|ba cu|^ba$', 'ba'], ['ong noi|ong ngoai|ong cu', 'ong'],
+const VAI = [['em gai|be gai|chau be|con gai nho', 'em_gai'], ['ba noi|ba ngoai|ba cu|^ba$', 'ba'], ['ong noi|ong ngoai|ong cu|^ong$', 'ong'],
   ['nu tu van|chi tu van|co tu van', 'tu_van_nu'], ['tu van|anh tu van|giam doc|trung tam', 'tu_van'], ['co giao|giang vien nu', 'co_giao'], ['thay|giang vien|giao su', 'thay'],
   ['ong chu|chu quan|chu xuong|quan doc|sep|moi gioi', 'chu'], ['nhan vien|thu ngan|phuc vu', 'nhan_vien'],
   ['me|ma|u', 'me'], ['bo|ba|cha|thay u', 'bo'], ['co tam|co hang xom|hang xom|ba tam|thim|di|co', 'co'],

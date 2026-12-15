@@ -39,7 +39,7 @@
     <textarea id="y" rows="4" placeholder="Ví dụ: Tuần đầu ở Đài Loan, tôi lạc đường lúc nửa đêm, không biết nói gì ngoài xin chào…"></textarea>
     <div class="hang" style="margin-top:10px"><select id="dai" style="width:auto" aria-label="Độ dài"><option value="60">Khoảng 1 phút</option><option value="90" selected>Khoảng 1 phút rưỡi</option><option value="180">Khoảng 3 phút</option></select>
     <button class="vang" onclick="chep()">Chép câu lệnh cho ChatGPT</button><a class="nut" href="https://chatgpt.com/" target="_blank" rel="noopener">Mở ChatGPT</a></div>
-    <p id="chepBao" class="mo"></p>
+    <p class="hang"><button onclick="chep(1)">Chép bản dùng lâu dài</button></p><p class="mo">Bản dùng lâu dài: dán một lần vào ChatGPT, sau đó chỉ cần nhắn chủ đề.</p><p id="chepBao" class="mo"></p>
   </section>
   <section>
     <h2>2. Dán kịch bản, xem trước</h2>
@@ -114,21 +114,30 @@ $('man').onclick = chay; $('tua').oninput = e => { dung(); if (phim) { gio = e.t
 $('kb').oninput = () => { dung(); clearTimeout(hen); hen = setTimeout(doc, 500); }; for (const i of ['kenh', 'ghichu']) $(i).onchange = () => { L(i, $(i).value); doc(); }; $('vol').onchange = () => L('vol', $('vol').value); $('y').oninput = () => L('y', $('y').value);
 function mau() { if ($('kb').value.trim() && $('kb').value !== MAU && !confirmNhe('mau')) return; $('kb').value = MAU; gio = 0; doc(); }
 const hoi = {}; function confirmNhe(k) { if (hoi[k]) { hoi[k] = 0; $('tt').textContent = ''; return true; } hoi[k] = 1; $('tt').innerHTML = '<b>Kịch bản đang có sẽ bị thay. Bấm lần nữa để đồng ý.</b>'; setTimeout(() => hoi[k] = 0, 5000); return false; }
-function cauLenh() { const t = KC.tuDien(), s = +$('dai').value; return `Bạn là biên kịch phim ngắn cho kênh "Bùi Văn Bắc – Chuyện du học". Viết kịch bản phim người que khoảng ${s} giây (${Math.round(s * 2.9)} đến ${Math.round(s * 3.3)} tiếng, tính cả lời kể và lời thoại).
+function cauLenh(lau) { const t = KC.tuDien(), s = +$('dai').value, tu = `${Math.round(s * 2.6)} đến ${Math.round(s * 3)} tiếng, tính cả lời kể và lời thoại`; return `Bạn là biên kịch phim ngắn cho kênh "Bùi Văn Bắc – Chuyện du học" (người Việt đi du học, chủ yếu Đài Loan). Phim người que, khoảng ${s} giây (${tu}).
 
-Ý CÂU CHUYỆN:
-${$('y').value.trim() || '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)'}
+${lau ? `CÁCH LÀM VIỆC TRONG CUỘC TRÒ CHUYỆN NÀY:
+- Mỗi lần tôi nhắn một chủ đề, bạn viết ngay một kịch bản hoàn chỉnh theo đúng các quy định dưới đây. Không bàn lan man.
+- Nếu thiếu chi tiết thật, vẫn viết bằng tình huống đời thường hợp lý, rồi SAU khối kịch bản hỏi tôi tối đa 2 câu để làm hay hơn.
+- Khi tôi góp ý, trả lại TOÀN BỘ kịch bản đã sửa trong một khối chữ, không chỉ đưa đoạn sửa.` : `Ý CÂU CHUYỆN:
+${$('y').value.trim() || '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)'}`}
 
-CÔNG THỨC: CƯỜI TRƯỚC, THẤM SAU
-- 3 giây đầu là một câu nói buồn cười hoặc một hiểu lầm, do nhân vật nói ra. Không chào hỏi, không giới thiệu.
-- Cái cười đến từ khoảng cách giữa điều người ta tưởng và sự thật. Tôi tự cười mình, không cười người nghèo, không cười bố mẹ.
-- Có một nhân vật gây cười xuất hiện ít nhất 2 lần (cô hàng xóm hay suy diễn, anh tư vấn miệng dẻo, thằng bạn nhiều ý tưởng).
-- Cài một câu hoặc một hình ở đầu phim, rồi lặp lại ở cuối phim theo nghĩa khác. Đây là chỗ cười to nhất.
-- Giữa phim BẮT BUỘC có 1 đến 2 KHUNG GIẢI THÍCH. Mỗi dòng hiện ra phải làm người xem muốn biết dòng sau. Dòng cuối hoặc con DẤU là cú lật.
-- Khoảng hai phần ba phim có một chỗ lặng, thật lòng, một hai câu rất ngắn. Rồi mới quay lại cười.
-- Người kể xưng "tôi". Câu ngắn, dưới 14 tiếng, như đang nói chuyện. Cho thấy bằng hành động, đừng giảng giải.
-- Không tô hồng du học, không hứa thu nhập, không nói xấu trung tâm nào đích danh. KHÔNG BỊA SỐ LIỆU: chưa chắc số nào thì hỏi tôi, hoặc viết khung không cần số. Có tiền, luật, visa thì ghi nguồn ở dòng NGUỒN: cuối kịch bản.
-- Cả phim 6 đến 10 cảnh, mỗi cảnh 1 đến 4 dòng.
+CÔNG THỨC: 30% HÀI HƯỚC, 30% KIẾN THỨC THỰC TẾ, 40% TÌNH NGƯỜI
+- 30% đầu, HÀI: 3 giây đầu là một câu nói buồn cười hoặc một hiểu lầm, do nhân vật nói ra. Không chào hỏi, không giới thiệu.
+- 30% giữa, KIẾN THỨC: một điều người xem dùng được ngay (luật, tiền, thủ tục, đồ cấm mang), trình bày bằng 1 hoặc 2 KHUNG GIẢI THÍCH. Kiến thức phải là thứ gây ra rắc rối cho nhân vật; nếu bỏ đi mà chuyện vẫn chạy thì viết lại.
+- 40% cuối, TÌNH NGƯỜI: chậm lại, ít lời, kể bằng hành động và đồ vật. Không nói thẳng các chữ "tình thương", "hy sinh", "biết ơn". Tình người không có nghĩa là phải khóc.
+- Cài một câu hoặc một đồ vật ở đầu phim, rồi cho nó quay lại ở cuối với nghĩa khác.
+- Mỗi dòng trong khung hiện ra phải làm người xem muốn biết dòng sau. Dòng cuối hoặc con DẤU là cú lật.
+- Người kể xưng "tôi". Câu ngắn, dưới 14 tiếng, như đang nói chuyện. Cười mình, không cười người nghèo, không cười bố mẹ.
+- Cả phim 5 đến 9 cảnh, mỗi cảnh 1 đến 4 câu, không tính các câu trong khung.
+
+SỰ THẬT:
+- Có tiền, luật, visa, mức phạt thì PHẢI tìm trên mạng, ưu tiên trang chính phủ, và ghi ở dòng NGUỒN: cuối kịch bản. Không tìm được thì bỏ con số, không đoán.
+- Sau khối kịch bản, liệt kê đường dẫn nguồn để tôi bấm vào kiểm tra.
+- Không tô hồng du học, không hứa thu nhập, không nêu tên trung tâm nào để chê. Chuyện thật thì ghi "chuyện thật" ở dòng NGUỒN:, chuyện nghĩ ra thì không ghi.
+- Trong câu KỂ và lời thoại, số viết bằng chữ cho dễ đọc (hai trăm nghìn). Trong khung và THẺ thì viết bằng số (200.000).
+
+TỰ KIỂM TRA TRƯỚC KHI ĐƯA (không cần viết ra): người xem cười ở câu nào, biết thêm điều gì, nhớ hình ảnh nào. Thiếu một thứ thì viết lại.
 
 ĐỊNH DẠNG BẮT BUỘC (không dùng dấu sao, không đánh số cảnh):
 TÊN: vế một, vế hai   (hai vế ngắn cách nhau dấu phẩy, vế hai gây tò mò)
@@ -146,7 +155,7 @@ THẺ: tiêu đề | dòng | dòng   (thẻ cảnh báo đỏ, mỗi dòng dư�
 CẬN: đồ vật
 
 KHUNG GIẢI THÍCH, chọn loại hợp nhất. Mở khung bằng một dòng tên, rồi xen kẽ dòng + và câu KỂ; dòng + sẽ hiện ra đúng lúc câu KỂ ngay sau nó được đọc. Mỗi khung 2 đến 5 dòng +, mỗi mục dưới 22 ký tự:
-BẢNG: tên | ghi chú: cách tính   →  + mục (chú thích) = số   (khoản trừ ghi -số, dòng cuối ghi + Còn lại = số)
+BẢNG: tên | ghi chú: cách tính   →  + mục (chú thích) = số   (khoản trừ ghi -số, dòng cuối ghi + Còn lại = số; thêm * ngay trước mục để tô đậm dòng chốt, ví dụ + *Mẹ giấu thêm = không khai)
 SO SÁNH: tên | Tưởng = Thật   →  + điều tưởng = sự thật
 DANH SÁCH: tên   →  + ✓ việc nên làm, hoặc + ✗ việc nên tránh, hoặc + câu hỏi (máy tự đánh số)
 BIỂU ĐỒ: tên   →  + mục = số
@@ -158,17 +167,19 @@ KẾT: câu chốt vế một, | vế hai. | Câu hỏi để người xem bình
 SAU KỊCH BẢN, viết thêm các mục này để đăng bài:
 ${MUC_BAI}
 
-CHỈ ĐƯỢC DÙNG:
+NHÂN VẬT: người kể là Nam. Các vai máy vẽ sẵn: Nam, Mẹ, Bố, Bà, Ông, Cô Tám (hàng xóm), Tuấn (bạn), Lan (bạn gái), Tư vấn, Ông chủ, Cô giáo. Ưu tiên dùng các tên này.
+
+CHỈ ĐƯỢC DÙNG (không có trong danh sách thì chọn cái gần nhất, đừng tự nghĩ thêm):
 Nơi: ${t.canh.join(', ')}. Có thể thêm: đêm, chiều, mưa, cắt thẳng.
 Cảm xúc: ${t.cam.join(', ')}.
 Hành động: ${t.hanh.join(', ')}.
-Đồ vật: ${t.vat.join(', ')}.
+Đồ vật: ${t.vat.join(', ')}. ("công thức" là tờ công thức rang ruốc, chỉ dùng cho đúng chuyện đó.)
 
 VÍ DỤ ĐÚNG ĐỊNH DẠNG (chỉ học cách viết, đừng chép nội dung):
 ${MAU}
 
-Trả về duy nhất kịch bản trong một khối chữ.`; }
-async function chep() { const s = cauLenh(); try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } $('chepBao').textContent = 'Đã chép. Dán vào ChatGPT, rồi dán kịch bản nó trả về vào bước 2.'; }
+Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất (khối code) để tôi chép một lần. Tuyệt đối không thêm dấu sao, dấu gạch đầu dòng hay số thứ tự vào kịch bản, trừ dấu * của dòng tô đậm trong khung.${lau ? '\n\nBây giờ hãy trả lời đúng một câu: "Đã sẵn sàng, anh cho chủ đề đi." rồi chờ tôi.' : ''}`; }
+async function chep(lau) { const s = cauLenh(lau); try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } $('chepBao').textContent = lau ? 'Đã chép. Dán một lần vào cuộc trò chuyện mới của ChatGPT, từ đó cứ nhắn chủ đề là có kịch bản.' : 'Đã chép. Dán vào ChatGPT, rồi dán kịch bản nó trả về vào bước 2.'; }
 async function tao() { const n = $('tao'); if (!phim) { $('viec').innerHTML = '<div class="loi">Chưa có kịch bản.</div>'; return; } n.disabled = true; try { const d = await api('/api/kc/tao', { script: $('kb').value, nhac: $('nhac').value, nhac_vol: +$('vol').value, kenh: $('kenh').value, ghichu: $('ghichu').value, bia: BO && BO.kb === $('kb').value ? { k: BO.k, d1: BO.d1, d2: BO.d2 } : undefined }); L('viec', d.id); theo(d.id); } catch (e) { $('viec').innerHTML = `<div class="loi">${thoat(e.message)}</div>`; n.disabled = false; } }
 async function theo(id) { const t0 = Date.now(); $('tao').disabled = true; for (;;) { let d; try { d = await api('/api/kc/trangthai/' + id); } catch (e) { d = { state: 'dang' }; }
   if (d.state === 'xong') { localStorage.removeItem('kc_viec'); $('tao').disabled = false; const c = (d.info.doc_chua_ro || []).map(k => `<div class="bao">Nên nghe lại câu: "${thoat(k.cau)}"</div>`).join(''); $('viec').innerHTML = `<p><b>Xong: ${thoat(d.info.title || '')}</b></p><video src="/kc/v/${id}" controls playsinline preload="metadata"></video>${d.info.file_ngang ? `<video class="ngang" src="/kc/v/${id}/ngang" controls playsinline preload="metadata"></video>` : ''}<p class="hang" style="justify-content:center"><a class="nut chinh" href="/kc/v/${id}/tai">Tải bản dọc</a>${d.info.file_ngang ? `<a class="nut chinh" href="/kc/v/${id}/ngang_tai">Tải bản ngang</a>` : ''}</p><p class="mo" style="text-align:center">Ảnh bìa và bài đăng ở bước 4 ngay bên dưới.</p>${c}`; danhSach(); if (BO && BO.kb === d.info.script) { BO.id = id; BO.coNgang = !!d.info.file_ngang; capBo(); } else moPhim(d.info.script, id, 0, !!d.info.file_ngang); return; }
