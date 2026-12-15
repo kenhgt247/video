@@ -10,6 +10,7 @@ KỂ: Trong đó là tiền mẹ dành dụm mười mấy năm làm ruộng.
 KỂ (cận): Mẹ đếm đi, đếm lại. Ba lần. Vẫn thiếu.
 
 CẢNH: sân nhà quê | Bố, Nam
+[Nam: lo]
 Bố (nghiêm): Còn thiếu bao nhiêu, để bố đi vay.
 CẬN: sổ nợ
 KỂ: Sổ vay thêm một dòng. Người đứng tên là bố.
@@ -29,6 +30,8 @@ CẢNH: máy bay
 KỂ: Trên mạng người ta bảo, sang Đài mỗi tháng kiếm vài chục triệu.
 
 CẢNH: phố Đài Loan, mưa | Ông chủ, Nam
+[Ông chủ: khoanh tay, nghiêm]
+[Nam: lo]
 KỂ: Còn tôi, tháng đầu đi xin việc, gõ cửa chỗ nào cũng lắc đầu.
 Ông chủ (lắc đầu, nghiêm): Tiếng Trung chưa được. Về học thêm đi!
 
@@ -59,7 +62,7 @@ KỂ: Mẹ cũng không kể, ở nhà vẫn đang trả nợ từng tháng.
 
 CẢNH: phòng ngủ, đêm | Nam
 [Nam: ngồi, buồn]
-KỂ: Đêm đó, tôi mở chiếc phong bì ở sân bay. Cất mãi, chưa dám tiêu.
+KỂ (trung): Đêm đó, tôi mở chiếc phong bì ở sân bay. Cất mãi, chưa dám tiêu.
 CẬN: phong bì
 KỂ: Bên trong, kẹp giữa mấy tờ tiền lẻ, là một mẩu giấy.
 CHỮ (Mẹ): Mệt quá thì về, con nhé.

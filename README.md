@@ -76,3 +76,18 @@ web/                   trang web (Cloudflare Workers)
 
 Chạy thử trên máy tính: `pip install -r requirements.txt vieneu` rồi
 `python engine/lam_video.py job.json out` với `job.json` = `{"script": "<kịch bản>"}`.
+
+## Kể chuyện – phim người que (kênh Bùi Văn Bắc · Chuyện du học)
+
+Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, bấm **Tạo video có giọng đọc**.
+
+```
+ke_chuyen/may_dien.js    máy diễn: đọc kịch bản, nhân vật, hành động, bối cảnh, máy quay (dùng chung cho xem trước và dựng phim)
+ke_chuyen/dung_phim.py   giọng VieNeu từng vai (đọc vài lượt, Whisper chọn lượt rõ nhất), tiếng động, xuất video
+ke_chuyen/nen/           hình bối cảnh (lấy từ kho Phim-hay)
+ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu, đủ các loại dòng
+.github/workflows/ke-chuyen.yml  máy dựng trên GitHub
+```
+
+Thêm bối cảnh: bỏ ảnh ngang 2420×1351 vào `ke_chuyen/nen/` rồi thêm một dòng trong bảng `NEN` ở `may_dien.js`.
+Cách kể chuyện và đổi cỡ cảnh học từ dự án mở stickman-video-director (MIT); mã và hình ở đây là tự làm, không chép.

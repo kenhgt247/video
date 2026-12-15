@@ -43,7 +43,7 @@ def doc_giong(loi, work):
     try: tts = Vieneu(precision='fp32')
     except TypeError: tts = Vieneu()
     ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
-    LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []
+    LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []
     for i, l in enumerate(loi):
         chu = sach(l['loi'], rx, mp); g = l['giong'] if l['giong'] in ds else next((d for d in ds if l['giong'].lower() in d.lower()), ds[0]); f = []
         for k in range(LUOT):
@@ -51,7 +51,7 @@ def doc_giong(loi, work):
             try: tts.save(tts.infer(chu, voice=g), p); f.append(p)
             except Exception as e: log('  lỗi giọng', i, k, e)
         if not f: raise RuntimeError('Không tạo được giọng cho câu: ' + l['loi'][:60])
-        tep.append((chu, f)); log(f'  giọng {i + 1}/{len(loi)} {g}: {chu[:50]}')
+        giong_cua.append(g); tep.append((chu, f)); log(f'  giọng {i + 1}/{len(loi)} {g}: {chu[:50]}')
     kt = []; m = None
     try:
         from faster_whisper import WhisperModel
@@ -60,7 +60,9 @@ def doc_giong(loi, work):
     for i, (chu, f) in enumerate(tep):
         tot, best = -1, f[0]; nghe = ''
         if m:
-            for p in f:
+            q = 0
+            while q < len(f):
+                p = f[q]; q += 1
                 try:
                     a = resample_poly(doc_wav(p), 160, 441).astype(np.float32)      # 44,1 kHz -> 16 kHz
                     s, _ = m.transcribe(np.concatenate([np.zeros(4800, np.float32), a, np.zeros(4800, np.float32)]), language='vi', beam_size=3); n = ' '.join(q.text for q in s).strip()
@@ -68,6 +70,10 @@ def doc_giong(loi, work):
                 d = difflib.SequenceMatcher(None, so_chu(tron(chu)), so_chu(tron(n))).ratio()
                 if d > tot: tot, best, nghe = d, p, n
                 if d > .985: break
+                if q == len(f) and tot < .92 and len(f) < LUOT + 3:          # chưa rõ chữ: đọc thêm lượt
+                    p2 = os.path.join(work, f'g{i:03d}_{len(f)}.wav')
+                    try: tts.save(tts.infer(chu, voice=giong_cua[i]), p2); f.append(p2)
+                    except Exception: break
         if m: log(f'  nghe lại {i + 1}: {tot:.2f} | {nghe}')
         kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': round(tot, 2) if tot >= 0 else 1}); ra.append(doc_wav(best))
     return ra, kt
