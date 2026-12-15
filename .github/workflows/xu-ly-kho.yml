@@ -1,0 +1,33 @@
+name: Xu ly anh kho
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/assets/kho_moi/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xu-ly-kho
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow numpy scipy
+      - run: python engine/xu_ly_kho.py
+      - name: Luu ket qua
+        run: |
+          git config user.name "hdvetay-bot"
+          git config user.email "hdvetay-bot@users.noreply.github.com"
+          git add -A engine/assets
+          git diff --cached --quiet && exit 0
+          git commit -m "Kho hinh: them anh moi"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

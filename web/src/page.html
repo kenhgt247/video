@@ -66,6 +66,17 @@
   .pa button { border:0; background:none; color:var(--red); font-size:18px; }
   .missing { display:inline-block; background:#fde8e8; color:var(--red); border-radius:8px; padding:4px 8px; margin:3px; font-size:13px; }
   .hide { display:none !important; }
+  .mchips span { display:inline-flex; align-items:center; gap:6px; background:#fde8e8; color:var(--red); border-radius:10px; padding:6px 10px; margin:3px; font-size:14px; }
+  .mchips b { background:var(--red); color:#fff; border-radius:8px; padding:0 6px; font-size:12px; }
+  .mchips i { font-style:normal; color:#999; cursor:pointer; padding:0 2px; }
+  .mchips a { color:var(--blue); font-size:13px; }
+  .kgrid { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-top:10px; }
+  .kgrid div { border:1px solid var(--line); border-radius:10px; padding:4px; background:#fff; position:relative; font-size:11px; text-align:center; overflow:hidden; }
+  .kgrid img { width:100%; height:80px; object-fit:contain; }
+  .kgrid button { position:absolute; top:2px; right:2px; border:0; background:#fff; color:var(--red); border-radius:50%; width:24px; height:24px; font-size:14px; }
+  .cell .thieu { display:inline-block; margin-top:4px; background:#fde8e8; color:var(--red); border-radius:8px; padding:3px 8px; font-size:12px; }
+  .cell .thieu a { color:var(--blue); }
+  #khoPrev { max-width:100%; max-height:220px; border-radius:10px; margin-top:8px; background:#fff; border:1px solid var(--line); }
   .posts textarea { min-height: 160px; font-size: 14px; }
   .tabs3 { display:flex; gap:6px; margin:8px 0; } .tabs3 .chip { flex:1; text-align:center; }
   #login { max-width:380px; margin:12vh auto; }
@@ -87,6 +98,7 @@
   <nav>
     <button data-tab="lam" class="on">Làm video</button>
     <button data-tab="ds">Đã làm</button>
+    <button data-tab="kho">Kho ảnh</button>
     <button data-tab="tudien">Từ điển đọc</button>
   </nav>
 </header>
@@ -214,6 +226,41 @@
     </div>
   </section>
 
+  <!-- ===================== KHO ẢNH ===================== -->
+  <section id="tab-kho" class="hide">
+    <div class="card">
+      <h2>Hình còn thiếu</h2>
+      <p class="muted">Ô nào trong kịch bản chưa có hình hợp sẽ được ghi vào đây (số đỏ = số lần gặp). Bấm <b>Chép câu lệnh vẽ</b>, dán vào ChatGPT/Gemini để vẽ, tải ảnh về rồi thêm vào kho ở dưới. Ý nào không cần hình thì bấm ✕.</p>
+      <div class="row"><input type="text" id="missNew" placeholder="Tự thêm ý cần vẽ (VD: ký túc xá Đài Loan)" style="flex:1"><button class="btn ghost" onclick="missAddManual()">Thêm</button></div>
+      <div class="mchips" id="missList" style="margin-top:8px"></div>
+      <p class="row" style="margin-top:10px">
+        <button class="btn or" onclick="copyDraw(true)">Chép câu lệnh vẽ (lưới 4 hình / ảnh)</button>
+        <button class="btn ghost" onclick="copyDraw(false)">Chép câu lệnh vẽ từng hình</button>
+      </p>
+      <p class="muted">Lưới 4 hình nhanh hơn: 1 lần vẽ ra 4 hình, phần mềm tự cắt. Nếu ChatGPT vẽ các hình dính vào nhau, nhắn thêm: "Redraw with much wider white gaps between the 4 pictures."</p>
+    </div>
+    <div class="card">
+      <h2>Thêm ảnh vào kho</h2>
+      <p class="muted">Ảnh nền trắng. Đặt tên đúng thứ trong hình (có dấu), máy sẽ tự chọn hình khi kịch bản nhắc tới tên đó. Ảnh mới cần khoảng 1–2 phút để tách nền rồi mới dùng được.</p>
+      <input type="file" id="khoFile" accept="image/*" onchange="khoPick(this)">
+      <img id="khoPrev" class="hide" alt="">
+      <div class="tabs3" style="margin-top:10px">
+        <button class="chip on" id="kOne" onclick="khoMode(false)">Ảnh 1 hình</button>
+        <button class="chip" id="kGrid" onclick="khoMode(true)">Ảnh lưới 4 hình (2×2)</button>
+      </div>
+      <div id="khoLotBox" class="hide"><label>Điền tên theo lô đã chép</label><select id="khoLot" onchange="khoFillLot()"></select></div>
+      <div id="khoNames"></div>
+      <p><button class="btn" id="khoUp" onclick="khoUpload()">Tải lên kho</button></p>
+      <div id="khoMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Kho hình <span class="muted" id="khoN" style="background:none;color:#777;width:auto"></span></h2>
+      <input type="text" id="khoQ" placeholder="Tìm hình..." oninput="khoRender()">
+      <div id="khoPending" class="muted" style="margin-top:6px"></div>
+      <div class="kgrid" id="khoGrid"></div>
+    </div>
+  </section>
+
   <!-- ===================== TỪ ĐIỂN ===================== -->
   <section id="tab-tudien" class="hide">
     <div class="card">
@@ -282,7 +329,8 @@ $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  ['lam', 'ds', 'tudien'].forEach(t => $('tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+  ['lam', 'ds', 'kho', 'tudien'].forEach(t => $('tab-' + t).classList.toggle('hide', t !== b.dataset.tab));
+  if (b.dataset.tab === 'kho') khoTab();
   if (b.dataset.tab === 'ds') loadList();
   if (b.dataset.tab === 'tudien') paRender();
 });
@@ -497,6 +545,7 @@ const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function hasWord(text, kw) { return new RegExp('(^|[^\\p{L}\\p{N}])' + esc(kw) + '($|[^\\p{L}\\p{N}])', 'u').test(text); }
 function pick(b, used, school) {
   const photos = ((KHO && KHO.truong) || {})[school] || [];
+  pick.score = 99;
   if (b.img && b.img.includes('/')) return b.img.startsWith('truong/') ? b.img : 'truong/' + b.img;
   if (b.img) { const f = photos.find(x => x.replace(/\.[^.]+$/, '') === b.img); if (f) return `truong/${school}/${f}`; }
   if (b.img && KIDX[b.img]) return b.img;
@@ -521,8 +570,10 @@ function pick(b, used, school) {
     if (used.includes(name)) sc *= 0.05;
     if (sc > score) { best = name; score = sc; }
   }
+  pick.score = score;
   return best || 'tu_van_giai_thich';
 }
+pick.score = 99;
 const VN_OK = new Set(['Hai', 'Ba', 'Nam', 'Theo', 'Con', 'Cho', 'Khi', 'Thi', 'Tim', 'Vi', 'Do', 'Ai', 'Anh', 'Em', 'Mai', 'Nay', 'Sau', 'Hoa', 'Lan', 'Tin', 'In', 'Bao', 'Hay', 'Ban', 'Toi', 'Chi', 'Co', 'Sang', 'Tu', 'Ca', 'Ra', 'Vao', 'Da', 'Ta', 'Nhu', 'Quang', 'Han', 'Long', 'Minh', 'Linh', 'Phuong', 'Thu', 'Thanh', 'Trung', 'Bac', 'Dong', 'Tay', 'Ninh', 'Giang', 'Yen', 'Ha', 'Hai Duong']);
 function missingWords(text) {
   // vùng đã có trong từ điển
@@ -581,10 +632,12 @@ function preview() {
   const used = [];
   $('cells').innerHTML = blocks.map((b, i) => {
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
+    const thieu = img && !b.img && !img.startsWith('truong/') && pick.score < MISS_MIN;
     const src = img && img.startsWith('truong/') ? `/img/a/${img}` : `/img/kho/${img}.png`;
     return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
+      ${thieu ? `<div class="thieu">Chưa có hình hợp · <a href="#" onclick="missFromCell(${i});return false">chép câu lệnh vẽ hình này</a></div>` : ''}
       ${img ? `<select onchange="setImg(${i}, this.value)"><option value="">Đổi hình...</option>${KHO.names.map(n => `<option>${n}</option>`).join('')}</select>` : ''}</div></div>`;
   }).join('');
 }
@@ -619,6 +672,7 @@ async function make() {
   const script = $('script').value;
   if (parse(script).blocks.length < 2) { alert('Kịch bản cần ít nhất 2 Ô.'); return; }
   $('go').disabled = true;
+  missRecord(script);
   try {
     const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value, phone: $('phone').value.trim(), cta: $('cta').checked }) });
     localStorage.setItem('hdvt_job', j.id);
@@ -752,6 +806,156 @@ async function paDel(k) { if (confirm('Xoá "' + k + '"?')) await paSave({ remov
 async function quickAdd(w) {
   const v = prompt(`Máy nên đọc "${w}" thế nào? (viết theo kiểu tiếng Việt, VD: Yonsei → Yôn Sê)`);
   if (v && v.trim()) await paSave({ add: { [w]: v.trim() } });
+}
+
+// ---------------- kho ảnh: hình còn thiếu, câu lệnh vẽ, tải ảnh lên ----------------
+const MISS_MIN = 1.5;                         // điểm khớp dưới mức này = kịch bản chưa có hình hợp
+const STYLE_DRAW = `You will draw illustrations for whiteboard hand-drawn explainer videos of a Vietnamese study-abroad center (Du Học Hải Dương). Keep EVERY image in exactly this same style:
+- Hand-drawn marker doodle, thick clean black outlines, simple flat colors only: royal blue #2046AA, red #D62632, orange #EE8014, light grey, natural skin tone. No shading, no gradients.
+- Plain pure white background. No floor shadow, no frame, no border.
+- NO text, NO letters, NO numbers, NO logos, NO watermark anywhere (signs and papers stay blank).
+- Subject centered, generous white space around.
+- Recurring characters (draw them the same every time):
+  * "Consultant man": young Vietnamese man, short neat black hair, royal blue polo shirt, dark trousers, red name badge on a red lanyard.
+  * "Consultant woman": young Vietnamese woman, long black ponytail with small orange bow, royal blue blouse, dark pencil skirt, red name badge.
+  * "Student Nam": Vietnamese teenage boy, short black hair, royal blue polo shirt, jeans, orange backpack.
+  * "Student Lan": Vietnamese teenage girl, black hair with orange bow, royal blue polo shirt, dark skirt.
+  * "Parents": Vietnamese mother (bun hair, purple blouse) and father (short hair, grey shirt), around 45 years old.
+- The ideas below are written in Vietnamese: understand the meaning and draw ONE clear scene or object that shows it (no words in the picture).`;
+const missGet = () => { try { return JSON.parse(localStorage.getItem('hdvt_miss') || '[]'); } catch (e) { return []; } };
+const missSet = a => localStorage.setItem('hdvt_miss', JSON.stringify(a.slice(0, 80)));
+function missKeyOk(t) {                         // đã có hình mang tên / từ khoá này thì thôi
+  const x = t.toLowerCase().trim();
+  return !KHO.names.some(n => { const m = KHO.meta[n] || {}; return (m.ten || '').toLowerCase() === x || (m.tu_khoa || []).some(k => k.toLowerCase() === x); });
+}
+function missAdd(t, y) {
+  t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) return;
+  const a = missGet(), o = a.find(m => m.t.toLowerCase() === t.toLowerCase());
+  if (o) { o.n++; if (y && !o.y) o.y = y; } else a.push({ t, y: y || '', n: 1 });
+  a.sort((p, q) => q.n - p.n); missSet(a);
+}
+function missRecord(script) {
+  const d = parse(script), used = [];
+  d.blocks.filter(b => b.say || b.big).forEach(b => {
+    const img = b.cta ? null : pick(b, used, d.school); used.push(img);
+    if (img && !b.img && !img.startsWith('truong/') && pick.score < MISS_MIN) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
+  });
+}
+function missRender() {
+  const a = missGet().filter(m => missKeyOk(m.t)); missSet(a);
+  $('missList').innerHTML = a.length ? a.map((m, i) => `<span>${escH(m.t)}${m.n > 1 ? `<b>×${m.n}</b>` : ''} <a href="#" onclick="khoUseName(${i});return false">＋ảnh</a><i onclick="missDel(${i})">✕</i></span>`).join('')
+    : '<span style="background:#eaf6ea;color:#20602a">Chưa có hình nào thiếu. Làm video xong, ô nào chưa có hình hợp sẽ hiện ở đây.</span>';
+}
+function missDel(i) { const a = missGet(); a.splice(i, 1); missSet(a); missRender(); }
+function missAddManual() { const v = $('missNew').value.trim(); if (!v) return; missAdd(v, ''); $('missNew').value = ''; missRender(); }
+function missFromCell(i) {
+  const d = parse($('script').value), b = d.blocks.filter(x => x.say || x.big)[i];
+  missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
+  copyTxt(drawOne(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140)), 'Đã chép câu lệnh vẽ hình này. Dán vào ChatGPT/Gemini. Vẽ xong vào tab Kho ảnh để thêm ảnh (tên: ' + b.big + ').');
+}
+function drawOne(t, y) {
+  return STYLE_DRAW + `\n\nDraw ONE horizontal 4:3 illustration for this idea:\n"${t}"${y ? ` (ngữ cảnh: ${y})` : ''}\n\nTên ảnh để lưu vào phần mềm: ${t}`;
+}
+function lots() {
+  const a = missGet().slice(0, 40), out = [];
+  for (let i = 0; i < a.length; i += 4) out.push(a.slice(i, i + 4));
+  return out;
+}
+function copyDraw(grid) {
+  const a = missGet();
+  if (!a.length) return alert('Chưa có hình nào thiếu.');
+  let t;
+  if (grid) {
+    const L = lots(), pos = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+    t = STYLE_DRAW + '\n\nEach time I send "LÔ n", draw that lot as a 2x2 grid of 4 SEPARATE illustrations on ONE white canvas (landscape 3:2). Leave very wide empty white gaps between the 4 pictures, no borders, no dividing lines, no text, no numbers. Each picture stays fully inside its own quarter.\n\n'
+      + L.map((g, k) => `LÔ ${k + 1}\n` + g.map((m, j) => `- ${pos[j]}: "${m.t}"${m.y ? ` (ngữ cảnh: ${m.y})` : ''}`).join('\n') + (g.length < 4 ? `\n- the remaining quarter(s): leave empty white` : '')).join('\n\n')
+      + '\n\nStart with LÔ 1 now. Then wait for me to say "LÔ 2".';
+    localStorage.setItem('hdvt_lots', JSON.stringify(L.map(g => g.map(m => m.t))));
+    copyTxt(t, `Đã chép câu lệnh ${L.length} lô (mỗi lô 4 hình). Dán vào ChatGPT, vẽ xong lô nào thì tải ảnh về, chọn "Ảnh lưới 4 hình" và chọn lô đó ở dưới.`);
+  } else {
+    t = STYLE_DRAW + '\n\nDraw each idea below as a SEPARATE horizontal 4:3 image, one image per reply, in this order. Start with number 1, then wait for me to say "tiếp".\n\n'
+      + a.slice(0, 20).map((m, i) => `${i + 1}. "${m.t}"${m.y ? ` (ngữ cảnh: ${m.y})` : ''}`).join('\n');
+    copyTxt(t, 'Đã chép câu lệnh vẽ từng hình. Mỗi ảnh vẽ xong: tải về rồi thêm vào kho với đúng tên.');
+  }
+  khoLotFill();
+}
+async function copyTxt(t, msg) {
+  try { await navigator.clipboard.writeText(t); alert(msg); } catch (e) { prompt('Chép câu lệnh này:', t); }
+}
+let KGRID = false, KFILE = null;
+function khoMode(g) {
+  KGRID = g; $('kOne').classList.toggle('on', !g); $('kGrid').classList.toggle('on', g);
+  $('khoLotBox').classList.toggle('hide', !g);
+  const old = [...document.querySelectorAll('#khoNames input.kn')].map(x => x.value);
+  const lab = g ? ['Hình trên-trái', 'Hình trên-phải', 'Hình dưới-trái', 'Hình dưới-phải'] : ['Tên hình (có dấu)'];
+  $('khoNames').innerHTML = lab.map((l, i) => `<label>${l}</label><input type="text" class="kn" value="${escH(old[i] || '')}" placeholder="${g ? 'Tên, hoặc gõ - để bỏ hình này' : 'VD: phỏng vấn visa'}">`).join('')
+    + `<label>Từ khoá thêm (không bắt buộc, cách nhau dấu phẩy)</label><input type="text" id="khoKw" placeholder="VD: visa, đại sứ quán">`;
+  khoLotFill();
+}
+function khoLotFill() {
+  let L = []; try { L = JSON.parse(localStorage.getItem('hdvt_lots') || '[]'); } catch (e) {}
+  if ($('khoLot')) $('khoLot').innerHTML = '<option value="">Chọn lô...</option>' + L.map((g, k) => `<option value="${k}">Lô ${k + 1}: ${escH(g.join(' · '))}</option>`).join('');
+}
+function khoFillLot() {
+  let L = []; try { L = JSON.parse(localStorage.getItem('hdvt_lots') || '[]'); } catch (e) {}
+  const g = L[+$('khoLot').value]; if (!g) return;
+  document.querySelectorAll('#khoNames input.kn').forEach((x, i) => x.value = g[i] || '-');
+}
+function khoUseName(i) {
+  const m = missGet()[i]; if (!m) return;
+  if (KGRID) khoMode(false);
+  document.querySelector('#khoNames input.kn').value = m.t;
+  $('khoFile').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function khoPick(inp) {
+  KFILE = inp.files[0] || null;
+  if (KFILE) { $('khoPrev').src = URL.createObjectURL(KFILE); $('khoPrev').classList.remove('hide'); }
+}
+async function khoUpload() {
+  if (!KFILE) return alert('Chọn ảnh trước.');
+  const names = [...document.querySelectorAll('#khoNames input.kn')].map(x => x.value.trim());
+  if (!names.some(n => n && n !== '-')) return alert('Đặt tên cho hình trước.');
+  const kw = ($('khoKw').value || '').split(',').map(x => x.trim()).filter(Boolean);
+  const btn = $('khoUp'); btn.disabled = true; btn.textContent = 'Đang tải lên...';
+  try {
+    const img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = URL.createObjectURL(KFILE); });
+    const k = Math.min(1, 2048 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    const b64 = c.toDataURL('image/jpeg', 0.92).split(',')[1];
+    await api('/api/kho-them', { method: 'POST', body: JSON.stringify({ b64, ext: 'jpg', grid: KGRID, names, tu_khoa: names.map(() => kw) }) });
+    const a = missGet().filter(m => !names.some(n => n.toLowerCase() === m.t.toLowerCase())); missSet(a);
+    $('khoMsg').innerHTML = `<div class="ok">Đã gửi: <b>${escH(names.filter(n => n && n !== '-').join(', '))}</b>. Máy đang tách nền, khoảng 1–2 phút sẽ hiện trong kho.</div>`;
+    KFILE = null; $('khoFile').value = ''; $('khoPrev').classList.add('hide');
+    document.querySelectorAll('#khoNames input').forEach(x => x.value = '');
+    missRender(); khoPending();
+  } catch (e) { $('khoMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
+  btn.disabled = false; btn.textContent = 'Tải lên kho';
+}
+let KPOLL = null;
+async function khoPending() {
+  clearTimeout(KPOLL);
+  try {
+    const d = await api('/api/kho-cho');
+    if (d.n) { $('khoPending').innerHTML = `<span class="spin"></span>Đang tách nền ${d.n} ảnh...`; KPOLL = setTimeout(khoPending, 20000); }
+    else if ($('khoPending').textContent) { $('khoPending').textContent = ''; KHO = await api('/api/kho'); buildIdx(); khoRender(); preview(); }
+  } catch (e) {}
+}
+function khoRender() {
+  const q = khongDau($('khoQ').value || '');
+  const list = KHO.names.filter(n => !q || khongDau(n.replace(/_/g, ' ') + ' ' + ((KHO.meta[n] || {}).ten || '')).includes(q))
+    .sort((a, b) => (!!(KHO.meta[b] || {}).moi - !!(KHO.meta[a] || {}).moi) || a.localeCompare(b));
+  $('khoN').textContent = `(${KHO.names.length} hình)`;
+  $('khoGrid').innerHTML = list.slice(0, 60).map(n => `<div><img src="/img/kho/${n}.png?v=${(KHO.meta[n] || {}).moi ? 2 : 1}" loading="lazy"><button onclick="khoDel('${n}')">✕</button>${escH((KHO.meta[n] || {}).ten || n.replace(/_/g, ' '))}</div>`).join('')
+    + (list.length > 60 ? `<p class="muted">Còn ${list.length - 60} hình, gõ để tìm.</p>` : '');
+}
+async function khoDel(n) {
+  if (!confirm('Xoá hình "' + ((KHO.meta[n] || {}).ten || n) + '" khỏi kho?')) return;
+  try { await api('/api/kho-xoa', { method: 'POST', body: JSON.stringify({ name: n }) }); KHO.names = KHO.names.filter(x => x !== n); buildIdx(); khoRender(); }
+  catch (e) { alert(e.message); }
+}
+function khoTab() {
+  missRender(); if (!$('khoNames').innerHTML) khoMode(false); khoRender(); khoPending();
 }
 
 // ---------------- học từ video hot ----------------

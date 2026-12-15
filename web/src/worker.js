@@ -248,6 +248,47 @@ export default {
         KHO_MEMO = null;
         return json({ ok: true, file: `${nm}.jpg` });
       }
+      // ---------- kho hình: thêm ảnh (1 hình hoặc lưới 2x2), xoá ảnh, xem ảnh đang xử lý ----------
+      if (p === '/api/kho-them' && req.method === 'POST') {
+        const b = await req.json();
+        const ext = String(b.ext || 'png').toLowerCase().replace(/[^a-z]/g, '');
+        if (!['png', 'jpg', 'jpeg', 'webp'].includes(ext)) return err('Chỉ nhận ảnh png, jpg, webp.');
+        const names = (Array.isArray(b.names) ? b.names : []).map(x => String(x || '').trim().slice(0, 60));
+        if (!b.b64) return err('Chưa có ảnh.');
+        if (b.b64.length > 14e6) return err('Ảnh quá lớn (tối đa khoảng 10 MB).');
+        if (!names.some(x => x && x !== '-')) return err('Hãy đặt tên cho hình (VD: phỏng vấn visa).');
+        const tu_khoa = (Array.isArray(b.tu_khoa) ? b.tu_khoa : []).map(a => (Array.isArray(a) ? a : String(a || '').split(',')).map(x => String(x).trim()).filter(Boolean).slice(0, 8));
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const meta = { names, grid: !!b.grid, tu_khoa };
+        // ghi file mô tả trước, ảnh sau (ảnh lên mới chạy xử lý)
+        let r = await gh(env, `/contents/engine/assets/kho_moi/${id}.json`, { method: 'PUT', body: JSON.stringify({ message: `Kho: mô tả ${id}`, content: b64utf8(JSON.stringify(meta)) }) });
+        if (!r.ok) return err('Không lưu được: ' + r.status, 500);
+        r = await gh(env, `/contents/engine/assets/kho_moi/${id}.${ext}`, { method: 'PUT', body: JSON.stringify({ message: `Kho: thêm ${names.filter(x => x && x !== '-').join(', ')}`, content: b.b64 }) });
+        if (!r.ok) return err('Không lưu được ảnh: ' + r.status, 500);
+        KHO_MEMO = null;
+        return json({ ok: true, id });
+      }
+      if (p === '/api/kho-cho') {
+        const list = await ghJson(env, '/contents/engine/assets/kho_moi') || [];
+        return json({ n: list.filter(f => /\.(png|jpe?g|webp)$/i.test(f.name)).length });
+      }
+      if (p === '/api/kho-xoa' && req.method === 'POST') {
+        const { name } = await req.json();
+        const nm = String(name || '').replace(/[^a-z0-9_]/g, '');
+        const cur = await ghJson(env, `/contents/engine/assets/kho/${nm}.png`);
+        if (!cur) return err('Không thấy hình này.', 404);
+        await gh(env, `/contents/engine/assets/kho/${nm}.png`, { method: 'DELETE', body: JSON.stringify({ message: `Kho: xoá ${nm}`, sha: cur.sha }) });
+        const mj = await ghJson(env, '/contents/engine/assets/kho/_tu_khoa.json');
+        if (mj) {
+          const meta = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(mj.content.replace(/\n/g, '')), c => c.charCodeAt(0))));
+          if (meta[nm]) {
+            delete meta[nm];
+            await gh(env, '/contents/engine/assets/kho/_tu_khoa.json', { method: 'PUT', body: JSON.stringify({ message: `Kho: xoá từ khoá ${nm}`, content: b64utf8(JSON.stringify(meta, null, 1)), sha: mj.sha }) });
+          }
+        }
+        KHO_MEMO = null;
+        return json({ ok: true });
+      }
       m = p.match(/^\/img\/kho\/([a-z0-9_]+)\.png$/);
       if (m) {
         const r = await rawFile(env, `engine/assets/kho/${m[1]}.png`);
