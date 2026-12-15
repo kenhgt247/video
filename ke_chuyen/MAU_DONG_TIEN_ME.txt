@@ -1,4 +1,5 @@
 TÊN: Đồng tiền mẹ dành dụm
+KIỂU: tranh
 NHẠC: trầm
 
 CẢNH: phòng khách, đêm | Mẹ
