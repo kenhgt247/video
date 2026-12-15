@@ -18,6 +18,7 @@
   html, body { max-width: 100%; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
   main, .card { overflow-wrap: anywhere; }
   select, input, textarea, audio, video, img, button, a.btn { max-width: 100%; }
+  input[type=checkbox] { width:26px !important; height:26px; min-width:26px; flex:none; margin:2px 0 0; accent-color: var(--blue); }
   .row > * { min-width: 0; }
   .cell select { width: 100%; }
   header nav { flex-wrap: wrap; justify-content: flex-end; }
@@ -228,7 +229,7 @@
       <div class="tabs3"><button class="chip on" id="mauIt" type="button" onclick="mauSet('it')">2 ô điểm nhấn</button><button class="chip" id="mauHet" type="button" onclick="mauSet('het')">Tất cả các ô</button></div>
       <label>Hotline hiện ở ô cuối video (dưới chữ "Inbox Du Học Hải Dương") và trong bài đăng</label>
       <input type="text" id="phone" placeholder="VD: Hotline/Zalo: 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
-      <label style="display:flex;gap:8px;align-items:center;color:#333;font-size:15px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Cuối video: hiện lần lượt 4 biểu tượng tim · lưu · chia sẻ · theo dõi kèm tiếng "tách", và đọc câu "Thả tim, lưu video và theo dõi kênh…" nếu kịch bản chưa có</label>
+      <label style="display:flex;gap:10px;align-items:flex-start;color:#333;font-size:15px;margin-top:12px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Cuối video: hiện lần lượt 4 biểu tượng tim · lưu · chia sẻ · theo dõi kèm tiếng "tách", và đọc câu "Thả tim, lưu video và theo dõi kênh…" nếu kịch bản chưa có</label>
       <p><button class="btn" id="go" onclick="make()">Tạo video</button></p>
       <div id="job"></div>
     </div>
