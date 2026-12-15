@@ -1,0 +1,179 @@
+# -*- coding: utf-8 -*-
+"""Dựng phim người que từ kịch bản.  python ke_chuyen/dung_phim.py job.json out
+job.json = {"id": "...", "script": "...", "kenh": "...", "nhac_vol": 50}
+FAKE_TTS=1: thử nhanh không cần giọng đọc."""
+import base64, difflib, json, os, re, subprocess, sys, time, unicodedata
+import numpy as np
+from scipy.io import wavfile
+from scipy.signal import butter, lfilter, resample_poly
+
+HERE = os.path.dirname(os.path.abspath(__file__)); GOC = os.path.dirname(HERE); SR = 44100; FPS = 30
+FF = os.environ.get('FFMPEG', 'ffmpeg')
+def log(*a): print(*a, flush=True)
+
+# ---------------- lời đọc ----------------
+def phat_am():
+    try: d = json.load(open(os.path.join(GOC, 'engine', 'phat_am.json'), encoding='utf-8'))
+    except Exception: d = {}
+    mp = {k.strip().lower(): v.strip() for k, v in d.items() if k.strip() and v.strip()}
+    rx = re.compile(r'(?<!\w)(' + '|'.join(re.escape(k) for k in sorted(mp, key=len, reverse=True)) + r')(?!\w)', re.I) if mp else None
+    return rx, mp
+def sach(t, rx, mp):
+    if rx: t = rx.sub(lambda m: mp.get(m.group(1).lower(), m.group(1)), t)
+    t = re.sub(r'(\d)\.(\d{3})(?!\d)', r'\1\2', t); t = re.sub(r'(\d)\.(\d{3})(?!\d)', r'\1\2', t)
+    t = re.sub(r'(\d)\s*%', r'\1 phần trăm', t); t = re.sub(r'(\d)\s*[–-]\s*(\d)', r'\1 đến \2', t)
+    t = t.replace('…', ', ').replace('...', ', ').replace('–', ', ').replace('—', ', ').replace('&', ' và ')
+    t = re.sub(r'["“”\[\]{}<>#|_~^@*()]', ' ', t); t = re.sub(r'\s*,\s*([.!?])', r'\1', t)
+    return re.sub(r'\s+', ' ', re.sub(r'(\s*,\s*){2,}', ', ', t)).strip(' ,')
+def tron(s):
+    s = unicodedata.normalize('NFC', s.lower()); s = re.sub(r'[^\w\s]', ' ', s); return ' '.join(s.split())
+
+def doc_giong(loi, work):
+    """Đọc mỗi câu vài lượt, cho Whisper nghe lại, giữ lượt rõ chữ nhất."""
+    rx, mp = phat_am(); ra = []
+    if os.environ.get('FAKE_TTS'):
+        for l in loi:
+            n = int(SR * max(.8, len(l['loi'].split()) / 4.4)); t = np.arange(n) / SR
+            ra.append((np.sin(2 * np.pi * 170 * t) * .12 * np.abs(np.sin(t * 13))).astype(np.float32))
+        return ra, []
+    from vieneu import Vieneu
+    try: tts = Vieneu(precision='fp32')
+    except TypeError: tts = Vieneu()
+    ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
+    LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []
+    for i, l in enumerate(loi):
+        chu = sach(l['loi'], rx, mp); g = l['giong'] if l['giong'] in ds else next((d for d in ds if l['giong'].lower() in d.lower()), ds[0]); f = []
+        for k in range(LUOT):
+            p = os.path.join(work, f'g{i:03d}_{k}.wav')
+            try: tts.save(tts.infer(chu, voice=g), p); f.append(p)
+            except Exception as e: log('  lỗi giọng', i, k, e)
+        if not f: raise RuntimeError('Không tạo được giọng cho câu: ' + l['loi'][:60])
+        tep.append((chu, f)); log(f'  giọng {i + 1}/{len(loi)} {g}: {chu[:50]}')
+    kt = []; m = None
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel(os.environ.get('WHISPER', 'small'), device='cpu', compute_type='int8')
+    except Exception as e: log('Không có Whisper, lấy lượt đầu.', e)
+    for i, (chu, f) in enumerate(tep):
+        tot, best = -1, f[0]; nghe = ''
+        if m:
+            for p in f:
+                s, _ = m.transcribe(p, language='vi', beam_size=3); n = ' '.join(q.text for q in s).strip(); d = difflib.SequenceMatcher(None, tron(chu), tron(n)).ratio()
+                if d > tot: tot, best, nghe = d, p, n
+                if d > .985: break
+        kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': round(max(tot, 0), 2)}); ra.append(doc_wav(best))
+    return ra, kt
+
+def doc_wav(p):
+    r, x = wavfile.read(p); x = x.astype(np.float32) / (32768 if x.dtype == np.int16 else 2147483648 if x.dtype == np.int32 else 1)
+    if x.ndim > 1: x = x.mean(1)
+    if r != SR:
+        from math import gcd
+        k = gcd(r, SR); x = resample_poly(x, SR // k, r // k)
+    e = np.convolve(np.abs(x), np.ones(441) / 441, 'same'); w = np.nonzero(e > max(.003, .02 * e.max()))[0]
+    x = x[max(0, w[0] - 1500): w[-1] + 3000].copy(); n = min(400, len(x) // 4); x[:n] *= np.linspace(0, 1, n); n = min(1500, len(x) // 3); x[-n:] *= np.linspace(1, 0, n)
+    b, a = butter(2, 80 / (SR / 2), 'high'); x = lfilter(b, a, x); act = np.abs(x) > .03 * np.abs(x).max(); x = x / (np.sqrt((x[act] ** 2).mean()) + 1e-9) * .17
+    return (np.tanh(x * 1.4) / 1.4).astype(np.float32)
+
+# ---------------- tiếng động ----------------
+rg = np.random.default_rng(7)
+def loc(x, lo, hi): b, a = butter(2, [lo / (SR / 2), hi / (SR / 2)], 'band'); return lfilter(b, a, x)
+def on(d, lo, hi): x = loc(rg.normal(size=int(d * SR)), lo, hi); return x / (np.abs(x).max() + 1e-9)
+def hinh(x, p=1): return x * np.sin(np.pi * np.linspace(0, 1, len(x))) ** p
+def t_(d): return np.arange(int(d * SR)) / SR
+def not_(f, d, tau=4): t = t_(d); return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t) * np.exp(-6 * t)) * np.exp(-tau * t) * np.minimum(1, t / .004)
+def ghep(*q):
+    n = max(int(a * SR) + len(x) for a, x, v in q); y = np.zeros(n)
+    for a, x, v in q: i = int(a * SR); y[i:i + len(x)] += x * v
+    return y
+def tieng(ten):
+    t = t_(.35)
+    return {
+        'vut': lambda: hinh(on(.5, 400, 4500), 2) * .35, 'vut_nhe': lambda: hinh(on(.35, 600, 3500), 2) * .16, 'bup': lambda: np.sin(2 * np.pi * (420 * t_(.12) + 2600 * t_(.12) ** 2)) * np.exp(-32 * t_(.12)) * .22,
+        'buoc': lambda: hinh(on(.07, 120, 800)) * .3, 'chuong': lambda: ghep(*[(k * .42, hinh(np.sign(np.sin(2 * np.pi * 148 * t_(.3))) * .5 + np.sin(2 * np.pi * 296 * t_(.3)) * .4, .4), .13) for k in range(2)]),
+        'tien': lambda: ghep(*[(k * .13, hinh(on(.1, 2500, 9000)), .16) for k in range(4)]), 'giay': lambda: ghep((0, hinh(on(.22, 1800, 8000)), .16), (.2, hinh(on(.16, 1800, 8000)), .1)),
+        'tu': lambda: ghep((0, hinh(np.sin(2 * np.pi * (210 * t_(.6) + 60 * np.sin(5 * t_(.6)))) * .3 + on(.6, 200, 900) * .6), .18), (.55, np.sin(2 * np.pi * 95 * t) * np.exp(-16 * t), .4)),
+        'tram': lambda: ghep((0, np.sin(2 * np.pi * (58 * t_(1.6) + 14 * np.exp(-9 * t_(1.6)))) * np.exp(-2.6 * t_(1.6)), .5), (0, hinh(on(1.2, 80, 400), 2), .12)), 'tach': lambda: not_(160, .25, 18) * .5, 'ting': lambda: ghep((0, not_(1046, .9), .24), (.09, not_(1318, .9), .24)),
+        'boong': lambda: np.sin(2 * np.pi * (300 * t + 500 * t * t)) * np.exp(-9 * t) * .4, 'nuoc': lambda: hinh(on(2.6, 900, 6000), .5) * .13, 'may': lambda: ghep(*[(k * .5, not_(95, .2, 20) + on(.2, 300, 2000) * np.exp(-30 * t_(.2)) * .5, .2) for k in range(5)]), 'vali': lambda: hinh(on(1.1, 150, 1200), .6) * .14,
+    }.get(ten, lambda: np.zeros(10))()
+def nen_tieng(loai, d):
+    """Tiếng nền của từng nơi: chim, dế, mưa, xưởng máy, phố..."""
+    n = int(d * SR); t = np.arange(n) / SR; y = on(d, 60, 500) * .05
+    if loai == 'que':
+        for _ in range(int(d * 1.1)):
+            a = int(rg.uniform(0, max(.1, d - .5)) * SR); f = rg.uniform(2300, 3900); k = rg.integers(2, 5)
+            for q in range(k): z = t_(.07); s = np.sin(2 * np.pi * (f * z + rg.uniform(2000, 6000) * z * z)) * np.sin(np.pi * z / .07); i = a + int(q * .11 * SR); e = min(n, i + len(s)); y[i:e] += s[:max(0, e - i)] * .035
+        y += on(d, 1500, 6000) * .008
+    elif loai == 'dem': y += np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 15 * t) > 0) * (np.sin(2 * np.pi * .7 * t) > -.3) * .011 + np.sin(2 * np.pi * 3700 * t) * (np.sin(2 * np.pi * 11 * t + 1) > 0) * (np.sin(2 * np.pi * .45 * t + 2) > 0) * .008
+    elif loai == 'mua': y += on(d, 900, 9000) * .13 + on(d, 200, 900) * .06
+    elif loai == 'xuong': y += np.sin(2 * np.pi * 100 * t) * .022 + on(d, 80, 300) * .06 + np.where((t % 1.4) < .12, on(d, 400, 2500) * .07, 0)
+    elif loai == 'pho': y += on(d, 80, 700) * (.07 + .04 * np.sin(2 * np.pi * .13 * t)) + on(d, 400, 2200) * .02
+    elif loai == 'san_bay':
+        y += on(d, 150, 1400) * .05
+        for q, f in enumerate([784, 659, 523]):
+            s = not_(f, 1.4, 2.4) * .045; i = int((.35 + q * .38) * SR); e = min(n, i + len(s))
+            if i < n: y[i:e] += s[:e - i]
+    elif loai == 'may_bay': y += on(d, 70, 420) * .16 + on(d, 600, 2500) * .02
+    elif loai == 'bep': y += on(d, 1500, 7000) * .035 + on(d, 100, 600) * .04
+    k = min(int(.3 * SR), n // 3); y[:k] *= np.linspace(0, 1, k); y[-k:] *= np.linspace(1, 0, k); return y
+
+def tron_tieng(tl, giong, nhac, vol, work):
+    N = int(tl['T'] * SR); vo = np.zeros(N + SR * 8); fx = np.zeros(N + SR * 8); am = np.zeros(N + SR * 8)
+    for q, x in zip(tl['noi'], giong):
+        i = int(q['t'] * SR); vo[i:i + len(x)] += x
+    for a in tl['am']:
+        x = tieng(a['ten']); i = max(0, int(a['t'] * SR)); m = min(len(x), len(fx) - i); fx[i:i + m] += x[:m] * a['to']
+    for c in tl['canh']:
+        a, b = c['t0'], min(c['t1'], tl['T']); x = nen_tieng(c['amb'], b - a + .25); i = int(a * SR); am[i:i + len(x)] += x[:len(am) - i]
+    v = np.convolve((np.abs(vo) > .01)[::441].astype(float), np.ones(45) / 45, 'same'); T = np.arange(len(vo)) / SR; noi = np.clip(np.interp(T, np.arange(len(v)) * .01, v) * 1.6, 0, 1)
+    mu = np.zeros_like(vo); f = next((os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e) for e in ('.m4a', '.mp3', '.wav') if os.path.exists(os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e))), None)
+    if f and nhac != 'tat':
+        raw = subprocess.run([FF, '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; m = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+        m = m / (np.sqrt((m ** 2).mean()) + 1e-9) * .17 * 10 ** ((-13.5 + (vol - 50) * .24) / 20); mu = np.tile(m, len(mu) // len(m) + 1)[:len(mu)] * (1 - .5 * noi)
+        k = SR; mu[:k] *= np.linspace(0, 1, k)
+    for s in tl['shots']:                                        # màn chữ và chỗ "lặng": nhạc lùi xuống
+        if s['co'] == 'chu': mu *= 1 - .75 * np.clip((T - s['t0'] + .2) / .4, 0, 1) * np.clip((s['t1'] - T) / .6, 0, 1)
+    y = (vo * 1.5 + fx * .85 * (1 - .25 * noi) + am * (1 - .35 * noi) + mu)[:N]; k = int(1.1 * SR); y[-k:] *= np.linspace(1, 0, k); y = np.tanh(y); p = os.path.join(work, 'tieng.wav')
+    wavfile.write(p, SR, (y / (np.abs(y).max() + 1e-9) * .9 * 32767).astype(np.int16)); h = SR // 60; e = np.sqrt(np.add.reduceat(vo[:N] ** 2, np.arange(0, N, h)) / h)
+    return p, [round(float(z), 2) for z in np.clip(e / .22, 0, 1.1)]
+
+# ---------------- dựng hình ----------------
+def mo_trang(p):
+    args = ['--allow-file-access-from-files', '--force-color-profile=srgb']
+    try: b = p.chromium.launch(args=args)
+    except Exception: b = p.chromium.launch(args=args, channel='chrome')
+    pg = b.new_page(); loi = []; pg.on('pageerror', lambda e: loi.append(str(e))); pg.goto('file://' + os.path.join(HERE, 'dung.html'))
+    pg.evaluate("Promise.all([500,600,700,800].map(w=>document.fonts.load(w+' 40px \"KC Chu\"','Ắ')))"); return b, pg, loi
+
+def dung(job, out):
+    from playwright.sync_api import sync_playwright
+    t0 = time.time(); os.makedirs(out, exist_ok=True); work = os.path.join(out, '_tam'); os.makedirs(work, exist_ok=True)
+    with sync_playwright() as p:
+        b, pg, loi_js = mo_trang(p)
+        if job.get('kenh') is not None or job.get('ghichu') is not None: pg.evaluate('o=>KC.dat(o)', {k: job[k] for k in ('kenh', 'ghichu') if job.get(k) is not None})
+        kb = pg.evaluate('s=>{window.kb=KC.parse(s);return {ten:kb.ten,nhac:kb.nhac,bao:kb.bao,loi:KC.loiCua(kb)}}', job['script'])
+        if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu nào để đọc. Hãy xem lại kịch bản mẫu.')
+        log(f"Phim: {kb['ten']} – {len(kb['loi'])} câu"); giong, kt = doc_giong(kb['loi'], work); log(f'Giọng xong sau {time.time() - t0:.0f}s')
+        tl = pg.evaluate("d=>{window.tl=KC.build(kb,d);return {T:tl.T,noi:tl.noi,am:tl.am,canh:tl.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb})),shots:tl.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co}))}}", [round(len(x) / SR, 3) for x in giong])
+        nhac = job.get('nhac') or kb['nhac']; tieng_f, env = tron_tieng(tl, giong, nhac, float(job.get('nhac_vol', 50)), work)
+        pg.evaluate("async e=>{window.ENV=e;window.G=document.getElementById('c').getContext('2d',{alpha:false});await KC.load(tl.canh.map(c=>c.nen));window.KH=t=>{KC.draw(G,tl,t,x=>ENV[Math.floor(x*60)]||0);return document.getElementById('c').toDataURL('image/jpeg',.92)}}", env)
+        hinh_f = os.path.join(work, 'hinh.mp4'); n = int(tl['T'] * FPS)
+        f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', hinh_f], stdin=subprocess.PIPE)
+        for i in range(0, n, 10):
+            for u in pg.evaluate('([a,n])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d));return r}' % FPS, [i, min(n, i + 10)]): f.stdin.write(base64.b64decode(u.split(',')[1]))
+            if i % 600 == 0: log(f'  hình {i}/{n} ({time.time() - t0:.0f}s)')
+        f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
+        bia = pg.evaluate("()=>KH(tl.shots[0].t0+Math.min(2,(tl.shots[0].t1-tl.shots[0].t0)*.7))"); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        if loi_js: raise RuntimeError('Lỗi vẽ: ' + loi_js[0])
+    video = os.path.join(out, 'video.mp4')
+    subprocess.run([FF, '-v', 'error', '-y', '-i', hinh_f, '-i', tieng_f, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', video], check=True)
+    ten = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', kb['ten'].lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()).strip('_')[:50] or 'video'
+    info = {'ok': True, 'loai': 'ke_chuyen', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': ten + '.mp4', 'script': job['script'], 'canh_bao': kb['bao'], 'doc_chua_ro': [k for k in kt if k['diem'] < .8], 'phut_dung': round((time.time() - t0) / 60, 1)}
+    json.dump(kt, open(os.path.join(out, 'kiem_tra_giong.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return info
+
+if __name__ == '__main__':
+    job = json.load(open(sys.argv[1], encoding='utf-8')); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+    try: info = dung(job, out)
+    except Exception as e:
+        import traceback; traceback.print_exc(); info = {'ok': False, 'loai': 'ke_chuyen', 'error': str(e)[:400]}
+    json.dump(info, open(os.path.join(out, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False); log(json.dumps({k: v for k, v in info.items() if k != 'script'}, ensure_ascii=False)); sys.exit(0 if info['ok'] else 1)
