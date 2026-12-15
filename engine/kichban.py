@@ -21,6 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KHO = os.path.join(HERE, 'assets', 'kho')
 
 META = {'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school'}
+ITEM_RX = re.compile(r'^\s*(?:[-•✓✔+]|\u2013)\s+')                # dòng liệt kê trong ô so sánh / các bước / danh sách
+KIND = {'sosanh': 'sosanh', 'so_sanh': 'sosanh', 'cacbuoc': 'cacbuoc', 'cac_buoc': 'cacbuoc', 'timeline': 'cacbuoc',
+        'danhsach': 'danhsach', 'danh_sach': 'danhsach', 'checklist': 'danhsach'}
 
 
 def khong_dau(s):
@@ -54,7 +57,7 @@ def parse(text):
             if cur:
                 groups.append(cur); cur = []
             continue
-        if '|' in line and cur:                                # dòng có "|" luôn là Ô mới (kể cả khi quên dòng trống)
+        if '|' in line and cur and not ITEM_RX.match(line):   # dòng có "|" luôn là Ô mới (trừ dòng liệt kê "- ")
             groups.append(cur); cur = []
         cur.append(line)
     if cur:
@@ -79,9 +82,18 @@ def parse(text):
             big, small = small, ''
         if not big and imgs and imgs[0].lower() == 'logo':
             big = 'Inbox ngay nhé!'
-        say = ' '.join(g[1:]).strip() or ' '.join(p for p in parts if p)
+        items = [ITEM_RX.sub('', l).strip() for l in g[1:] if ITEM_RX.match(l)]
+        says = [l for l in g[1:] if not ITEM_RX.match(l)]
+        kind = KIND.get((imgs[0] if imgs else '').lower())
+        say = ' '.join(says).strip() or ' '.join(p for p in parts if p)
         b = {'big': big, 'small': small, 'say': say, 'num': num,
-             'img': imgs[0] if imgs else None, 'cta': bool(imgs and imgs[0].lower() == 'logo')}
+             'img': None if kind else (imgs[0] if imgs else None), 'cta': bool(imgs and imgs[0].lower() == 'logo')}
+        if kind:
+            ok = len(items) >= (3 if kind == 'sosanh' else 2)
+            if ok:
+                b['kind'], b['items'] = kind, items[:6]
+            else:
+                out['warnings'].append(f'Ô {gi + 1}: @{imgs[0]} cần các dòng bắt đầu bằng "- " (so sánh: dòng đầu là 2 cột, sau đó ít nhất 2 dòng).')
         if len(big) > 26:
             out['warnings'].append(f'Ô {gi + 1}: chữ to dài {len(big)} ký tự, nên dưới 20 để bảng đẹp.')
         if len(small) > 34:

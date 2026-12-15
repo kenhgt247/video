@@ -1,0 +1,20 @@
+{
+ "nhe_nhang": {
+  "ten": "Nhẹ nhàng (mặc định)",
+  "mo_ta": "Piano ấm, trống rất nhẹ. Hợp đa số video kiến thức du học.",
+  "giay": 45.7,
+  "tu_soan": true
+ },
+ "tuoi_sang": {
+  "ten": "Tươi sáng",
+  "mo_ta": "Ukulele vui tươi. Hợp tin vui: học bổng, đỗ visa, đi làm.",
+  "giay": 38.4,
+  "tu_soan": true
+ },
+ "tram_lang": {
+  "ten": "Trầm lắng",
+  "mo_ta": "Nền dày, chậm. Hợp video lưu ý, cảnh báo, chuyện thật.",
+  "giay": 54.9,
+  "tu_soan": true
+ }
+}

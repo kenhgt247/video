@@ -209,6 +209,23 @@
         </div>
         <div id="gMsg" class="muted"></div>
       </details>
+      <label>Nhạc nền</label>
+      <div class="row">
+        <select id="nhac" style="flex:1" onchange="nhacSave()"><option value="nhe_nhang">Nhẹ nhàng (mặc định)</option><option value="tat">Tắt nhạc nền</option></select>
+        <button class="btn ghost" type="button" onclick="nhacNghe()" id="nhacPlay">▶ Nghe</button>
+      </div>
+      <div id="nhacMoTa" class="muted"></div>
+      <audio id="nhacAudio" class="hide" controls loop style="width:100%;margin-top:6px"></audio>
+      <div id="nhacVolBox" style="display:flex;align-items:center;gap:10px;margin-top:6px"><span class="muted">Nhỏ</span><input type="range" id="nhacVol" min="0" max="100" step="5" value="50" style="flex:1" oninput="nhacSave()"><span class="muted">To</span><b id="nhacVolN" style="width:44px;text-align:right">50%</b></div>
+      <details style="margin-top:6px"><summary class="muted">Dùng nhạc của mình (tải lên)</summary>
+        <p class="muted">Chỉ dùng nhạc được phép dùng miễn phí cho video, ví dụ YouTube Audio Library hoặc Pixabay Music (ghi lại nguồn). Không dùng nhạc trên TikTok, nhạc ca sĩ, nhạc phim.</p>
+        <input type="file" id="nhacFile" accept="audio/*">
+        <input type="text" id="nhacTen" placeholder="Tên bài (VD: Piano sáng)" style="margin-top:6px">
+        <input type="text" id="nhacNguon" placeholder="Nguồn (VD: YouTube Audio Library)" style="margin-top:6px">
+        <p><button class="btn ghost" type="button" id="nhacUp" onclick="nhacUpload()">Tải nhạc lên</button> <span id="nhacMsg" class="muted"></span></p>
+      </details>
+      <label>Tô màu hình</label>
+      <div class="tabs3"><button class="chip on" id="mauIt" type="button" onclick="mauSet('it')">2 ô điểm nhấn</button><button class="chip" id="mauHet" type="button" onclick="mauSet('het')">Tất cả các ô</button></div>
       <label>Hotline hiện ở ô cuối video (dưới chữ "Inbox Du Học Hải Dương") và trong bài đăng</label>
       <input type="text" id="phone" placeholder="VD: Hotline/Zalo: 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
       <label style="display:flex;gap:8px;align-items:center;color:#333;font-size:15px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Cuối video: hiện lần lượt 4 biểu tượng tim · lưu · chia sẻ · theo dõi kèm tiếng "tách", và đọc câu "Thả tim, lưu video và theo dõi kênh…" nếu kịch bản chưa có</label>
@@ -409,7 +426,12 @@ Lời đọc của Ô, 1–2 câu.
 (một dòng trống)
 ... các Ô tiếp theo ...
 Ô cuối: dòng đầu viết "chữ to | chữ nhỏ @logo" (có chữ trước @logo).
-Không tự thêm @tên hình nào khác ngoài @logo (phần mềm tự chọn hình). Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
+Không tự thêm @tên hình nào khác (phần mềm tự chọn hình), trừ @logo và 3 kiểu ô đặc biệt dưới đây. Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
+
+3 KIỂU Ô ĐẶC BIỆT (dùng khi hợp nội dung, mỗi video 1–2 ô, mỗi dòng nội dung tối đa 30 ký tự):
+- So sánh 2 thứ (2 hệ, 2 nước, 2 visa): dòng đầu "CHỮ TO | chữ nhỏ @sosanh", tiếp theo dòng "- Cột trái | Cột phải" (tên 2 thứ), rồi 2–4 dòng "- Tiêu chí: giá trị trái | giá trị phải", cuối cùng là lời đọc.
+- Các bước theo thứ tự (thủ tục, quy trình): dòng đầu "CHỮ TO | chữ nhỏ @cacbuoc", tiếp theo 3–5 dòng "- Bước ...", rồi lời đọc.
+- Danh sách cần có (giấy tờ, điều kiện, đồ cần mang): dòng đầu "CHỮ TO | chữ nhỏ @danhsach", tiếp theo 3–5 dòng "- ...", rồi lời đọc.
 
 Quy tắc chữ trên bảng: chữ to tối đa 18 ký tự, đặt con số hoặc từ khoá quan trọng nhất vào đây (ví dụ "40.000 Đài tệ"); chữ nhỏ tối đa 28 ký tự. Ý liệt kê thì bắt đầu dòng bằng "1. ", "2. ", "3. ". Không lặp ý giữa các Ô.
 Quy tắc lời đọc: viết số bằng chữ khi đọc (bốn mươi nghìn Đài tệ, ngày bảy tháng mười); tên trường nước ngoài viết kèm tên tiếng Việt nếu có.
@@ -497,6 +519,9 @@ async function copyPrompt() {
 // ---------------- đọc kịch bản (giống engine/kichban.py) ----------------
 const META = { 'tieu de': 'title', 'nguon': 'source', 'giong': 'voice', 'truong': 'school' };
 const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').replace(/[\u0300-\u036f]/g, '');
+const ITEM_RX = /^\s*(?:[-•✓✔+]|\u2013)\s+/;
+const KINDS = { sosanh: 'sosanh', so_sanh: 'sosanh', cacbuoc: 'cacbuoc', cac_buoc: 'cacbuoc', timeline: 'cacbuoc', danhsach: 'danhsach', danh_sach: 'danhsach', checklist: 'danhsach' };
+const KIND_TEN = { sosanh: 'Ô so sánh 2 cột', cacbuoc: 'Ô các bước', danhsach: 'Ô danh sách tick' };
 function parse(text) {
   const out = { title: '', source: '', school: '', blocks: [], warnings: [] };
   const groups = []; let cur = []; let lastMeta = null;
@@ -510,7 +535,7 @@ function parse(text) {
     if (line && lastMeta && !cur.length && !line.includes('|')) { out[lastMeta] = (out[lastMeta] + ' ; ' + line).replace(/^ ; /, ''); continue; }
     lastMeta = null;
     if (!line || /^-{3,}$/.test(line)) { if (cur.length) { groups.push(cur); cur = []; } continue; }
-    if (line.includes('|') && cur.length) { groups.push(cur); cur = []; }
+    if (line.includes('|') && cur.length && !ITEM_RX.test(line)) { groups.push(cur); cur = []; }
     cur.push(line);
   }
   if (cur.length) groups.push(cur);
@@ -526,11 +551,18 @@ function parse(text) {
     let big = parts[0] || '', small = parts.slice(1).filter(Boolean).join(' ');
     if (!big) { big = small; small = ''; }
     if (!big && imgs[0] && imgs[0].toLowerCase() === 'logo') big = 'Inbox ngay nhé!';
-    const say = g.slice(1).join(' ').trim() || parts.filter(Boolean).join(' ');
+    const items = g.slice(1).filter(l => ITEM_RX.test(l)).map(l => l.replace(ITEM_RX, '').trim());
+    const kind = KINDS[(imgs[0] || '').toLowerCase()] || null;
+    const say = g.slice(1).filter(l => !ITEM_RX.test(l)).join(' ').trim() || parts.filter(Boolean).join(' ');
     if (big.length > 26) out.warnings.push(`Ô ${gi + 1}: chữ to dài ${big.length} ký tự, nên dưới 20.`);
     if (small.length > 34) out.warnings.push(`Ô ${gi + 1}: chữ nhỏ dài, nên dưới 30 ký tự.`);
     if (g.length < 2) out.warnings.push(`Ô ${gi + 1}: chưa có lời đọc.`);
-    out.blocks.push({ big, small, say, num, img: imgs[0] || null, cta: !!(imgs[0] && imgs[0].toLowerCase() === 'logo') });
+    const blk = { big, small, say, num, img: kind ? null : (imgs[0] || null), cta: !!(imgs[0] && imgs[0].toLowerCase() === 'logo') };
+    if (kind) {
+      if (items.length >= (kind === 'sosanh' ? 3 : 2)) { blk.kind = kind; blk.items = items.slice(0, 6); }
+      else out.warnings.push(`Ô ${gi + 1}: @${imgs[0]} cần các dòng bắt đầu bằng "- " (so sánh: dòng đầu là 2 cột, sau đó ít nhất 2 dòng).`);
+    }
+    out.blocks.push(blk);
   });
   if (text.trim() && !out.source) out.warnings.push('Chưa có dòng NGUỒN: nên ghi nguồn chính thức để nội dung đáng tin.');
   return out;
@@ -637,6 +669,12 @@ function preview() {
   if (!KIDX) return;
   const used = [];
   $('cells').innerHTML = blocks.map((b, i) => {
+    if (b.kind) {
+      return `<div class="cell"><div style="width:92px;height:70px;flex:none;border-radius:8px;background:#e8eeff;color:var(--blue);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px">${KIND_TEN[b.kind]}</div>
+      <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1} · ${KIND_TEN[b.kind]}</div><div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div>
+      <div class="say" style="color:var(--ink)">${b.items.map((t, j) => (b.kind === 'sosanh' && j === 0 ? '<b>' + escH(t) + '</b>' : (b.kind === 'cacbuoc' ? (b.kind === 'sosanh' ? j : j + 1) + '. ' : b.kind === 'danhsach' ? '☑ ' : '• ') + escH(t))).join('<br>')}</div>
+      <div class="say">🔊 ${escH(b.say)}</div></div></div>`;
+    }
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
     const thieu = img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN);
     const src = img && img.startsWith('truong/') ? `/img/a/${img}` : `/img/kho/${img}.png`;
@@ -660,7 +698,7 @@ function setImg(i, name) {
     if (l && metaCont && !inBlock && !l.includes('|')) continue;
     metaCont = false;
     if (!l || /^-{3,}$/.test(l)) { inBlock = false; continue; }
-    if (inBlock && l.includes('|')) inBlock = false;
+    if (inBlock && l.includes('|') && !ITEM_RX.test(l)) inBlock = false;
     if (!inBlock) { inBlock = true; gi++; if (gi === i) { const mm = lines[k].match(/^(.*?)\s*(@[A-Za-z0-9_./-]+)\s+([^@|].*)$/); lines[k] = mm ? mm[1].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name + '\n' + mm[3] : lines[k].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name; break; } }
   }
   $('script').value = lines.join('\n'); preview();
@@ -681,7 +719,7 @@ async function make() {
   $('go').disabled = true;
   missRecord(script);
   try {
-    const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value, phone: $('phone').value.trim(), cta: $('cta').checked }) });
+    const j = await api('/api/tao', { method: 'POST', body: JSON.stringify({ script, voice: $('voice').value, phone: $('phone').value.trim(), cta: $('cta').checked, nhac: $('nhac').value, nhac_vol: +$('nhacVol').value, mau: MAU }) });
     localStorage.setItem('hdvt_job', j.id);
     watch(j.id);
   } catch (e) { $('job').innerHTML = `<div class="warn">${e.message}</div>`; $('go').disabled = false; }
@@ -694,7 +732,10 @@ function watch(id) {
     const sec = Math.round((Date.now() - t0) / 1000);
     if (s.state === 'xong') {
       clearInterval(POLL); $('go').disabled = false; localStorage.removeItem('hdvt_job');
-      $('job').innerHTML = `<div class="ok">Xong: <b>${escH(s.info.title || '')}</b> · ${Math.round(s.info.seconds)} giây</div>
+      const kt = s.info.kiem_tra;
+      const ktHtml = Array.isArray(kt) ? (kt.length ? `<div class="warn"><b>Máy tự kiểm tra thấy ${kt.length} điểm cần xem:</b><br>${kt.map(x => '• ' + escH(x)).join('<br>')}</div>`
+        : '<div class="ok">Máy tự kiểm tra: không thấy lỗi (không có khoảng lặng, không tràn chữ, không lặp hình).</div>') : '';
+      $('job').innerHTML = `<div class="ok">Xong: <b>${escH(s.info.title || '')}</b> · ${Math.round(s.info.seconds)} giây</div>${ktHtml}
         <video controls playsinline src="/v/${id}"></video>
         <p class="row"><button class="btn" onclick="saveVideo('${id}', this)">Lưu video vào máy / Ảnh</button> <button class="btn or" onclick="saveVideo('${id}', this, 1)">Lưu ảnh bìa</button> <a class="btn ghost" href="/v/${id}/tai">Tải file</a></p>
         <p class="muted">Ảnh bìa làm riêng cho lưới kênh TikTok: chữ to nằm giữa, đáy tối để số lượt xem hiện rõ. Khi đăng TikTok: Chỉnh sửa ảnh bìa → Tải lên (từ Ảnh) → chọn ảnh bìa này.</p>
@@ -815,6 +856,49 @@ async function quickAdd(w) {
   if (v && v.trim()) await paSave({ add: { [w]: v.trim() } });
 }
 
+// ---------------- nhạc nền ----------------
+let NHAC = [], MAU = localStorage.getItem('hdvt_mau') || 'it';
+function mauSet(v) { MAU = v; localStorage.setItem('hdvt_mau', v); $('mauIt').classList.toggle('on', v === 'it'); $('mauHet').classList.toggle('on', v === 'het'); }
+async function loadNhac() {
+  try { NHAC = (await api('/api/nhac')).list || []; } catch (e) { NHAC = []; }
+  const cur = localStorage.getItem('hdvt_nhac') || 'nhe_nhang';
+  $('nhac').innerHTML = NHAC.map(n => `<option value="${n.key}">${escH(n.ten)}</option>`).join('') + '<option value="tat">Tắt nhạc nền</option>';
+  $('nhac').value = [...$('nhac').options].some(o => o.value === cur) ? cur : (NHAC[0] ? NHAC[0].key : 'tat');
+  $('nhacVol').value = localStorage.getItem('hdvt_nhac_vol') || 50;
+  nhacShow();
+}
+function nhacShow() {
+  const k = $('nhac').value, n = NHAC.find(x => x.key === k);
+  $('nhacMoTa').textContent = k === 'tat' ? 'Video không có nhạc nền.' : (n ? n.mo_ta : '');
+  $('nhacVolBox').style.display = k === 'tat' ? 'none' : 'flex';
+  $('nhacPlay').style.display = k === 'tat' ? 'none' : '';
+  $('nhacVolN').textContent = $('nhacVol').value + '%';
+  const a = $('nhacAudio'); a.volume = Math.min(1, 0.15 + $('nhacVol').value / 120);
+}
+function nhacSave() {
+  localStorage.setItem('hdvt_nhac', $('nhac').value); localStorage.setItem('hdvt_nhac_vol', $('nhacVol').value);
+  const a = $('nhacAudio'); if (!a.classList.contains('hide') && a.dataset.k !== $('nhac').value) { a.pause(); a.classList.add('hide'); }
+  nhacShow();
+}
+function nhacNghe() {
+  const n = NHAC.find(x => x.key === $('nhac').value); if (!n) return;
+  const a = $('nhacAudio'); a.src = '/a/nhac/' + n.file; a.dataset.k = n.key; a.classList.remove('hide'); nhacShow(); a.play().catch(() => {});
+}
+async function nhacUpload() {
+  const f = $('nhacFile').files[0], ten = $('nhacTen').value.trim();
+  if (!f) return alert('Chọn file nhạc trước.'); if (!ten) return alert('Đặt tên cho bài nhạc.');
+  if (f.size > 14e6) return alert('File quá lớn (tối đa khoảng 14 MB). Hãy cắt ngắn bài nhạc.');
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  $('nhacUp').disabled = true; $('nhacMsg').textContent = 'Đang tải lên...';
+  try {
+    const buf = new Uint8Array(await f.arrayBuffer()); let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    const d = await api('/api/nhac', { method: 'POST', body: JSON.stringify({ b64: btoa(bin), ext, ten, nguon: $('nhacNguon').value.trim() }) });
+    localStorage.setItem('hdvt_nhac', d.key); await loadNhac(); $('nhacMsg').textContent = 'Đã thêm. Video tạo từ giờ có thể chọn bài này.';
+  } catch (e) { $('nhacMsg').textContent = e.message; }
+  $('nhacUp').disabled = false;
+}
+
 // ---------------- kho ảnh: hình còn thiếu, câu lệnh vẽ, tải ảnh lên ----------------
 const MISS_MIN = 1.5;                         // điểm khớp dưới mức này = kịch bản chưa có hình hợp
 const STYLE_DRAW = `You will draw illustrations for whiteboard hand-drawn explainer videos of a Vietnamese study-abroad center (Du Học Hải Dương). Keep EVERY image in exactly this same style:
@@ -843,7 +927,7 @@ function missAdd(t, y) {
 }
 function missRecord(script) {
   const d = parse(script), used = [];
-  d.blocks.filter(b => b.say || b.big).forEach(b => {
+  d.blocks.filter(b => (b.say || b.big) && !b.kind).forEach(b => {
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
     if (img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN)) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
   });
@@ -1068,7 +1152,7 @@ async function start() {
   try {
     [KHO, PA] = await Promise.all([api('/api/kho'), api('/api/phatam')]);
   } catch (e) { return; }
-  show('app'); buildIdx(); buildPaRx(); loadVoices();
+  show('app'); buildIdx(); buildPaRx(); loadVoices(); loadNhac(); mauSet(MAU);
   $('script').value = localStorage.getItem('hdvt_script') || '';
   $('hotText').value = localStorage.getItem('hdvt_hot') || '';
   $('phone').value = localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 0912 434 666';

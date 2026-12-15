@@ -248,6 +248,38 @@ export default {
         KHO_MEMO = null;
         return json({ ok: true, file: `${nm}.jpg` });
       }
+      // ---------- nhạc nền: danh sách, nghe thử, tải nhạc của mình lên ----------
+      if (p === '/api/nhac' && req.method === 'GET') {
+        const [dir, ds] = await Promise.all([ghJson(env, '/contents/engine/assets/nhac'), rawFile(env, 'engine/assets/nhac/_danh_sach.json')]);
+        const meta = ds.ok ? await ds.json().catch(() => ({})) : {};
+        const files = (dir || []).map(f => f.name).filter(n => /\.(m4a|mp3|aac|wav|ogg)$/i.test(n));
+        const list = files.map(f => { const k = f.replace(/\.[^.]+$/, ''); const m = meta[k] || {}; return { key: k, file: f, ten: m.ten || k.replace(/_/g, ' '), mo_ta: m.mo_ta || 'Nhạc tải lên', tu_soan: !!m.tu_soan }; })
+          .sort((a, b) => (b.tu_soan - a.tu_soan) || (a.key === 'nhe_nhang' ? -1 : 0));
+        return json({ list });
+      }
+      m = p.match(/^\/a\/nhac\/([a-z0-9_]+\.(m4a|mp3|aac|wav|ogg))$/i);
+      if (m) {
+        const r = await rawFile(env, `engine/assets/nhac/${m[1]}`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        const ct = { m4a: 'audio/mp4', mp3: 'audio/mpeg', aac: 'audio/aac', wav: 'audio/wav', ogg: 'audio/ogg' }[m[2].toLowerCase()];
+        return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'private, max-age=86400' } });
+      }
+      if (p === '/api/nhac' && req.method === 'POST') {
+        const b = await req.json();
+        const ext = String(b.ext || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (!['m4a', 'mp3', 'aac', 'wav', 'ogg'].includes(ext)) return err('Chỉ nhận file nhạc mp3, m4a, aac, wav, ogg.');
+        const ten = String(b.ten || '').trim().slice(0, 50);
+        const key = 'tl_' + ten.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+        if (key === 'tl_') return err('Đặt tên cho bài nhạc.');
+        if (!b.b64 || b.b64.length > 20e6) return err('File trống hoặc quá lớn (tối đa khoảng 14 MB).');
+        let r = await gh(env, `/contents/engine/assets/nhac/${key}.${ext}`, { method: 'PUT', body: JSON.stringify({ message: `Nhạc nền: thêm ${ten}`, content: b.b64 }) });
+        if (!r.ok) return err('Không lưu được nhạc: ' + r.status, 500);
+        const cur = await ghJson(env, '/contents/engine/assets/nhac/_danh_sach.json');
+        const meta = cur ? JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(cur.content.replace(/\n/g, '')), c => c.charCodeAt(0)))) : {};
+        meta[key] = { ten, mo_ta: String(b.nguon || 'Nhạc tải lên').slice(0, 120) };
+        await gh(env, '/contents/engine/assets/nhac/_danh_sach.json', { method: 'PUT', body: JSON.stringify({ message: `Nhạc nền: ghi tên ${ten}`, content: b64utf8(JSON.stringify(meta, null, 1)), sha: cur && cur.sha }) });
+        return json({ ok: true, key });
+      }
       // ---------- kho hình: thêm ảnh (1 hình hoặc lưới 2x2), xoá ảnh, xem ảnh đang xử lý ----------
       if (p === '/api/kho-them' && req.method === 'POST') {
         const b = await req.json();
@@ -391,11 +423,13 @@ export default {
         return json({ ok: true, map });
       }
       if (p === '/api/tao' && req.method === 'POST') {
-        const { script, voice, phone, cta } = await req.json();
+        const { script, voice, phone, cta, nhac, nhac_vol, mau } = await req.json();
         if (!script || script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 60000) return err('Kịch bản quá dài (tối đa khoảng 15 phút).');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, voice: voice || 'auto:nam', phone: String(phone || '').slice(0, 60), cta: cta !== false });
+        const job = JSON.stringify({ id, script, voice: voice || 'auto:nam', phone: String(phone || '').slice(0, 60), cta: cta !== false,
+          nhac: String(nhac ?? 'nhe_nhang').replace(/[^a-z0-9_]/g, '').slice(0, 50) || 'tat', nhac_vol: Math.max(0, Math.min(100, Number(nhac_vol ?? 50) || 0)),
+          mau: mau === 'het' ? 'het' : 'it' });
         const r = await gh(env, `/actions/workflows/${WF}/dispatches`, {
           method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }),
         });

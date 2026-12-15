@@ -357,8 +357,153 @@ def logo_items():
 STRIKE = re.compile(r'\b(miễn|không|bỏ|cấm|hết|ngừng|huỷ|hủy|giảm|không cần)\b', re.I)
 
 
+GREY = (120, 114, 106)
+
+
+def rough_box(sz, color=INK, width=7, seed=0):
+    rng = np.random.RandomState(seed)
+    def fn(d, c, wd):
+        j = lambda: rng.uniform(-3, 3)
+        p = [(8 + j(), 8 + j()), (sz - 8 + j(), 8 + j()), (sz - 8 + j(), sz - 8 + j()), (8 + j(), sz - 8 + j()), (8 + j(), 10 + j())]
+        d.line(p, fill=c, width=wd, joint='curve')
+    return shape(sz, sz, fn, width, color)
+
+
+def tick_mark(sz, color=BLUE, width=13):
+    def fn(d, c, wd):
+        d.line([(sz * 0.12, sz * 0.55), (sz * 0.4, sz * 0.82), (sz * 0.92, sz * 0.1)], fill=c, width=wd, joint='curve')
+    return shape(sz, sz, fn, width, color)
+
+
+def num_circle(n, sz=104, color=OR, seed=0):
+    lay = rough_circle(sz, sz, color, 8, seed)
+    t = hand_text(str(n), int(sz * 0.62), color, sz)
+    im = Image.fromarray(lay); im.alpha_composite(Image.fromarray(t), ((sz - t.shape[1]) // 2, (sz - t.shape[0]) // 2 - 2))
+    return np.asarray(im).copy()
+
+
+def vline(h, color=INK, width=7):
+    def fn(d, c, wd):
+        d.line([(10 + 3 * math.sin(i / 50.0), i) for i in range(4, int(h) - 4, 6)], fill=c, width=wd, joint='curve')
+    return shape(20, h, fn, width, color)
+
+
+def left_text(text, size, color, maxw):
+    """Chữ viết tay canh trái (nhiều dòng thì từng dòng canh trái)."""
+    f = ImageFont.truetype(HANDF, size)
+    words, lines, cur = text.split(), [], ''
+    for wd in words:
+        t = (cur + ' ' + wd).strip()
+        if f.getlength(t) > maxw and cur:
+            lines.append(cur); cur = wd
+        else:
+            cur = t
+    lines.append(cur)
+    lh = int(size * 1.08)
+    wmax = int(max(f.getlength(l) for l in lines))
+    im = Image.new('RGBA', (wmax + 16, lh * len(lines) + int(size * 0.3)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, l in enumerate(lines):
+        d.text((6, i * lh + 2), l, font=f, fill=color + (255,), stroke_width=1, stroke_fill=color + (255,))
+    return np.asarray(im).copy()
+
+
+def fit_text(fn, text, size, color, maxw, maxh, minsize=40):
+    """Giảm cỡ chữ đến khi vừa khung."""
+    while True:
+        lay = fn(text, size, color, maxw)
+        if lay.shape[0] <= maxh or size <= minsize:
+            return lay
+        size -= 4
+
+
+def build_special(b, k, ox, oy):
+    """Ô so sánh 2 cột / các bước / danh sách tick: chữ to ở trên, nội dung vẽ tay lần lượt theo lời đọc."""
+    tl = []
+    bigsz = 118 if len(b['big']) <= 14 else (100 if len(b['big']) <= 20 else 86)
+    big = text_item(b['big'], bigsz, RED, 980)
+    big.x, big.y = ox + (CW - big.layer.shape[1]) // 2, oy + 24
+    tl.append(big)
+    y = oy + 24 + int(big.layer.shape[0] * 0.86)
+    if b['small']:
+        sm = text_item(b['small'], 66, INK, 980)
+        sm.x, sm.y = ox + (CW - sm.layer.shape[1]) // 2, y
+        tl.append(sm); y += sm.layer.shape[0]
+    ul = mk(underline(min(900, big.layer.shape[1] + 40), RED), ox + (CW - min(900, big.layer.shape[1] + 40)) // 2, y + 4, weight=0.2)
+    tl.append(ul)
+    top, bottom = y + 70, oy + CH - 30
+    items = b['items']
+    kind = b['kind']
+    if kind == 'danhsach':
+        n = len(items); rh = min(170, (bottom - top) / n); fs = int(min(70, rh * 0.5))
+        for i, t in enumerate(items):
+            ry = top + i * rh
+            bx = mk(rough_box(78, INK, 7, k * 7 + i), ox + 80, int(ry + (rh - 78) / 2), weight=0.22)
+            lay = fit_text(left_text, t, fs, INK, 780, int(rh - 6))
+            tx = mk(lay, ox + 190, int(ry + (rh - lay.shape[0]) / 2), 'text', weight=0.2 + 0.04 * len(t))
+            tk = mk(tick_mark(92, BLUE), ox + 82, int(ry + (rh - 78) / 2 - 22), weight=0.22)
+            tl += [bx, tx, tk]
+    elif kind == 'cacbuoc':
+        n = len(items); rh = min(185, (bottom - top) / n); fs = int(min(70, rh * 0.48)); cs = int(min(104, rh * 0.62))
+        cx = ox + 150
+        for i, t in enumerate(items):
+            ry = top + i * rh
+            ci = mk(num_circle(i + 1, cs, OR, k * 5 + i), cx - cs // 2, int(ry + (rh - cs) / 2), weight=0.3)
+            lay = fit_text(left_text, t, fs, RED if i == n - 1 else INK, 760, int(rh - 6))
+            tx = mk(lay, ox + 250, int(ry + (rh - lay.shape[0]) / 2), 'text', weight=0.2 + 0.04 * len(t))
+            tl += [ci, tx]
+            if i + 1 < n:
+                gap0 = int(ry + (rh + cs) / 2) + 6
+                gap1 = int(ry + rh + (rh - cs) / 2) - 6
+                if gap1 - gap0 > 16:
+                    tl.append(mk(vline(gap1 - gap0, GREY, 6), cx - 10, gap0, weight=0.08))
+    else:                                                       # so sánh 2 cột
+        head = [x.strip() for x in items[0].split('|')]
+        if len(head) < 2:
+            head = (head + ['', ''])[:2]
+        rows = []
+        for t in items[1:]:
+            parts = [x.strip() for x in t.split('|')]
+            crit = ''
+            if len(parts) >= 3:
+                crit, parts = parts[0], parts[1:3]
+            elif ':' in parts[0]:
+                crit, parts[0] = [x.strip() for x in parts[0].split(':', 1)]
+            parts = (parts + [''])[:2]
+            rows.append((crit, parts))
+        c1, c2 = ox + 280, ox + 800
+        for txt, cx, col in ((head[0], c1, BLUE), (head[1], c2, OR)):
+            lay = fit_text(hand_text, txt, 80, col, 470, 130)
+            it = mk(lay, cx - lay.shape[1] // 2, top - 20, 'text', weight=0.2 + 0.04 * len(txt))
+            tl.append(it)
+            uw = min(460, lay.shape[1])
+            tl.append(mk(underline(uw, col, 8), cx - uw // 2, top - 20 + lay.shape[0] - 14, weight=0.12))
+        htop = top + 130
+        tl.append(mk(vline(150, GREY, 6), ox + 530, top - 20, weight=0.06))
+        n = max(1, len(rows)); rh = (bottom - htop) / n
+        has_crit = any(c for c, _ in rows)
+        for i, (crit, (a, bb)) in enumerate(rows):
+            ry = htop + i * rh
+            vy = ry
+            if has_crit and crit:
+                cl = fit_text(hand_text, crit, 54, GREY, 900, 70)
+                cit = mk(cl, ox + (CW - cl.shape[1]) // 2, int(ry), 'text', weight=0.12 + 0.02 * len(crit))
+                # chừa chỗ ngang qua đường kẻ giữa
+                tl.append(cit); vy = ry + cl.shape[0] - 6
+            room = int(ry + rh - vy - 8)
+            fs = int(min(66, room * 0.62))
+            if room > 30:
+                tl.append(mk(vline(room, GREY, 6), ox + 530, int(vy), weight=0.05))
+            for txt, cx in ((a, c1), (bb, c2)):
+                lay = fit_text(hand_text, txt, fs, INK, 460, room)
+                tl.append(mk(lay, cx - lay.shape[1] // 2, int(vy + (room - lay.shape[0]) / 2), 'text', weight=0.2 + 0.04 * len(txt)))
+    return tl, [big], []
+
+
 def build_cell(b, k, ox, oy, used_color):
     """Trả về (items, focus_box_items, focus_trigger_items)."""
+    if b.get('kind'):
+        return build_special(b, k, ox, oy)
     if b['cta']:
         its, (iw, ih) = logo_items()
     elif b['image'].startswith('truong/'):
@@ -514,7 +659,53 @@ def whoosh(sr, dur=0.55):
     return (y / (np.abs(y).max() + 1e-6) * 0.16).astype(np.float32)
 
 
+# =========================================================== nhạc nền
+def music_bed(key, voice, sr, vol=50):
+    """Nhạc nền đủ dài bằng voice, nhỏ dần khi có lời (ducking), vào/ra êm.
+    vol 0..100: 50 = nhạc nhỏ hơn giọng khoảng 17 dB (chuẩn video nói)."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'nhac')
+    path = None
+    for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if os.path.splitext(f)[0] == key and not f.startswith(('.', '_')):
+            path = os.path.join(folder, f); break
+    if not path:
+        log('Không thấy nhạc', key); return None
+    raw = subprocess.run([FF, '-v', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(sr), '-'], capture_output=True).stdout
+    m = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    if len(m) < sr:
+        return None
+    n = len(voice)
+    tu_soan = key in ('nhe_nhang', 'tuoi_sang', 'tram_lang')
+    if tu_soan:                                                    # vòng lặp liền mạch sẵn
+        reps = n // len(m) + 1
+        bed = np.tile(m, reps)[:n]
+    else:                                                          # nhạc tải lên: nối vòng có đan chéo 1,5 giây
+        xf = int(1.5 * sr); bed = m.copy()
+        while len(bed) < n:
+            r = np.linspace(0, 1, xf, dtype=np.float32)
+            bed = np.concatenate([bed[:-xf], bed[-xf:] * (1 - r) + m[:xf] * r, m[xf:]])
+        bed = bed[:n]
+    fi, fo = int(0.8 * sr), int(2.2 * sr)
+    bed[:fi] *= np.linspace(0, 1, fi); bed[-fo:] *= np.linspace(1, 0, fo)
+    # độ to: so với giọng đọc (đo trên đoạn có lời)
+    win = int(0.05 * sr)
+    env = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, mode='same'))
+    act = env > 0.02
+    v_rms = float(np.sqrt((voice[act] ** 2).mean())) if act.any() else 0.1
+    m_rms = float(np.sqrt((bed[bed != 0] ** 2).mean())) + 1e-9
+    rel_db = -17 + (float(vol) - 50) * 0.24
+    bed *= v_rms * 10 ** (rel_db / 20) / m_rms
+    # nhỏ nhạc khi đang nói (khoảng 6 dB), lên lại từ từ trong khoảng lặng
+    a = np.clip(env / 0.04, 0, 1)
+    k = int(0.35 * sr)
+    a = np.convolve(a, np.ones(k) / k, mode='same')
+    bed *= 1 - 0.5 * np.clip(a * 1.6, 0, 1)
+    return bed.astype(np.float32)
+
+
 ICONS = ['tim', 'luu', 'chiase', 'theodoi']
+MIX = [None]
+VOICE_ONLY = [None]
 POP0, POPD = 0.35, 0.34                                            # biểu tượng đầu bật sau 0.35s, cách nhau 0.34s
 
 
@@ -760,7 +951,7 @@ def make_cover(b, title, outpath):
         sm = hand_text(b['small'], 104, INK, 980)
         im.alpha_composite(Image.fromarray(sm), ((W - sm.shape[1]) // 2, y)); y += sm.shape[0]
     # hình màu
-    if b.get('image') and b['image'] != 'logo':
+    if b.get('image') and b['image'] != 'logo' and not b['image'].startswith('@'):
         pic = Image.open(A + (b['image'] if b['image'].startswith('truong/') else 'kho/' + b['image'] + '.png')).convert('RGBA')
         room = 1560 - y - 20
         k = min(900 / pic.width, room / pic.height)
@@ -776,6 +967,83 @@ def make_cover(b, title, outpath):
     im.alpha_composite(logo, (W - logo.width - 60, 1500))
     im.convert('RGB').save(outpath, quality=92)
     return outpath
+
+
+# =========================================================== tự kiểm tra video sau khi làm
+def qa_check(job, blocks, chapters, timeline, out_mp4, total, sr, tail):
+    """Trả về danh sách lỗi/lưu ý (rỗng = ổn)."""
+    out = []
+    # 1) khoảng lặng: đoạn không có lời quá dài (trừ phần kết), và đoạn im hẳn (kể cả nhạc)
+    try:
+        v = VOICE_ONLY[0]; m = MIX[0]
+        win = int(0.05 * sr)
+        def gaps(x, thr, min_len):
+            e = np.sqrt(np.convolve(x ** 2, np.ones(win) / win, mode='same'))
+            quiet = e < thr
+            res, i, n = [], int(LEAD * sr), int((total - tail) * sr)
+            while i < n:
+                if quiet[i]:
+                    j = i
+                    while j < n and quiet[j]:
+                        j += 1
+                    if (j - i) / sr >= min_len:
+                        res.append((i / sr, j / sr))
+                    i = j
+                else:
+                    i += 1
+            return res
+        for a, b in gaps(m, 0.003, 1.0):
+            out.append(f'Im lặng hoàn toàn {b - a:.1f} giây ở giây {a:.0f}. Nên bật nhạc nền hoặc kiểm tra lại.')
+        speech = [(a, b) for a, b in gaps(v, 0.01, 2.4)]
+        for a, b in speech:
+            out.append(f'Không có lời đọc {b - a:.1f} giây ở giây {a:.0f}.')
+    except Exception as e:
+        log('Không kiểm được âm thanh:', e)
+    # 2) chữ / hình tràn khỏi ô
+    for ch in chapters:
+        for k, items in enumerate(ch.cells):
+            ox, oy = ch.origin(k)
+            for it in items:
+                h, w = it.layer.shape[:2]
+                if it.x < ox - 12 or it.y < oy - 12 or it.x + w > ox + CW + 12 or it.y + h > oy + CH + 12:
+                    out.append(f'Ô "{ch.blocks[k]["big"]}": chữ hoặc hình bị tràn khỏi ô. Nên rút ngắn chữ.'); break
+    # 3) hình lặp lại
+    seen = {}
+    for b in blocks:
+        im = b.get('image') or ''
+        if im and im != 'logo' and not im.startswith('@'):
+            seen.setdefault(im, []).append(b['big'])
+    for im, bs in seen.items():
+        if len(bs) > 1:
+            out.append(f'Hình "{im}" dùng {len(bs)} lần (ô: {", ".join(bs)}). Nên đổi hình cho đỡ lặp.')
+    # 4) con số trên bảng không có trong phần KIỂM TRA nguồn (nếu kịch bản có phần này)
+    raw = job.get('script', '')
+    mk_ = re.search(r'(?m)^\s*(KIỂM TRA|KIEM TRA)\b(.*)', raw, re.S)
+    if mk_:
+        src = mk_.group(0)
+        srcn = re.sub(r'[.,\s]', '', src)
+        for b in blocks:
+            if b['cta']:
+                continue
+            for num in re.findall(r'\d[\d.,]*', b['big'] + ' ' + b['small'] + ' ' + ' '.join(b.get('items') or [])):
+                key = re.sub(r'[.,]', '', num)
+                if len(key) >= 2 and key not in srcn:
+                    out.append(f'Con số "{num}" (ô "{b["big"]}") không thấy trong phần KIỂM TRA nguồn. Kiểm tra lại trước khi đăng.')
+    # 5) file video: đủ độ dài, có tiếng
+    try:
+        r = subprocess.run([FF, '-v', 'error', '-i', out_mp4, '-map', '0:a:0', '-f', 'null', '-'], capture_output=True, text=True)
+        info = subprocess.run([FF, '-i', out_mp4], capture_output=True, text=True).stderr
+        md = re.search(r'Duration: (\d+):(\d+):([\d.]+)', info)
+        dur = int(md.group(1)) * 3600 + int(md.group(2)) * 60 + float(md.group(3)) if md else 0
+        if abs(dur - total) > 1.0:
+            out.append(f'Video dài {dur:.1f} giây, lệch so với dự tính {total:.1f} giây.')
+        if 'Audio' not in info:
+            out.append('Video không có tiếng.')
+        if r.returncode != 0 or r.stderr.strip():
+            out.append('File video có lỗi khi đọc lại. Nên làm lại video.')
+    except Exception as e:
+        log('Không kiểm được file:', e)
+    return out
 
 
 # =========================================================== chính
@@ -794,16 +1062,16 @@ def make(job, outdir):
     used = []
     school = d.get('school') or job.get('school') or ''
     for b in blocks:
-        b['image'] = 'logo' if b['cta'] else KB.pick_image(b, used, school)
+        b['image'] = 'logo' if b['cta'] else ('@' + b['kind'] if b.get('kind') else KB.pick_image(b, used, school))
         used.append(b['image'])
     if school:                                                     # ảnh thật chưa dùng: đặt vào các ô chưa có ảnh trường
         rest = [p['file'] for p in KB.school_photos(school).values() if p['file'] not in used and not p['logo']]
-        if rest and not blocks[0].get('img') and not blocks[0]['image'].startswith('truong/'):
+        if rest and not blocks[0].get('img') and not blocks[0].get('kind') and not blocks[0]['image'].startswith('truong/'):
             blocks[0]['image'] = rest.pop(0)                       # mở đầu bằng ảnh thật của trường
         for i, b in enumerate(blocks[1:-1], start=1):
             if not rest:
                 break
-            if not b.get('img') and not b['image'].startswith('truong/') and i % 3 == 1:
+            if not b.get('img') and not b.get('kind') and not b['image'].startswith('truong/') and i % 3 == 1:
                 b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc
@@ -870,6 +1138,14 @@ def make(job, outdir):
     for st in sfx:                                                 # tiếng vút nhẹ lấp khoảng lặng khi lùi máy / sang bảng
         a0 = int(st * sr); w_ = whoosh(sr)[:max(0, len(mix) - a0)]
         mix[a0:a0 + len(w_)] += w_
+    VOICE_ONLY[0] = mix.copy()
+    nhac = job.get('nhac', 'nhe_nhang')
+    if nhac and nhac != 'tat':
+        bed = music_bed(nhac, mix.copy(), sr, job.get('nhac_vol', 50))
+        if bed is not None:
+            mix = mix + bed
+            log('Nhạc nền:', nhac, 'âm lượng', job.get('nhac_vol', 50))
+    MIX[0] = mix
     pcm = (mix.clip(-1, 1) * 32767).astype(np.int16)
     voice_wav = os.path.join(work, 'voice.wav')
     with wave.open(voice_wav, 'wb') as w:
@@ -879,6 +1155,8 @@ def make(job, outdir):
         log('Chương', ci + 1, ':', len(ch.blocks), 'ô')
         n = len(ch.blocks)
         colored = {n - 2} if ch.last and n >= 3 else set()
+        if job.get('mau') == 'het':                                # tô màu tất cả các ô (trừ ô kết)
+            colored = {k for k, b in enumerate(ch.blocks) if not b['cta']}
         ch.build(colored)
         ch.schedule(ch.times)
     # ---- phụ đề: từng cụm, chia thời gian theo độ dài chữ
@@ -952,11 +1230,12 @@ def make(job, outdir):
         log('Không vẽ được bìa:', e)
         if cover is not None:
             Image.fromarray(cover).save(os.path.join(outdir, 'bia.jpg'), quality=88)
+    kiem_tra = qa_check(job, blocks, chapters, timeline, out_mp4, total, sr, TAIL)
     slug = re.sub(r'[^a-z0-9]+', '-', KB.khong_dau(title)).strip('-')[:60] or 'video'
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),
             'seconds': round(total, 1), 'cells': len(blocks), 'images': [b['image'] for b in blocks],
             'warnings': d['warnings'], 'voice': USED_VOICE[0] or job.get('voice') or 'auto:nam', 'voices': VOICES,
-            'script': job.get('script', '')[:20000]}
+            'script': job.get('script', '')[:20000], 'kiem_tra': kiem_tra, 'nhac': job.get('nhac', 'nhe_nhang')}
     json.dump(info, open(os.path.join(outdir, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('Xong', info)
     return info
