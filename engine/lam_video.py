@@ -10,7 +10,7 @@ chữ viết tay từng nét, máy quay phóng vào chỗ quan trọng, cuối m
 import json, math, os, re, subprocess, sys, wave
 import numpy as np
 import cv2
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -27,6 +27,7 @@ COLS = 3
 SCX, SCY = 540, 830                       # tâm vùng nội dung trên màn hình
 SUB_Y = 1440
 PER_CHAPTER = 8                           # tối đa số ô nội dung trên một bảng
+DEFAULT_PHONE = 'Hotline/Zalo: 0912 434 666'
 GAP = 0.32                                # nghỉ giữa các ô
 OVERVIEW = 2.0                            # nghỉ cuối chương để lùi máy xem toàn cảnh
 LEAD = 0.25
@@ -489,28 +490,46 @@ def _icon(kind, size=96, color=RED):
     return im
 
 
-def end_card(phone):
-    """Thẻ cuối video: biểu tượng tim / lưu / chia sẻ / theo dõi + số điện thoại."""
-    w, h = 940, 300 if phone else 190
-    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=34, fill=(255, 255, 255, 245), outline=(226, 220, 208), width=3)
-    f = F(28, 'Bold')
-    items = [('tim', 'Thả tim'), ('luu', 'Lưu lại xem sau'), ('chiase', 'Gửi cho bạn'), ('theodoi', 'Theo dõi kênh')]
-    cw = w / len(items)
-    for i, (k, lab) in enumerate(items):
-        ic = _icon(k)
-        x = int(cw * i + (cw - ic.width) / 2)
-        im.alpha_composite(ic, (x, 22))
-        tw = d.textlength(lab, font=f)
-        d.text((cw * i + (cw - tw) / 2, 128), lab, font=f, fill=INK)
-    if phone:
-        d.line((40, 182, w - 40, 182), fill=(230, 225, 215), width=2)
-        f2 = F(54, 'ExtraBold'); t = phone
-        while d.textlength(t, font=f2) > w - 80 and f2.size > 30:
-            f2 = F(f2.size - 4, 'ExtraBold')
-        tw = d.textlength(t, font=f2)
-        d.text(((w - tw) / 2, 205), t, font=f2, fill=BLUE)
-    return np.asarray(im).copy()
+def pop_sound(sr, k):
+    """Tiếng "tách" ngắn khi biểu tượng bật ra (cao dần theo thứ tự)."""
+    n = int(0.09 * sr); t = np.arange(n) / sr
+    f = 1500 + 180 * k
+    tone = np.sin(2 * np.pi * (f * t - 2500 * t * t)) * np.exp(-t * 55)
+    click = np.random.default_rng(k).standard_normal(n) * np.exp(-t * 400) * 0.35
+    return ((tone + click) * 0.5).astype(np.float32)
+
+
+ICONS = ['tim', 'luu', 'chiase', 'theodoi']
+POP0, POPD = 0.35, 0.34                                            # biểu tượng đầu bật sau 0.35s, cách nhau 0.34s
+
+
+def draw_icons(fr, dt, size=150):
+    """Vẽ 4 biểu tượng tim / lưu / chia sẻ / theo dõi bật lần lượt (dt = giây kể từ lúc bắt đầu đoạn cuối)."""
+    gap = 70
+    tw = len(ICONS) * size + (len(ICONS) - 1) * gap
+    x0, cy = (W - tw) // 2, 1250
+    for i, k in enumerate(ICONS):
+        u = dt - (POP0 + i * POPD)
+        if u <= 0:
+            continue
+        sc = 1.18 * ease(u / 0.16) if u < 0.16 else 1.18 - 0.18 * ease((u - 0.16) / 0.14) if u < 0.3 else 1.0
+        if sc <= 0.05:
+            continue
+        key = (k, int(sc * 100))
+        im = _ICON_CACHE.get(key)
+        if im is None:
+            big = _icon(k, size * 2)
+            sh = Image.new('RGBA', (size * 2 + 40, size * 2 + 40), (0, 0, 0, 0))
+            ImageDraw.Draw(sh).ellipse((20, 30, size * 2 + 20, size * 2 + 30), fill=(0, 0, 0, 60))
+            sh = sh.filter(ImageFilter.GaussianBlur(10)); sh.alpha_composite(big, (20, 20))
+            s2 = max(8, int((size + 20) * sc))
+            im = np.asarray(sh.resize((s2, s2), Image.LANCZOS)).copy()
+            _ICON_CACHE[key] = im
+        cx = x0 + i * (size + gap) + size // 2
+        over(fr, im, cx - im.shape[1] // 2, cy - im.shape[0] // 2)
+
+
+_ICON_CACHE = {}
 
 
 def top_band():
@@ -651,7 +670,7 @@ class Chapter:
                 return lerp(full, self.center(n - 1) + (1.0,), ease((t - (zin)) / 0.55))
             if t < self.ends[n - 1]:
                 return self.center(n - 1) + (1.0,)
-            return lerp(self.center(n - 1) + (1.0,), full, ease((t - self.ends[n - 1]) / 1.0))
+            return self.center(n - 1) + (1.0,)                    # giữ máy ở ô kết để đọc rõ hotline
         if t >= self.ends[last_main]:
             zout = self.ends[last_main]
             return lerp(self.center(last_main) + (1.0,), full, ease((t - zout) / 1.1))
@@ -753,8 +772,8 @@ def make(job, outdir):
     if not blocks:
         raise RuntimeError('Kịch bản trống.')
     if not any(b['cta'] for b in blocks):
-        blocks.append({'big': 'Theo dõi kênh nhé!', 'small': 'Inbox Du Học Hải Dương', 'num': None, 'img': 'logo', 'cta': True,
-                       'say': 'Theo dõi Du Học Hải Dương để không bỏ lỡ tin du học mới nhé.'})
+        blocks.append({'big': 'Inbox Du Học Hải Dương', 'small': '', 'num': None, 'img': 'logo', 'cta': True,
+                       'say': 'Cần tư vấn, inbox Du Học Hải Dương nhé.'})
     cta = [b for b in blocks if b['cta']][-1]
     blocks = [b for b in blocks if not b['cta']] + [cta]           # ô kết luôn ở cuối
     used = []
@@ -773,13 +792,16 @@ def make(job, outdir):
                 b['image'] = rest.pop(0)
     log('Số ô:', len(blocks))
     # ---- giọng đọc
-    phone = (job.get('phone') or '').strip()
+    phone = (job['phone'] if 'phone' in job else DEFAULT_PHONE).strip()
     want_cta = job.get('cta', True)
-    if want_cta:                                                   # tự thêm lời kêu gọi lưu / theo dõi nếu kịch bản chưa có
-        last = blocks[-1]
+    last = blocks[-1]
+    if want_cta or phone:                                          # ô kết luôn: Inbox Du Học Hải Dương + hotline
+        last['big'] = 'Inbox Du Học Hải Dương'
+        last['small'] = phone or last['small']
+    if want_cta:                                                   # tự thêm lời nhắc thả tim / lưu / theo dõi nếu chưa có
         low = last['say'].lower()
-        if 'theo dõi' not in low and 'lưu' not in low:
-            last['say'] = last['say'].rstrip() + ' Lưu video lại để xem khi cần, và theo dõi kênh để không bỏ lỡ nhé.'
+        if 'theo dõi' not in low and 'thả tim' not in low:
+            last['say'] = last['say'].rstrip() + ' Thả tim, lưu video và theo dõi kênh để biết thêm nhiều thông tin hữu ích nhé.'
     say_txt = [clean_say(b['say']) for b in blocks]
     wavs = tts_all(say_txt, job.get('voice') or d.get('voice') or 'auto:nam', work)
     clips = [trim(read_wav(w)) for w in wavs]
@@ -816,9 +838,15 @@ def make(job, outdir):
         ch.times = times
         ch.t_end = t
         log(f'Chương {ci + 1}: {ch.t_begin:.1f}s → {t:.1f}s')
-    TAIL = 3.6 if (phone or want_cta) else 1.4                     # đủ chỗ cho thẻ cuối (tim / lưu / SĐT)
+    TAIL = 0.2 + POP0 + 3 * POPD + 1.3 if want_cta else 1.4       # đủ chỗ cho 4 biểu tượng bật ra
+    t_icons = t + 0.2                                              # ngay sau câu kêu gọi
     total = t + TAIL
-    audio.append(np.zeros(int(TAIL * sr), np.float32))
+    tail = np.zeros(int(TAIL * sr), np.float32)
+    if want_cta:
+        for i in range(len(ICONS)):
+            a0 = int((0.2 + POP0 + i * POPD) * sr); snd = pop_sound(sr, i)
+            tail[a0:a0 + len(snd)] += snd[:len(tail) - a0]
+    audio.append(tail)
     pcm = (np.concatenate(audio).clip(-1, 1) * 32767).astype(np.int16)
     voice_wav = os.path.join(work, 'voice.wav')
     with wave.open(voice_wav, 'wb') as w:
@@ -861,7 +889,6 @@ def make(job, outdir):
                            '-shortest', '-movflags', '+faststart', out_mp4], stdin=subprocess.PIPE)
     only = job.get('_frames')
     cover = None
-    END = None
     for fi in ([x if x >= 0 else n + x for x in only] if only else range(n)):
         tm = fi / FPS
         ci = max(i for i, ch in enumerate(chapters) if ch.t_begin <= tm + 1e-6)
@@ -882,12 +909,8 @@ def make(job, outdir):
         if s:
             sb = subtitle_img(*s)
             over(fr, sb, 520 - sb.shape[1] // 2, SUB_Y)
-        if (phone or want_cta) and tm > total - 3.0:              # thẻ cuối trượt lên
-            if END is None:
-                END = end_card(phone)
-            u = ease((tm - (total - 3.0)) / 0.45)
-            ey = int(1380 - END.shape[0] + (1 - u) * 160)
-            over(fr, END, (W - END.shape[1]) // 2, ey, mult=u)
+        if want_cta and tm > t_icons:                              # 4 biểu tượng bật lần lượt + tiếng tách
+            draw_icons(fr, tm - t_icons)
         cv2.rectangle(fr, (80, 1600), (960, 1612), (230, 225, 215), -1)
         cv2.rectangle(fr, (80, 1600), (80 + max(12, int(880 * min(1, tm / total))), 1612), OR, -1)
         if only:

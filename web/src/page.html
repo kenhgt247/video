@@ -189,9 +189,9 @@
         </div>
         <div id="gMsg" class="muted"></div>
       </details>
-      <label>SĐT / Zalo hiện ở cuối video và trong bài đăng</label>
+      <label>Hotline hiện ở ô cuối video (dưới chữ "Inbox Du Học Hải Dương") và trong bài đăng</label>
       <input type="text" id="phone" placeholder="VD: Hotline/Zalo: 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
-      <label style="display:flex;gap:8px;align-items:center;color:#333;font-size:15px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Tự thêm thẻ cuối: thả tim · lưu lại xem sau · gửi cho bạn · theo dõi kênh (và câu nhắc lưu, theo dõi trong lời đọc nếu kịch bản chưa có)</label>
+      <label style="display:flex;gap:8px;align-items:center;color:#333;font-size:15px"><input type="checkbox" id="cta" checked onchange="localStorage.setItem('hdvt_cta', this.checked ? '1' : '0')" style="width:auto"> Cuối video: hiện lần lượt 4 biểu tượng tim · lưu · chia sẻ · theo dõi kèm tiếng "tách", và đọc câu "Thả tim, lưu video và theo dõi kênh…" nếu kịch bản chưa có</label>
       <p><button class="btn" id="go" onclick="make()">Tạo video</button></p>
       <div id="job"></div>
     </div>
@@ -677,7 +677,7 @@ function makePosts(scriptText) {
   const bl = d.blocks.filter(b => !b.cta);
   const cta = d.blocks.find(b => b.cta);
   const title = d.title || (bl[0] ? bl[0].big : 'Video du học');
-  const contact = (localStorage.getItem('hdvt_contact') || '').trim();
+  const contact = (localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 0912 434 666').trim();
   const tags = hashtags(scriptText);
   const hook = bl[0] ? bl[0].say : title;
   const points = bl.slice(1).map(b => (b.num ? b.num + '. ' : '✅ ') + b.big + (b.small ? ' – ' + b.small : ''));
@@ -697,7 +697,7 @@ function postsBox(scriptText, id) {
     <textarea id="pt-${id}">${escH(POSTS[id].tiktok)}</textarea>
     <p class="row"><button class="btn or" onclick="copyPost('${id}', this)">Chép bài</button></p>
     <label>SĐT / Zalo thêm vào mọi bài (lưu lại cho lần sau)</label>
-    <input type="text" value="${escH(localStorage.getItem('hdvt_contact') || '')}" placeholder="VD: Hotline/Zalo 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
+    <input type="text" value="${escH(localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 0912 434 666')}" placeholder="VD: Hotline/Zalo 09xx xxx xxx" onchange="localStorage.setItem('hdvt_contact', this.value)">
   </div>`;
 }
 function showPost(id, k, btn) {
@@ -852,7 +852,7 @@ async function start() {
   show('app'); buildIdx(); buildPaRx(); loadVoices();
   $('script').value = localStorage.getItem('hdvt_script') || '';
   $('hotText').value = localStorage.getItem('hdvt_hot') || '';
-  $('phone').value = localStorage.getItem('hdvt_contact') || '';
+  $('phone').value = localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 0912 434 666';
   $('cta').checked = localStorage.getItem('hdvt_cta') !== '0';
   preview();
   const j = localStorage.getItem('hdvt_job'); if (j) watch(j);
