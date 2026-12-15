@@ -184,7 +184,8 @@ async function status(env, id, loai = 'job', wf = WF) {
 
 async function videoProxy(req, env, id, dl, loai = 'job') {
   const rel = await ghJson(env, `/releases/tags/${loai}-${id}`);
-  const asset = rel && (rel.assets || []).find(a => a.name.endsWith(dl === 'bia' ? '.jpg' : '.mp4'));
+  const ngang = String(dl).startsWith('ngang'), la169 = a => a.name.endsWith('_ngang_16x9.mp4');
+  const asset = rel && (rel.assets || []).find(a => dl === 'bia' ? a.name.endsWith('.jpg') : a.name.endsWith('.mp4') && la169(a) === ngang);
   if (!asset) return new Response('Chưa có video', { status: 404 });
   const r = await gh(env, `/releases/assets/${asset.id}`, { headers: { accept: 'application/octet-stream' }, redirect: 'manual' });
   const loc = r.headers.get('location');
@@ -192,7 +193,7 @@ async function videoProxy(req, env, id, dl, loai = 'job') {
   const src = loc ? await fetch(loc, { headers: range ? { range } : {} }) : r;
   const h = new Headers({ 'content-type': dl === 'bia' ? 'image/jpeg' : 'video/mp4', 'accept-ranges': 'bytes', 'cache-control': 'private, max-age=86400' });
   for (const k of ['content-length', 'content-range', 'etag', 'last-modified']) { const v = src.headers.get(k); if (v) h.set(k, v); }
-  if (dl === '1') h.set('content-disposition', `attachment; filename="${asset.name.replace(/[^A-Za-z0-9_.-]/g, '_')}"`);
+  if (dl === '1' || dl === 'ngang_tai') h.set('content-disposition', `attachment; filename="${asset.name.replace(/[^A-Za-z0-9_.-]/g, '_')}"`);
   return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
 }
 
@@ -256,14 +257,14 @@ export default {
       }
       k = p.match(/^\/api\/kc\/trangthai\/([a-z0-9]+)$/);
       if (k) return json(await status(env, k[1], 'kc', KC_WF));
-      k = p.match(/^\/kc\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
-      if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : (k[2] === 'bia' ? 'bia' : ''), 'kc');
+      k = p.match(/^\/kc\/v\/([a-z0-9]+)(?:\/(tai|bia|ngang|ngang_tai))?$/);
+      if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : k[2] || '', 'kc');
       if (p === '/api/kc/ds') {
         const items = [];
         for (const r of await ghJson(env, '/releases?per_page=60') || []) {
           if (!r.tag_name.startsWith('kc-')) continue;
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
-          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '' });
+          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '', ngang: !!info.file_ngang });
         }
         return json({ items });
       }

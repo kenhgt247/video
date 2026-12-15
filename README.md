@@ -99,3 +99,4 @@ Có thể viết sẵn ở cuối kịch bản các mục `CHỮ BÌA:`, `BÀI F
 Hai kiểu hình: **nét que** (mặc định: người que mảnh, nền phẳng vẽ bằng mã trong `NQ`, lời kể nằm dưới khung) và **tranh** (`KIỂU: tranh`).
 Khung giải thích: `BẢNG`, `SO SÁNH`, `DANH SÁCH`, `BIỂU ĐỒ`, `MỐC`. Dòng bắt đầu bằng `+` hiện ra cùng câu `KỂ` ngay sau nó, `DẤU:` đóng dấu đỏ.
 Mảng miếng: `NGHĨ (Tên)`, `ĐẾM`, `SỐ`, `THẺ`, `KẾT`, chia đôi màn hình bằng `CẢNH: nơi một + nơi hai | Người một, Người hai`.
+Mỗi lần dựng ra hai video chung một giọng: dọc 1080×1920 và ngang 1920×1080 (`datKhung` trong `may_dien.js` đổi bố cục). Kiểu `tranh` chỉ có bản dọc.

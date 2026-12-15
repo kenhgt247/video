@@ -181,19 +181,21 @@ def dung(job, out):
         log(f"Phim: {kb['ten']} – {len(kb['loi'])} câu"); giong, kt = doc_giong(kb['loi'], work); log(f'Giọng xong sau {time.time() - t0:.0f}s')
         tl = pg.evaluate("d=>{window.tl=KC.build(kb,d);return {T:tl.T,noi:tl.noi,am:tl.am,canh:tl.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb})),shots:tl.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co}))}}", [round(len(x) / SR, 3) for x in giong])
         nhac = job.get('nhac') or kb['nhac']; tieng_f, env = tron_tieng(tl, giong, nhac, float(job.get('nhac_vol', 50)), work)
-        pg.evaluate("async e=>{window.ENV=e;window.G=document.getElementById('c').getContext('2d',{alpha:false});await KC.load([tl]);window.KH=t=>{KC.draw(G,tl,t,x=>ENV[Math.floor(x*60)]||0);return document.getElementById('c').toDataURL('image/jpeg',.92)}}", env)
-        hinh_f = os.path.join(work, 'hinh.mp4'); n = int(tl['T'] * FPS)
-        f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', hinh_f], stdin=subprocess.PIPE)
-        for i in range(0, n, 10):
-            for u in pg.evaluate('([a,n])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d));return r}' % FPS, [i, min(n, i + 10)]): f.stdin.write(base64.b64decode(u.split(',')[1]))
-            if i % 600 == 0: log(f'  hình {i}/{n} ({time.time() - t0:.0f}s)')
-        f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
-        bia = pg.evaluate("o=>{const c=document.getElementById('c');KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", job.get('bia') or {}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        pg.evaluate("async e=>{window.ENV=e;window.G=document.getElementById('c').getContext('2d',{alpha:false});await KC.load([tl]);window.KH=(t,n)=>{KC.draw(G,tl,t,x=>ENV[Math.floor(x*60)]||0,n);return document.getElementById('c').toDataURL('image/jpeg',.92)}}", env)
+        n = int(tl['T'] * FPS); ban = [('video.mp4', 0)] + ([('video_ngang.mp4', 1)] if pg.evaluate("tl.kb.kieu!=='tranh'") else [])     # dọc, rồi ngang: chung giọng, chung nhịp
+        for ten_f, ng in ban:
+          pg.evaluate("n=>{const c=document.getElementById('c');c.width=n?1920:1080;c.height=n?1080:1920}", ng)
+          f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', os.path.join(work, ten_f)], stdin=subprocess.PIPE)
+          for i in range(0, n, 10):
+            for u in pg.evaluate('([a,n,g])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d,g));return r}' % FPS, [i, min(n, i + 10), ng]): f.stdin.write(base64.b64decode(u.split(',')[1]))
+            if i % 600 == 0: log(f'  hình {"ngang" if ng else "dọc"} {i}/{n} ({time.time() - t0:.0f}s)')
+          f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
+        bia = pg.evaluate("o=>{const c=document.getElementById('c');c.width=1080;c.height=1920;KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", job.get('bia') or {}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
         if loi_js: raise RuntimeError('Lỗi vẽ: ' + loi_js[0])
-    video = os.path.join(out, 'video.mp4')
-    subprocess.run([FF, '-v', 'error', '-y', '-i', hinh_f, '-i', tieng_f, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', video], check=True)
+    aac = os.path.join(work, 'tieng.m4a'); subprocess.run([FF, '-v', 'error', '-y', '-i', tieng_f, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', aac], check=True)
+    for ten_f, _ in ban: subprocess.run([FF, '-v', 'error', '-y', '-i', os.path.join(work, ten_f), '-i', aac, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', os.path.join(out, ten_f)], check=True)
     ten = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', kb['ten'].lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()).strip('_')[:50] or 'video'
-    info = {'ok': True, 'loai': 'ke_chuyen', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': ten + '.mp4', 'script': job['script'], 'canh_bao': kb['bao'], 'doc_chua_ro': [k for k in kt if k['diem'] < .8], 'phut_dung': round((time.time() - t0) / 60, 1)}
+    info = {'ok': True, 'loai': 'ke_chuyen', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': ten + '.mp4', 'file_ngang': ten + '_ngang_16x9.mp4' if len(ban) > 1 else '', 'script': job['script'], 'canh_bao': kb['bao'], 'doc_chua_ro': [k for k in kt if k['diem'] < .8], 'phut_dung': round((time.time() - t0) / 60, 1)}
     json.dump(kt, open(os.path.join(out, 'kiem_tra_giong.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return info
 
 if __name__ == '__main__':
