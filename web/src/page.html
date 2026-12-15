@@ -409,6 +409,7 @@ Lời đọc của Ô, 1–2 câu.
 (một dòng trống)
 ... các Ô tiếp theo ...
 Ô cuối: dòng đầu viết "chữ to | chữ nhỏ @logo" (có chữ trước @logo).
+Không tự thêm @tên hình nào khác ngoài @logo (phần mềm tự chọn hình). Lời đọc luôn nằm ở dòng riêng bên dưới dòng CHỮ TO | chữ nhỏ.
 
 Quy tắc chữ trên bảng: chữ to tối đa 18 ký tự, đặt con số hoặc từ khoá quan trọng nhất vào đây (ví dụ "40.000 Đài tệ"); chữ nhỏ tối đa 28 ký tự. Ý liệt kê thì bắt đầu dòng bằng "1. ", "2. ", "3. ". Không lặp ý giữa các Ô.
 Quy tắc lời đọc: viết số bằng chữ khi đọc (bốn mươi nghìn Đài tệ, ngày bảy tháng mười); tên trường nước ngoài viết kèm tên tiếng Việt nếu có.
@@ -499,19 +500,24 @@ const khongDau = s => s.toLowerCase().normalize('NFD').replace(/đ/g, 'd').repla
 function parse(text) {
   const out = { title: '', source: '', school: '', blocks: [], warnings: [] };
   const groups = []; let cur = []; let lastMeta = null;
-  for (const raw of text.replace(/\r/g, '').split('\n')) {
+  text = text.replace(/\r/g, '').replace(/[\u2060\ufffc\u200b\ufeff]/g, '')
+    .replace(/^((?:TIÊU ĐỀ|TIEU DE|NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:[^\n|]*?)\s+((?:NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:)/gim, '$1\n$2');
+  for (const raw of text.split('\n')) {
     const line = raw.trim();
-    if (/^(KIỂM TRA|KIEM TRA)\b/i.test(line)) break;
+    if (!line.includes('|') && /^(KIỂM TRA|KIEM TRA)\b/.test(line)) break;
     const m = line.match(/^([^:|@]{2,12}):\s*(.*)$/);
     if (m && META[khongDau(m[1]).trim()]) { lastMeta = META[khongDau(m[1]).trim()]; out[lastMeta] = m[2].trim(); continue; }
     if (line && lastMeta && !cur.length && !line.includes('|')) { out[lastMeta] = (out[lastMeta] + ' ; ' + line).replace(/^ ; /, ''); continue; }
     lastMeta = null;
     if (!line || /^-{3,}$/.test(line)) { if (cur.length) { groups.push(cur); cur = []; } continue; }
+    if (line.includes('|') && cur.length) { groups.push(cur); cur = []; }
     cur.push(line);
   }
   if (cur.length) groups.push(cur);
   groups.forEach((g, gi) => {
     let head = g[0];
+    const mi = head.match(/^(.*?@[A-Za-z0-9_./-]+)\s+([^@].*)$/);
+    if (mi && !mi[2].includes('|')) { head = mi[1]; g = [head, mi[2], ...g.slice(1)]; }
     const imgs = [...head.matchAll(/@([A-Za-z0-9_./-]+)/g)].map(x => x[1]);
     head = head.replace(/\s*@[A-Za-z0-9_./-]+/g, '').trim();
     let num = null; const m = head.match(/^(\d{1,2})[.)]\s+(.*)$/);
@@ -632,7 +638,7 @@ function preview() {
   const used = [];
   $('cells').innerHTML = blocks.map((b, i) => {
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
-    const thieu = img && !b.img && !img.startsWith('truong/') && pick.score < MISS_MIN;
+    const thieu = img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN);
     const src = img && img.startsWith('truong/') ? `/img/a/${img}` : `/img/kho/${img}.png`;
     return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
@@ -654,7 +660,8 @@ function setImg(i, name) {
     if (l && metaCont && !inBlock && !l.includes('|')) continue;
     metaCont = false;
     if (!l || /^-{3,}$/.test(l)) { inBlock = false; continue; }
-    if (!inBlock) { inBlock = true; gi++; if (gi === i) { lines[k] = lines[k].replace(/\s*@[A-Za-z0-9_]+/g, '') + ' @' + name; break; } }
+    if (inBlock && l.includes('|')) inBlock = false;
+    if (!inBlock) { inBlock = true; gi++; if (gi === i) { const mm = lines[k].match(/^(.*?)\s*(@[A-Za-z0-9_./-]+)\s+([^@|].*)$/); lines[k] = mm ? mm[1].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name + '\n' + mm[3] : lines[k].replace(/\s*@[A-Za-z0-9_./-]+/g, '') + ' @' + name; break; } }
   }
   $('script').value = lines.join('\n'); preview();
 }
@@ -838,7 +845,7 @@ function missRecord(script) {
   const d = parse(script), used = [];
   d.blocks.filter(b => b.say || b.big).forEach(b => {
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
-    if (img && !b.img && !img.startsWith('truong/') && pick.score < MISS_MIN) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
+    if (img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN)) missAdd(b.big, (b.small ? b.small + '. ' : '') + b.say.slice(0, 140));
   });
 }
 function missRender() {

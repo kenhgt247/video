@@ -31,12 +31,15 @@ def khong_dau(s):
 def parse(text):
     """Trả về dict: title, source, voice, blocks[], warnings[]."""
     text = (text or '').replace('\r\n', '\n').replace('\r', '\n')
+    text = re.sub(r'[\u2060\ufffc\u200b\ufeff]', '', text)          # ký tự rác khi chép link từ ChatGPT
+    # "TIÊU ĐỀ: ... NGUỒN: ..." dính chung một dòng -> tách ra
+    text = re.sub(r'(?im)^((?:TIÊU ĐỀ|TIEU DE|NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:[^\n|]*?)\s+((?:NGUỒN|NGUON|GIỌNG|GIONG|TRƯỜNG|TRUONG)\s*:)', r'\1\n\2', text)
     out = {'title': '', 'source': '', 'voice': '', 'school': '', 'blocks': [], 'warnings': []}
     groups, cur = [], []
     last_meta = None
     for raw in text.split('\n'):
         line = raw.strip()
-        if re.match(r'^(KIỂM TRA|KIEM TRA)\b', line, re.I):       # phần soát nguồn của AI: không đưa vào video
+        if '|' not in line and re.match(r'^(KIỂM TRA|KIEM TRA)\b', line):   # phần soát nguồn của AI (viết HOA): không đưa vào video
             break
         m = re.match(r'^([^:|@]{2,12}):\s*(.*)$', line)
         if m and khong_dau(m.group(1)).strip() in META:
@@ -51,11 +54,18 @@ def parse(text):
             if cur:
                 groups.append(cur); cur = []
             continue
+        if '|' in line and cur:                                # dòng có "|" luôn là Ô mới (kể cả khi quên dòng trống)
+            groups.append(cur); cur = []
         cur.append(line)
     if cur:
         groups.append(cur)
     for gi, g in enumerate(groups):
         head = g[0]
+        g = list(g)
+        mi = re.match(r'^(.*?@[A-Za-z0-9_./-]+)\s+([^@].*)$', head)   # "CHỮ TO | chữ nhỏ @hinh Lời đọc..." viết liền một dòng
+        if mi and '|' not in mi.group(2):
+            head = mi.group(1)
+            g = [head, mi.group(2)] + g[1:]
         imgs = re.findall(r'@([A-Za-z0-9_./-]+)', head)
         head = re.sub(r'\s*@[A-Za-z0-9_./-]+', '', head).strip()
         num = None
