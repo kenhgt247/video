@@ -45,7 +45,7 @@
     <h2>2. Dán kịch bản, xem trước</h2>
     <p class="hang"><button onclick="mau()">Dùng kịch bản mẫu</button></p>
     <textarea id="kb" spellcheck="false" aria-label="Kịch bản" placeholder="Dán kịch bản vào đây…"></textarea>
-    <div id="tt" class="mo" style="margin-top:8px"></div><div id="bao"></div>
+    <div id="tt" class="mo" style="margin-top:8px"></div><div id="bao"></div><div id="hinhAI" class="hang"></div>
     <canvas id="man" width="1080" height="1920" aria-label="Xem trước phim"></canvas>
     <input type="range" id="tua" min="0" max="1000" value="0" aria-label="Tua phim">
     <p class="hang" style="justify-content:center"><button class="vang" id="chay" onclick="chay()">▶ Xem trước</button><button id="huongXem" onclick="doiXem()">Xem khung ngang</button></p>
@@ -90,7 +90,7 @@ async function mo() {
   try { await danhSach(); } catch (e) { return; }
   $('app').classList.remove('an'); if (!window.KC) await nap('/kc/may_dien.js'); MAU = await (await fetch('/kc/mau.txt')).text();
   $('kenh').value = L('kenh') ?? 'Bùi Văn Bắc · Chuyện du học'; $('ghichu').value = L('ghichu') ?? 'Nhân vật và câu chuyện được hư cấu'; $('vol').value = L('vol') ?? 50; $('y').value = L('y') || ''; $('kb').value = L('kb') || MAU;
-  const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể.<br><b>Tên (cảm xúc, hành động):</b> lời thoại.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>KHUNG GIẢI THÍCH</b> (mỗi dòng bắt đầu bằng dấu + sẽ hiện ra cùng câu KỂ ngay sau nó):<br><b>BẢNG:</b> tên | ghi chú: … rồi <b>+ mục (chú thích) = số</b>. Số âm màu đỏ, số dương màu xanh.<br><b>SO SÁNH:</b> tên | cột trái = cột phải, rồi <b>+ trái = phải</b>.<br><b>DANH SÁCH:</b> tên, rồi <b>+ ✓ việc nên làm</b>, <b>+ ✗ việc nên tránh</b>, hoặc không ghi dấu để máy đánh số.<br><b>BIỂU ĐỒ:</b> tên, rồi <b>+ mục = số</b>.<br><b>MỐC:</b> tên, rồi <b>+ Tháng 9 = việc</b>.<br><b>DẤU:</b> chữ đóng dấu đỏ lên khung.</p><p><b>MẢNG MIẾNG</b> (đặt trước câu đi kèm):<br><b>NGHĨ (Tên):</b> nhà lầu 4 tầng, hoặc vài chữ, hoặc đồ vật.<br><b>ĐẾM:</b> 3. &nbsp;<b>SỐ:</b> +1.000.000đ. &nbsp;<b>THẺ:</b> tiêu đề | dòng | dòng (thẻ cảnh báo).<br><b>Chia đôi màn hình:</b> CẢNH: ký túc xá, đêm + phòng khách | Nam, Mẹ.<br><b>KẾT:</b> câu chốt | câu chốt | câu hỏi?</p><p>Muốn hình nền chi tiết như bản cũ, thêm dòng <b>KIỂU: tranh</b> ở đầu kịch bản.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
+  const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể.<br><b>Tên (cảm xúc, hành động):</b> lời thoại.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật. Món chưa có thì AI vẽ kèm bằng phần <b>HÌNH tên món: &lt;svg…&gt;</b> ở cuối kịch bản.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>KHUNG GIẢI THÍCH</b> (mỗi dòng bắt đầu bằng dấu + sẽ hiện ra cùng câu KỂ ngay sau nó):<br><b>BẢNG:</b> tên | ghi chú: … rồi <b>+ mục (chú thích) = số</b>. Số âm màu đỏ, số dương màu xanh.<br><b>SO SÁNH:</b> tên | cột trái = cột phải, rồi <b>+ trái = phải</b>.<br><b>DANH SÁCH:</b> tên, rồi <b>+ ✓ việc nên làm</b>, <b>+ ✗ việc nên tránh</b>, hoặc không ghi dấu để máy đánh số.<br><b>BIỂU ĐỒ:</b> tên, rồi <b>+ mục = số</b>.<br><b>MỐC:</b> tên, rồi <b>+ Tháng 9 = việc</b>.<br><b>DẤU:</b> chữ đóng dấu đỏ lên khung.</p><p><b>MẢNG MIẾNG</b> (đặt trước câu đi kèm):<br><b>NGHĨ (Tên):</b> nhà lầu 4 tầng, hoặc vài chữ, hoặc đồ vật.<br><b>ĐẾM:</b> 3. &nbsp;<b>SỐ:</b> +1.000.000đ. &nbsp;<b>THẺ:</b> tiêu đề | dòng | dòng (thẻ cảnh báo).<br><b>Chia đôi màn hình:</b> CẢNH: ký túc xá, đêm + phòng khách | Nam, Mẹ.<br><b>KẾT:</b> câu chốt | câu chốt | câu hỏi?</p><p>Muốn hình nền chi tiết như bản cũ, thêm dòng <b>KIỂU: tranh</b> ở đầu kịch bản.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
   try { const f = new FontFace('KC Chu', 'url(/kc/chu.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); await Promise.all([['500', '500 600'], ['700', '700'], ['800', '800 900']].map(async ([n, w]) => { const x = new FontFace('KC Than', `url(/kc/than-${n}.otf)`, { weight: w }); await x.load(); document.fonts.add(x); })); } catch (e) { /* dùng chữ của máy */ }
   doc(); const v = L('viec'); if (v) theo(v);
 }
@@ -100,6 +100,7 @@ async function doc() {
   const b = [...kb.bao]; if (!/^\s*CẢNH\s*:/im.test($('kb').value)) b.unshift('Đây là văn xuôi, máy tự đoán cảnh nên diễn còn đơn giản. Muốn hay hơn, nhờ ChatGPT viết lại bằng câu lệnh ở bước 1.'); KC.loiCua(kb).forEach(l => { if (l.loi.split(/\s+/).length > 26) b.push('Câu dài, nên tách đôi: "' + l.loi.slice(0, 50) + '…"'); });
   $('bao').innerHTML = [...new Set(b)].slice(0, 6).map(x => `<div class="bao">${thoat(x)}</div>`).join('');
   $('vai').innerHTML = ['Người kể', ...Object.keys(kb.vai)].map((t, i) => { const g = i ? kb.vai[t].giong : kb.ke; return `<div class="vai"><span>${thoat(t)}</span><select data-t="${i ? thoat(t) : ''}" aria-label="Giọng ${thoat(t)}">${GIONG.map(x => `<option${x === g ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`; }).join('');
+  $('hinhAI').innerHTML = kb.hinh.length ? '<span class="mo" style="width:100%">Hình AI vẽ kèm (xấu thì bảo AI vẽ lại đơn giản hơn):</span>' + kb.hinh.map((h, i) => `<figure style="margin:0;text-align:center"><canvas width="240" height="240" data-h="${i}" style="width:110px;border:2px solid var(--ink);border-radius:10px"></canvas><figcaption class="mo">${thoat(h.ten)}</figcaption></figure>`).join('') : ''; document.querySelectorAll('#hinhAI canvas').forEach(c => KC.veHinh(c.getContext('2d'), kb.hinh[+c.dataset.h].id, 240));
   try { await KC.load([tl], '/kc/nen/'); } catch (e) { $('bao').innerHTML += '<div class="loi">Không tải được hình nền, thử mở lại trang.</div>'; return; }
   phim = tl; gio = Math.min(gio, tl.T - .1); ve(); moBia(tl, '', $('kb').value);
 }
@@ -169,16 +170,24 @@ ${MUC_BAI}
 
 NHÂN VẬT: người kể là Nam. Các vai máy vẽ sẵn: Nam, Mẹ, Bố, Bà, Ông, Cô Tám (hàng xóm), Tuấn (bạn), Lan (bạn gái), Tư vấn, Ông chủ, Cô giáo. Ưu tiên dùng các tên này.
 
-CHỈ ĐƯỢC DÙNG (không có trong danh sách thì chọn cái gần nhất, đừng tự nghĩ thêm):
+CHỈ ĐƯỢC DÙNG (nơi, cảm xúc, hành động không có trong danh sách thì chọn cái gần nhất; riêng đồ vật chưa có thì tự vẽ, xem phần HÌNH):
 Nơi: ${t.canh.join(', ')}. Có thể thêm: đêm, chiều, mưa, cắt thẳng.
 Cảm xúc: ${t.cam.join(', ')}.
 Hành động: ${t.hanh.join(', ')}.
 Đồ vật: ${t.vat.join(', ')}. ("công thức" là tờ công thức rang ruốc, chỉ dùng cho đúng chuyện đó.)
 
+HÌNH: khi CẬN hoặc NGHĨ cần một đồ vật CHƯA có trong danh sách trên, hãy tự vẽ nó bằng SVG, đặt ở cuối cùng, sau BÌNH LUẬN GHIM. Tên trong HÌNH phải giống hệt tên sau CẬN. Tối đa 3 hình mỗi phim, chỉ vẽ món quan trọng với câu chuyện. Quy tắc vẽ:
+- viewBox="0 0 600 600", vật nằm giữa, to gần kín khung, nhìn phát nhận ra ngay. Không vẽ nền.
+- Chỉ dùng rect, circle, ellipse, line, polyline, polygon, path, text. Không dùng gradient, filter, image, style, script.
+- Nét viền đậm stroke="#1d1a18" stroke-width="12", tô màu phẳng. Màu nên dùng: #d8432b #f5b82e #3d87bd #57b0a0 #fffdf6 #e8e2d4 #8a5a34 #4d4a48. Từ 5 đến 25 nét, đơn giản kiểu tranh thiếu nhi. Không vẽ logo hay nhân vật có bản quyền.
+Ví dụ, trong kịch bản có dòng "CẬN: nồi cơm" thì cuối cùng viết:
+HÌNH nồi cơm:
+<svg viewBox="0 0 600 600" stroke="#1d1a18" stroke-width="12"><path d="M470 420 C560 420 530 510 580 530" fill="none"/><path d="M110 250 H490 V420 Q490 510 400 510 H200 Q110 510 110 420 Z" fill="#d8432b"/><path d="M100 250 Q110 120 300 120 Q490 120 500 250 Z" fill="#fffdf6"/><rect x="255" y="80" width="90" height="42" rx="14" fill="#4d4a48"/><rect x="85" y="236" width="430" height="34" rx="14" fill="#e8e2d4"/><rect x="210" y="320" width="180" height="120" rx="18" fill="#fffdf6"/><circle cx="255" cy="380" r="18" fill="#f5b82e"/><line x1="300" y1="365" x2="360" y2="365"/><line x1="300" y1="397" x2="340" y2="397"/></svg>
+
 VÍ DỤ ĐÚNG ĐỊNH DẠNG (chỉ học cách viết, đừng chép nội dung):
 ${MAU}
 
-Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất (khối code) để tôi chép một lần. Tuyệt đối không thêm dấu sao, dấu gạch đầu dòng hay số thứ tự vào kịch bản, trừ dấu * của dòng tô đậm trong khung.${lau ? '\n\nBây giờ hãy trả lời đúng một câu: "Đã sẵn sàng, anh cho chủ đề đi." rồi chờ tôi.' : ''}`; }
+Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất (khối code) để tôi chép một lần. Tuyệt đối không thêm dấu sao, dấu gạch đầu dòng hay số thứ tự vào kịch bản, trừ dấu * của dòng tô đậm trong khung. Phần HÌNH (nếu có) cũng nằm trong cùng khối đó.${lau ? '\n\nBây giờ hãy trả lời đúng một câu: "Đã sẵn sàng, anh cho chủ đề đi." rồi chờ tôi.' : ''}`; }
 async function chep(lau) { const s = cauLenh(lau); try { await navigator.clipboard.writeText(s); } catch (e) { const t = document.createElement('textarea'); t.value = s; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); } $('chepBao').textContent = lau ? 'Đã chép. Dán một lần vào cuộc trò chuyện mới của ChatGPT, từ đó cứ nhắn chủ đề là có kịch bản.' : 'Đã chép. Dán vào ChatGPT, rồi dán kịch bản nó trả về vào bước 2.'; }
 async function tao() { const n = $('tao'); if (!phim) { $('viec').innerHTML = '<div class="loi">Chưa có kịch bản.</div>'; return; } n.disabled = true; try { const d = await api('/api/kc/tao', { script: $('kb').value, nhac: $('nhac').value, nhac_vol: +$('vol').value, kenh: $('kenh').value, ghichu: $('ghichu').value, bia: BO && BO.kb === $('kb').value ? { k: BO.k, d1: BO.d1, d2: BO.d2 } : undefined }); L('viec', d.id); theo(d.id); } catch (e) { $('viec').innerHTML = `<div class="loi">${thoat(e.message)}</div>`; n.disabled = false; } }
 async function theo(id) { const t0 = Date.now(); $('tao').disabled = true; for (;;) { let d; try { d = await api('/api/kc/trangthai/' + id); } catch (e) { d = { state: 'dang' }; }
