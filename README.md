@@ -85,6 +85,7 @@ Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, b�
 ke_chuyen/may_dien.js    máy diễn: đọc kịch bản, nhân vật, hành động, bối cảnh, máy quay (dùng chung cho xem trước và dựng phim)
 ke_chuyen/dung_phim.py   giọng VieNeu từng vai (đọc vài lượt, Whisper chọn lượt rõ nhất), tiếng động, xuất video
 ke_chuyen/nen/           hình bối cảnh (lấy từ kho Phim-hay)
+ke_chuyen/MAU_HU_RUOC.txt         kịch bản mẫu trên trang và trong câu lệnh ChatGPT (công thức 30% hài, 30% kiến thức, 40% tình người)
 ke_chuyen/MAU_CA_XOM.txt          kịch bản mẫu kiểu nét que (mặc định), có khung giải thích và mảng miếng
 ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu kiểu tranh chi tiết (dòng `KIỂU: tranh`)
 .github/workflows/ke-chuyen.yml  máy dựng trên GitHub
