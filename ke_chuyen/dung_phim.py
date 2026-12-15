@@ -43,14 +43,18 @@ def doc_giong(loi, work):
     try: tts = Vieneu(precision='fp32')
     except TypeError: tts = Vieneu()
     ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
-    LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []
+    LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []; cam = []
     for i, l in enumerate(loi):
         chu = sach(l['loi'], rx, mp); g = l['giong'] if l['giong'] in ds else next((d for d in ds if l['giong'].lower() in d.lower()), ds[0]); f = []
         for k in range(LUOT):
             p = os.path.join(work, f'g{i:03d}_{k}.wav')
-            try: tts.save(tts.infer(chu, voice=g), p); f.append(p)
+            try:
+                tts.save(tts.infer(chu, voice=g), p)
+                if co_tieng(p): f.append(p)
+                else: log('  câu không ra tiếng, đọc lại', i, k)
             except Exception as e: log('  lỗi giọng', i, k, e)
-        if not f: raise RuntimeError('Không tạo được giọng cho câu: ' + l['loi'][:60])
+        if not f:                                                       # một câu hỏng không được làm hỏng cả phim
+            p = os.path.join(work, f'g{i:03d}_im.wav'); n = int(SR * max(1, len(chu.split()) / 4)); wavfile.write(p, SR, np.zeros(n, np.int16)); cam.append(l['loi']); log('  BỎ QUA câu không đọc được:', l['loi'][:60]); f = [p]
         giong_cua.append(g); tep.append((chu, f)); log(f'  giọng {i + 1}/{len(loi)} {g}: {chu[:50]}')
     kt = []; m = None
     try:
@@ -72,11 +76,17 @@ def doc_giong(loi, work):
                 if d > .985: break
                 if q == len(f) and tot < .92 and len(f) < LUOT + 3:          # chưa rõ chữ: đọc thêm lượt
                     p2 = os.path.join(work, f'g{i:03d}_{len(f)}.wav')
-                    try: tts.save(tts.infer(chu, voice=giong_cua[i]), p2); f.append(p2)
+                    try:
+                        tts.save(tts.infer(chu, voice=giong_cua[i]), p2)
+                        if co_tieng(p2): f.append(p2)
+                        else: break
                     except Exception: break
         if m: log(f'  nghe lại {i + 1}: {tot:.2f} | {nghe}')
-        kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': round(tot, 2) if tot >= 0 else 1}); ra.append(doc_wav(best))
+        kt.append({'cau': loi[i]['loi'], 'nghe': nghe, 'diem': 0 if loi[i]['loi'] in cam else round(tot, 2) if tot >= 0 else 1}); ra.append(doc_wav(best))
     return ra, kt
+
+def co_tieng(p):
+    r, x = wavfile.read(p); return len(x) > r * .15 and float(np.abs(x.astype(np.float64)).max()) > (90 if x.dtype == np.int16 else .003)
 
 def doc_wav(p):
     r, x = wavfile.read(p); x = x.astype(np.float32) / (32768 if x.dtype == np.int16 else 2147483648 if x.dtype == np.int32 else 1)
@@ -84,6 +94,7 @@ def doc_wav(p):
     if r != SR:
         from math import gcd
         k = gcd(r, SR); x = resample_poly(x, SR // k, r // k)
+    if len(x) < 2000 or np.abs(x).max() < 1e-4: return np.zeros(max(len(x), SR), np.float32)
     e = np.convolve(np.abs(x), np.ones(441) / 441, 'same'); w = np.nonzero(e > max(.003, .02 * e.max()))[0]
     x = x[max(0, w[0] - 1500): w[-1] + 3000].copy(); n = min(400, len(x) // 4); x[:n] *= np.linspace(0, 1, n); n = min(1500, len(x) // 3); x[-n:] *= np.linspace(1, 0, n)
     b, a = butter(2, 80 / (SR / 2), 'high'); x = lfilter(b, a, x); act = np.abs(x) > .03 * np.abs(x).max(); x = x / (np.sqrt((x[act] ** 2).mean()) + 1e-9) * .17
@@ -189,5 +200,5 @@ if __name__ == '__main__':
     job = json.load(open(sys.argv[1], encoding='utf-8')); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
     try: info = dung(job, out)
     except Exception as e:
-        import traceback; traceback.print_exc(); info = {'ok': False, 'loai': 'ke_chuyen', 'error': str(e)[:400]}
+        import traceback; traceback.print_exc(); info = {'ok': False, 'loai': 'ke_chuyen', 'error': ('' if isinstance(e, RuntimeError) else 'Máy dựng gặp lỗi, hãy gửi dòng này cho Claude: ') + str(e)[:400]}
     json.dump(info, open(os.path.join(out, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False); log(json.dumps({k: v for k, v in info.items() if k != 'script'}, ensure_ascii=False)); sys.exit(0 if info['ok'] else 1)
