@@ -29,7 +29,7 @@ SUB_Y = 1440
 PER_CHAPTER = 8                           # tối đa số ô nội dung trên một bảng
 DEFAULT_PHONE = 'Hotline/Zalo: 0912 434 666'
 GAP = 0.32                                # nghỉ giữa các ô
-OVERVIEW = 2.0                            # nghỉ cuối chương để lùi máy xem toàn cảnh
+OVERVIEW = 1.15                           # lùi máy xem toàn cảnh cuối chương (ngắn + có tiếng vút để không bị hẫng)
 LEAD = 0.25
 HANDF = A + 'PatrickHand-Regular.ttf'
 
@@ -499,6 +499,21 @@ def pop_sound(sr, k):
     return ((tone + click) * 0.5).astype(np.float32)
 
 
+def whoosh(sr, dur=0.55):
+    """Tiếng vút nhẹ (nhiễu lọc, to dần rồi nhỏ dần)."""
+    n = int(dur * sr); t = np.arange(n) / n
+    rng = np.random.default_rng(7)
+    x = rng.standard_normal(n).astype(np.float32)
+    k = 1 + (np.sin(np.pi * t) * 60).astype(int)                   # lọc thông thấp thay đổi theo thời gian
+    cs = np.cumsum(np.concatenate([[0], x]))
+    idx = np.arange(n)
+    lo = np.maximum(0, idx - k)
+    y = (cs[idx + 1] - cs[lo]) / (idx + 1 - lo)
+    env = np.sin(np.pi * t) ** 2
+    y = y * env
+    return (y / (np.abs(y).max() + 1e-6) * 0.16).astype(np.float32)
+
+
 ICONS = ['tim', 'luu', 'chiase', 'theodoi']
 POP0, POPD = 0.35, 0.34                                            # biểu tượng đầu bật sau 0.35s, cách nhau 0.34s
 
@@ -819,6 +834,7 @@ def make(job, outdir):
     sr = 44100
     t = LEAD
     timeline = []                                                  # (block index, start, end)
+    sfx = []
     bi = 0
     audio = [np.zeros(int(LEAD * sr), np.float32)]
     for ci, ch in enumerate(chapters):
@@ -826,6 +842,7 @@ def make(job, outdir):
         times = []
         for k, b in enumerate(ch.blocks):
             if b['cta']:
+                sfx.append(t)
                 pad = np.zeros(int(OVERVIEW * sr), np.float32); audio.append(pad); t += OVERVIEW
             clip = clips[bi]
             times.append((t, t + len(clip) / sr))
@@ -834,7 +851,9 @@ def make(job, outdir):
             audio.append(np.zeros(int(GAP * sr), np.float32)); t += GAP
             bi += 1
         if not ch.last:
-            audio.append(np.zeros(int((OVERVIEW + 0.6) * sr), np.float32)); t += OVERVIEW + 0.6
+            sfx.append(t)                                          # lùi máy ra
+            sfx.append(t + OVERVIEW + 0.45 - 0.55)                 # trượt sang bảng mới
+            audio.append(np.zeros(int((OVERVIEW + 0.45) * sr), np.float32)); t += OVERVIEW + 0.45
         ch.times = times
         ch.t_end = t
         log(f'Chương {ci + 1}: {ch.t_begin:.1f}s → {t:.1f}s')
@@ -847,7 +866,11 @@ def make(job, outdir):
             a0 = int((0.2 + POP0 + i * POPD) * sr); snd = pop_sound(sr, i)
             tail[a0:a0 + len(snd)] += snd[:len(tail) - a0]
     audio.append(tail)
-    pcm = (np.concatenate(audio).clip(-1, 1) * 32767).astype(np.int16)
+    mix = np.concatenate(audio)
+    for st in sfx:                                                 # tiếng vút nhẹ lấp khoảng lặng khi lùi máy / sang bảng
+        a0 = int(st * sr); w_ = whoosh(sr)[:max(0, len(mix) - a0)]
+        mix[a0:a0 + len(w_)] += w_
+    pcm = (mix.clip(-1, 1) * 32767).astype(np.int16)
     voice_wav = os.path.join(work, 'voice.wav')
     with wave.open(voice_wav, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
