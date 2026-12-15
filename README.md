@@ -85,7 +85,8 @@ Trang riêng: `/ke-chuyen`. Dán kịch bản, xem trước ngay trên máy, b�
 ke_chuyen/may_dien.js    máy diễn: đọc kịch bản, nhân vật, hành động, bối cảnh, máy quay (dùng chung cho xem trước và dựng phim)
 ke_chuyen/dung_phim.py   giọng VieNeu từng vai (đọc vài lượt, Whisper chọn lượt rõ nhất), tiếng động, xuất video
 ke_chuyen/nen/           hình bối cảnh (lấy từ kho Phim-hay)
-ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu, đủ các loại dòng
+ke_chuyen/MAU_CA_XOM.txt          kịch bản mẫu kiểu nét que (mặc định), có khung giải thích và mảng miếng
+ke_chuyen/MAU_DONG_TIEN_ME.txt   kịch bản mẫu kiểu tranh chi tiết (dòng `KIỂU: tranh`)
 .github/workflows/ke-chuyen.yml  máy dựng trên GitHub
 ```
 
@@ -94,3 +95,7 @@ Cách kể chuyện và đổi cỡ cảnh học từ dự án mở stickman-vid
 
 Bước 4 trên trang: ảnh bìa dọc 1080×1920 và ngang 1920×1080 (vẽ bằng chính nhân vật của phim), bài đăng Facebook / TikTok / YouTube, bình luận ghim, tải trọn bộ .zip.
 Có thể viết sẵn ở cuối kịch bản các mục `CHỮ BÌA:`, `BÀI FACEBOOK:`, `BÀI TIKTOK:`, `BÀI YOUTUBE:`, `BÌNH LUẬN GHIM:`.
+
+Hai kiểu hình: **nét que** (mặc định: người que mảnh, nền phẳng vẽ bằng mã trong `NQ`, lời kể nằm dưới khung) và **tranh** (`KIỂU: tranh`).
+Khung giải thích: `BẢNG`, `SO SÁNH`, `DANH SÁCH`, `BIỂU ĐỒ`, `MỐC`. Dòng bắt đầu bằng `+` hiện ra cùng câu `KỂ` ngay sau nó, `DẤU:` đóng dấu đỏ.
+Mảng miếng: `NGHĨ (Tên)`, `ĐẾM`, `SỐ`, `THẺ`, `KẾT`, chia đôi màn hình bằng `CẢNH: nơi một + nơi hai | Người một, Người hai`.

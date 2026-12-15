@@ -90,8 +90,8 @@ async function mo() {
   try { await danhSach(); } catch (e) { return; }
   $('app').classList.remove('an'); if (!window.KC) await nap('/kc/may_dien.js'); MAU = await (await fetch('/kc/mau.txt')).text();
   $('kenh').value = L('kenh') ?? 'Bùi Văn Bắc · Chuyện du học'; $('ghichu').value = L('ghichu') ?? 'Nhân vật và câu chuyện được hư cấu'; $('vol').value = L('vol') ?? 50; $('y').value = L('y') || ''; $('kb').value = L('kb') || MAU;
-  const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể.<br><b>Tên (cảm xúc, hành động):</b> lời thoại.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật.<br><b>BẢNG:</b> tên | mục = số | mục = số.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
-  try { const f = new FontFace('KC Chu', 'url(/kc/chu.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); } catch (e) { /* dùng chữ của máy */ }
+  const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể.<br><b>Tên (cảm xúc, hành động):</b> lời thoại.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>KHUNG GIẢI THÍCH</b> (mỗi dòng bắt đầu bằng dấu + sẽ hiện ra cùng câu KỂ ngay sau nó):<br><b>BẢNG:</b> tên | ghi chú: … rồi <b>+ mục (chú thích) = số</b>. Số âm màu đỏ, số dương màu xanh.<br><b>SO SÁNH:</b> tên | cột trái = cột phải, rồi <b>+ trái = phải</b>.<br><b>DANH SÁCH:</b> tên, rồi <b>+ ✓ việc nên làm</b>, <b>+ ✗ việc nên tránh</b>, hoặc không ghi dấu để máy đánh số.<br><b>BIỂU ĐỒ:</b> tên, rồi <b>+ mục = số</b>.<br><b>MỐC:</b> tên, rồi <b>+ Tháng 9 = việc</b>.<br><b>DẤU:</b> chữ đóng dấu đỏ lên khung.</p><p><b>MẢNG MIẾNG</b> (đặt trước câu đi kèm):<br><b>NGHĨ (Tên):</b> nhà lầu 4 tầng, hoặc vài chữ, hoặc đồ vật.<br><b>ĐẾM:</b> 3. &nbsp;<b>SỐ:</b> +1.000.000đ. &nbsp;<b>THẺ:</b> tiêu đề | dòng | dòng (thẻ cảnh báo).<br><b>Chia đôi màn hình:</b> CẢNH: ký túc xá, đêm + phòng khách | Nam, Mẹ.<br><b>KẾT:</b> câu chốt | câu chốt | câu hỏi?</p><p>Muốn hình nền chi tiết như bản cũ, thêm dòng <b>KIỂU: tranh</b> ở đầu kịch bản.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
+  try { const f = new FontFace('KC Chu', 'url(/kc/chu.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); await Promise.all([['500', '500 600'], ['700', '700'], ['800', '800 900']].map(async ([n, w]) => { const x = new FontFace('KC Than', `url(/kc/than-${n}.otf)`, { weight: w }); await x.load(); document.fonts.add(x); })); } catch (e) { /* dùng chữ của máy */ }
   doc(); const v = L('viec'); if (v) theo(v);
 }
 async function doc() {
@@ -100,7 +100,7 @@ async function doc() {
   const b = [...kb.bao]; if (!/^\s*CẢNH\s*:/im.test($('kb').value)) b.unshift('Đây là văn xuôi, máy tự đoán cảnh nên diễn còn đơn giản. Muốn hay hơn, nhờ ChatGPT viết lại bằng câu lệnh ở bước 1.'); KC.loiCua(kb).forEach(l => { if (l.loi.split(/\s+/).length > 26) b.push('Câu dài, nên tách đôi: "' + l.loi.slice(0, 50) + '…"'); });
   $('bao').innerHTML = [...new Set(b)].slice(0, 6).map(x => `<div class="bao">${thoat(x)}</div>`).join('');
   $('vai').innerHTML = ['Người kể', ...Object.keys(kb.vai)].map((t, i) => { const g = i ? kb.vai[t].giong : kb.ke; return `<div class="vai"><span>${thoat(t)}</span><select data-t="${i ? thoat(t) : ''}" aria-label="Giọng ${thoat(t)}">${GIONG.map(x => `<option${x === g ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`; }).join('');
-  try { await KC.load(tl.canh.map(c => c.nen), '/kc/nen/'); } catch (e) { $('bao').innerHTML += '<div class="loi">Không tải được hình nền, thử mở lại trang.</div>'; return; }
+  try { await KC.load([tl], '/kc/nen/'); } catch (e) { $('bao').innerHTML += '<div class="loi">Không tải được hình nền, thử mở lại trang.</div>'; return; }
   phim = tl; gio = Math.min(gio, tl.T - .1); ve(); moBia(tl, '', $('kb').value);
 }
 $('vai').addEventListener('change', e => { const t = e.target.dataset.t, g = e.target.value; let s = $('kb').value; if (!t) s = /^GIỌNG KỂ\s*:/im.test(s) ? s.replace(/^GIỌNG KỂ\s*:.*$/im, 'GIỌNG KỂ: ' + g) : s.replace(/^(T(?:ÊN|IÊU ĐỀ)\s*:.*)$/im, '$1\nGIỌNG KỂ: ' + g); else { const r = new RegExp('^VAI\\s*:\\s*' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*=(.*)$', 'im'), m = s.match(r); s = m ? s.replace(r, 'VAI: ' + t + ' =' + (/giọng/i.test(m[1]) ? m[1].replace(/giọng\s+[^,]+/i, 'giọng ' + g) : m[1] + ', giọng ' + g)) : s.replace(/^(T(?:ÊN|IÊU ĐỀ)\s*:.*)$/im, '$1\nVAI: ' + t + ' = giọng ' + g); } $('kb').value = s; doc(); });
@@ -117,26 +117,41 @@ function cauLenh() { const t = KC.tuDien(), s = +$('dai').value; return `Bạn l
 Ý CÂU CHUYỆN:
 ${$('y').value.trim() || '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)'}
 
-CÁCH KỂ:
-- Mở đầu ngay giữa chuyện, trong 3 giây đầu phải có hình ảnh hoặc câu nói khiến người xem tò mò. Không chào hỏi, không giới thiệu.
-- Người kể xưng "tôi". Câu ngắn, dưới 16 tiếng, như nói chuyện.
-- Cho thấy bằng hành động và đồ vật, đừng giảng giải. Người xem phải tự hiểu.
-- Một đồ vật hoặc câu nói xuất hiện ở đầu, quay lại ở cuối với ý nghĩa khác.
-- Có một chỗ im lặng hoặc cú lật ở khoảng hai phần ba phim.
-- Kết bằng một hình ảnh hoặc một câu đọng lại. Không rút bài học, không kêu gọi.
-- Không tô hồng du học, không hứa thu nhập, không nói xấu trung tâm nào. Không bịa số liệu; nếu có số tiền, luật, visa thì ghi nguồn ở dòng NGUỒN: cuối kịch bản.
-- Mỗi cảnh 1 đến 4 dòng, cả phim 8 đến 14 cảnh, đổi nơi chốn thường xuyên.
+CÔNG THỨC: CƯỜI TRƯỚC, THẤM SAU
+- 3 giây đầu là một câu nói buồn cười hoặc một hiểu lầm, do nhân vật nói ra. Không chào hỏi, không giới thiệu.
+- Cái cười đến từ khoảng cách giữa điều người ta tưởng và sự thật. Tôi tự cười mình, không cười người nghèo, không cười bố mẹ.
+- Có một nhân vật gây cười xuất hiện ít nhất 2 lần (cô hàng xóm hay suy diễn, anh tư vấn miệng dẻo, thằng bạn nhiều ý tưởng).
+- Cài một câu hoặc một hình ở đầu phim, rồi lặp lại ở cuối phim theo nghĩa khác. Đây là chỗ cười to nhất.
+- Giữa phim BẮT BUỘC có 1 đến 2 KHUNG GIẢI THÍCH. Mỗi dòng hiện ra phải làm người xem muốn biết dòng sau. Dòng cuối hoặc con DẤU là cú lật.
+- Khoảng hai phần ba phim có một chỗ lặng, thật lòng, một hai câu rất ngắn. Rồi mới quay lại cười.
+- Người kể xưng "tôi". Câu ngắn, dưới 14 tiếng, như đang nói chuyện. Cho thấy bằng hành động, đừng giảng giải.
+- Không tô hồng du học, không hứa thu nhập, không nói xấu trung tâm nào đích danh. KHÔNG BỊA SỐ LIỆU: chưa chắc số nào thì hỏi tôi, hoặc viết khung không cần số. Có tiền, luật, visa thì ghi nguồn ở dòng NGUỒN: cuối kịch bản.
+- Cả phim 6 đến 10 cảnh, mỗi cảnh 1 đến 4 dòng.
 
 ĐỊNH DẠNG BẮT BUỘC (không dùng dấu sao, không đánh số cảnh):
-TÊN: tên phim, dưới 7 tiếng
-NHẠC: trầm / nhẹ / tươi
-CẢNH: nơi, lúc | người có mặt (tối đa 3 người)
-[Tên: hành động, cảm xúc]   (diễn không lời, đặt TRƯỚC câu đi kèm)
+TÊN: vế một, vế hai   (hai vế ngắn cách nhau dấu phẩy, vế hai gây tò mò)
+NHẠC: tươi / nhẹ / trầm
+CẢNH: nơi, lúc | người có mặt (tối đa 3 người, nên 2)
+CẢNH: nơi một, lúc + nơi hai | Người một, Người hai   (chia đôi màn hình, dùng cho gọi điện)
 KỂ: lời người kể
 Tên (cảm xúc, hành động): lời thoại
-CẬN: đồ vật   (đặt TRƯỚC câu kể đi kèm)
-BẢNG: tên bảng | mục = số | mục = số   (chỉ khi cần tính tiền, đặt TRƯỚC câu kể)
-CHỮ (Tên): một câu thật ngắn, dùng tối đa 1 lần, ở cao trào
+Các dòng sau đặt NGAY TRƯỚC câu KỂ hoặc câu thoại đi kèm:
+[Tên: hành động, cảm xúc]
+NGHĨ (Tên): nhà lầu 4 tầng   (đám mây suy nghĩ: nhà mấy tầng, một đồ vật, hoặc dưới 4 chữ)
+ĐẾM: 3   (đếm ngược khi nhân vật phân vân)
+SỐ: +1.000.000đ   (con số bật lên)
+THẺ: tiêu đề | dòng | dòng   (thẻ cảnh báo đỏ, mỗi dòng dưới 24 ký tự)
+CẬN: đồ vật
+
+KHUNG GIẢI THÍCH, chọn loại hợp nhất. Mở khung bằng một dòng tên, rồi xen kẽ dòng + và câu KỂ; dòng + sẽ hiện ra đúng lúc câu KỂ ngay sau nó được đọc. Mỗi khung 2 đến 5 dòng +, mỗi mục dưới 22 ký tự:
+BẢNG: tên | ghi chú: cách tính   →  + mục (chú thích) = số   (khoản trừ ghi -số, dòng cuối ghi + Còn lại = số)
+SO SÁNH: tên | Tưởng = Thật   →  + điều tưởng = sự thật
+DANH SÁCH: tên   →  + ✓ việc nên làm, hoặc + ✗ việc nên tránh, hoặc + câu hỏi (máy tự đánh số)
+BIỂU ĐỒ: tên   →  + mục = số
+MỐC: tên   →  + Tháng 9 = việc xảy ra
+DẤU: dưới 4 chữ   (đóng dấu đỏ lên khung ở câu KỂ cuối)
+
+KẾT: câu chốt vế một, | vế hai. | Câu hỏi để người xem bình luận?   (luôn là dòng cuối phim, mỗi vế dưới 24 ký tự)
 
 SAU KỊCH BẢN, viết thêm các mục này để đăng bài:
 ${MUC_BAI}
@@ -163,7 +178,7 @@ async function xoa(n, i) { if (n.dataset.ok !== '1') { n.dataset.ok = '1'; n.tex
 // ---------- bước 4: ảnh bìa, bài đăng ----------
 var BO = null, baiNay = 'fb';
 function moBia(tl, id, kb) { const cu = BO && BO.tl.kb.ten === tl.kb.ten ? BO : null, c = KC.chuBia(tl.kb), g = JSON.parse(L('bo_' + tl.kb.ten) || '{}'), AI = tl.kb.dang.bia, moi = AI && AI !== g.ai; BO = { tl, id: id || '', kb, k: cu ? cu.k : g.k || 0, d1: moi ? c[0] : g.d1 ?? c[0], d2: moi ? c[1] : g.d2 ?? c[1], ngang: cu ? cu.ngang : 0, bai: KC.baiDang(tl.kb, $('kenh').value) }; capBo(); }
-async function moPhim(kb, id, cuon) { const k = KC.parse(kb || ''); if (!k.canh.length) return; const tl = KC.build(k); await KC.load(tl.canh.map(c => c.nen), '/kc/nen/'); moBia(tl, id, kb); if (cuon) $('dang').scrollIntoView({ behavior: 'smooth' }); }
+async function moPhim(kb, id, cuon) { const k = KC.parse(kb || ''); if (!k.canh.length) return; const tl = KC.build(k); await KC.load([tl], '/kc/nen/'); moBia(tl, id, kb); if (cuon) $('dang').scrollIntoView({ behavior: 'smooth' }); }
 function capBo() { $('dangCho').innerHTML = `Đang làm cho phim <b>${thoat(BO.tl.kb.ten)}</b>${BO.id ? ' (đã có video)' : ''}.`; $('d1').value = BO.d1; $('d2').value = BO.d2; veBia(); hienBai(baiNay); }
 function veBia(n = BO.ngang, c = $('bia')) { c.width = n ? 1920 : 1080; c.height = n ? 1080 : 1920; KC.bia(c.getContext('2d', { alpha: false }), BO.tl, { k: BO.k, d1: BO.d1, d2: BO.d2, ngang: n }); if (c.id) { c.classList.toggle('ngang', !!n); $('huong1').textContent = n ? 'Xem bìa dọc' : 'Xem bìa ngang'; } return c; }
 const nhoBia = () => L('bo_' + BO.tl.kb.ten, JSON.stringify({ k: BO.k, d1: BO.d1, d2: BO.d2, ai: BO.tl.kb.dang.bia || '' }));
