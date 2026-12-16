@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem chạy một cảnh phim người que</title><style>
+@font-face{font-family:"KC Chu";src:url("../engine/assets/fonts/Montserrat.ttf");font-weight:100 900}
+@font-face{font-family:"KC Than";src:url("chu/than-500.otf");font-weight:500 600}
+@font-face{font-family:"KC Than";src:url("chu/than-700.otf");font-weight:700}
+@font-face{font-family:"KC Than";src:url("chu/than-800.otf");font-weight:800 900}
+html,body{margin:0;background:#2b2730;color:#f3eee6;font:14px/1.4 system-ui,sans-serif;text-align:center}
+canvas{display:block;margin:0 auto;width:min(100vw,calc((100vh - 64px) * 9 / 16));aspect-ratio:9/16;background:#000;border-radius:8px}canvas.ng{width:min(100vw,calc((100vh - 64px) * 16 / 9));aspect-ratio:16/9}
+#bar{padding:6px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}button{font:inherit;padding:4px 10px;border-radius:6px;border:0;background:#f3eee6;color:#2b2730}#tg{min-width:64px}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="bar"><button id="dung">Dừng</button><button id="cham">Chậm 0.5×</button><button id="lai">Từ đầu</button><span id="tg">Đang tải…</span></div>
+<script>
+/* Phát lặp lại một cảnh của kịch bản, không có tiếng.
+   ?kb=KB_TET_THU_CHOT.txt     kịch bản
+   ?may=<địa chỉ may_dien.js>  dùng bản máy vẽ khác (ví dụ bản trên nhánh main) để so sánh
+   ?tim=máy bay riêng          phát cảnh có câu thoại chứa chữ này (hoặc ?tu=57&den=67 tính bằng giây)
+   ?luc=63.5                   đứng yên ở giây này (bấm Chạy để phát tiếp)
+   ?ngang=1                    xem bản ngang (YouTube)                                       */
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const nap = s => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = loi; document.head.append(e); });
+let goc = 0, dung = 0, nhip = 1, luc = 0;
+(async () => {
+  try {
+    await nap(Q.get('may') || 'may_dien.js');
+    const kb = KC.parse(await (await fetch(Q.get('kb') || 'KB_TET_THU_CHOT.txt')).text());
+    KC.dat({ kenh: 'Bùi Văn Bắc · Chuyện du học', nhan: 'huy' });
+    const tl = KC.build(kb); await KC.load([tl], 'nen/');
+    await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
+    let tu = +Q.get('tu') || 0, den = +Q.get('den') || tl.T; const tim = Q.get('tim');
+    if (tim) { const b = tl.bong.find(x => x.s.toLowerCase().includes(tim.toLowerCase())); if (b) { const c = tl.canh[b.ci]; tu = c.t0; den = Math.min(c.t1, tl.T); document.title += ` (câu ${b.t0.toFixed(2)} đến ${b.t1.toFixed(2)} giây)`; } }
+    if (Q.get('luc')) { dung = 1; luc = +Q.get('luc') - tu; $('dung').textContent = 'Chạy'; }
+    const ng = Q.get('ngang') ? 1 : 0, cv = $('c'); if (ng) { cv.width = 1920; cv.height = 1080; cv.className = 'ng'; } const ctx = cv.getContext('2d', { alpha: false });
+    const ve = now => { if (!dung) luc = (luc + (now - goc) / 1000 * nhip) % (den - tu); goc = now; const t = tu + luc; KC.draw(ctx, tl, t, null, ng); $('tg').textContent = t.toFixed(1) + ' giây'; requestAnimationFrame(ve); };
+    goc = performance.now(); requestAnimationFrame(ve);
+  } catch (e) { $('tg').textContent = 'Lỗi: ' + e; }
+})();
+$('dung').onclick = () => { dung = !dung; $('dung').textContent = dung ? 'Chạy' : 'Dừng'; };
+$('cham').onclick = () => { nhip = nhip === 1 ? .5 : 1; $('cham').textContent = nhip === 1 ? 'Chậm 0.5×' : 'Thường 1×'; };
+$('lai').onclick = () => { luc = 0; };
+addEventListener('message', e => { const d = e.data || {}; if (d.lai) luc = 0; if (d.nhip) { nhip = d.nhip; $('cham').textContent = nhip === 1 ? 'Chậm 0.5×' : 'Thường 1×'; } if ('dung' in d) { dung = d.dung; $('dung').textContent = dung ? 'Chạy' : 'Dừng'; } });
+</script></body></html>
