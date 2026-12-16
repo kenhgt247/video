@@ -88,6 +88,18 @@ def doc_giong(loi, work):
 def co_tieng(p):
     r, x = wavfile.read(p); return len(x) > r * .15 and float(np.abs(x.astype(np.float64)).max()) > (90 if x.dtype == np.int16 else .003)
 
+def nhip_cau(x):
+    """Các đoạn có tiếng trong câu [[đầu, cuối], …] (giây), để phụ đề từng chữ chạy đúng lúc giọng nói và ngừng khi giọng ngừng."""
+    h = SR // 50; k = len(x) // h
+    if k < 5: return []
+    e = np.sqrt((x[:k * h].reshape(k, h) ** 2).mean(1)); e = np.convolve(e, np.ones(3) / 3, 'same')
+    if e.max() < 1e-3: return []
+    q = np.nonzero(e > max(.012, .09 * e.max()))[0]; ra = []
+    for i in q:
+        if ra and (i - ra[-1][1]) * .02 < .14: ra[-1][1] = int(i)
+        else: ra.append([int(i), int(i)])
+    return [[round(a * .02, 2), round((b + 1) * .02, 2)] for a, b in ra if b - a >= 2]
+
 def doc_wav(p):
     r, x = wavfile.read(p); x = x.astype(np.float32) / (32768 if x.dtype == np.int16 else 2147483648 if x.dtype == np.int32 else 1)
     if x.ndim > 1: x = x.mean(1)
@@ -180,7 +192,7 @@ def dung(job, out):
         kb = pg.evaluate('s=>{window.kb=KC.parse(s);return {ten:kb.ten,nhac:kb.nhac,bao:kb.bao,loi:KC.loiCua(kb)}}', job['script'])
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu nào để đọc. Hãy xem lại kịch bản mẫu.')
         log(f"Phim: {kb['ten']} – {len(kb['loi'])} câu"); giong, kt = doc_giong(kb['loi'], work); log(f'Giọng xong sau {time.time() - t0:.0f}s')
-        tl = pg.evaluate("d=>{window.tl=KC.build(kb,d);return {T:tl.T,noi:tl.noi,am:tl.am,canh:tl.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb})),shots:tl.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co}))}}", [round(len(x) / SR, 3) for x in giong])
+        tl = pg.evaluate("([d,nh])=>{window.tl=KC.build(kb,d,nh);return {T:tl.T,noi:tl.noi,am:tl.am,canh:tl.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb})),shots:tl.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co}))}}", [[round(len(x) / SR, 3) for x in giong], [nhip_cau(x) for x in giong]])
         nhac = job.get('nhac') or kb['nhac']; tieng_f, env = tron_tieng(tl, giong, nhac, float(job.get('nhac_vol', 50)), work)
         pg.evaluate("async e=>{window.ENV=e;window.G=document.getElementById('c').getContext('2d',{alpha:false});await KC.load([tl]);window.KH=(t,n)=>{KC.draw(G,tl,t,x=>ENV[Math.floor(x*60)]||0,n);return document.getElementById('c').toDataURL('image/jpeg',.92)}}", env)
         n = int(tl['T'] * FPS); ban = [('video.mp4', 0)] + ([('video_ngang.mp4', 1)] if pg.evaluate("tl.kb.kieu!=='tranh'") else [])     # dọc, rồi ngang: chung giọng, chung nhịp
