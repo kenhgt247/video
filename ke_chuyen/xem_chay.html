@@ -24,7 +24,7 @@ let goc = 0, dung = 0, nhip = 1, luc = 0;
   try {
     await nap(Q.get('may') || 'may_dien.js');
     const kb = KC.parse(await (await fetch(Q.get('kb') || 'KB_TET_THU_CHOT.txt')).text());
-    KC.dat({ kenh: Q.get('kenh') ?? (Q.get('che') === 'yt' ? '' : 'Bùi Văn Bắc · Chuyện du học'), nhan: 'huy', che: Q.get('che') || 'duhoc' });
+    KC.dat({ kenh: Q.get('kenh') ?? (Q.get('che') === 'yt' ? 'Chuyện Đời' : 'Bùi Văn Bắc · Chuyện du học'), nhan: 'huy', che: Q.get('che') || 'duhoc' });
     const tl = KC.build(kb); await KC.load([tl], 'nen/');
     await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
     let tu = +Q.get('tu') || 0, den = +Q.get('den') || tl.T; const tim = Q.get('tim');
