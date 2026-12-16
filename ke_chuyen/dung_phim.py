@@ -31,6 +31,18 @@ def tron(s):
 _SO = {'một': '1', 'hai': '2', 'ba': '3', 'bốn': '4', 'năm': '5', 'sáu': '6', 'bảy': '7', 'tám': '8', 'chín': '9', 'mười': '10'}
 def so_chu(s): return ' '.join(_SO.get(w, w) for w in s.split())
 
+# Chỉ dùng giọng miền Bắc: giọng Nam/Trung đổi sang giọng Bắc cùng giới
+GIONG_BAC = ['Hải Đăng', 'Quốc Tuấn', 'Phạm Tuyên', 'Xuân Vĩnh', 'Thiện Minh', 'Thanh Bình', 'Minh Đức', 'Thiền Tâm Đức', 'Adam bựa',
+             'Đoan Trang', 'Ngọc Huyền', 'Trúc Ly', 'Ngọc Linh', 'Quỳnh Anh', 'Mai Anh']
+DOI_BAC = {'Quang Sơn': 'Phạm Tuyên', 'Thái Sơn': 'Thiện Minh', 'Minh Triết': 'Minh Đức', 'Đức Trí': 'Thanh Bình', 'Adam': 'Hải Đăng',
+           'Ngọc Trân': 'Trúc Ly', 'Thùy Dung': 'Mai Anh', 'Thục Đoan': 'Ngọc Linh', 'Mỹ Duyên': 'Quỳnh Anh', 'Kim Thanh': 'Đoan Trang'}
+def giong_bac(g):
+    g = (g or '').strip()
+    if g in GIONG_BAC: return g
+    for k, v in DOI_BAC.items():
+        if k.lower() == g.lower(): return v
+    return g if any(b.lower() in g.lower() for b in GIONG_BAC) else 'Thiện Minh'
+
 def doc_giong(loi, work):
     """Đọc mỗi câu vài lượt, cho Whisper nghe lại, giữ lượt rõ chữ nhất."""
     rx, mp = phat_am(); ra = []
@@ -45,7 +57,7 @@ def doc_giong(loi, work):
     ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
     LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []; cam = []
     for i, l in enumerate(loi):
-        chu = sach(l['loi'], rx, mp); g = l['giong'] if l['giong'] in ds else next((d for d in ds if l['giong'].lower() in d.lower()), ds[0]); f = []
+        chu = sach(l['loi'], rx, mp); gb = giong_bac(l['giong']); g = gb if gb in ds else next((d for d in ds if gb.lower() in d.lower()), next((d for d in ds if 'Thiện Minh' in d), ds[0])); f = []
         for k in range(LUOT):
             p = os.path.join(work, f'g{i:03d}_{k}.wav')
             try:
