@@ -11,7 +11,7 @@ button{font:inherit;padding:6px 12px;border-radius:6px;border:0;background:#ffd2
    ?truoc=<địa chỉ may_dien.js bản cũ>  &kb=…  &tim=…  &ngang=1                                    */
 const Q = new URLSearchParams(location.search), kb = Q.get('kb') || 'KB_TET_THU_CHOT.txt', tim = Q.get('tim') || 'máy bay riêng', ng = Q.get('ngang') ? '&ngang=1' : '';
 const truoc = Q.get('truoc') || 'https://raw.githack.com/kenhgt247/video/3ad77704a0eb55c6aec2c439630a8d55c210f038/ke_chuyen/may_dien.js';
-const chung = `kb=${encodeURIComponent(kb)}&tim=${encodeURIComponent(tim)}${ng}`;
+const chung = `kb=${encodeURIComponent(kb)}&tim=${encodeURIComponent(tim)}${ng}${Q.get('luc') ? '&luc=' + Q.get('luc') : ''}`;
 const kbA = Q.get('kbtruoc'); // kịch bản riêng cho bên trước, khi bản sau dùng cú pháp mới (ví dụ *từ khoá*)
 document.getElementById('a').src = `xem_chay.html?${kbA ? chung.replace(/^kb=[^&]*/, 'kb=' + encodeURIComponent(kbA)) : chung}&may=${encodeURIComponent(truoc)}`; document.getElementById('b').src = `xem_chay.html?${chung}`;
 const gui = d => ['a', 'b'].forEach(i => document.getElementById(i).contentWindow.postMessage(d, '*'));
