@@ -798,7 +798,7 @@ function nhanKenh(tl) { const gc = GC ? (GC === GC0 && tl.kb.that ? 'Dựa trên
   if (NHAN === 'huy') { const y = QY + 78, ten = 'Bắc · Chuyện du học'; const w = voiFont(FTT, () => { g.font = `800 38px ${FTT}`; return g.measureText(ten).width; }) + 150;
     R(34, y - 42, w, 84, '#fffdf6', 7); const of = FT; FT = FTT; TX(ten, 34 + 92 + (w - 92) / 2, y + 2, 38, { w: 800 }); FT = of; anhBac(76, y, 58); }
   if (NHAN === 'goc') anhBac(90, QY + QH + 64, 60);
-  if (gc) TX(gc, 540, QY + QH + 108, 24, { w: 500, col: '#857c73' }); }
+  if (gc) TX(gc, 540, QY + QH + 116, 22, { w: 500, col: '#857c73' }); }
 
 /* ================= ẢNH BÌA ================= */
 const DIEM = { khoc: 9, ngac: 8, gian: 7, lo: 6, buon: 5, met: 4, cuoi: 3, am: 3, nghiem: 2, thuong: 0 };
