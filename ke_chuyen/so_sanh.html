@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>So sánh chuyển động trước và sau</title><style>
+<title>So sánh trước và sau</title><style>
 html,body{margin:0;background:#2b2730;color:#f3eee6;font:15px/1.4 system-ui,sans-serif;text-align:center;height:100%}
 #hai{display:flex;gap:10px;justify-content:center;padding:0 8px}.o{flex:1;max-width:460px;display:flex;flex-direction:column}.o b{padding:6px 0}
 iframe{border:0;width:100%;height:calc(100vh - 110px);min-height:420px}#bar{padding:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 button{font:inherit;padding:6px 12px;border-radius:6px;border:0;background:#ffd23f;color:#2b2730;font-weight:700}</style></head><body>
 <div id="bar"><button id="lai">Phát lại cả hai</button><button id="cham">Cả hai chậm 0.5×</button><button id="thuong">Cả hai tốc độ thường</button></div>
-<div id="hai"><div class="o"><b>Trước (máy vẽ hiện tại)</b><iframe id="a"></iframe></div><div class="o"><b>Sau (lấy đà, nhịp riêng, chốt)</b><iframe id="b"></iframe></div></div>
+<div id="hai"><div class="o"><b>Trước (máy vẽ hiện tại)</b><iframe id="a"></iframe></div><div class="o"><b>Sau (bản thử)</b><iframe id="b"></iframe></div></div>
 <script>
 /* Hai cảnh cạnh nhau: bên trái máy vẽ trên nhánh main, bên phải máy vẽ cạnh trang này.
    ?truoc=<địa chỉ may_dien.js bản cũ>  &kb=…  &tim=…  &ngang=1                                    */
