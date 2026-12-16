@@ -689,18 +689,18 @@ const chum = (x, y, w0, w1, y1, c, a, lech = 0) => { const G = g.createLinearGra
 function anhSangNen(id, q) { if (id === 'may_bay') return; const dem = q === 'dem', chieu = q === 'chieu', ngoai = NGOAI.includes(id); g.save();
   g.globalCompositeOperation = 'multiply'; // trần và mép tối hơn giữa phòng, nền nhà hơi tối về phía trước
   FR(0, 0, WW, WH, grad(0, 0, 0, WH, dem ? '#5d6696' : chieu ? '#e6b9a0' : ngoai ? '#f2f2f6' : '#cfc8dc', dem ? '#9aa0c8' : '#fbf6ef', '#ffffff', dem ? '#8f95bc' : '#ddd3c8'));
-  if (dem && !ngoai) FR(0, 0, WW, WH, '#a7abcb'); if (chieu) FR(0, 0, WW, WH, '#ffe3c4');
-  g.globalCompositeOperation = 'screen'; if (!dem && ngoai) quang(1790, 190, 760, '255,236,180', .4);
+  if (dem && !ngoai) FR(0, 0, WW, WH, '#b6b9d4'); if (chieu) FR(0, 0, WW, WH, '#ffe3c4');
+  g.globalCompositeOperation = 'screen'; if (!dem && ngoai) { quang(1790, 190, 260, '255,246,200', .75); quang(1790, 190, 900, '255,236,180', .35); }
   for (const [x, y, k] of DEN[id] || []) {
     if (k === 'tran') { quang(x, y + 20, 250, AM, dem ? .7 : .4); chum(x, y + 40, 60, 360, QN + 40, AM, dem ? .26 : .14); quang(x, QN + 60, 520, AM, dem ? .45 : .22, .2); }
     else if (k === 'cua') { if (dem) quang(x, y, 300, LANH, .28); else { quang(x, y, 380, chieu ? AM : TRANG, .45); chum(x, y + 140, 130, 260, QN + 70, chieu ? AM : TRANG, .22, 300); quang(x + 300, QN + 70, 460, chieu ? AM : TRANG, .3, .2); } }
-    else if (k === 'ban') { quang(x, y, 230, AM, dem ? .6 : .3); quang(x, QN + 40, 340, AM, dem ? .3 : .15, .22); }
+    else if (k === 'ban') { quang(x, y, 260, AM, dem ? .85 : .35); quang(x, y + 40, 560, AM, dem ? .28 : .1); quang(x, QN + 40, 420, AM, dem ? .4 : .15, .22); }
     else if (k === 'pho') { quang(x, y, 300, AM, .65); chum(x, y + 20, 40, 300, QN + 40, AM, .3); quang(x, QN + 60, 420, AM, .45, .22); }
     else if (k === 'bien') quang(x, y, 440, AM, dem ? .45 : .18);
     else if (k === 'den' && dem) { quang(x, y, 230, AM, .7); quang(x, QN + 60, 300, AM, .35, .22); } }
   g.restore(); }
 // tối dần ra mép khung (vẽ theo khung hình, đi theo máy quay)
-function toiVien(dem) { const R0 = Math.hypot(QW, QH) / 2, G = g.createRadialGradient(QM, QH * .5, R0 * .42, QM, QH * .5, R0 * 1.02); G.addColorStop(0, 'rgba(24,18,36,0)'); G.addColorStop(1, `rgba(24,18,36,${dem ? .55 : .34})`); g.fillStyle = G; g.fillRect(0, 0, QW, QH); }
+function toiVien(dem) { const R0 = Math.hypot(QW, QH) / 2, G = g.createRadialGradient(QM, QH * .5, R0 * .42, QM, QH * .5, R0 * 1.02); G.addColorStop(0, 'rgba(24,18,36,0)'); G.addColorStop(1, `rgba(24,18,36,${dem ? .55 : .26})`); g.fillStyle = G; g.fillRect(0, 0, QW, QH); }
 const khoaQ = (id, gio) => 'q:' + id + ':' + (gio || '');
 function napQ(id, gio) { const k = khoaQ(id, gio); if (KHO[k]) return; const c = document.createElement('canvas'); c.width = WW; c.height = WH; const og = g; g = c.getContext('2d'); boil = 0; sd = 0; HALO = 0; const of = FT; FT = FTQ; const q = gio || (['ky_tuc_xa', 'pho_dai', 'quan_an', 'lang_que', 'cua_hang'].includes(id) ? '' : 'ngay'); (NQ[id] || NQ.nha_que)(q); if (ANH_SANG) anhSangNen(NQ[id] ? id : 'nha_que', q); FT = of; g = og; KHO[k] = { c }; }
 
