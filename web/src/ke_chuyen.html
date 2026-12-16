@@ -80,7 +80,7 @@
 </main></div>
 <script>
 const $ = i => document.getElementById(i), L = (k, v) => v === undefined ? localStorage.getItem('kc_' + k) : localStorage.setItem('kc_' + k, v), thoat = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const GIONG = ['Hải Đăng', 'Quốc Tuấn', 'Phạm Tuyên', 'Xuân Vĩnh', 'Thiện Minh', 'Thanh Bình', 'Minh Đức', 'Thiền Tâm Đức', 'Adam bựa', 'Quang Sơn', 'Thái Sơn', 'Minh Triết', 'Đức Trí', 'Adam', 'Đoan Trang', 'Ngọc Huyền', 'Trúc Ly', 'Ngọc Linh', 'Quỳnh Anh', 'Mai Anh', 'Ngọc Trân', 'Thùy Dung', 'Thục Đoan', 'Mỹ Duyên', 'Kim Thanh'];
+const GIONG = ['Hải Đăng', 'Quốc Tuấn', 'Phạm Tuyên', 'Xuân Vĩnh', 'Thiện Minh', 'Thanh Bình', 'Minh Đức', 'Thiền Tâm Đức', 'Adam bựa', 'Đoan Trang', 'Ngọc Huyền', 'Trúc Ly', 'Ngọc Linh', 'Quỳnh Anh', 'Mai Anh'];   // chỉ giọng miền Bắc
 let phim = null, dangChay = 0, gio = 0, moc = 0, hen = 0, MAU = '';
 async function api(p, b) { const r = await fetch(p, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}); const d = await r.json().catch(() => ({})); if (r.status === 401 && p !== '/api/login') { $('app').classList.add('an'); $('vao').classList.remove('an'); } if (!r.ok) throw new Error(d.error || 'Lỗi ' + r.status); return d; }
 async function vao() { try { await api('/api/login', { pw: $('mk').value }); $('vao').classList.add('an'); mo(); } catch (e) { $('mkLoi').textContent = e.message; } }
