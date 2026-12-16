@@ -11,7 +11,7 @@ KỂ: Mâm cơm hôm ấy, mẹ vẫn đặt thêm một cái bát.
 CẢNH: ký túc xá, đêm | Nam, Tuấn
 [Nam: ngồi, lo]
 KỂ: Thật ra, tôi có mở xem vé về Tết.
-CẬN: vé máy bay
+CẬN: vé về Tết
 KỂ: Xem xong, tôi tắt máy, đi ngủ.
 Tuấn (cười): Vé Tết đắt thế, mày định bơi về à?
 Nam (cười): Tao ở lại. Nghỉ đông, tao đi làm.
@@ -42,12 +42,13 @@ Nam (khóc): Mẹ cất hộ con. Sang năm con về ăn.
 
 CẢNH: sân nhà quê | Cô Tám, Mẹ
 SỐ: +2.000.000đ
+KỂ: Ra Giêng, tôi gửi mẹ tiền Tết.
 Mẹ (cười): Thằng Nam gửi tiền Tết về đấy!
 Cô Tám (ngạc nhiên, giật mình): Làm xuyên Tết á? Thế thì sắp mua máy bay riêng rồi!
 NGHĨ (Cô Tám): máy bay riêng
 KỂ: Thế là cả xóm, lại chờ tôi về bằng máy bay riêng.
 
-KẾT: Tết xa nhà, | mẹ vẫn để phần một bát. | Cái Tết xa nhà đầu tiên, bạn đã ăn gì?
+KẾT: Tết xa nhà, | mẹ vẫn để phần một bát. | Tết xa nhà đầu tiên, bạn ăn gì?
 NGUỒN: Bộ Lao động Đài Loan, lương tối thiểu từ 1/1/2027: 205 Đài tệ/giờ; du học sinh làm tối đa 20 giờ/tuần, trừ nghỉ đông và nghỉ hè, và phải có giấy phép làm việc.
 
 CHỮ BÌA: Tết không về | Xóm đồn giàu
@@ -71,4 +72,6 @@ BÀI YOUTUBE:
 TIÊU ĐỀ: Tết không về, cả xóm đồn tôi giàu | Chuyện du học Đài Loan
 Du học sinh ở Đài Loan không về Tết, ở lại làm thêm kỳ nghỉ đông. Trong kỳ học chỉ được làm 20 giờ một tuần, nghỉ đông thì không giới hạn, nhưng vẫn phải có giấy phép làm việc. Chuyện người que về Tết xa nhà và một cái bát mẹ để phần.
 #duhocdailoan #chuyenduhoc #tetxanha #shorts
-BÌNH LUẬN GHIM: Cái Tết xa nhà đầu tiên, bạn đã ăn gì? Kể cho mọi người nghe với.
+BÌNH LUẬN GHIM: Tết xa nhà đầu tiên, bạn đã ăn gì? Kể cho mọi người nghe với.
+HÌNH vé về Tết:
+<svg viewBox="0 0 600 600" stroke="#1d1a18" stroke-width="12"><g transform="rotate(-6 300 300)"><rect x="40" y="150" width="520" height="290" rx="26" fill="#fffdf6"/><rect x="40" y="150" width="520" height="80" rx="22" fill="#3d87bd"/><text x="300" y="207" font-size="44" font-weight="800" text-anchor="middle" fill="#fffdf6" stroke="none">VÉ VỀ TẾT</text><text x="70" y="340" font-size="90" font-weight="800" fill="#1d1a18" stroke="none">TPE</text><line x1="255" y1="310" x2="335" y2="310"/><polygon points="330,285 370,310 330,335" fill="#1d1a18"/><text x="380" y="340" font-size="90" font-weight="800" fill="#1d1a18" stroke="none">HAN</text><line x1="70" y1="385" x2="300" y2="385" stroke-width="8"/></g><g transform="rotate(12 450 470)"><rect x="330" y="410" width="240" height="110" rx="18" fill="#d8432b"/><text x="450" y="485" font-size="58" font-weight="800" text-anchor="middle" fill="#fffdf6" stroke="none">GIÁ TẾT</text></g></svg>
