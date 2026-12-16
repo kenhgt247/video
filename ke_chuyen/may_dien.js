@@ -58,8 +58,8 @@ const DANG = {
   thay: { toc: 're', tocMau: '#4b4542', ao: '#6b7f9e', quan: '#2f3440', kinh: 1, giong: 'Phạm Tuyên' },
   co_giao: { toc: 'bob', ao: '#4b79b8', quan: '#2f3440', kinh: 1, nu: 1, giong: 'Ngọc Huyền' },
   chu: { toc: 'hoi', ao: '#4b5563', quan: '#2b2f38', ria: 1, giong: 'Quang Sơn' },
-  cho_vang: { cho: 1, long: '#e3a43f', bung: '#f8e2b0', tai: '#b06d24', vong: RED, be: .92, giong: 'Minh Đức' },
-  cho_muc: { cho: 1, long: '#3f3735', bung: '#9a887b', tai: '#221d1c', vong: '#2f7fd0', be: .97, giong: 'Quang Sơn' },
+  cho_vang: { cho: 1, long: '#e3a43f', bung: '#f8e2b0', tai: '#b06d24', vong: RED, be: .86, giong: 'Minh Đức' },
+  cho_muc: { cho: 1, long: '#3f3735', bung: '#9a887b', tai: '#221d1c', vong: '#2f7fd0', be: .9, giong: 'Quang Sơn' },
   nhan_vien: { toc: 'mu', muMau: '#3f8f6b', ao: '#3f8f6b', quan: '#3d4656', giong: 'Quang Sơn' },
 };
 const VAI = [['cho muc|muc|cho den', 'cho_muc'], ['cho vang|vang|cho|cun', 'cho_vang'], ['em gai|be gai|chau be|con gai nho', 'em_gai'], ['ba noi|ba ngoai|ba cu|^ba$', 'ba'], ['ong noi|ong ngoai|ong cu|^ong$', 'ong'],
@@ -256,7 +256,7 @@ function build(kb, dai, nhip) {
   const Q = kb.kieu !== 'tranh', tl = { kb, pk: [], shots: [], phu: [], bong: [], nguoi: [], am: [], noi: [], canh: [], T: 0 }; let t = .25, n = 0;
   const am = (ten, luc, to) => tl.am.push({ ten, t: +luc.toFixed(3), to: to == null ? 1 : to });
   kb.canh.forEach((c, ci) => {
-    const N = NEN[c.nen], t0 = ci ? t : 0, k = c.co.length, kc = k === 1 ? 0 : Q ? (k === 2 ? 600 : k === 3 ? 440 : 340) : k === 2 ? 470 : 340;
+    const N = NEN[c.nen], t0 = ci ? t : 0, k = c.co.length, kc = (k === 1 ? 0 : Q ? (k === 2 ? 600 : k === 3 ? 440 : 340) : k === 2 ? 470 : 340) * (c.co.some(x => DANG[kb.vai[x].dang].cho) ? 1.3 : 1);
     const cs = { i: ci, nen: c.nen, gio: c.gio, mua: c.mua, cat: c.cat, doi: Q && k > 1 ? c.doi : null, t0, t1: 0, amb: c.mua ? 'mua' : c.gio === 'dem' && N.amb === 'que' ? 'dem' : N.amb };
     const A = c.co.map((ten, q) => ({ ten, dang: kb.vai[ten].dang, x: (Q ? QX : N.fx) + (q - (k - 1) / 2) * kc, f: k === 1 ? 1 : q < k / 2 ? 1 : -1, ci, ev: [{ t: t0 - 9, hanh: 'dung', cam: 'thuong' }] }));
     cs.A = A; tl.canh.push(cs); const tim_ = x => A.find(a => a.ten === x); if (ci && !c.cat) { am('vut', t0 - .2, .8); t += .3; }
