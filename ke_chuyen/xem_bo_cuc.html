@@ -6,7 +6,7 @@
 @font-face{font-family:"KC Than";src:url("chu/than-800.otf");font-weight:800 900}
 body{margin:0;background:#2b2730;color:#f3eee6;font:15px/1.4 system-ui,sans-serif}
 #tt{padding:10px 12px}#g{display:flex;flex-wrap:wrap;gap:10px;padding:0 10px 20px}
-figure{margin:0;text-align:center}canvas{width:200px;height:356px;border-radius:8px;background:#000}
+figure{margin:0;text-align:center}canvas{width:200px;height:356px;border-radius:8px;background:#000}canvas.ng{width:356px;height:200px}
 figcaption{font-size:12px;opacity:.8}</style></head><body>
 <div id="tt">Đang dựng khung hình…</div><div id="g"></div>
 <script>
@@ -15,7 +15,8 @@ figcaption{font-size:12px;opacity:.8}</style></head><body>
    ?may=<địa chỉ may_dien.js>  so với bản máy vẽ khác (ví dụ bản trên nhánh main)
    ?nhan=huy|cuoi|cu|tren|goc  kiểu nhãn kênh ở bản dọc (mặc định huy)
    ?con=1                 màn kết có nhãn "Còn nữa…" (như dòng CÒN NỮA trong kịch bản)
-   ?tiktok=1              tô vùng mà chữ và nút của TikTok che lên                 */
+   ?tiktok=1              tô vùng mà chữ và nút của TikTok che lên
+   ?ngang=1               xem bản ngang (YouTube)                                  */
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const nap = s => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = loi; document.head.append(e); });
 (async () => {
@@ -25,11 +26,11 @@ const nap = s => new Promise((ok, loi) => { const e = document.createElement('sc
     KC.dat({ kenh: 'Bùi Văn Bắc · Chuyện du học', nhan: Q.get('nhan') || 'huy' });
     const tl = KC.build(kb); await KC.load([tl], 'nen/');
     await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
-    const moc = [.6, 2.2]; tl.shots.forEach(s => moc.push(Math.min(s.t1 - .05, s.t0 + Math.max(.9, (s.t1 - s.t0) * .6)))); moc.push(tl.T - .6);
+    const moc = [.6, 2.2]; tl.shots.forEach(s => moc.push(Math.min(s.t1 - .05, s.t0 + Math.max(.9, (s.t1 - s.t0) * .6)))); moc.push(tl.T - 2.4, tl.T - .6); const ng = Q.get('ngang') ? 1 : 0;
     const ds = [...new Set(moc.map(x => Math.round(x * 10) / 10))].filter(x => x < tl.T).sort((a, b) => a - b);
     for (const t of ds) {
-      const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; KC.draw(c.getContext('2d', { alpha: false }), tl, t, null, 0);
-      if (Q.get('tiktok')) { const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 1560, 1080, 360); g.fillRect(950, 820, 130, 740); g.fillRect(0, 0, 1080, 130); }
+      const c = document.createElement('canvas'); c.width = ng ? 1920 : 1080; c.height = ng ? 1080 : 1920; if (ng) c.className = 'ng'; KC.draw(c.getContext('2d', { alpha: false }), tl, t, null, ng);
+      if (Q.get('tiktok') && !ng) { const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 1560, 1080, 360); g.fillRect(950, 820, 130, 740); g.fillRect(0, 0, 1080, 130); }
       const f = document.createElement('figure'); f.append(c); const b = document.createElement('figcaption'); b.textContent = t.toFixed(1) + ' giây'; f.append(b); $('g').append(f);
     }
     $('tt').textContent = `${kb.ten}: ${ds.length} khung hình, phim dài khoảng ${Math.round(tl.T)} giây.`;
