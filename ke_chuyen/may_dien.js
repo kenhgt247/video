@@ -229,7 +229,15 @@ const uoc = y => y.loi ? Math.max(.9, soTieng(y.loi) / 3.9) : 2;
 function loiCua(kb) { // danh sách câu cần đọc
   const r = []; kb.canh.forEach((c, i) => c.y.forEach((y, j) => { if (y.loi) r.push({ i, j, loi: y.loi, ai: y.ai || null, giong: y.loai === 'noi' ? kb.vai[y.ai].giong : y.doc ? kb.vai[y.doc].giong : kb.ke, loai: y.loai, cam: y.d.cam }); })); return r; }
 const nangNhat = (B, hang) => { if (!B || B.kieu !== 'hoadon' || !hang || hang.length !== 1) return -1; let q = -1, v = 0; B.d.forEach((r, i) => { if (r.dam || !doSo(r.b)) return; const x = +String(r.b).replace(/\D/g, '') || 0; if (x > v) { v = x; q = i; } }); return hang[0] === q ? q : -1; };
-function build(kb, dai) {
+/* phụ đề từng chữ: chia giờ cho từng từ theo tiếng thật.
+   nh = các đoạn có tiếng [[đầu, cuối], …] (giây, tính từ đầu câu). Chỗ giọng ngắt được ghim vào dấu câu gần nhất. */
+function chiaTu(cum, d, nh) { const tu = []; cum.forEach((c, q) => c.split(/\s+/).filter(Boolean).forEach(w => { const so = (w.match(/\d/g) || []).length; tu.push({ w, q, n: so ? so * 4 : 3 + .35 * Math.min(6, w.replace(/[^\p{L}]/gu, '').length), dau: /[.,;:!?…]["”]?$/.test(w) }); }));
+  const D = nh && nh.length ? nh : [[0, d]], V = D.reduce((z, x) => z + x[1] - x[0], 0), tong = tu.reduce((z, x) => z + x.n, 0) || 1; let c = 0; tu.forEach(x => { c += x.n / tong; x.c = c; });
+  const ghim = [[0, 0]]; let v = 0; for (let j = 0; j < D.length - 1; j++) { v += D[j][1] - D[j][0]; let hay = null; tu.slice(0, -1).forEach(x => { const l = Math.abs(x.c * V - v); if (x.dau && x.c > ghim[ghim.length - 1][0] + 1e-6 && l < .5 && (!hay || l < hay[0])) hay = [l, x.c]; }); if (hay) ghim.push([hay[1], v]); } ghim.push([1, V]);
+  const sang = x => { let k = 1; while (k < ghim.length - 1 && ghim[k][0] < x - 1e-9) k++; const [a, va] = ghim[k - 1], [b, vb] = ghim[k]; return va + (vb - va) * (x - a) / Math.max(1e-9, b - a); };
+  const gio = (x, dau) => { let z = 0; for (let j = 0; j < D.length; j++) { const l = D[j][1] - D[j][0]; if (j === D.length - 1 || (dau ? x < z + l - 1e-6 : x <= z + l + 1e-6)) return D[j][0] + Math.max(0, x - z); z += l; } };
+  let tr = 0; tu.forEach(x => { x.a = gio(sang(tr), 1); x.b = gio(sang(x.c), 0); tr = x.c; }); return tu; }
+function build(kb, dai, nhip) {
   const Q = kb.kieu !== 'tranh', tl = { kb, pk: [], shots: [], phu: [], bong: [], nguoi: [], am: [], noi: [], canh: [], T: 0 }; let t = .25, n = 0;
   const am = (ten, luc, to) => tl.am.push({ ten, t: +luc.toFixed(3), to: to == null ? 1 : to });
   kb.canh.forEach((c, ci) => {
@@ -265,7 +273,7 @@ function build(kb, dai) {
       if (Q && co === 'vat' && d > 2.4) { const g2 = s0 + d * .5; S.t1 = g2; tl.shots.push({ ...S, co: 'toan', t0: g2, vat: null }); }
       if (d > (co === 'vat' ? 2.5 : 4.6) && !Q && !['chu', 'khung', 'ket'].includes(co) && c.nen !== 'may_bay') { const ph = co === 'toan' ? 'trung' : co === 'vat' ? 'toan' : co === 'trung' ? 'can' : 'trung'; const g = s0 + d * .52; S.t1 = g; const S2 = { ...S, co: ph, t0: g, vat: null }; tl.shots.push(S2); truocShot = S2; }
       // phụ đề / bong bóng
-      if (y.loai === 'ke') { const cum = chiaPhu(y.loi); const tong = cum.reduce((z, s) => z + s.length + 4, 0); let p = s0; cum.forEach((s, q) => { const dd = d * (s.length + 4) / tong; tl.phu.push({ t0: p, t1: q === cum.length - 1 ? e0 + nghi * .7 : p + dd, s }); p += dd; }); }
+      if (y.loai === 'ke') { const cum = chiaPhu(y.loi), tu = chiaTu(cum, d, nhip && nhip[n - 1]), ds = cum.map((c, q) => tu.filter(x => x.q === q).map(x => ({ w: x.w, a: s0 + x.a, b: s0 + x.b }))); cum.forEach((c, q) => { if (ds[q].length) tl.phu.push({ t0: q ? ds[q][0].a : s0, t1: q < cum.length - 1 && ds[q + 1].length ? ds[q + 1][0].a : e0 + nghi * .7, s: c, tu: ds[q] }); }); }
       if (y.loai === 'noi') { tl.bong.push({ t0: s0 - .08, t1: y.nghi ? e0 + .05 : e0 + nghi * .75, ai: y.ai, s: y.loi, ci, dt: !!(c.doi && A.length > 1 && y.ai === A[1].ten) }); am('bup', s0 - .08, .5); }
       t = e0 + nghi;
     });
@@ -536,7 +544,7 @@ function draw(ctx, tl, t, env, ngang) { // env(t) 0..1: độ to của giọng
       g = LG; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, PH); for (const h of [1, 0]) { HALO = h; DS.forEach(z => { const S2 = N.s * (DANG[z.a.dang].be || 1); g.setTransform(cam.z, 0, 0, cam.z, W / 2 - cam.cx * cam.z, PH / 2 - cam.cy * cam.z); g.save(); g.translate(z.st.x, N.gy + z.st.p.dy * S2); g.scale(S2, S2); sd = z.q * 500; nguoi({ dang: z.a.dang, f: z.st.f, p: z.st.p, cam: z.st.cam, noi: z.no, ph: z.q * .7 + .2, balo: z.a.dang === 'nam' && ['san_bay', 'pho_dai', 'lop_hoc', 'cua_hang'].includes(cs.nen) && !z.st.p.keo }); g.restore(); doSan(z.st.p, z.st.x, N.gy, S2, z.st.f); }); } HALO = 0;
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; let tint = N.tint; if (cs.gio == 'dem' && ['que'].includes(N.amb)) tint = 'rgba(40,55,130,.22)'; if (tint) FR(0, 0, W, PH, tint); g.globalCompositeOperation = 'source-over'; g = og; g.drawImage(lop, 0, 0); }
     vien(); tl.bong.filter(b => b.ci === S.ci && t >= b.t0 && t < b.t1).forEach(b => bongNoi(b, cs, cam, t)); }
-  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { const l = goi(ph.s, 54, 900, 800), a = ez((t - ph.t0) / .12); g.globalAlpha = a; l.forEach((s, q) => TX(s, W / 2, PH - 118 + (q - (l.length - 1)) * 70, 54, { w: 800, col: '#fff', vien: 15 })); g.globalAlpha = 1; }
+  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) phuDe(ph, t, W / 2, PH - 118, 54, 900, { trang: 1, cao: 74 });
   // chuyển cảnh
   for (const c of tl.canh.slice(1)) { if (c.cat) continue; const u = (t - c.t0 + .24) / .48; if (u > 0 && u < 1) { const x = -1650 + u * 3300; g.fillStyle = '#1d1a24'; g.beginPath(); g.moveTo(x - 120, 0); g.lineTo(x + 1420, 0); g.lineTo(x + 1240, PH); g.lineTo(x - 300, PH); g.fill(); g.fillStyle = YEL; g.beginPath(); g.moveTo(x + 1420, 0); g.lineTo(x + 1470, 0); g.lineTo(x + 1290, PH); g.lineTo(x + 1240, PH); g.fill(); } }
   g.restore(); sd = 9000; P([[-10, PY], [1090, PY]], { w: 9 }); P([[-10, PY + PH], [1090, PY + PH]], { w: 9 });
@@ -552,6 +560,13 @@ const QX = 1210, QG = 1180, QS = 1.5, QN = 1090; // khung hình, giữa sân kh�
 const FTT = '"KC Chu", Montserrat, Arial, sans-serif', FTQ = '"KC Than", Inter, Arial, sans-serif';
 const voiFont = (f, viec) => { const c = FT; FT = f; try { return viec(); } finally { FT = c; } };
 const TT = (s, x, y, size, o) => voiFont(FTT, () => TX(s, x, y, size, { w: 800, ...o }));
+/* vẽ phụ đề: từ đang đọc nằm trong ô vàng, từ đã đọc đậm, từ chưa đọc nhạt. mot = mỗi lúc chỉ hiện một dòng ngắn */
+function phuDe(ph, t, x, y, size, rong, { mot, cao, trang } = {}) { const k = [x, size, rong].join(), L = (ph.xep = ph.xep || {})[k] || (ph.xep[k] = voiFont(FT, () => { let q = 0; g.font = `800 ${size}px ${FT}`; const ho = g.measureText(' ').width * 1.55, dai = a => a.reduce((z, u) => z + g.measureText(u.w).width + ho, -ho);
+    if (dai(ph.tu) <= rong) return [ph.tu]; let hay = null; ph.tu.forEach((u, i) => { const a = ph.tu.slice(0, i + 1), b = ph.tu.slice(i + 1); if (!b.length) return; const x = dai(a), y = dai(b); if (x > rong || y > rong) return; const c = Math.abs(x - y) - (/[.,;:!?…]["”]?$/.test(u.w) ? rong * .6 : 0); if (!hay || c < hay[0]) hay = [c, a, b]; }); if (hay) return hay.slice(1); // ưu tiên ngắt dòng ở dấu câu
+    return goi(ph.tu.map(u => u.w).join(' '), size, rong * .9, 800).map(l => l.split(' ').map(() => ph.tu[q++])); }));
+  let j = 0; ph.tu.forEach((u, i) => { if (t >= u.a) j = i; }); const nay = ph.tu[j], dang = t < nay.b + .12, dong = mot ? [L.find(l => l.includes(nay)) || L[0]] : L, vao = ez((t - (mot ? dong[0][0].a : ph.t0)) / .1 + (mot && dong[0] !== L[0] ? .4 : 0)); g.globalAlpha = vao;
+  dong.forEach((l, q) => { g.font = `800 ${size}px ${FT}`; const ho = g.measureText(' ').width * 1.55, r = l.map(u => g.measureText(u.w).width), Y = y + (q - (trang ? dong.length - 1 : (dong.length - 1) / 2)) * (cao || size * 1.22); let X = x - (r.reduce((z, v) => z + v, 0) + ho * (l.length - 1)) / 2;
+    l.forEach((u, i) => { const xong = t >= u.b, cx = X + r[i] / 2; if (u === nay && dang) { const z = .86 + .14 * back((t - u.a) / .16), h = size * 1.2, w = r[i] + size * .28; g.save(); g.translate(cx, Y); g.scale(z, z); g.fillStyle = YEL; g.beginPath(); g.roundRect(-w / 2, -h / 2 - size * .02, w, h, size * .22); g.fill(); g.lineWidth = size * .075; g.strokeStyle = INK; g.stroke(); TX(u.w, 0, 0, size, { w: 800 }); g.restore(); } else TX(u.w, cx, Y, size, trang ? { w: 800, col: '#fff', vien: 15 } : { w: 800, col: t >= u.a || xong ? INK : '#9c948b' }); X += r[i] + ho; }); }); g.globalAlpha = 1; }
 const coVua = (s, size, mw, w = 800, f) => voiFont(f || FT, () => { for (; size > 24; size -= 2) { g.font = `${w} ${size}px ${FT}`; if (g.measureText(s).width <= mw) break; } return size; });
 
 /* ---------- người que ---------- */
@@ -767,7 +782,7 @@ function drawQ(ctx, tl, t, env, ngang) {
     tl.bong.filter(b => b.ci === S.ci && t >= b.t0 && t < b.t1).forEach(b => { const v = vtri[b.ai]; if (v) bongQ(b, t, v[0], v[1], v[2]); }); phuKienQ(tl, S, t, ai => vtri[ai] || [QM, 420]); }
   for (const c of tl.canh.slice(1)) { if (c.cat) continue; const u = (t - c.t0 + .22) / .44; if (u > 0 && u < 1) { g.fillStyle = YEL; const m = NG ? 2250 : 1400, x = -(m + 100) + u * (QW + m + 520); g.beginPath(); g.moveTo(x - 100, 0); g.lineTo(x + m, 0); g.lineTo(x + m - 150, QH); g.lineTo(x - 250, QH); g.fill(); } }
   g.restore(); sd = 9000; P([[-10, QY], [QW + 10, QY]], { w: 8 }); P([[-10, QY + QH], [QW + 10, QY + QH]], { w: 8 });
-  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { const l = goi(ph.s, 56, NG ? 1640 : 960, 800); g.globalAlpha = ez((t - ph.t0) / .12); l.forEach((s, q) => TX(s, QM, NG ? 998 + (q - (l.length - 1) / 2) * 68 : 1488 + q * 72, 56, { w: 800 })); g.globalAlpha = 1; } else if (S.co === 'ket') { TX('Theo dõi để nghe chuyện sau', QM, NG ? 998 : 1490, 52, { w: 800 }); }
+  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { if (NG) phuDe(ph, t, QM, 994, 56, 1640, { cao: 70 }); else phuDe(ph, t, QM, 1474, 66, 880, { mot: 1 }); } else if (S.co === 'ket') { TX('Theo dõi để nghe chuyện sau', QM, NG ? 998 : 1490, 52, { w: 800 }); }
   if (CH) TT(CH, NG ? 1876 : 540, NG ? 34 : 1690, NG ? 28 : 36, { col: '#4b4542', al: NG ? 'right' : 'center' }); if (GC) TX(GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC, NG ? 1876 : 540, NG ? 68 : 1738, NG ? 22 : 26, { al: NG ? 'right' : 'center', w: 500, col: '#857c73' });
   if (t > tl.T - .4) { g.globalAlpha = ez((t - tl.T + .4) / .4); FR(0, QY, QW, QH, PAPER); g.globalAlpha = 1; }
 }

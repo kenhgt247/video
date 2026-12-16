@@ -106,4 +106,6 @@ Tờ hóa đơn: `HÓA ĐƠN: Tên | ghi chú: …` rồi các dòng `+ Khoản 
 
 Máy quay trong khung giải thích (`mocQuay`, `camKhung`): tự phóng vào dòng đang đọc, lia sang mặt nhân vật ở khoản trừ nặng nhất, lùi ra ở dòng chốt, rung nhẹ khi đóng dấu. Kịch bản không cần viết gì thêm.
 
+Phụ đề từng chữ (`chiaTu`, `phuDe`): từ đang đọc nằm trong ô vàng. Giờ của từng từ tính theo chỗ có tiếng trong file giọng (`nhip_cau` trong `dung_phim.py`), giọng ngừng thì chữ ngừng.
+
 Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `kéo vali đi` thì máy quay chạy theo.
