@@ -200,14 +200,18 @@ def dung(job, out):
     t0 = time.time(); os.makedirs(out, exist_ok=True); work = os.path.join(out, '_tam'); os.makedirs(work, exist_ok=True)
     with sync_playwright() as p:
         b, pg, loi_js = mo_trang(p)
-        if job.get('kenh') is not None or job.get('ghichu') is not None: pg.evaluate('o=>KC.dat(o)', {k: job[k] for k in ('kenh', 'ghichu') if job.get(k) is not None})
+        pg.evaluate('o=>KC.dat(o)', {k: job[k] for k in ('kenh', 'ghichu', 'che') if job.get(k) is not None})
         kb = pg.evaluate('s=>{window.kb=KC.parse(s);return {ten:kb.ten,nhac:kb.nhac,bao:kb.bao,loi:KC.loiCua(kb)}}', job['script'])
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu nào để đọc. Hãy xem lại kịch bản mẫu.')
         log(f"Phim: {kb['ten']} – {len(kb['loi'])} câu"); giong, kt = doc_giong(kb['loi'], work); log(f'Giọng xong sau {time.time() - t0:.0f}s')
         tl = pg.evaluate("([d,nh])=>{window.tl=KC.build(kb,d,nh);return {T:tl.T,noi:tl.noi,am:tl.am,canh:tl.canh.map(c=>({t0:c.t0,t1:c.t1,amb:c.amb})),shots:tl.shots.map(s=>({t0:s.t0,t1:s.t1,co:s.co}))}}", [[round(len(x) / SR, 3) for x in giong], [nhip_cau(x) for x in giong]])
         nhac = job.get('nhac') or kb['nhac']; tieng_f, env = tron_tieng(tl, giong, nhac, float(job.get('nhac_vol', 50)), work)
         pg.evaluate("async e=>{window.ENV=e;window.G=document.getElementById('c').getContext('2d',{alpha:false});await KC.load([tl]);window.KH=(t,n)=>{KC.draw(G,tl,t,x=>ENV[Math.floor(x*60)]||0,n);return document.getElementById('c').toDataURL('image/jpeg',.92)}}", env)
-        n = int(tl['T'] * FPS); ban = [('video.mp4', 0)] + ([('video_ngang.mp4', 1)] if pg.evaluate("tl.kb.kieu!=='tranh'") else [])     # dọc, rồi ngang: chung giọng, chung nhịp
+        n = int(tl['T'] * FPS); co_ngang = pg.evaluate("tl.kb.kieu!=='tranh'"); khung = job.get('khung') or 'ca_hai'
+        if khung == 'ngang' and co_ngang: ban = [('video.mp4', 1)]                     # YouTube: chỉ dựng khung ngang
+        elif khung == 'doc' or not co_ngang: ban = [('video.mp4', 0)]                  # TikTok: chỉ dựng khung dọc
+        else: ban = [('video.mp4', 0), ('video_ngang.mp4', 1)]                         # cả hai: chung giọng, chung nhịp
+        khung = 'ngang' if ban == [('video.mp4', 1)] else 'doc' if len(ban) == 1 else 'ca_hai'
         for ten_f, ng in ban:
           pg.evaluate("n=>{const c=document.getElementById('c');c.width=n?1920:1080;c.height=n?1080:1920}", ng)
           f = subprocess.Popen([FF, '-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', os.path.join(work, ten_f)], stdin=subprocess.PIPE)
@@ -215,12 +219,12 @@ def dung(job, out):
             for u in pg.evaluate('([a,n,g])=>{const r=[];for(let i=a;i<n;i++)r.push(KH(i/%d,g));return r}' % FPS, [i, min(n, i + 10), ng]): f.stdin.write(base64.b64decode(u.split(',')[1]))
             if i % 600 == 0: log(f'  hình {"ngang" if ng else "dọc"} {i}/{n} ({time.time() - t0:.0f}s)')
           f.stdin.close(); assert f.wait() == 0, 'ffmpeg lỗi'
-        bia = pg.evaluate("o=>{const c=document.getElementById('c');c.width=1080;c.height=1920;KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", job.get('bia') or {}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
+        bia = pg.evaluate("o=>{const c=document.getElementById('c');c.width=o.ngang?1920:1080;c.height=o.ngang?1080:1920;KC.bia(c.getContext('2d'),tl,o);return c.toDataURL('image/jpeg',.92)}", {**(job.get('bia') or {}), 'ngang': 1 if khung == 'ngang' else 0}); open(os.path.join(out, 'bia.jpg'), 'wb').write(base64.b64decode(bia.split(',')[1])); b.close()
         if loi_js: raise RuntimeError('Lỗi vẽ: ' + loi_js[0])
     aac = os.path.join(work, 'tieng.m4a'); subprocess.run([FF, '-v', 'error', '-y', '-i', tieng_f, '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', aac], check=True)
     for ten_f, _ in ban: subprocess.run([FF, '-v', 'error', '-y', '-i', os.path.join(work, ten_f), '-i', aac, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', os.path.join(out, ten_f)], check=True)
     ten = re.sub(r'[^a-z0-9]+', '_', unicodedata.normalize('NFD', kb['ten'].lower().replace('đ', 'd')).encode('ascii', 'ignore').decode()).strip('_')[:50] or 'video'
-    info = {'ok': True, 'loai': 'ke_chuyen', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': ten + '.mp4', 'file_ngang': ten + '_ngang_16x9.mp4' if len(ban) > 1 else '', 'script': job['script'], 'canh_bao': kb['bao'], 'doc_chua_ro': [k for k in kt if k['diem'] < .8], 'phut_dung': round((time.time() - t0) / 60, 1)}
+    info = {'ok': True, 'loai': 'ke_chuyen', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': ten + '.mp4', 'file_ngang': ten + '_ngang_16x9.mp4' if len(ban) > 1 else '', 'khung': khung, 'che': job.get('che') or 'duhoc', 'script': job['script'], 'canh_bao': kb['bao'], 'doc_chua_ro': [k for k in kt if k['diem'] < .8], 'phut_dung': round((time.time() - t0) / 60, 1)}
     json.dump(kt, open(os.path.join(out, 'kiem_tra_giong.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return info
 
 if __name__ == '__main__':

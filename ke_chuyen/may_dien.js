@@ -313,7 +313,7 @@ const HC0 = 'rgba(255,248,230,.62)'; let HC = HC0;
 function P(p, { close, fill, w = 7, col = INK, jit = 1.6 } = {}) { g.beginPath(); p.forEach((q, i) => { const x = q[0] + j(jit), y = q[1] + j(jit); i ? g.lineTo(x, y) : g.moveTo(x, y); }); if (close) g.closePath(); g.lineJoin = g.lineCap = 'round'; if (HALO) { g.lineWidth = (w || 2) + 9; g.strokeStyle = HC; g.stroke(); return; } if (fill) { g.fillStyle = fill; g.fill(); } if (w) { g.lineWidth = w; g.strokeStyle = col; g.stroke(); } }
 function E(x, y, rx, ry, fill, w = 6, col = INK, rot = 0) { g.beginPath(); g.ellipse(x + j(1), y + j(1), Math.max(.1, rx), Math.max(.1, ry), rot, 0, 7); if (HALO) { g.lineWidth = w + 9; g.strokeStyle = HC; g.stroke(); return; } if (fill) { g.fillStyle = fill; g.fill(); } if (w) { g.lineWidth = w; g.strokeStyle = col; g.stroke(); } }
 const R = (x, y, w, h, fill, lw = 6, col = INK) => P([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { close: 1, fill, w: lw, col });
-function TX(s, x, y, size, { w = 700, col = INK, al = 'center', vien = 0, vm = INK } = {}) { g.font = `${w} ${size}px ${FT}`; g.textAlign = al; g.textBaseline = 'middle'; if (vien) { g.lineJoin = 'round'; g.lineWidth = vien; g.strokeStyle = vm; g.strokeText(s, x, y); } g.fillStyle = col; g.fillText(s, x, y); }
+function TX(s, x, y, size, { w = 700, col = INK, al = 'center', vien = 0, vm = INK, mw } = {}) { g.font = `${w} ${size}px ${FT}`; g.textAlign = al; g.textBaseline = 'middle'; if (vien) { g.lineJoin = 'round'; g.lineWidth = vien; g.strokeStyle = vm; g.strokeText(s, x, y, mw); } g.fillStyle = col; if (mw) g.fillText(s, x, y, mw); else g.fillText(s, x, y); }
 function goi(s, size, maxw, w = 700) { g.font = `${w} ${size}px ${FT}`; const o = []; let c = ''; for (const t of s.split(/\s+/)) { const n = c ? c + ' ' + t : t; if (g.measureText(n).width > maxw && c) { o.push(c); c = t; } else c = n; } if (c) o.push(c); if (o.length > 1) { // cân hai dòng cuối cho đẹp
     const a = o[o.length - 2].split(' '), b = o[o.length - 1]; if (b.length < o[o.length - 2].length * .45 && a.length > 2) { const x = a.pop(); if (g.measureText(x + ' ' + b).width < maxw) { o[o.length - 2] = a.join(' '); o[o.length - 1] = x + ' ' + b; } } } return o; }
 
@@ -583,6 +583,7 @@ function draw(ctx, tl, t, env, ngang) { // env(t) 0..1: độ to của giọng
 /* ================= NÉT QUE (kiểu chính của kênh) ================= */
 // Nền phẳng, người que mảnh, lời kể nằm dưới khung. Khung giải thích và mảng miếng là trung tâm.
 let QY = 300, QH = 1140, QW = 1080, QF = 1920, QM = 540, NG = 0; // khung hình; bản ngang đổi các số này
+let CHE = 'duhoc'; // chế độ: duhoc (TikTok chuyện du học) hoặc yt (YouTube chuyện đời, hai con chó)
 let NHAN = 'huy'; // nhãn kênh ở bản dọc: huy (huy hiệu nhỏ + màn kết thương hiệu, mặc định), cuoi (chỉ màn kết), cu (dòng tên kênh cũ), tren, goc
 const ZQ = 1.12; // bản dọc: quay gần hơn để người que to hơn trên điện thoại
 const datKhung = n => { NG = n ? 1 : 0; [QY, QH, QW, QF] = NG ? [92, 820, 1920, 1080] : [300, 1140, 1080, 1920]; QM = QW / 2; };
@@ -889,9 +890,16 @@ function anhBac(cx, cy, r) { // hình đại diện người kể: người que 
   g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = YEL; g.fill(); g.clip(); const s = r / 100, o = sd; sd = 4242;
   g.translate(cx - 6 * s, cy + 335 * s); g.scale(s, s); nguoiQ({ dang: 'nam', f: 1, p: { ...GOC, look: .2 }, cam: 'cuoi', noi: 0, ph: .2, balo: 1 }); sd = o; g.restore();
   g.beginPath(); g.arc(cx, cy, r, 0, 7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+function anhCho(cx, cy, r) { // hình đại diện kênh YouTube: chó Vàng nằm trên nền vàng tròn
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = '#7fc4e8'; g.fill(); g.clip(); const s = r / 92, o = sd; sd = 4343;
+  g.translate(cx - 96 * s, cy + 92 * s); g.scale(s, s); choQ({ dang: 'cho_vang', f: 1, p: { ...GOC, ghe: 1, cho: 1, look: .2 }, cam: 'cuoi', noi: 0, ph: .2 }); sd = o; g.restore();
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+const anhKenh = (cx, cy, r) => CHE === 'yt' ? anhCho(cx, cy, r) : anhBac(cx, cy, r);
+function tenKenh() { if (CHE !== 'yt') return ['Bùi Văn Bắc', 'Chuyện du học']; const t = (CH || '').split(/\s*[·|]\s*/); return [t[0] || '', t.slice(1).join(' · ')]; }
+const NUT_KET = () => CHE === 'yt' ? ['Thích', 'Đăng ký', 'Lưu', 'Chia sẻ'] : ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'];
 function nhanKenh(tl, S) { const gc = GC ? (GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC) : '';
   if (NHAN === 'tren') { if (CH) TT(CH, 540, 46, 34, { col: '#4b4542' }); if (gc) TX(gc, 540, 88, 24, { w: 500, col: '#857c73' }); return; }
-  if (NHAN === 'huy' && S.co !== 'ket') { const y = QY + 78, ten = 'Bắc · Chuyện du học', mo = 1 - cl((T - 3) / .4); // sau 3 giây chỉ còn hình tròn
+  if (NHAN === 'huy' && S.co !== 'ket' && CHE !== 'yt') { const y = QY + 78, ten = 'Bắc · Chuyện du học', mo = 1 - cl((T - 3) / .4); // sau 3 giây chỉ còn hình tròn
     if (mo > 0) { const w = voiFont(FTT, () => { g.font = `800 38px ${FTT}`; return g.measureText(ten).width; }) + 150; g.save(); g.globalAlpha = mo; R(34, y - 42, w, 84, '#fffdf6', 7); const of = FT; FT = FTT; TX(ten, 34 + 92 + (w - 92) / 2, y + 2, 38, { w: 800 }); FT = of; g.restore(); }
     anhBac(76, y, 58); }
   if (NHAN === 'goc') anhBac(90, QY + QH + 64, 60);
@@ -906,13 +914,13 @@ function ketThuongHieu(S, t, tl) { // màn kết: huy hiệu người kể + m�
   const t0 = S.moi != null ? Math.max(S.moi, S.hoi + .6) : (S.hoi != null ? S.hoi : S.t0 + .8) + 1.4, u = t - t0; if (u < 0) return; const vao = ez(cl(u / .45)), y0 = 720 + (1 - vao) * 540, of = FT, o = sd; sd = 5151;
   if (NG) { // bản ngang (YouTube): một thẻ dài ở giữa, dưới câu hỏi, không che hai người hai bên
     g.save(); g.translate(QM, 690 + (1 - vao) * 420); R(-550, -115, 1100, 230, '#fffdf6', 8);
-    anhBac(-466, 0, 72); FT = FTT; TX('Bùi Văn Bắc', -378, -26, 46, { w: 800, al: 'left' }); TX('Chuyện du học', -378, 32, 34, { w: 700, al: 'left', col: RED }); FT = of;
-    ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'].forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = 50 + i * 140, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, -22); g.scale(k * nhip * .78, k * nhip * .78); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 80, 30, { w: 800 }); g.restore(); });
+    { const [a, b] = tenKenh(); anhKenh(-466, 0, 72); FT = FTT; if (a) TX(a, -378, b ? -26 : 0, 46, { w: 800, al: 'left', mw: 330 }); if (b) TX(b, -378, 32, 34, { w: 700, al: 'left', col: RED, mw: 330 }); FT = of; }
+    NUT_KET().forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = 50 + i * 140, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, -22); g.scale(k * nhip * .78, k * nhip * .78); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 80, 30, { w: 800 }); g.restore(); });
     if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(400, -142); g.rotate(-.06); g.scale(k, k); FT = FTT; const w = (g.font = `800 42px ${FTT}`, g.measureText('Còn nữa…').width) + 56; R(-w / 2, -36, w, 72, RED, 7); TX('Còn nữa…', 0, 3, 42, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
     g.restore(); sd = o; return; }
   g.save(); g.translate(QM - 40, y0); R(-410, -252, 820, 500, '#fffdf6', 8); // lệch trái để tránh cột nút TikTok
-  anhBac(-296, -136, 84); FT = FTT; TX('Bùi Văn Bắc', -190, -170, 52, { w: 800, al: 'left' }); TX('Chuyện du học', -190, -108, 38, { w: 700, al: 'left', col: RED }); FT = of;
-  ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'].forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = -300 + i * 200, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, 66); g.scale(k * nhip, k * nhip); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 176, 34, { w: 800 }); g.restore(); });
+  { const [a, b] = tenKenh(); anhKenh(-296, -136, 84); FT = FTT; if (a) TX(a, -190, b ? -170 : -140, 52, { w: 800, al: 'left', mw: 560 }); if (b) TX(b, -190, -108, 38, { w: 700, al: 'left', col: RED, mw: 560 }); FT = of; }
+  NUT_KET().forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = -300 + i * 200, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, 66); g.scale(k * nhip, k * nhip); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 176, 34, { w: 800 }); g.restore(); });
   if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(250, -252); g.rotate(-.1); g.scale(k, k); FT = FTT; const w = (g.font = `800 46px ${FTT}`, g.measureText('Còn nữa…').width) + 60; R(-w / 2, -40, w, 80, RED, 7); TX('Còn nữa…', 0, 3, 46, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
   g.restore(); sd = o; }
 
@@ -945,11 +953,14 @@ function baiDang(kb, kenh) {
   const D = kb.dang || {}, ke = kb.canh.flatMap(c => c.y).filter(y => y.loi), tat = ke.map(y => y.loi).join(' '), x = tat.toLowerCase() + ' ' + kb.canh.map(c => NEN[c.nen].ten).join(' ').toLowerCase(), nha = /(^|\s)(mẹ|bố)(\s|,|\.|$)/.test(x);
   const cau = y => y.loai === 'noi' || y.doc ? `${y.ai || y.doc}: “${y.loi}”` : y.loi, mo = ke.slice(0, 3).map(cau), hay = ke.filter(y => y.loai === 'noi').map(cau), giua = hay[Math.floor(hay.length * .6)] || '', that = kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi.' : 'Nhân vật và câu chuyện được hư cấu từ những tình huống đời thường.';
   const hoi = /con ổn|vẫn ổn|đừng lo/.test(x) ? 'Bạn đã bao giờ nói “con ổn” với bố mẹ, trong khi không hề ổn chưa?' : /nợ|vay|chi phí|khoản/.test(x) ? 'Ngày bạn đi du học, gia đình đã phải xoay tiền thế nào?' : /xin việc|rửa bát|làm thêm|xưởng/.test(x) ? 'Công việc làm thêm đầu tiên của bạn là gì?' : nha ? 'Câu nào của bố mẹ bạn nhớ mãi đến giờ?' : 'Bạn đã từng trải qua chuyện giống vậy chưa?';
-  const the = ['#chuyenduhoc', '#duhocsinh']; if (/đài loan|sang đài|đài bắc/.test(x)) the.push('#duhocdailoan'); if (/nhật/.test(x)) the.push('#duhocnhatban'); if (/hàn quốc|sang hàn/.test(x)) the.push('#duhochanquoc'); if (nha) the.push('#giadinh'); if (/làm thêm|xin việc|rửa bát/.test(x)) the.push('#lamthem'); the.push('#nguoique'); const ten = kb.ten;
+  const the = CHE === 'yt' ? ['#ocailangnay', '#chuyenlang', '#chuyendoi'] : ['#chuyenduhoc', '#duhocsinh']; if (/đài loan|sang đài|đài bắc/.test(x)) the.push('#duhocdailoan'); if (/nhật/.test(x)) the.push('#duhocnhatban'); if (/hàn quốc|sang hàn/.test(x)) the.push('#duhochanquoc'); if (nha) the.push('#giadinh'); if (/làm thêm|xin việc|rửa bát/.test(x)) the.push('#lamthem'); the.push('#nguoique'); const ten = kb.ten;
   const fb = `${ten.toUpperCase()}\n\n${mo.join('\n\n')}\n\n…\n\n${giua && !mo.includes(giua) ? giua + '\n\n' : ''}Phần còn lại, mời bạn xem trong video.\n\n${hoi} Kể cho mình nghe dưới bình luận nhé.\n\n${that}\n${kenh || ''}\n\n${the.join(' ')}`.replace(/\n{3,}/g, '\n\n');
-  const tt = `${ten}. ${hoi} ${[...the].slice(0, 5).join(' ')}`, td = `${ten} | Chuyện du học`, yt = `TIÊU ĐỀ: ${td}\n\n${mo.slice(0, 2).join(' ')}\n\n${hoi}\n\nMỗi tập là một câu chuyện đời du học, kể bằng người que. Đăng ký kênh để nghe chuyện tiếp theo.\n\n${that}\n\n${the.join(' ')} #shorts`;
-  return { fb: D.fb || fb, tt: D.tt || tt, yt: D.yt || yt, ghim: D.ghim || hoi, tuAI: !!(D.fb || D.tt || D.yt) }; }
+  const hoiYt = CHE === 'yt' ? (/nước ngoài|đài loan|nhật|hàn|xuất khẩu|đi làm xa/.test(x) ? 'Làng bạn có ai đi nước ngoài không, giờ họ thế nào?' : 'Làng bạn có chuyện nào giống vậy không?') : hoi;
+  const tt = `${ten}. ${hoi} ${[...the].slice(0, 5).join(' ')}`, td = CHE === 'yt' ? ten : `${ten} | Chuyện du học`, yt = CHE === 'yt'
+    ? `TIÊU ĐỀ: ${td}\n\n${mo.slice(0, 2).join(' ')}\n\n${hoiYt}\n\nHai con chó đầu ngõ kể chuyện làng. Đăng ký kênh để nghe tập tiếp theo.\n\n${that}\n\n${the.join(' ')}`
+    : `TIÊU ĐỀ: ${td}\n\n${mo.slice(0, 2).join(' ')}\n\n${hoi}\n\nMỗi tập là một câu chuyện đời du học, kể bằng người que. Đăng ký kênh để nghe chuyện tiếp theo.\n\n${that}\n\n${the.join(' ')} #shorts`;
+  return { fb: D.fb || fb, tt: D.tt || tt, yt: D.yt || yt, ghim: D.ghim || hoiYt, tuAI: !!(D.fb || D.tt || D.yt) }; }
 
 const tuDien = () => ({ canh: Object.values(NEN).map(n => n.ten), cam: CAM.map(c => c[0].split('|')[0]), hanh: HANH.map(c => c[0].split('|')[0]), vat: VAT.map(c => c[0].split('|')[0]) });
-window.KC = { veHinh, tuDien, bia, dsBia, chuBia, baiDang, parse, build, load, draw, loiCua, NEN, DANG, VE_VAT, HD, uoc, W, H, dat: o => { if (o.nhan != null) NHAN = o.nhan; if (o.kenh != null) CH = o.kenh; if (o.ghichu != null) GC = o.ghichu; }, KHO };
+window.KC = { veHinh, tuDien, bia, dsBia, chuBia, baiDang, parse, build, load, draw, loiCua, NEN, DANG, VE_VAT, HD, uoc, W, H, dat: o => { if (o.che != null) CHE = o.che === 'yt' ? 'yt' : 'duhoc'; if (o.nhan != null) NHAN = o.nhan; if (o.kenh != null) CH = o.kenh; if (o.ghichu != null) GC = o.ghichu; }, KHO };
 })();
