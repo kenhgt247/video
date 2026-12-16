@@ -786,7 +786,7 @@ function drawQ(ctx, tl, t, env, ngang) {
     tl.bong.filter(b => b.ci === S.ci && t >= b.t0 && t < b.t1).forEach(b => { const v = vtri[b.ai]; if (v) bongQ(b, t, v[0], v[1], v[2]); }); phuKienQ(tl, S, t, ai => vtri[ai] || [QM, 420]); }
   for (const c of tl.canh.slice(1)) { if (c.cat) continue; const u = (t - c.t0 + .22) / .44; if (u > 0 && u < 1) { g.fillStyle = YEL; const m = NG ? 2250 : 1400, x = -(m + 100) + u * (QW + m + 520); g.beginPath(); g.moveTo(x - 100, 0); g.lineTo(x + m, 0); g.lineTo(x + m - 150, QH); g.lineTo(x - 250, QH); g.fill(); } }
   g.restore(); sd = 9000; P([[-10, QY], [QW + 10, QY]], { w: 8 }); P([[-10, QY + QH], [QW + 10, QY + QH]], { w: 8 });
-  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { if (NG) phuDe(ph, t, QM, 994, 56, 1640, { cao: 70 }); else phuDe(ph, t, QM, QY + QH + 64, 64, 740, { mot: 1 }); } else if (S.co === 'ket') { TX('Theo dõi để nghe chuyện sau', QM, NG ? 998 : QY + QH + 76, 52, { w: 800 }); }
+  const ph = tl.phu.find(p => t >= p.t0 && t < p.t1); if (ph) { if (NG) phuDe(ph, t, QM, 994, 56, 1640, { cao: 70 }); else phuDe(ph, t, QM, QY + QH + 64, 64, 740, { mot: 1 }); } else if (S.co === 'ket') { TX(tl.kb.con ? 'Theo dõi để xem phần tiếp theo' : 'Theo dõi để nghe chuyện sau', QM, NG ? 998 : QY + QH + 76, 52, { w: 800 }); }
   if (!NG && NHAN !== 'cu') nhanKenh(tl, S); else { if (CH) TT(CH, NG ? 1876 : 540, NG ? 34 : 1690, NG ? 28 : 36, { col: '#4b4542', al: NG ? 'right' : 'center' }); if (GC) TX(GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC, NG ? 1876 : 540, NG ? 68 : 1738, NG ? 22 : 26, { al: NG ? 'right' : 'center', w: 500, col: '#857c73' }); }
   if (t > tl.T - .4) { g.globalAlpha = ez((t - tl.T + .4) / .4); FR(0, QY, QW, QH, PAPER); g.globalAlpha = 1; }
 }
@@ -809,11 +809,11 @@ function bieuTuong(i) { // tim, theo dõi, lưu, chia sẻ
   else if (i === 2) P([[-38, -58], [38, -58], [38, 60], [0, 30], [-38, 60]], { close: 1, fill: YEL, w: 7 });
   else P([[-56, 30], [-56, 4], [4, 4], [4, -34], [60, 14], [4, 62], [4, 30]].map(q => [q[0], q[1] - 12]), { close: 1, fill: '#5aa9e6', w: 7 }); }
 function ketThuongHieu(S, t, tl) { // màn kết: huy hiệu người kể + mời tim, theo dõi, lưu, chia sẻ
-  const t0 = (S.hoi != null ? S.hoi : S.t0 + .8) + 1.4, u = t - t0; if (u < 0) return; const vao = ez(cl(u / .45)), y0 = 742 + (1 - vao) * 520, of = FT, o = sd; sd = 5151;
-  g.save(); g.translate(QM, y0); R(-440, -232, 880, 470, '#fffdf6', 8);
-  anhBac(-320, -128, 84); FT = FTT; TX('Bùi Văn Bắc', -212, -162, 52, { w: 800, al: 'left' }); TX('Chuyện du học', -212, -100, 38, { w: 700, al: 'left', col: RED }); FT = of;
-  ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'].forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = -318 + i * 212, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, 66); g.scale(k * nhip, k * nhip); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 176, 34, { w: 800 }); g.restore(); });
-  if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(300, -232); g.rotate(-.1); g.scale(k, k); FT = FTT; const w = (g.font = `800 46px ${FTT}`, g.measureText('Còn nữa…').width) + 60; R(-w / 2, -40, w, 80, RED, 7); TX('Còn nữa…', 0, 3, 46, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
+  const t0 = (S.hoi != null ? S.hoi : S.t0 + .8) + 1.4, u = t - t0; if (u < 0) return; const vao = ez(cl(u / .45)), y0 = 720 + (1 - vao) * 540, of = FT, o = sd; sd = 5151;
+  g.save(); g.translate(QM - 40, y0); R(-410, -252, 820, 500, '#fffdf6', 8); // lệch trái để tránh cột nút TikTok
+  anhBac(-296, -136, 84); FT = FTT; TX('Bùi Văn Bắc', -190, -170, 52, { w: 800, al: 'left' }); TX('Chuyện du học', -190, -108, 38, { w: 700, al: 'left', col: RED }); FT = of;
+  ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'].forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = -300 + i * 200, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, 66); g.scale(k * nhip, k * nhip); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 176, 34, { w: 800 }); g.restore(); });
+  if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(250, -252); g.rotate(-.1); g.scale(k, k); FT = FTT; const w = (g.font = `800 46px ${FTT}`, g.measureText('Còn nữa…').width) + 60; R(-w / 2, -40, w, 80, RED, 7); TX('Còn nữa…', 0, 3, 46, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
   g.restore(); sd = o; }
 
 /* ================= ẢNH BÌA ================= */
