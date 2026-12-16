@@ -15,7 +15,8 @@ canvas{display:block;margin:0 auto;width:min(100vw,calc((100vh - 64px) * 9 / 16)
    ?may=<địa chỉ may_dien.js>  dùng bản máy vẽ khác (ví dụ bản trên nhánh main) để so sánh
    ?tim=máy bay riêng          phát cảnh có câu thoại chứa chữ này (hoặc ?tu=57&den=67 tính bằng giây)
    ?luc=63.5                   đứng yên ở giây này (bấm Chạy để phát tiếp)
-   ?ngang=1                    xem bản ngang (YouTube)                                       */
+   ?ngang=1                    xem bản ngang (YouTube)
+   ?che=yt&kenh=Tên kênh       chế độ YouTube chuyện đời (màn kết có chó Vàng)               */
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const nap = s => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = loi; document.head.append(e); });
 let goc = 0, dung = 0, nhip = 1, luc = 0;
@@ -23,7 +24,7 @@ let goc = 0, dung = 0, nhip = 1, luc = 0;
   try {
     await nap(Q.get('may') || 'may_dien.js');
     const kb = KC.parse(await (await fetch(Q.get('kb') || 'KB_TET_THU_CHOT.txt')).text());
-    KC.dat({ kenh: 'Bùi Văn Bắc · Chuyện du học', nhan: 'huy' });
+    KC.dat({ kenh: Q.get('kenh') ?? (Q.get('che') === 'yt' ? 'Chuyện Đời' : 'Bùi Văn Bắc · Chuyện du học'), nhan: 'huy', che: Q.get('che') || 'duhoc' });
     const tl = KC.build(kb); await KC.load([tl], 'nen/');
     await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
     let tu = +Q.get('tu') || 0, den = +Q.get('den') || tl.T; const tim = Q.get('tim');
