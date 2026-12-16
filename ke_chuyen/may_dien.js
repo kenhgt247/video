@@ -833,7 +833,8 @@ function veKhung(B, t) { if (ADU[B.kieu]) { T = t; ADU[B.kieu](B, t); if (B.kieu
   veDau(dau, t);
   // người ló đầu, nét mặt đổi theo con số
   const r = hien ? B.d[hien - 1] : null, coDo = B.d.slice(0, hien).some(q => doSo(q.b)), cam = dau ? 'lo' : !r ? 'cuoi' : r.dam ? (coDo ? 'buon' : 'cuoi') : doSo(r.b) || r.xau || /^[✗xX]\s/.test(r.a) ? (hien > 2 ? 'lo' : 'buon') : 'cuoi', kq = back((t - B.t0 - .3) / .4), nhay = moi >= 0 ? -Math.abs(Math.sin((t - B.moc[moi]) * 9)) * 12 * (1 - ez((t - B.moc[moi]) / .6)) : 0;
-  g.save(); g.translate(NG ? 1545 : 862, NG ? 1700 - 540 * kq + nhay : 1480 - 290 * kq + nhay); g.scale(NG ? 1.7 : 1.08, NG ? 1.7 : 1.08); sd = 300; nguoiQ({ dang: B.ai, f: -1, p: { ...GOC, look: .35, ly: r && !dau ? -5 : 0, tilt: dau ? 7 : 0, aF: dau ? [112, 206] : cam == 'cuoi' ? [50, 165] : [30, 170], aB: dau ? [-112, -206] : [-30, -10] }, cam, noi: 0, ph: .2 }); g.restore();
+  const choLen = DANG[B.ai] && DANG[B.ai].cho ? (NG ? -330 : -200) : 0; // chó thấp hơn người, nhấc lên cho ló đầu
+  g.save(); g.translate(NG ? 1545 : 862, (NG ? 1700 - 540 * kq + nhay : 1480 - 290 * kq + nhay) + choLen * kq); g.scale(NG ? 1.7 : 1.08, NG ? 1.7 : 1.08); sd = 300; nguoiQ({ dang: B.ai, f: -1, p: { ...GOC, look: .35, ly: r && !dau ? -5 : 0, tilt: dau ? 7 : 0, aF: dau ? [112, 206] : cam == 'cuoi' ? [50, 165] : [30, 170], aB: dau ? [-112, -206] : [-30, -10] }, cam, noi: 0, ph: .2 }); g.restore();
 }
 
 /* ---------- mảng miếng ---------- */
