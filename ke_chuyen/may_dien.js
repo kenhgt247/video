@@ -194,6 +194,9 @@ function parse(src) {
   const dem = {}; kb.canh.forEach(c => c.y.forEach(y => { if (y.ai) dem[y.ai] = (dem[y.ai] || 0) + 1; }));
   const tatCa = kb.canh.flatMap(c => c.y.map(y => y.loi)).join(' ');
   const chinh = Object.keys(kb.vai).find(n => kb.vai[n].dang === 'nam') || Object.keys(kb.vai)[0] || vai('Nam');
+  { // soát phép tính trong HÓA ĐƠN: các khoản cộng trừ phải ra đúng dòng chốt
+    const so = x => { const m = String(x).replace(/\s/g, '').match(/^([−–+-]?)(\d{1,3}(?:\.\d{3})+|\d+)(?![\d,.]|tr|k)/i); return m ? (/[−–-]/.test(m[1]) ? -1 : 1) * +m[2].replace(/\./g, '') : null; }, viet = v => (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g, '.');
+    new Set(kb.canh.flatMap(c => c.y.map(y => y.khung)).filter(B => B && B.kieu === 'hoadon')).forEach(B => { const q = B.d.findIndex(r => r.dam); if (q < 1) return; const v = B.d.slice(0, q).map(r => so(r.b)), chot = so(B.d[q].b); if (chot == null || v.includes(null)) return; const tong = v.reduce((x, y) => x + y, 0); if (tong !== chot) kb.bao.push(`Hóa đơn "${B.ten}" tính chưa khớp: cộng trừ ra ${viet(tong)} nhưng dòng "${B.d[q].a}" ghi ${B.d[q].b}. Hãy xem lại số.`); }); }
   kb.chinh = chinh; kb.toi = /(^|[^\p{L}])tôi(?![\p{L}])/iu.test(kb.canh.flatMap(c => c.y.filter(y => y.loai === 'ke').map(y => y.loi)).join(' '));
   if (!kb.ke) kb.ke = kb.toi ? kb.vai[chinh].giong : 'Thiện Minh';
   if (!kb.ten) kb.ten = 'Chuyện du học';
