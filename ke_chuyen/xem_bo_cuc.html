@@ -13,14 +13,15 @@ figcaption{font-size:12px;opacity:.8}</style></head><body>
 /* Xem nhanh bố cục mà không cần dựng phim: vẽ vài khung hình của một kịch bản mẫu.
    ?kb=MAU_HOA_DON.txt    đổi kịch bản mẫu
    ?may=<địa chỉ may_dien.js>  so với bản máy vẽ khác (ví dụ bản trên nhánh main)
-   ?nhan=cu|tren|huy|goc  thử kiểu nhãn kênh ở bản dọc
+   ?nhan=cu|tren|huy|goc|cuoi  thử kiểu nhãn kênh ở bản dọc
+   ?con=1                 màn kết có nhãn "Còn nữa…" (như dòng CÒN NỮA trong kịch bản)
    ?tiktok=1              tô vùng mà chữ và nút của TikTok che lên                 */
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const nap = s => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = loi; document.head.append(e); });
 (async () => {
   try {
     await nap(Q.get('may') || 'may_dien.js');
-    const kb = KC.parse(await (await fetch(Q.get('kb') || 'MAU_CA_XOM.txt')).text());
+    const kb = KC.parse(await (await fetch(Q.get('kb') || 'MAU_CA_XOM.txt')).text()); if (Q.get('con')) kb.con = 1;
     KC.dat({ kenh: 'Bùi Văn Bắc · Chuyện du học', nhan: Q.get('nhan') || 'cu' });
     const tl = KC.build(kb); await KC.load([tl], 'nen/');
     await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
