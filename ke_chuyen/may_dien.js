@@ -693,7 +693,7 @@ function anhSangNen(id, q) { if (id === 'may_bay') return; const dem = q === 'de
   g.globalCompositeOperation = 'screen'; if (!dem && ngoai) { quang(1790, 190, 260, '255,246,200', .75); quang(1790, 190, 900, '255,236,180', .35); }
   for (const [x, y, k] of DEN[id] || []) {
     if (k === 'tran') { quang(x, y + 20, 250, AM, dem ? .7 : .4); chum(x, y + 40, 60, 360, QN + 40, AM, dem ? .26 : .14); quang(x, QN + 60, 520, AM, dem ? .45 : .22, .2); }
-    else if (k === 'cua') { if (dem) quang(x, y, 300, LANH, .28); else { quang(x, y, 380, chieu ? AM : TRANG, .45); chum(x, y + 140, 130, 260, QN + 70, chieu ? AM : TRANG, .22, 300); quang(x + 300, QN + 70, 460, chieu ? AM : TRANG, .3, .2); } }
+    else if (k === 'cua') { if (dem) { quang(x, y, 300, LANH, .28); quang(x + 36, y - 66, 80, '255,250,215', .95); } else { quang(x, y, 380, chieu ? AM : TRANG, .45); chum(x, y + 140, 130, 260, QN + 70, chieu ? AM : TRANG, .22, 300); quang(x + 300, QN + 70, 460, chieu ? AM : TRANG, .3, .2); } }
     else if (k === 'ban') { quang(x, y, 260, AM, dem ? .85 : .35); quang(x, y + 40, 560, AM, dem ? .28 : .1); quang(x, QN + 40, 420, AM, dem ? .4 : .15, .22); }
     else if (k === 'pho') { quang(x, y, 300, AM, .65); chum(x, y + 20, 40, 300, QN + 40, AM, .3); quang(x, QN + 60, 420, AM, .45, .22); }
     else if (k === 'bien') quang(x, y, 440, AM, dem ? .45 : .18);
