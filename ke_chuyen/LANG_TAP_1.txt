@@ -5,10 +5,10 @@ VAI: Vàng = chó vàng; Mực = chó mực
 CẢNH: đầu ngõ, chiều | Vàng, Mực
 [Vàng: ngồi]
 [Mực: ngồi]
-Vàng (ngạc nhiên): Nhà ông Tư xây ba tầng rồi đấy.
+Vàng (ngạc nhiên): Nhà ông Tư xây *ba tầng* rồi đấy.
 NGHĨ (Vàng): nhà lầu 3 tầng
 Mực: Ừ, con ông ấy đi Đài mà.
-Vàng (lo): Thế sao đêm nào bà Tư cũng ngồi khóc?
+Vàng (lo): Thế sao đêm nào bà Tư cũng *ngồi khóc*?
 
 CẢNH: xưởng ở Đài Loan, đêm + sân nhà quê, đêm | Hùng, Bà Tư
 [Hùng: gọi điện, mệt]
@@ -50,7 +50,7 @@ CẢNH: đầu ngõ, đêm | Vàng, Mực
 Vàng (buồn): Thế bao giờ anh Hùng mới được về?
 Mực: Bao giờ cái nhà trả xong nợ.
 Vàng (lo): Thế mà bà Tư vẫn bảo là sang năm.
-Mực (buồn, chốt): Ở cái làng này, nhà càng cao, người đi càng lâu không về.
+Mực (buồn, chốt): Ở cái làng này, nhà càng cao, người đi càng *lâu không về*.
 
 KẾT: Nhà càng cao, | người đi càng lâu không về. | Làng bạn có căn nhà nào như thế không?
 CÒN NỮA

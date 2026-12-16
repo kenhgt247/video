@@ -255,6 +255,7 @@ function chiaTu(cum, d, nh) { const tu = []; cum.forEach((c, q) => c.split(/\s+/
 function build(kb, dai, nhip) {
   const Q = kb.kieu !== 'tranh', tl = { kb, pk: [], shots: [], phu: [], bong: [], nguoi: [], am: [], noi: [], canh: [], T: 0 }; let t = .25, n = 0;
   const am = (ten, luc, to) => tl.am.push({ ten, t: +luc.toFixed(3), to: to == null ? 1 : to });
+  const khongKe = !kb.canh.some(c => c.y.some(y => y.loai === 'ke')); // kịch bản toàn lời thoại (như hai con chó): lời thoại cũng lên phụ đề
   kb.canh.forEach((c, ci) => {
     const N = NEN[c.nen], t0 = ci ? t : 0, k = c.co.length, kc = (k === 1 ? 0 : Q ? (k === 2 ? 600 : k === 3 ? 440 : 340) : k === 2 ? 470 : 340) * (c.co.some(x => DANG[kb.vai[x].dang].cho) ? 1.3 : 1);
     const cs = { i: ci, nen: c.nen, gio: c.gio, mua: c.mua, cat: c.cat, doi: Q && k > 1 ? c.doi : null, t0, t1: 0, amb: c.mua ? 'mua' : c.gio === 'dem' && N.amb === 'que' ? 'dem' : N.amb };
@@ -290,7 +291,7 @@ function build(kb, dai, nhip) {
       if (chot && !['chu', 'khung', 'ket', 'vat'].includes(co)) { // khoảnh khắc chốt câu hài: đứng hình, máy dí sát mặt người nói, rồi trở lại
         const L = tl.shots[tl.shots.length - 1]; L.t1 = e0; const C = { ...L, co: 'chot', t0: e0, t1: e0 + .8, dich: y.ai || L.dich, vat: null }, V = { ...L, t0: e0 + .8, t1: 0 }; tl.shots.push(C, V); truocShot = V; am('chot', e0, 1); }
       // phụ đề / bong bóng
-      if (y.loai === 'ke') { const cum = chiaPhu(y.loi), tu = chiaTu(cum, d, nhip && nhip[n - 1]), ds = cum.map((c, q) => tu.filter(x => x.q === q).map(x => ({ w: x.w, a: s0 + x.a, b: s0 + x.b }))); danhTuKhoa(ds, y.nhan, Object.keys(kb.vai)); cum.forEach((c, q) => { if (ds[q].length) tl.phu.push({ t0: q ? ds[q][0].a : s0, t1: q < cum.length - 1 && ds[q + 1].length ? ds[q + 1][0].a : e0 + nghi * .7, s: c, tu: ds[q] }); }); }
+      if (y.loai === 'ke' || y.loai === 'noi' && khongKe) { const cum = chiaPhu(y.loi), tu = chiaTu(cum, d, nhip && nhip[n - 1]), ds = cum.map((c, q) => tu.filter(x => x.q === q).map(x => ({ w: x.w, a: s0 + x.a, b: s0 + x.b }))); danhTuKhoa(ds, y.nhan, Object.keys(kb.vai)); cum.forEach((c, q) => { if (ds[q].length) tl.phu.push({ t0: q ? ds[q][0].a : s0, t1: q < cum.length - 1 && ds[q + 1].length ? ds[q + 1][0].a : e0 + nghi * .7, s: c, tu: ds[q] }); }); }
       if (y.loai === 'noi') { tl.bong.push({ t0: s0 - .08, t1: y.nghi ? e0 + .05 : e0 + nghi * .75, ai: y.ai, s: y.loi, ci, dt: !!(c.doi && A.length > 1 && y.ai === A[1].ten) }); am('bup', s0 - .08, .5); }
       t = e0 + nghi;
     });
