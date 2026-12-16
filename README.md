@@ -104,4 +104,6 @@ Mỗi lần dựng ra hai video chung một giọng: dọc 1080×1920 và ngang 
 Đồ vật chưa có: kịch bản kèm `HÌNH tên món: <svg …>…</svg>` (AI tự viết), máy đọc một phần nhỏ của SVG (`docSvg`) rồi vẽ bằng cọ của máy, không chạy mã, không tải gì từ ngoài.
 Tờ hóa đơn: `HÓA ĐƠN: Tên | ghi chú: …` rồi các dòng `+ Khoản = -số` như BẢNG. Máy in đẩy giấy lên từng dòng, khoanh đỏ khoản trừ, tự tính tiền còn trong túi, và báo nếu dòng `Còn lại` không khớp phép tính. Mẫu: `ke_chuyen/MAU_HOA_DON.txt`.
 
+Máy quay trong khung giải thích (`mocQuay`, `camKhung`): tự phóng vào dòng đang đọc, lia sang mặt nhân vật ở khoản trừ nặng nhất, lùi ra ở dòng chốt, rung nhẹ khi đóng dấu. Kịch bản không cần viết gì thêm.
+
 Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `kéo vali đi` thì máy quay chạy theo.
