@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So sánh chuyển động trước và sau</title><style>
+html,body{margin:0;background:#2b2730;color:#f3eee6;font:15px/1.4 system-ui,sans-serif;text-align:center;height:100%}
+#hai{display:flex;gap:10px;justify-content:center;padding:0 8px}.o{flex:1;max-width:460px;display:flex;flex-direction:column}.o b{padding:6px 0}
+iframe{border:0;width:100%;height:calc(100vh - 110px);min-height:420px}#bar{padding:8px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:0;background:#ffd23f;color:#2b2730;font-weight:700}</style></head><body>
+<div id="bar"><button id="lai">Phát lại cả hai</button><button id="cham">Cả hai chậm 0.5×</button><button id="thuong">Cả hai tốc độ thường</button></div>
+<div id="hai"><div class="o"><b>Trước (máy vẽ hiện tại)</b><iframe id="a"></iframe></div><div class="o"><b>Sau (lấy đà, nhịp riêng, chốt)</b><iframe id="b"></iframe></div></div>
+<script>
+/* Hai cảnh cạnh nhau: bên trái máy vẽ trên nhánh main, bên phải máy vẽ cạnh trang này.
+   ?truoc=<địa chỉ may_dien.js bản cũ>  &kb=…  &tim=…  &ngang=1                                    */
+const Q = new URLSearchParams(location.search), kb = Q.get('kb') || 'KB_TET_THU_CHOT.txt', tim = Q.get('tim') || 'máy bay riêng', ng = Q.get('ngang') ? '&ngang=1' : '';
+const truoc = Q.get('truoc') || 'https://raw.githack.com/kenhgt247/video/3ad77704a0eb55c6aec2c439630a8d55c210f038/ke_chuyen/may_dien.js';
+const chung = `kb=${encodeURIComponent(kb)}&tim=${encodeURIComponent(tim)}${ng}`;
+document.getElementById('a').src = `xem_chay.html?${chung}&may=${encodeURIComponent(truoc)}`; document.getElementById('b').src = `xem_chay.html?${chung}`;
+const gui = d => ['a', 'b'].forEach(i => document.getElementById(i).contentWindow.postMessage(d, '*'));
+document.getElementById('lai').onclick = () => gui({ lai: 1, dung: false }); document.getElementById('cham').onclick = () => gui({ nhip: .5, lai: 1 }); document.getElementById('thuong').onclick = () => gui({ nhip: 1, lai: 1 });
+</script></body></html>
