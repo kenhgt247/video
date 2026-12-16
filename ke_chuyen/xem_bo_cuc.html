@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xem nhanh bố cục phim người que</title><style>
+@font-face{font-family:"KC Chu";src:url("../engine/assets/fonts/Montserrat.ttf");font-weight:100 900}
+@font-face{font-family:"KC Than";src:url("chu/than-500.otf");font-weight:500 600}
+@font-face{font-family:"KC Than";src:url("chu/than-700.otf");font-weight:700}
+@font-face{font-family:"KC Than";src:url("chu/than-800.otf");font-weight:800 900}
+body{margin:0;background:#2b2730;color:#f3eee6;font:15px/1.4 system-ui,sans-serif}
+#tt{padding:10px 12px}#g{display:flex;flex-wrap:wrap;gap:10px;padding:0 10px 20px}
+figure{margin:0;text-align:center}canvas{width:200px;height:356px;border-radius:8px;background:#000}
+figcaption{font-size:12px;opacity:.8}</style></head><body>
+<div id="tt">Đang dựng khung hình…</div><div id="g"></div>
+<script>
+/* Xem nhanh bố cục mà không cần dựng phim: vẽ vài khung hình của một kịch bản mẫu.
+   ?kb=MAU_HOA_DON.txt    đổi kịch bản mẫu
+   ?may=<địa chỉ may_dien.js>  so với bản máy vẽ khác (ví dụ bản trên nhánh main)
+   ?tiktok=1              tô vùng mà chữ và nút của TikTok che lên                 */
+const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
+const nap = s => new Promise((ok, loi) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = loi; document.head.append(e); });
+(async () => {
+  try {
+    await nap(Q.get('may') || 'may_dien.js');
+    const kb = KC.parse(await (await fetch(Q.get('kb') || 'MAU_CA_XOM.txt')).text());
+    KC.dat({ kenh: 'Bùi Văn Bắc · Chuyện du học' });
+    const tl = KC.build(kb); await KC.load([tl], 'nen/');
+    await Promise.all([500, 700, 800].map(w => Promise.all([document.fonts.load(w + ' 40px "KC Chu"', 'Ắ'), document.fonts.load(w + ' 40px "KC Than"', 'Ắ')])));
+    const moc = [.6, 2.2]; tl.shots.forEach(s => moc.push(Math.min(s.t1 - .05, s.t0 + Math.max(.9, (s.t1 - s.t0) * .6)))); moc.push(tl.T - .6);
+    const ds = [...new Set(moc.map(x => Math.round(x * 10) / 10))].filter(x => x < tl.T).sort((a, b) => a - b);
+    for (const t of ds) {
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; KC.draw(c.getContext('2d', { alpha: false }), tl, t, null, 0);
+      if (Q.get('tiktok')) { const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 1560, 1080, 360); g.fillRect(950, 820, 130, 740); }
+      const f = document.createElement('figure'); f.append(c); const b = document.createElement('figcaption'); b.textContent = t.toFixed(1) + ' giây'; f.append(b); $('g').append(f);
+    }
+    $('tt').textContent = `${kb.ten}: ${ds.length} khung hình, phim dài khoảng ${Math.round(tl.T)} giây.`;
+  } catch (e) { $('tt').textContent = 'Lỗi: ' + e; }
+})();
+</script></body></html>
