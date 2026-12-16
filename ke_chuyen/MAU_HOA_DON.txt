@@ -1,0 +1,25 @@
+TÊN: Một tháng ở Đài, tôi còn lại bao nhiêu?
+NHẠC: tươi
+
+CẢNH: sân nhà quê | Cô Tám, Mẹ
+Cô Tám (vui): Thằng Nam đi Đài, tháng gửi về 30 triệu chứ ít à?
+
+CẢNH: ký túc xá, đêm | Nam
+Nam (ngạc nhiên): Ba mươi triệu á? Để tôi tính cho mà xem!
+
+HÓA ĐƠN: Một tháng của tôi | ghi chú: Ví dụ, tính bằng Đài tệ, theo lương tối thiểu năm 2026
++ Làm thêm (196 × 20 giờ × 4 tuần) = 15.680
+KỂ: Làm thêm đúng luật, được chừng này.
++ Ăn uống, sinh hoạt = -9.000
+KỂ: Trừ tiền ăn.
++ Ký túc xá = -2.500
+KỂ: Trừ tiền ở.
++ Bảo hiểm y tế = -826
+KỂ: Trừ bảo hiểm.
++ Còn lại = 3.354
+KỂ: Còn hơn ba nghìn Đài tệ. Chưa tới ba triệu đồng.
+DẤU: Chưa trừ học phí
+KỂ: Mà đấy là, chưa trừ học phí.
+
+KẾT: Đi Đài để học trước, | kiếm tiền sau. | Xóm bạn có cô Tám nào không?
+NGUỒN: Bộ Lao động Đài Loan (lương tối thiểu 2026: 196 Đài tệ/giờ); quy định làm thêm của du học sinh: 20 giờ/tuần trong kỳ học.
