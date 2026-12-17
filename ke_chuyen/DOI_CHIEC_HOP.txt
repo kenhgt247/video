@@ -1,0 +1,307 @@
+TÊN: Bố bán con trâu cho tôi đi Nhật, năm năm sau tôi về tay không
+NHẠC: trầm
+GIỌNG KỂ: Quốc Tuấn
+VAI: Thắng = bạn nam, giọng Quốc Tuấn
+VAI: Bố = bố
+VAI: Mẹ = mẹ
+VAI: Cô Tám = cô
+VAI: Ông Lành = ông
+VAI: Hùng = nam
+VAI: Anh Tổ Trưởng = chú
+
+PHẦN: Con trâu tên Mốc
+CẢNH: cổng làng, chiều | Thắng, Cô Tám
+[Thắng: kéo vali đi]
+KỂ: Tết năm ấy, tôi về làng *tay không*.
+KỂ: Năm năm ở Nhật, trong tay tôi chỉ có một cái *hộp gỗ*.
+Cô Tám (ngạc nhiên): Ơ, thằng Thắng! Đi Nhật năm năm mà về có mỗi cái hộp thế à?
+Thắng (cười): Vâng, có mỗi cái hộp thôi cô ạ.
+Cô Tám (ngạc nhiên, chốt): Thế thì trong hộp chắc phải là vàng!
+KỂ: Tôi không đáp. Vì trong hộp *không có vàng*.
+KỂ: Muốn biết trong hộp có gì, phải kể từ năm năm trước.
+
+CẢNH: sân nhà quê, chiều | Bố, Thắng
+[Bố: quét nhà]
+KỂ: Nhà tôi nghèo nhất xóm. Cả gia tài là một con trâu tên *Mốc*.
+KỂ: Con Mốc về nhà tôi từ năm tôi lên mười.
+KỂ: Tôi cưỡi nó đi chăn, ngủ quên trên lưng nó ngoài đồng.
+KỂ: Nó không quen roi. Chỉ cần gọi "Mốc ơi", là nó tự đi.
+
+CẢNH: bờ sông, đêm, mưa | Bố
+KỂ: Năm tôi mười hai tuổi, lũ về giữa đêm. Tôi đang ở bãi sông cắt cỏ.
+KỂ: Nước lên nhanh quá, tôi bị cuốn ra giữa dòng.
+KỂ: Tôi chỉ kịp hét lên một tiếng: *Mốc ơi*.
+KỂ: Con Mốc lội ra. Tôi bám được vào đuôi nó, nó kéo tôi vào bờ.
+[Bố: chạy]
+Bố (khóc): Thắng ơi! Thắng!
+KỂ: Đêm ấy, bố tôi ôm con Mốc mà khóc. Lần đầu tiên tôi thấy *bố khóc*.
+Bố (thương): Từ nay nó không phải con trâu nữa. Nó là người nhà.
+
+CẢNH: sân nhà quê, chiều | Bố, Thắng
+KỂ: Tám năm sau, chính tôi là người làm *người nhà* ấy phải ra đi.
+Thắng (lo): Bố ơi, con muốn đi Nhật.
+[Bố: đứng]
+Bố (nghiêm): Đi Nhật mất bao nhiêu tiền?
+Thắng (lo): Gần hai trăm triệu bố ạ.
+Bố (nghiêm): Đi làm gì?
+Thắng (buồn): Làm xưởng bố ạ. Ở nhà con làm thuê mãi, chẳng để ra được đồng nào.
+[Bố: nhìn xa]
+KỂ: Bố tôi không nói gì. Ông nhìn ra *chuồng trâu* rất lâu.
+
+CẢNH: phòng khách, đêm | Mẹ, Bố
+Mẹ (khóc): Ông định bán con Mốc thật à?
+Bố (buồn): Không bán thì lấy gì cho con đi?
+Mẹ (khóc): Bán trâu rồi, mùa tới ai cày ruộng?
+Bố (nghiêm): Tôi cày. Lưng tôi vẫn còn khỏe.
+Mẹ (lo): Ông năm mươi tuổi rồi đấy.
+Bố (nghiêm): Năm mươi thì vẫn cày được. Nó hai mươi, mà ở nhà thì cả đời đi làm thuê.
+KỂ: Đêm ấy tôi nằm buồng trong, nghe hết.
+KỂ: Tôi định ra bảo thôi, con không đi nữa. Nhưng tôi *không dám ra*.
+
+CẢNH: sân nhà quê, đêm | Thắng
+[Thắng: ngồi]
+KỂ: Nửa đêm, tôi ra chuồng trâu. Con Mốc vẫn thức, mắt nó ướt.
+Thắng (khóc): Mốc ơi, tao xin lỗi mày.
+Thắng (buồn): Tao đi làm, có tiền tao chuộc mày về. Tao hứa.
+KỂ: Tôi nói thế cho đỡ áy náy thôi. Chứ tôi biết, trâu đã bán thì *không ai chuộc lại*.
+
+CẢNH: sân nhà quê, sáng | Bố, Ông Lành
+[Ông Lành: đếm tiền]
+Ông Lành (bình thường): Trâu già rồi, tôi trả hai mươi lăm triệu thôi.
+Bố (buồn): Ông giữ nó cẩn thận cho tôi.
+Ông Lành (ngạc nhiên): Mua trâu về để cày, giữ cẩn thận là thế nào?
+Bố (nghiêm): Nó không quen roi. Ông gọi tên nó là nó đi.
+[Bố: đưa tiền]
+KỂ: Lúc con Mốc bị dắt đi, bố tôi tháo cái *chuông* ở cổ nó ra.
+KỂ: Ông cầm cái chuông, đứng ở cổng đến khi không còn nghe tiếng chân trâu.
+
+CẢNH: cổng làng, chiều | Cô Tám, Mẹ
+Cô Tám (cười): Nghe nói nhà chị bán trâu cho thằng Thắng đi Nhật à?
+Mẹ (buồn): Vâng, cô ạ.
+NGHĨ (Cô Tám): nhà lầu 3 tầng
+Cô Tám (cười): Thế thì sướng rồi! Ba năm nữa xây nhà *ba tầng* nhé.
+Mẹ (lo): Trả được nợ là mừng rồi cô ơi.
+KỂ: Ở làng tôi, ai đi nước ngoài về cũng phải xây nhà. Không xây, là *có chuyện*.
+
+BẢNG: Tiền cho Thắng đi Nhật | ghi chú: Ví dụ, làm tròn
+KỂ: Tiền bán trâu chỉ đủ một phần nhỏ.
++ Bán con Mốc = 25 triệu
+KỂ: Bố mẹ tôi vay thêm ngân hàng, cắm *sổ đỏ*.
++ Vay ngân hàng = 150 triệu
+KỂ: Họ hàng mỗi người góp một ít.
++ Họ hàng cho vay = 20 triệu
++ *Tổng nợ = 195 triệu
+
+CẢNH: sân bay, sáng | Bố, Thắng
+[Thắng: kéo vali]
+CẬN: chuông trâu
+KỂ: Ở sân bay, bố dúi vào tay tôi cái chuông của con Mốc.
+Thắng (ngạc nhiên): Bố đưa con cái này làm gì?
+Bố (thương): Cầm lấy. *Bao giờ con trâu về, thì con về*.
+Thắng (lo): Trâu bán rồi, về làm sao được hả bố?
+Bố (nghiêm): Thì cứ cầm đi. Lên máy bay đi, muộn rồi.
+KỂ: Tôi không hiểu. Tôi nghĩ bố già rồi, nói lẫn.
+
+PHẦN: Ở xứ người
+CẢNH: xưởng lắp ráp ở Nhật, đêm | Thắng, Anh Tổ Trưởng
+[Thắng: làm việc, mệt]
+KỂ: Xưởng của tôi làm linh kiện ô tô. Mùa cao điểm, có ca kéo dài mười hai tiếng.
+Anh Tổ Trưởng (nghiêm): Thắng, chậm quá. Hàng dồn hết rồi.
+Thắng (mệt): Em xin lỗi anh. Em làm nhanh đây.
+Anh Tổ Trưởng (nghiêm): Nhanh nhưng phải cẩn thận. Máy dập không thương ai đâu.
+KỂ: Tháng đầu, tay tôi sưng vù. Đêm về không cầm nổi *đôi đũa*.
+
+CẢNH: ký túc xá, đêm | Thắng, Hùng
+[Hùng: ăn mì]
+Hùng (cười): Ăn mì gói tiếp à? Mày định ăn mì năm năm à?
+Thắng (cười): Mì Nhật ngon, ăn năm năm cũng được.
+Hùng (ngạc nhiên): Cái chuông gì mà đêm nào mày cũng cầm thế?
+Thắng (buồn): Chuông con trâu nhà tao. Bố tao bán nó cho tao đi.
+Hùng (thương): Thế thì mày phải gửi tiền về cho bằng được.
+KỂ: Tôi treo cái chuông ở đầu giường. Đêm nào cũng nhìn nó rồi mới ngủ.
+
+CẢNH: cửa hàng tiện lợi, tối | Thắng, Hùng
+[Thắng: đếm tiền]
+KỂ: Tháng lương đầu tiên, tôi giữ lại đúng tiền ăn, còn bao nhiêu *gửi về hết*.
+Hùng (cười): Nhà tao bảo gửi tiền về xây nhà. Ba tầng, có cả ban công.
+Thắng (bình thường): Nhà tao thì trả nợ trước đã.
+Hùng (ngạc nhiên): Trả nợ thì bao giờ mới có nhà?
+Thắng (nghiêm): Hết nợ thì tính. Bố tao cắm sổ đỏ rồi, tao không ngủ được.
+
+CẢNH: ký túc xá, đêm + phòng khách, tối | Thắng, Bố
+[Thắng: gọi điện]
+[Bố: gọi điện]
+Thắng (lo): Bố ơi, con gửi tiền về rồi. Bố trả ngân hàng nhé.
+Bố (bình thường): Ừ. Nhà vẫn ổn. Con ăn uống đầy đủ vào.
+Thắng (lo): Mẹ đâu hả bố? Sao dạo này con gọi mẹ không nghe máy?
+Bố (nghiêm): Mẹ đi ngủ sớm. Thôi, con đi ngủ đi.
+Thắng (lo): Ruộng năm nay ai cày hả bố?
+Bố (cười): Bố cày. Không có trâu thì bố làm trâu.
+KỂ: Cuộc gọi nào cũng thế. Bố tôi chỉ nói đúng một câu: *nhà vẫn ổn*.
+
+CẢNH: ký túc xá, đêm + nhà quê ngày Tết, tối | Thắng, Mẹ
+[Thắng: gọi điện, ăn mì]
+[Mẹ: gọi điện]
+KỂ: Tết đầu tiên xa nhà, tôi ăn mì gói một mình.
+Mẹ (thương): Con ăn Tết thế nào? Có bánh chưng không con?
+Thắng (cười): Có mẹ ạ. Người Việt bên này gói, con ăn hai cái rồi.
+Mẹ (lo): Sao mẹ nghe như con đang ăn mì?
+Thắng (cười, chốt): Bánh chưng Nhật nó dai, mẹ ạ!
+KỂ: Mẹ tôi cười. Tôi cũng cười. Hai mẹ con *cùng biết* là không có bánh chưng nào cả.
+
+MỐC: Ba năm đầu
++ Năm 1 = Trả xong họ hàng
+KỂ: Năm đầu, tôi trả xong tiền họ hàng.
++ Năm 2 = Còn nửa nợ
+KỂ: Năm thứ hai, nợ ngân hàng còn một nửa.
++ Năm 3 = Hết nợ
+KỂ: Năm thứ ba, bố gọi sang, chỉ nói một câu: *lấy được sổ đỏ rồi*.
+DẤU: Hết nợ
+
+CẢNH: ký túc xá, đêm | Thắng, Hùng
+Hùng (cười): Hết nợ rồi, giờ gửi tiền về xây nhà thôi.
+Thắng (cười): Ừ. Tao sẽ xây cho bố mẹ tao một cái nhà *ba tầng*.
+Hùng (ngạc nhiên): Sao lại ba tầng? Nhà mày có ba người.
+Thắng (cười, chốt): Để cô Tám nhà bên cạnh khỏi nói!
+KỂ: Tôi nói đùa thế. Nhưng tôi không biết, năm sau tôi sẽ *không xây nổi* cái gì.
+
+CẢNH: xưởng lắp ráp ở Nhật, đêm | Thắng, Anh Tổ Trưởng
+KỂ: Sang năm thứ tư, một đêm, máy dập bị kẹt.
+KỂ: Tôi thò tay gỡ miếng sắt, quên tắt máy.
+[Thắng: giật mình]
+Anh Tổ Trưởng (lo): Thắng! Rút tay ra!
+KỂ: Tôi rút tay ra. Nhưng *chậm mất một giây*.
+
+PHẦN: Hai bố con nói dối
+CẢNH: bệnh viện, ngày | Thắng, Hùng
+[Thắng: ngồi gục]
+KỂ: Tôi mất hai đốt ngón tay. Nằm viện một tháng.
+Hùng (lo): Mày có báo về nhà không?
+Thắng (buồn): Không. Bố mẹ tao biết thì không ngủ được.
+Hùng (giận): Thế mày định giấu đến bao giờ?
+Thắng (nghiêm): Đến lúc tay tao lành. Tao vẫn làm được, chỉ chậm hơn thôi.
+Hùng (buồn): Mày giống bố mày thật đấy.
+KỂ: Thế là đến lượt tôi nói câu của bố: *con vẫn ổn*.
+
+CẢNH: bệnh viện, đêm + phòng khách, đêm | Thắng, Bố
+[Thắng: gọi điện]
+[Bố: gọi điện]
+Thắng (cười): Bố ơi, tháng này con gửi ít, xưởng cắt ca bố ạ.
+Bố (bình thường): Ừ, không sao. Nhà vẫn ổn.
+Thắng (lo): Bố này, sao nghe giọng bố mệt thế?
+Bố (cười): Bố đi cày về. Mệt tí thôi.
+Thắng (lo): Bố đừng cày nữa. Thuê người cày đi bố.
+Bố (cười): Ừ, ừ. Để bố tính.
+KỂ: Hai bố con, mỗi người cầm một cái điện thoại, nói dối nhau *rất giỏi*.
+
+CẢNH: xưởng lắp ráp ở Nhật, ngày | Thắng, Anh Tổ Trưởng
+[Thắng: làm việc]
+KỂ: Ra viện, tôi xin đi làm lại ngay.
+Anh Tổ Trưởng (lo): Tay thế này, cậu đứng máy dập được không?
+Thắng (nghiêm): Được anh ạ. Em còn một năm hợp đồng. Em không về tay trắng được.
+Anh Tổ Trưởng (thương): Thôi, sang khâu kiểm hàng. Lương thấp hơn, nhưng giữ được mấy ngón còn lại.
+KỂ: Lương thấp hơn, tôi gửi về ít hơn. Và ở làng, người ta bắt đầu *để ý*.
+
+CẢNH: cổng làng, chiều | Cô Tám, Mẹ
+Cô Tám (chống nạnh): Này, con chị đi Nhật bốn năm rồi, sao nhà vẫn mái ngói cũ thế?
+Mẹ (buồn): Nó trả nợ cho nhà mấy năm, cô ạ.
+Cô Tám (ngạc nhiên): Nợ gì mà trả bốn năm chưa hết? Hay nó lấy vợ Nhật, quên bố mẹ rồi?
+[Mẹ: cúi đầu]
+Mẹ (giận): Cô đừng nói thế. Con tôi không phải người như thế.
+KỂ: Mẹ tôi cãi được một câu. Nhưng từ hôm đó, cả làng bảo nhau: *thằng Thắng bỏ bố mẹ*.
+
+CẢNH: phòng khách, đêm | Mẹ, Bố
+[Bố: đếm tiền]
+KỂ: Đêm nào bố tôi cũng ngồi đếm một xấp tiền, rồi cất vào *phong bì*.
+Mẹ (lo): Hết nợ rồi, tiền con gửi về ông còn cất đi đâu?
+Bố (nghiêm): Bà đừng hỏi. Tôi có việc.
+Mẹ (khóc): Việc gì mà ông đau lưng đến mức đi viện, vẫn không chịu tiêu một đồng?
+Bố (nghiêm): Bà mà nói với con, nó bỏ việc về. Thế là *hỏng hết*.
+KỂ: Bố tôi bị đau lưng nặng. Cái lưng đã cày thay con trâu suốt bốn năm.
+KỂ: Ông đi viện hai lần. Không ai nói với tôi.
+
+CẢNH: sân nhà quê, đêm, mưa | Bố, Mẹ
+[Bố: đi ra]
+Mẹ (lo): Mưa thế này, ông còn đi đâu?
+Bố (bình thường): Tôi sang nhà ông Lành một lúc.
+Mẹ (ngạc nhiên): Tháng nào ông cũng sang nhà ông ấy. Ông nợ gì ông ấy à?
+Bố (nghiêm): Nợ. Nợ thằng Thắng.
+KỂ: Mẹ tôi không hiểu câu ấy. Phải năm năm sau, *cả nhà tôi* mới hiểu.
+
+PHẦN: Bao giờ con trâu về
+CẢNH: sân bay, sáng | Thắng, Hùng
+[Thắng: kéo vali]
+Hùng (buồn): Về nước rồi, mày định làm gì?
+Thắng (bình thường): Chưa biết. Việc đầu tiên là đi tìm một con trâu.
+Hùng (ngạc nhiên): Trâu à? Người ta đi Nhật về mua ô tô, mày về mua trâu?
+Thắng (cười): Ừ. Ô tô không biết nghe tiếng chuông.
+[Hùng: vẫy tay]
+
+CẢNH: bầu trời, máy bay | Thắng
+[Thắng: nhìn xa]
+KỂ: Năm thứ năm, tôi về nước. Tay trái còn ba ngón rưỡi.
+KỂ: Tiền gửi về đã trả hết nợ. Số tiết kiệm còn lại, tôi để dành cho một việc.
+KỂ: Tôi chưa nói với ai. Kể cả bố.
+KỂ: Tôi đặt cái chuông vào một cái *hộp gỗ*, ôm suốt chuyến bay.
+
+CẢNH: sân nhà quê, chiều | Thắng, Ông Lành
+[Thắng: đi vào]
+Thắng (lo): Ông Lành ơi, con Mốc nhà cháu còn sống không ông?
+Ông Lành (ngạc nhiên): Thằng Thắng đấy à? Mày về bao giờ?
+Thắng (lo): Cháu vừa về ông ạ. Con Mốc còn không ông?
+Ông Lành (bình thường): Còn. Già lắm rồi, cày không nổi nữa.
+Thắng (nghiêm): Ông bán lại cho cháu. Bao nhiêu cháu cũng trả.
+Ông Lành (cười): Mày về muộn rồi con ạ.
+Thắng (ngạc nhiên): Sao lại muộn hả ông?
+Ông Lành (thương): Tháng trước, *bố mày* đã chuộc nó về rồi.
+Ông Lành (thương): Bốn năm nay, tháng nào bố mày cũng sang gửi tao một ít. Đủ tiền thì dắt về.
+
+CẢNH: nhà quê ngày Tết, chiều | Thắng, Bố, Mẹ
+[Thắng: chạy]
+KỂ: Tôi chạy về nhà. Nhà vẫn mái ngói cũ. Sân vẫn đất.
+CẬN: con trâu
+KỂ: Và giữa sân, con Mốc đang đứng nhai rơm.
+Bố (cười): Về rồi đấy à?
+Thắng (khóc): Bố lấy tiền đâu mà chuộc nó?
+Bố (bình thường): Mỗi tháng con gửi về, bố bớt ra một ít. Bốn năm thì đủ.
+Mẹ (khóc): Bố mày bảo, con trâu là của thằng Thắng. Phải để nó về trước.
+Thắng (khóc): Bố bảo bao giờ con trâu về thì con về…
+Bố (thương): Ừ. Trâu về trước một tháng. Bố chờ con *một tháng*.
+[Bố: nhìn xa]
+KỂ: Rồi bố tôi nhìn thấy bàn tay trái của tôi. Ông không hỏi gì.
+KỂ: Ông chỉ cầm bàn tay ấy, xoa xoa, như ngày xưa xoa lưng con Mốc.
+Bố (thương): Lưng bố hỏng, tay con hỏng. Nhà mình *vẫn ổn* cả mà.
+[Thắng: ôm nhau]
+[Bố: ôm nhau]
+
+CẢNH: sân nhà quê, tối | Thắng, Cô Tám, Mẹ
+KỂ: Tôi mở cái hộp gỗ, lấy ra cái chuông, đeo lại vào cổ con Mốc.
+KỂ: Con Mốc lắc đầu. Chuông kêu. Nó quay lại *nhìn tôi*.
+KỂ: Năm năm rồi, nó vẫn nhớ tiếng cái chuông ấy.
+Cô Tám (ngạc nhiên): Đi Nhật năm năm, về được mỗi con trâu già thôi à?
+Mẹ (cười, chốt): Không cô ạ. Về được *thằng con*.
+KỂ: Cái nhà ba tầng, đến giờ tôi vẫn chưa xây.
+KỂ: Nhưng chiều nào, nhà tôi cũng nghe *tiếng chuông trâu*.
+
+KẾT: Có những thứ bán đi, | là để chuộc về. | Ngày bạn đi xa, bố mẹ đã dặn câu gì mà bạn nhớ mãi?
+
+CHỮ BÌA: Bán trâu cho con đi Nhật | Năm năm sau về tay không
+
+BÀI YOUTUBE:
+TIÊU ĐỀ: Bố bán con trâu cho tôi đi Nhật, năm năm sau tôi về tay không
+
+Năm năm ở Nhật, tôi về làng chỉ với một cái hộp gỗ. Cả làng bảo tôi bỏ bố mẹ. Nhưng trong cái hộp ấy là một lời hứa của bố.
+
+Ngày bạn đi xa, bố mẹ đã dặn câu gì mà bạn nhớ mãi? Kể cho mình nghe dưới bình luận nhé.
+
+Nhân vật và câu chuyện được hư cấu từ những tình huống đời thường.
+
+#chuyendoi #chuyenlang #nhatban #giadinh #nguoique
+
+BÌNH LUẬN GHIM: Ngày bạn đi xa, bố mẹ đã dặn câu gì mà bạn nhớ mãi?
+
+HÌNH chuông trâu:
+<svg viewBox="0 0 600 600" stroke="#1d1a18" stroke-width="12"><path d="M210 120 Q300 60 390 120" fill="none"/><rect x="250" y="100" width="100" height="50" rx="16" fill="#8a5a34"/><path d="M170 470 Q180 170 300 160 Q420 170 430 470 Z" fill="#f5b82e"/><rect x="140" y="450" width="320" height="50" rx="20" fill="#f5b82e"/><line x1="240" y1="250" x2="240" y2="420"/><circle cx="300" cy="540" r="34" fill="#4d4a48"/></svg>
+
+HÌNH con trâu:
+<svg viewBox="0 0 600 600" stroke="#1d1a18" stroke-width="12"><rect x="90" y="250" width="320" height="170" rx="70" fill="#4d4a48"/><rect x="120" y="400" width="40" height="110" fill="#4d4a48"/><rect x="200" y="400" width="40" height="110" fill="#4d4a48"/><rect x="290" y="400" width="40" height="110" fill="#4d4a48"/><rect x="360" y="400" width="40" height="110" fill="#4d4a48"/><ellipse cx="440" cy="270" rx="70" ry="60" fill="#4d4a48"/><ellipse cx="470" cy="310" rx="40" ry="28" fill="#e8e2d4"/><path d="M400 220 Q350 150 300 180" fill="none"/><path d="M480 220 Q530 150 575 180" fill="none"/><circle cx="435" cy="255" r="10" fill="#fffdf6"/><path d="M90 290 Q40 330 60 400" fill="none"/><circle cx="410" cy="340" r="18" fill="#f5b82e"/></svg>
