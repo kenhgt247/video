@@ -27,6 +27,7 @@
   .che { display:flex; gap:8px; margin:4px 0 14px; } .che button { flex:1; padding:10px 8px; text-align:left; line-height:1.3; } .che button small { display:block; font-weight:500; font-size:13px; } .che button[aria-pressed=true] { background:var(--dem); color:#fff; border-color:var(--dem); }
   details summary { font-weight:700; cursor:pointer; padding:8px 0; } .an { display:none !important; } #vao { max-width:380px; margin:14vh auto; padding:0 16px; }
   .quay { display:inline-block; width:16px; height:16px; border:3px solid #ddd; border-top-color:var(--red); border-radius:50%; animation:q 1s linear infinite; vertical-align:-3px; margin-right:6px; } @keyframes q { to { transform:rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .quay { animation-duration:4s; } }
+@media(max-width:600px){.che{flex-wrap:wrap}.che button{min-width:40%}}
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@
 <div id="app" class="an">
 <header><b id="tieuDe">Chuyện du học</b><a href="/">Vẽ tay ↗</a></header>
 <main>
-  <div class="che" role="group" aria-label="Chọn chế độ"><button data-che="duhoc" onclick="doiChe('duhoc')">Chuyện du học<small>TikTok, khung dọc</small></button><button data-che="yt" onclick="doiChe('yt')">YouTube chuyện đời<small>Khung ngang, video dài</small></button></div>
+  <div class="che" role="group" aria-label="Chọn chế độ"><button data-che="duhoc" onclick="doiChe('duhoc')">Chuyện du học<small>TikTok, khung dọc</small></button><button data-che="doi" onclick="doiChe('doi')">Hai cuộc đời<small>So sánh song song</small></button><button data-che="yt" onclick="doiChe('yt')">YouTube chuyện đời<small>Khung ngang, video dài</small></button></div>
   <p class="mo" id="cheBao"></p>
   <section>
     <h2>1. Nhờ AI viết chuyện</h2>
@@ -47,6 +48,7 @@
   <section>
     <h2>2. Dán kịch bản, xem trước</h2>
     <p class="hang"><button onclick="mau()">Dùng kịch bản mẫu</button></p>
+    <details id="huongDoi" hidden><summary>Cách ghi tiền, nợ và tiến độ</summary><p id="lenhDoi"></p></details>
     <textarea id="kb" spellcheck="false" aria-label="Kịch bản" placeholder="Dán kịch bản vào đây…"></textarea>
     <div id="tt" class="mo" style="margin-top:8px"></div><div id="bao"></div><div id="hinhAI" class="hang"></div>
     <canvas id="man" width="1080" height="1920" aria-label="Xem trước phim"></canvas>
@@ -84,11 +86,68 @@
 <script>
 const $ = i => document.getElementById(i), L = (k, v) => v === undefined ? localStorage.getItem('kc_' + k) : localStorage.setItem('kc_' + k, v), thoat = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GIONG = ['Hải Đăng', 'Quốc Tuấn', 'Phạm Tuyên', 'Xuân Vĩnh', 'Thiện Minh', 'Thanh Bình', 'Minh Đức', 'Thiền Tâm Đức', 'Adam bựa', 'Đoan Trang', 'Ngọc Huyền', 'Trúc Ly', 'Ngọc Linh', 'Quỳnh Anh', 'Mai Anh'];   // chỉ giọng miền Bắc
-let xemNgang = 0, phim = null, dangChay = 0, gio = 0, moc = 0, hen = 0, MAU = '', MAU_YT = '', MAU_DOI = '', CHE = L('che') === 'yt' ? 'yt' : 'duhoc';
-const LM = (k, v) => L(k + (CHE === 'yt' ? '_yt' : ''), v);   // mỗi chế độ nhớ riêng tên kênh, kịch bản, ý chuyện
+let xemNgang = 0, phim = null, dangChay = 0, gio = 0, moc = 0, hen = 0, MAU = '', MAU_YT = '', MAU_CHUYEN = '', CHE = ['doi','yt'].includes(L('che')) ? L('che') : 'duhoc';
+const LM = (k, v) => L(k + (CHE === 'duhoc' ? '' : '_' + CHE), v);   // mỗi chế độ nhớ riêng tên kênh, kịch bản, ý chuyện
 const MAC = { duhoc: { kenh: 'Bùi Văn Bắc · Chuyện du học', ghichu: 'Nhân vật và câu chuyện được hư cấu', ten: 'Chuyện du học', y: 'Ví dụ: Tuần đầu ở Đài Loan, tôi lạc đường lúc nửa đêm, không biết nói gì ngoài xin chào…', dai: [[60, 'Khoảng 1 phút'], [90, 'Khoảng 1 phút rưỡi', 1], [180, 'Khoảng 3 phút']], kenhNhan: 'Tên kênh hiện dưới phim', bao: 'Kênh TikTok chuyện du học. Video dựng khung dọc.', khung: 'Video dựng <b>khung dọc</b> cho TikTok, Reels, Shorts.', hai: 'Làm thêm bản ngang (dựng lâu gấp đôi)' },
   yt: { kenh: 'Chuyện Đời', ghichu: 'Nhân vật và câu chuyện được hư cấu', ten: 'YouTube chuyện đời', y: 'Ví dụ: Bố bán con trâu cho con đi Nhật. Năm năm sau con về, cả làng chờ xem nhà xây mấy tầng, nhưng con chỉ mang về một chiếc hộp…', dai: [[180, 'Khoảng 3 phút'], [300, 'Khoảng 5 phút'], [480, 'Khoảng 8 phút'], [600, 'Khoảng 10 phút', 1], [900, 'Khoảng 15 phút']], kenhNhan: 'Tên kênh YouTube hiện dưới phim', bao: 'Kênh YouTube chuyện đời: chuyện đời thường, nghịch cảnh, éo le, có người kể, video dài 8 đến 15 phút. Muốn làm loạt hai con chó thì chọn "Ở cái làng này". Tên kênh, kịch bản ở đây tách riêng với chế độ du học.', khung: 'Video dựng <b>khung ngang</b> cho YouTube.', hai: 'Làm thêm bản dọc cho Shorts (dựng lâu gấp đôi)' } };
-function napChe() { const m = MAC[CHE]; document.querySelectorAll('.che button').forEach(b => b.setAttribute('aria-pressed', b.dataset.che === CHE)); $('tieuDe').textContent = m.ten; document.title = m.ten + ' – phim người que'; $('cheBao').textContent = m.bao;
+const MAU_DOI = `TÊN: Hai đứa cùng nợ, ai được về ăn Tết?
+NHẠC: nhẹ
+KIỂU: song song
+TRÁI: Nam | Du học | Xanh
+PHẢI: Tuấn | Đi làm | Cam
+
+THỜI GIAN: Ngày mới sang
+CẢNH TRÁI: Sân bay
+CẢNH PHẢI: Sân bay
+TÀI CHÍNH TRÁI:
+Tiết kiệm = 0
+Nợ = 200000000
+Học tập = 0
+TÀI CHÍNH PHẢI:
+Tiết kiệm = 0
+Nợ = 200000000
+[Nam: kéo vali]
+[Tuấn: kéo vali]
+Nam (cười): Đứa nào hết nợ trước bao vé máy bay nhé!
+Tuấn (cười): Một chiều hay khứ hồi?
+
+THỜI GIAN: Năm thứ hai
+CẢNH TRÁI: Lớp học
+CẢNH PHẢI: Xưởng ở Đài Loan
+[Nam: học bài]
+[Tuấn: làm việc]
+NỢ PHẢI: -120000000
+TIỀN PHẢI: +20000000
+HỌC TRÁI: 50%
+KỂ: Trong ví dụ này, Tuấn đã trả hơn nửa khoản vay.
+TIỀN TRÁI: +8000000
+KỂ: Tôi cũng để dành được tám triệu.
+CHI PHÍ TRÁI: Học phí | 8000000
+KỂ: Đúng hôm ấy, trường gửi giấy báo học phí.
+
+THỜI GIAN: Năm thứ tư
+CẢNH TRÁI: Ký túc xá
+CẢNH PHẢI: Xưởng ở Đài Loan
+HỌC TRÁI: 100%
+NỢ PHẢI: -80000000
+KỂ: Hôm tôi tốt nghiệp, Tuấn vừa trả hết nợ.
+PHÓNG TO: TRÁI
+Nam (lo): Tao đùa vụ vé máy bay đấy nhé.
+PHÓNG TO: PHẢI
+Tuấn (cười): Ừ, tao biết.
+PHÓNG TO: CẢ HAI
+CHI PHÍ PHẢI: Hai vé về quê | 10000000
+KỂ: Nó gửi tôi hai cái vé, ghế cạnh nhau.
+SO KẾT: Sau 4 năm · Giả định
+KỂ: Tôi vẫn nợ ngân hàng, giờ nợ thêm nó một bữa cơm.
+KẾT: Hai vé về quê, | hai ghế cạnh nhau. | Bạn từng hẹn ai về Tết?
+NGUỒN: Tình huống và số liệu giả định, đơn vị VND.`;
+const HUONG_DOI = `Viết KIỂU: song song. Khai báo TRÁI và PHẢI theo mẫu. Mỗi cảnh có CẢNH TRÁI và CẢNH PHẢI, mỗi bên một người. Dùng THỜI GIAN cho từng mốc. Số tiền là VND nguyên. Mức đầu kỳ dùng TÀI CHÍNH như mẫu. TIỀN TRÁI: +5000000 cộng tiền, NỢ PHẢI: -5000000 giảm nợ riêng, không tự trừ ví. Số không dấu là đặt lại số dư. HỌC TRÁI: 50% đặt tiến độ. CHI PHÍ PHẢI: Vé xe | 200000 trừ ví. PHÓNG TO: TRÁI hoặc PHẢI để lấy riêng một người, CẢ HAI để trở lại. Lệnh đặt trước câu tương ứng. SO KẾT đặt trước lời KỂ cuối để so số dư trừ nợ, sau đó KẾT. Không gọi số dư trừ nợ là toàn bộ tài sản. Nếu dùng số liệu giả định, nêu rõ trong lời kể và NGUỒN. Không hứa thu nhập. Hai bên cùng xuất phát, khác một quyết định, kết thúc bằng chi tiết đời thường.`;
+MAC.doi = {...MAC.duhoc, ten:'Hai cuộc đời', y:'Ví dụ: Cùng khoản vay, một người đi học, một người đi làm. Ai về Tết trước?', bao:'Mỗi bên một nhân vật. Số liệu trong mẫu là giả định, tính bằng đồng Việt Nam.', ghichu:'Câu chuyện và số liệu giả định · VND'};
+function napChe() {
+  $('huongDoi').hidden = CHE !== 'doi';
+  $('lenhDoi').textContent = HUONG_DOI;
+  const m = MAC[CHE]; document.querySelectorAll('.che button').forEach(b => b.setAttribute('aria-pressed', b.dataset.che === CHE)); $('tieuDe').textContent = m.ten; document.title = m.ten + ' – phim người que'; $('cheBao').textContent = m.bao;
   $('kenhNhan').textContent = m.kenhNhan; $('kenh').value = (CHE === 'yt' ? LM('kenh') || m.kenh : LM('kenh') ?? m.kenh); $('ghichu').value = LM('ghichu') ?? m.ghichu; $('y').placeholder = m.y; $('y').value = LM('y') || ''; $('kb').value = LM('kb') || mauNay();
   const dn = LM('dai'); $('dai').innerHTML = m.dai.map(([v, t, c]) => `<option value="${v}"${dn ? (+dn === v ? ' selected' : '') : c ? ' selected' : ''}>${t}</option>`).join(''); $('loai').classList.toggle('an', CHE !== 'yt'); $('loai').value = L('loai_yt') === 'cho' ? 'cho' : 'ke'; $('khungBao').innerHTML = m.khung; $('haiBanChu').textContent = m.hai; $('haiBan').checked = LM('hai') === '1';
   xemNgang = CHE === 'yt' ? 1 : 0; $('huongXem').textContent = xemNgang ? 'Xem khung dọc' : 'Xem khung ngang'; KC.dat({ che: CHE }); }
@@ -99,7 +158,7 @@ $('mk').addEventListener('keydown', e => e.key === 'Enter' && vao());
 const nap = s => new Promise((ok, no) => { const x = document.createElement('script'); x.src = s; x.onload = ok; x.onerror = () => no(new Error('Không tải được máy diễn')); document.body.append(x); });
 async function mo() {
   try { await danhSach(); } catch (e) { return; }
-  $('app').classList.remove('an'); if (!window.KC) await nap('/kc/may_dien.js'); [MAU, MAU_YT, MAU_DOI] = await Promise.all(['/kc/mau.txt', '/kc/mau_yt.txt', '/kc/mau_doi.txt'].map(async u => { const r = await fetch(u); return r.ok ? r.text() : ''; }));
+  $('app').classList.remove('an'); if (!window.KC) await nap('/kc/may_dien.js?v=doi2'); [MAU, MAU_YT, MAU_CHUYEN] = await Promise.all(['/kc/mau.txt', '/kc/mau_yt.txt', '/kc/mau_chuyen.txt'].map(async u => { const r = await fetch(u); return r.ok ? r.text() : ''; }));
   $('vol').value = L('vol') ?? 50; napChe();
   const t = KC.tuDien(); $('huong').innerHTML = '<p><b>CẢNH:</b> nơi, lúc | ai có mặt. Thêm <i>đêm, chiều, mưa</i>, hoặc <i>cắt thẳng</i> để chuyển nhanh.<br><b>KỂ:</b> lời người kể. Đặt từ đắt giữa hai dấu sao, ví dụ <i>tôi mở xem *vé về Tết*</i>, để phụ đề tô đỏ từ đó (số tiền, số tuổi, tên riêng tự được tô).<br><b>Tên (cảm xúc, hành động):</b> lời thoại. Thêm <i>chốt</i> vào ngoặc ở câu gây cười nhất để phim đứng hình, dí sát mặt.<br><b>[Tên: hành động]</b> diễn không lời.<br><b>CẬN:</b> quay cận một đồ vật. Món chưa có thì AI vẽ kèm bằng phần <b>HÌNH tên món: &lt;svg…&gt;</b> ở cuối kịch bản.<br><b>CHỮ:</b> chữ lớn trên nền tối. <b>CHỮ (Mẹ):</b> có giọng mẹ đọc.<br><b>VAI:</b> Tên = kiểu người, giọng Tên giọng.</p><p><b>KHUNG GIẢI THÍCH</b> (mỗi dòng bắt đầu bằng dấu + sẽ hiện ra cùng câu KỂ ngay sau nó):<br><b>BẢNG:</b> tên | ghi chú: … rồi <b>+ mục (chú thích) = số</b>. Số âm màu đỏ, số dương màu xanh.<br><b>SO SÁNH:</b> tên | cột trái = cột phải, rồi <b>+ trái = phải</b>.<br><b>DANH SÁCH:</b> tên, rồi <b>+ ✓ việc nên làm</b>, <b>+ ✗ việc nên tránh</b>, hoặc không ghi dấu để máy đánh số.<br><b>BIỂU ĐỒ:</b> tên, rồi <b>+ mục = số</b>.<br><b>MỐC:</b> tên, rồi <b>+ Tháng 9 = việc</b>.<br><b>DẤU:</b> chữ đóng dấu đỏ lên khung.</p><p><b>CẢNH ẨN DỤ:</b><br><b>ĐÁ RƠI:</b> rồi <b>+ Tiền trọ</b>; thêm <b>HẤT ĐÁ</b> để nhân vật hất tung.<br><b>LỊCH:</b> 18 tuổi → 28 tuổi.<br><b>NGÃ RẼ:</b> đường một | đường hai, rồi <b>CHỌN:</b> đường hai.<br><b>BẬC THANG:</b> tên đích, rồi <b>+ Học tiếng</b>.</p><p><b>ĐI LẠI:</b> [Nam: đi bộ], [Nam: chạy], [Nam: kéo vali đi], [Nam: quét nhà], [Nam: nhảy lên].</p><p><b>MẢNG MIẾNG</b> (đặt trước câu đi kèm):<br><b>NGHĨ (Tên):</b> nhà lầu 4 tầng, hoặc vài chữ, hoặc đồ vật.<br><b>ĐẾM:</b> 3. &nbsp;<b>SỐ:</b> +1.000.000đ. &nbsp;<b>THẺ:</b> tiêu đề | dòng | dòng (thẻ cảnh báo).<br><b>Chia đôi màn hình:</b> CẢNH: ký túc xá, đêm + phòng khách | Nam, Mẹ.<br><b>KẾT:</b> câu chốt | câu chốt | câu hỏi?</p><p>Muốn hình nền chi tiết như bản cũ, thêm dòng <b>KIỂU: tranh</b> ở đầu kịch bản.</p><p><b>Nơi:</b> ' + t.canh.join(', ') + '.</p><p><b>Cảm xúc:</b> ' + t.cam.join(', ') + '.</p><p><b>Hành động:</b> ' + t.hanh.join(', ') + '.</p><p><b>Đồ vật:</b> ' + t.vat.join(', ') + '.</p>';
   try { const f = new FontFace('KC Chu', 'url(/kc/chu.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); await Promise.all([['500', '500 600'], ['700', '700'], ['800', '800 900']].map(async ([n, w]) => { const x = new FontFace('KC Than', `url(/kc/than-${n}.otf)`, { weight: w }); await x.load(); document.fonts.add(x); })); } catch (e) { /* dùng chữ của máy */ }
@@ -108,7 +167,7 @@ async function mo() {
 async function doc() {
   LM('kb', $('kb').value); const kb = KC.parse($('kb').value); if (!kb.canh.length) { $('tt').textContent = 'Chưa có cảnh nào.'; $('bao').innerHTML = ''; phim = null; return; }
   KC.dat({ kenh: $('kenh').value, ghichu: $('ghichu').value, che: CHE }); const tl = KC.build(kb), n = KC.loiCua(kb).length; $('tt').innerHTML = `<b>${thoat(kb.ten)}</b>: ${kb.canh.length} cảnh, ${n} câu đọc, khoảng ${Math.round(tl.T)} giây.`;
-  const b = [...kb.bao]; if (!/^\s*CẢNH\s*:/im.test($('kb').value)) b.unshift('Đây là văn xuôi, máy tự đoán cảnh nên diễn còn đơn giản. Muốn hay hơn, nhờ ChatGPT viết lại bằng câu lệnh ở bước 1.'); KC.loiCua(kb).forEach(l => { if (l.loi.split(/\s+/).length > 26) b.push('Câu dài, nên tách đôi: "' + l.loi.slice(0, 50) + '…"'); });
+  const b = [...kb.bao]; if (!/^\s*CẢNH(?: TRÁI| PHẢI)?\s*:/im.test($('kb').value)) b.unshift('Đây là văn xuôi, máy tự đoán cảnh nên diễn còn đơn giản. Muốn hay hơn, nhờ ChatGPT viết lại bằng câu lệnh ở bước 1.'); KC.loiCua(kb).forEach(l => { if (l.loi.split(/\s+/).length > 26) b.push('Câu dài, nên tách đôi: "' + l.loi.slice(0, 50) + '…"'); });
   $('bao').innerHTML = [...new Set(b)].slice(0, 6).map(x => `<div class="bao">${thoat(x)}</div>`).join('');
   $('vai').innerHTML = ['Người kể', ...Object.keys(kb.vai)].map((t, i) => { const g = i ? kb.vai[t].giong : kb.ke; return `<div class="vai"><span>${thoat(t)}</span><select data-t="${i ? thoat(t) : ''}" aria-label="Giọng ${thoat(t)}">${GIONG.map(x => `<option${x === g ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`; }).join('');
   $('hinhAI').innerHTML = kb.hinh.length ? '<span class="mo" style="width:100%">Hình AI vẽ kèm (xấu thì bảo AI vẽ lại đơn giản hơn):</span>' + kb.hinh.map((h, i) => `<figure style="margin:0;text-align:center"><canvas width="240" height="240" data-h="${i}" style="width:110px;border:2px solid var(--ink);border-radius:10px"></canvas><figcaption class="mo">${thoat(h.ten)}</figcaption></figure>`).join('') : ''; document.querySelectorAll('#hinhAI canvas').forEach(c => KC.veHinh(c.getContext('2d'), kb.hinh[+c.dataset.h].id, 240));
@@ -123,7 +182,7 @@ const dung = () => { dangChay = 0; $('chay').textContent = '▶ Xem trước'; }
 function chay() { if (dangChay) return dung(); if (!phim) return; moc = gio; $('chay').textContent = '❚❚ Dừng'; requestAnimationFrame(n => { dangChay = n; vong(n); }); }
 $('man').onclick = chay; $('tua').oninput = e => { dung(); if (phim) { gio = e.target.value / 1000 * phim.T; ve(); } };
 $('kb').oninput = () => { dung(); clearTimeout(hen); hen = setTimeout(doc, 500); }; for (const i of ['kenh', 'ghichu']) $(i).onchange = () => { LM(i, $(i).value); doc(); }; $('vol').onchange = () => L('vol', $('vol').value); $('y').oninput = () => LM('y', $('y').value); $('dai').onchange = () => LM('dai', $('dai').value); $('loai').onchange = () => L('loai_yt', $('loai').value); $('haiBan').onchange = () => LM('hai', $('haiBan').checked ? '1' : '0');
-const choCho = () => CHE === 'yt' && $('loai').value === 'cho', mauNay = () => CHE !== 'yt' ? MAU : choCho() ? MAU_YT : MAU_DOI || MAU_YT;
+const choCho = () => CHE === 'yt' && $('loai').value === 'cho', mauNay = () => CHE === 'doi' ? MAU_DOI : CHE !== 'yt' ? MAU : choCho() ? MAU_YT : MAU_CHUYEN || MAU_YT;
 function mau() { const M = mauNay(); if ($('kb').value.trim() && $('kb').value !== M && !confirmNhe('mau')) return; $('kb').value = M; gio = 0; doc(); }
 const hoi = {}; function confirmNhe(k) { if (hoi[k]) { hoi[k] = 0; $('tt').textContent = ''; return true; } hoi[k] = 1; $('tt').innerHTML = '<b>Kịch bản đang có sẽ bị thay. Bấm lần nữa để đồng ý.</b>'; setTimeout(() => hoi[k] = 0, 5000); return false; }
 function cauLenh(lau) { const t = KC.tuDien(), s = +$('dai').value, tu = `${Math.round(s * 2.6)} đến ${Math.round(s * 3)} tiếng, tính cả lời kể và lời thoại`; const yt = CHE === 'yt', kn = $('kenh').value.trim(); const cho = choCho(), dai = yt && s >= 480, ph = s >= 900 ? 5 : s >= 600 ? 4 : 3, thoi = s >= 240 ? `khoảng ${Math.round(s / 60)} phút` : `khoảng ${s} giây`, soCanh = `${Math.max(5, Math.round(s / 24))} đến ${Math.max(9, Math.round(s / 15))}`;
@@ -223,7 +282,7 @@ HÌNH nồi cơm:
 <svg viewBox="0 0 600 600" stroke="#1d1a18" stroke-width="12"><path d="M470 420 C560 420 530 510 580 530" fill="none"/><path d="M110 250 H490 V420 Q490 510 400 510 H200 Q110 510 110 420 Z" fill="#d8432b"/><path d="M100 250 Q110 120 300 120 Q490 120 500 250 Z" fill="#fffdf6"/><rect x="255" y="80" width="90" height="42" rx="14" fill="#4d4a48"/><rect x="85" y="236" width="430" height="34" rx="14" fill="#e8e2d4"/><rect x="210" y="320" width="180" height="120" rx="18" fill="#fffdf6"/><circle cx="255" cy="380" r="18" fill="#f5b82e"/><line x1="300" y1="365" x2="360" y2="365"/><line x1="300" y1="397" x2="340" y2="397"/></svg>
 
 VÍ DỤ ĐÚNG ĐỊNH DẠNG (chỉ học cách viết, đừng chép nội dung):
-${yt ? cho ? MAU_YT : mauNgan() : MAU}
+${CHE === 'doi' ? HUONG_DOI + '\n' + MAU_DOI : yt ? cho ? MAU_YT : mauNgan() : MAU}
 
 Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất (khối code) để tôi chép một lần. Tuyệt đối không thêm dấu sao, dấu gạch đầu dòng hay số thứ tự vào kịch bản, trừ dấu * của dòng tô đậm trong khung. Phần HÌNH (nếu có) cũng nằm trong cùng khối đó.${lau ? '\n\nBây giờ hãy trả lời đúng một câu: "Đã sẵn sàng, anh cho chủ đề đi." rồi chờ tôi.' : ''}`;
   if (!yt) return lenh;
@@ -231,7 +290,7 @@ Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất (kh�
   lenh = lenh.replace(/CÔNG THỨC:[\s\S]*?\n\nLỖI HAY GẶP/, (cho ? CT_YT : CT_DOI).replace('CHIA_PHAN', chia) + '\n\nLỖI HAY GẶP').replace(/NHÂN VẬT:[\s\S]*?\n\nCHỈ ĐƯỢC DÙNG/, (cho ? NV_YT : NV_DOI) + '\n\nCHỈ ĐƯỢC DÙNG').replace('rồi hashtag có #shorts', 'rồi 3 đến 5 hashtag');
   if (dai) lenh = lenh.replace('Mỗi phim một khung chính, cùng lắm thêm một khung nhỏ. Cả phim không quá 6 dòng + trong khung, không để hai khung sát nhau.', 'Mỗi PHẦN cùng lắm một khung, không để hai khung sát nhau.').replace(/(Trả kịch bản và các bài đăng trong MỘT khối chữ duy nhất[^\n]*)/, '$1 Phim dài nên câu trả lời có thể bị ngắt giữa chừng: khi đó tôi nhắn "tiếp", bạn viết tiếp đúng từ dòng bị ngắt, trong một khối code mới, không viết lại từ đầu.');
   return lenh; }
-const mauNgan = () => { const M = MAU_DOI || MAU_YT, i = [...M.matchAll(/^PHẦN\s*:/gm)].map(m => m.index); return i.length > 1 ? M.slice(0, i[1]).trim() + '\n\n(… các phần sau viết tiếp theo cùng cách, cuối phim có KẾT và các mục bài đăng)' : M; };
+const mauNgan = () => { const M = MAU_CHUYEN || MAU_YT, i = [...M.matchAll(/^PHẦN\s*:/gm)].map(m => m.index); return i.length > 1 ? M.slice(0, i[1]).trim() + '\n\n(… các phần sau viết tiếp theo cùng cách, cuối phim có KẾT và các mục bài đăng)' : M; };
 const CT_YT = `CÔNG THỨC CHO YOUTUBE (người xem ngồi lâu hơn TikTok, nên phải có một câu hỏi giữ họ đến cuối):
 - 10 giây đầu: hai con chó nói một câu tò mò, có mâu thuẫn, ví dụ nhà xây ba tầng mà mẹ đêm nào cũng khóc. Không chào hỏi.
 - Giữa phim: chuyển sang chuyện thật của người trong làng (gọi điện, cãi nhau, Tết về, đám cưới…), xen lời bình của hai con chó. Vàng ngây thơ, hay tin lời đồn. Mực từng trải, nói ít nhưng câu nào cũng thấm.
