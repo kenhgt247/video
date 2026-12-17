@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thử tạo hàng loạt</title><style>
+  :root { --ink:#1f1b1a; --red:#d8432b; --yel:#f5b82e; --paper:#faf7f0; --line:#e4dccd; --dem:#1d1a24; }
+  * { box-sizing: border-box; } html, body { margin:0; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+  body { background: var(--paper); color: var(--ink); font-family: "KC Chu", -apple-system, "Segoe UI", Roboto, sans-serif; font-size:16px; line-height:1.5; }
+  header { position:sticky; top:0; z-index:5; background: var(--dem); color:#fff; padding:12px 16px; display:flex; align-items:center; gap:10px; }
+  header b { font-size:18px; font-weight:800; } header a { margin-left:auto; color: var(--yel); font-size:14px; text-decoration:none; font-weight:600; }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  section { border-bottom:3px solid var(--ink); padding:8px 0 22px; margin-bottom:18px; } section:last-child { border:0; }
+  h2 { font-size:21px; font-weight:800; margin:0 0 6px; } p { margin:6px 0 10px; } .mo { color:#6d655c; font-size:14px; }
+  textarea, input[type=text], input[type=password], select { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:2px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); } textarea:focus, input:focus, select:focus { outline:3px solid var(--yel); border-color:var(--ink); }
+  #kb { min-height:320px; font-size:15px; line-height:1.55; } label { display:block; font-weight:600; font-size:14px; margin:12px 0 4px; }
+  button, a.nut { font:inherit; font-weight:700; border:2px solid var(--ink); border-radius:10px; padding:12px 16px; background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; min-height:48px; } button.chinh, a.chinh { background: var(--red); color:#fff; } button.vang { background: var(--yel); } button:disabled { opacity:.5; }
+  .hang { display:flex; gap:8px; flex-wrap:wrap; align-items:center; } .hang > * { min-width:0; }
+  #man { width:min(100%, 360px); display:block; margin:10px auto; border:3px solid var(--ink); border-radius:12px; background:#ddd; touch-action:manipulation; }
+  #tua { width:100%; accent-color: var(--red); } .bao { background:#fff0c9; border-left:5px solid var(--yel); padding:8px 12px; font-size:14px; margin-top:8px; } .loi { background:#fde3dd; border-left:5px solid var(--red); padding:8px 12px; margin-top:8px; }
+  .vai { display:grid; grid-template-columns: 1fr 1.4fr; gap:8px; align-items:center; margin-top:8px; } video { width:min(100%, 360px); display:block; margin:12px auto; border-radius:12px; background:#000; } video.ngang, #man.ngang { width:100%; max-width:640px; }
+  .phim { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); } .phim img { width:72px; aspect-ratio:9/16; object-fit:cover; border-radius:8px; background:#ddd; } .phim div { flex:1; min-width:0; } .phim button, .phim a.nut { padding:7px 11px; font-size:14px; min-height:40px; }
+  #bia { display:block; margin:10px auto; width:min(100%, 300px); border-radius:12px; border:3px solid var(--ink); } #bia.ngang { width:100%; } .the { display:flex; gap:6px; margin:14px 0 8px; } .the button { flex:1; padding:10px 4px; } .the button[aria-selected=true] { background:var(--dem); color:#fff; }
+  .che { display:flex; gap:8px; margin:4px 0 14px; } .che button { flex:1; padding:10px 8px; text-align:left; line-height:1.3; } .che button small { display:block; font-weight:500; font-size:13px; } .che button[aria-pressed=true] { background:var(--dem); color:#fff; border-color:var(--dem); }
+  details summary { font-weight:700; cursor:pointer; padding:8px 0; } .an { display:none !important; } #vao { max-width:380px; margin:14vh auto; padding:0 16px; }
+  .quay { display:inline-block; width:16px; height:16px; border:3px solid #ddd; border-top-color:var(--red); border-radius:50%; animation:q 1s linear infinite; vertical-align:-3px; margin-right:6px; } @keyframes q { to { transform:rotate(360deg); } } @media (prefers-reduced-motion: reduce) { .quay { animation-duration:4s; } }
+@media(max-width:600px){.che{flex-wrap:wrap}.che button{min-width:40%}}
+</style></head><body><div id="app"><main>
+<p class="bao">Trang thử: không tạo video thật. Dán kịch bản, bấm Tạo tất cả để xem cách trang theo dõi từng video (tiến độ được tua nhanh).</p>
+<section>
+    <h2>3. Tạo video</h2>
+    <label for="kenh" id="kenhNhan">Tên kênh hiện dưới phim</label><input type="text" id="kenh">
+    <label for="ghichu">Dòng ghi chú nhỏ</label><input type="text" id="ghichu">
+    <label for="nhac">Nhạc nền</label><select id="nhac"><option value="">Theo kịch bản</option><option value="tram_lang">Trầm lắng</option><option value="nhe_nhang">Nhẹ nhàng</option><option value="tuoi_sang">Tươi sáng</option><option value="tat">Không nhạc</option></select>
+    <label for="vol">Nhạc to nhỏ</label><input type="range" id="vol" min="0" max="100" step="5" value="50" style="width:100%;accent-color:var(--red)">
+    <p class="mo" style="margin-top:14px" id="khungBao"></p><label style="font-weight:500;display:flex;gap:8px;align-items:center"><input type="checkbox" id="haiBan" style="width:22px;height:22px"><span id="haiBanChu"></span></label><p><button class="chinh" id="tao" onclick="tao()">Tạo video có giọng đọc</button></p><div id="viec"></div>
+    <details id="loatHop" style="margin-top:16px"><summary><b>Tạo nhiều video một lần</b></summary>
+      <p class="mo">Dán nhiều kịch bản liền nhau, mỗi bài bắt đầu bằng dòng TÊN:. Mỗi bài thành một video riêng, dùng tên kênh, nhạc và khung đang chọn ở trên. Các video dựng cùng lúc nên cả loạt thường xong sau khoảng 15 đến 25 phút. Có thể đóng trang, mở lại vẫn theo dõi được.</p>
+      <textarea id="loat" rows="8" spellcheck="false" aria-label="Nhiều kịch bản" placeholder="Dán cả loạt kịch bản vào đây…"></textarea>
+      <div id="loatTt" class="mo" style="margin-top:8px"></div>
+      <p><button class="chinh" id="taoLoat" onclick="taoLoat()">Tạo tất cả</button></p><div id="loatDs"></div>
+    </details>
+  </section></main></div>
+<script src="https://raw.githack.com/kenhgt247/video/main/ke_chuyen/may_dien.js"></script>
+<script>const $ = i => document.getElementById(i), L = (k, v) => v === undefined ? localStorage.getItem('kc_' + k) : localStorage.setItem('kc_' + k, v), thoat = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let hen = 0, hen2 = 0, CHE = 'sankhau';
+const T0 = {}; let dem = 0;
+async function api(p, b) { await new Promise(r => setTimeout(r, 300)); if (p === '/api/kc/tao') { const id = 'thu' + (++dem); T0[id] = Date.now() + dem * 2500; return { id }; }
+  const id = p.split('/').pop(), t = (Date.now() - (T0[id] || 0)) / 1000; return { state: t < 4 ? 'cho' : t < 14 ? 'dang' : 'xong' }; }
+function danhSach() {}
+function tachLoat(s) { // tách nhiều kịch bản: theo dòng ===== hoặc mỗi dòng TÊN: mới
+  const ds = [], day = c => { const t = c.join('\n').trim(); if (t.length >= 20) ds.push(t); }; let c = [];
+  for (const d of s.replace(/\r/g, '').split('\n')) {
+    if (/^\s*={3,}/.test(d)) { day(c); c = []; continue; }
+    if (/^\s*TÊN\s*:/.test(d) && c.some(x => /^\s*(CẢNH|KỂ|KẾT)\s*:/.test(x))) { day(c); c = []; }
+    c.push(d); }
+  day(c); return ds.map(t => { const k = KC.parse(t); return { t, ten: k.ten || 'Chưa có tên', ok: k.canh.length > 0 }; }); }
+function xemLoat() { const v = $('loat').value.trim(); if (!v) { $('loatTt').textContent = ''; return; } const ds = tachLoat(v), hong = ds.filter(x => !x.ok);
+  $('loatTt').innerHTML = `Nhận được <b>${ds.length}</b> kịch bản: ${ds.map(x => thoat(x.ten)).join(', ')}.` + (hong.length ? `<div class="loi">Không đọc được cảnh nào trong: ${hong.map(x => thoat(x.ten)).join(', ')}. Bài này sẽ bị bỏ qua.</div>` : ''); }
+const nghi = ms => new Promise(r => setTimeout(r, ms)); let loatChay = 0;
+function veLoat(ds) { const xong = ds.filter(x => x.st === 'xong').length, loi = ds.filter(x => x.st === 'loi').length, het = xong + loi === ds.length;
+  $('loatDs').innerHTML = `<p><b>${het ? 'Đã xong cả loạt' : 'Đang dựng'}: ${xong}/${ds.length} video xong${loi ? `, ${loi} bị lỗi` : ''}.</b></p>` + ds.map(x => `<div class="phim" style="align-items:center"><div><b>${thoat(x.ten)}</b><br>${x.st === 'xong' ? `<span class="hang" style="margin-top:6px"><a class="nut" href="javascript:void 0" target="_blank" rel="noopener">Xem</a><a class="nut" href="javascript:void 0">Tải về</a></span>` : x.st === 'loi' ? `<span style="color:var(--red)">Lỗi: ${thoat(x.err || 'máy dựng báo lỗi')}</span>` : `<span class="quay"></span>${x.st === 'dang' ? 'Đang đọc lời và dựng hình' : 'Đang chờ máy dựng'}`}</div></div>`).join('') + (het ? '<p class="hang"><button onclick="L(\'loat\', \'[]\'); veLoat([]); $(\'loatDs\').innerHTML = \'\'">Ẩn danh sách này</button></p><p class="mo">Bìa và bài đăng của từng video ở mục Phim đã làm bên dưới.</p>' : ''); }
+async function taoLoat() { const n = $('taoLoat'), ds = tachLoat($('loat').value).filter(x => x.ok); if (!ds.length) { $('loatTt').innerHTML = '<div class="loi">Chưa có kịch bản nào để tạo.</div>'; return; }
+  if (n.dataset.ok !== '1') { n.dataset.ok = '1'; n.textContent = `Bấm lần nữa để tạo ${ds.length} video`; setTimeout(() => { n.dataset.ok = ''; n.textContent = 'Tạo tất cả'; }, 5000); return; }
+  n.dataset.ok = ''; n.disabled = true; const cu = JSON.parse(L('loat') || '[]'), moi = [];
+  for (let i = 0; i < ds.length; i++) { n.textContent = `Đang gửi ${i + 1}/${ds.length}…`;
+    try { const d = await api('/api/kc/tao', { script: ds[i].t, nhac: $('nhac').value, nhac_vol: +$('vol').value, kenh: $('kenh').value, ghichu: $('ghichu').value, che: CHE, khung: $('haiBan').checked ? 'ca_hai' : CHE === 'yt' ? 'ngang' : 'doc' }); moi.push({ id: d.id, ten: ds[i].ten, st: 'cho' }); }
+    catch (e) { moi.push({ id: '', ten: ds[i].ten, st: 'loi', err: e.message }); }
+    L('loat', JSON.stringify(cu.filter(x => x.st !== 'xong' && x.st !== 'loi').concat(moi))); veLoat(JSON.parse(L('loat'))); if (i < ds.length - 1) await nghi(1500); }
+  n.textContent = 'Tạo tất cả'; n.disabled = false; $('loat').value = ''; xemLoat(); theoLoat(); }
+async function theoLoat() { if (loatChay) return; loatChay = 1;
+  for (;;) { const ds = JSON.parse(L('loat') || '[]'); if (!ds.length) break;
+    for (const x of ds) { if (!x.id || x.st === 'xong' || x.st === 'loi') continue; try { const d = await api('/api/kc/trangthai/' + x.id); x.st = d.state; if (d.state === 'loi') x.err = d.error; } catch (e) { /* mạng chập chờn, thử lại sau */ } }
+    const moi = JSON.parse(L('loat') || '[]'), giu = moi.map(y => ds.find(x => x.id && x.id === y.id) || y); L('loat', JSON.stringify(giu)); veLoat(giu);
+    if (giu.every(x => x.st === 'xong' || x.st === 'loi')) { danhSach(); break; } await nghi(3000); }
+  loatChay = 0; }
+
+$('haiBanChu').textContent = 'Làm thêm bản khung ngang'; $('kenh').value = 'Bùi Văn Bắc · Chuyện du học'; $('ghichu').value = 'Nhân vật và câu chuyện được hư cấu'; localStorage.removeItem('kc_loat');
+$('loat').oninput = () => { clearTimeout(hen2); hen2 = setTimeout(xemLoat, 400); }; $('loatHop').open = true;
+</script></body></html>
