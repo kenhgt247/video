@@ -1,0 +1,255 @@
+TÊN: Năm hai mươi ba tuổi, tôi nợ một trăm hai mươi triệu vì cá độ
+NHẠC: trầm
+GIỌNG KỂ: Quốc Tuấn
+VAI: Hưng = bạn nam, giọng Quốc Tuấn
+VAI: Bố = bố
+VAI: Mẹ = mẹ
+VAI: Na = em gái
+VAI: Đức = nhân viên
+VAI: Toàn = nam
+VAI: Bảy = môi giới, giọng Thanh Bình
+
+PHẦN: Bốn mươi bảy cuộc gọi
+CẢNH: xóm trọ, đêm | Hưng
+[Hưng: ngồi gục]
+KỂ: Tôi tên Hưng. Năm hai mươi ba tuổi, tôi nợ *một trăm hai mươi triệu*.
+KỂ: Đêm ấy tôi ngồi trước cổng nhà mình, không dám bước vào.
+CẬN: điện thoại
+KỂ: Điện thoại có *bốn mươi bảy* cuộc gọi nhỡ. Không cuộc nào là của bạn bè.
+NGHĨ (Hưng): Chỉ cần mai có kèo thơm. Một kèo thôi là gỡ hết.
+KỂ: Trên cổng có dòng sơn đỏ còn ướt: *Trả nợ đi*.
+KỂ: Người đọc nó trước tôi là *bố tôi*.
+
+CẢNH: phòng khách, đêm | Hưng, Bố, Mẹ
+[Hưng: đi vào]
+Mẹ (khóc): Con nợ ai mà người ta sơn cả cổng nhà thế này?
+Hưng (cúi đầu): Con… con vay bạn ít tiền thôi mẹ ạ.
+Mẹ (khóc): Ít mà người ta gọi cho mẹ cả buổi chiều à?
+Hưng (cáu): Mẹ đừng hỏi nữa. Con tự lo được!
+Mẹ (khóc): Con lo kiểu gì mà mặt mũi hốc hác thế kia?
+NGHĨ (Hưng): Mình to tiếng với mẹ. Vì mình sợ mẹ nhìn thấy mình hèn.
+[Bố: ngồi]
+KỂ: Bố tôi không nói gì. Bố ngồi lau *chiếc chìa khóa xe* như mọi tối.
+CẬN: chìa khóa
+KỂ: Chiếc xe máy cũ ấy, bố chạy xe ôm nuôi cả nhà *hai mươi năm*.
+Bố (bình thường): Đi ngủ đi. Mai tính.
+KỂ: Tôi tưởng bố không biết. Mãi sau này tôi mới hiểu, bố biết *từ lâu rồi*.
+
+PHẦN: Trận thắng đầu tiên
+CẢNH: quán ăn vỉa hè, tối | Hưng, Toàn
+KỂ: Mọi chuyện bắt đầu từ một năm trước. Tôi bỏ học nghề, *đi chơi suốt ngày*.
+Toàn (cười): Hưng ơi, tối nay đội đỏ chắc thắng. Đặt hai trăm thôi, chơi cho vui.
+Hưng (lo): Tao chưa chơi bao giờ.
+Toàn (cười): Thì chơi lần đầu cho biết. Thua thì tao chịu!
+[Hưng: ngồi]
+KỂ: Hiệp hai, đội đỏ ghi bàn. Tôi thắng *hai triệu*.
+Hưng (cười): Hai triệu! Bằng bố tao chạy xe cả tuần đấy!
+Toàn (cười, chốt): Thấy chưa? Người thông minh thì tiền tự tìm đến.
+NGHĨ (Hưng): Hóa ra kiếm tiền dễ thế. Sao mọi người cứ phải khổ?
+KỂ: Tuần sau tôi thắng tiếp. Tôi mua điện thoại mới, bao cả hội *đi nhậu*.
+Toàn (cười): Thấy chưa, giờ mày là đại gia rồi đấy.
+Hưng (cười): Đi học nghề làm gì cho mệt. Tao có nghề rồi!
+KỂ: Câu ấy, sau này tôi trả giá bằng *ba năm* của đời mình.
+
+CẢNH: phòng khách, sáng | Hưng, Mẹ
+Mẹ (thương): Hưng ơi, mẹ để dành được năm triệu. Con cầm đi học lái xe.
+Hưng (cười): Con cảm ơn mẹ. Con học xong là đi làm ngay.
+[Mẹ: đưa tiền]
+CẬN: phong bì
+KỂ: Phong bì ấy có mùi rau. Mẹ tôi bán rau ở chợ *từ bốn giờ sáng*.
+KỂ: Tối hôm đó, năm triệu của mẹ nằm trên *một trận bóng*.
+NGHĨ (Hưng): Thắng thì đưa lại mẹ mười triệu. Mẹ sẽ vui lắm.
+KỂ: Tôi thua. Và tôi không đưa lại mẹ đồng nào.
+
+CẢNH: phòng khách, tối | Hưng, Bố
+Bố (bình thường): Học lái xe đến đâu rồi con?
+Hưng (cười): Dạ, con học tốt lắm bố ạ. Tháng sau thi.
+Bố (bình thường): Ừ. Học cái gì cũng phải học đến nơi đến chốn.
+NGHĨ (Hưng): Bố nhìn mình lâu quá. Hay bố biết rồi?
+KỂ: Đó là lời nói dối đầu tiên. Sau đó, nói dối dễ như *thở*.
+
+PHẦN: Vay chỗ này đắp chỗ kia
+CẢNH: phòng ngủ, đêm | Hưng
+[Hưng: ngồi]
+KỂ: Thua thì muốn gỡ. Gỡ thì cần tiền. Tôi vay *app* trên điện thoại.
+KỂ: Năm phút là có tiền. Không ai hỏi tôi vay để làm gì.
+NGHĨ (Hưng): Vay lần này thôi. Thắng là trả hết, không ai biết.
+KỂ: Tôi thua tiếp. Rồi vay app thứ hai, app thứ ba.
+
+CẢNH: quán ăn vỉa hè, tối | Hưng, Bảy
+Bảy (cười): Cậu em cần bao nhiêu? Anh lo hết. Không cần giấy tờ.
+Hưng (lo): Em cần ba mươi triệu trả mấy cái app ạ.
+Bảy (cười): Ba mươi. Góp ngày, nhẹ tênh. Cho anh xin số điện thoại bố mẹ nhé.
+Hưng (ngạc nhiên): Để làm gì ạ?
+Bảy (cười, chốt): Để anh yên tâm. Anh quý người có gia đình lắm.
+KỂ: Tôi đưa số của bố. Đó là việc *tệ nhất* tôi từng làm.
+
+CẢNH: xóm trọ, sáng | Mẹ, Na
+[Mẹ: gọi điện]
+Mẹ (ngạc nhiên): Alô? Ai đấy? Con tôi nợ tiền á?
+Na (lo): Mẹ ơi, ai gọi mà mẹ run thế?
+Mẹ (buồn): Không có gì đâu con. Đi học đi kẻo muộn.
+KỂ: Mẹ tôi giấu em tôi. Giống như tôi giấu cả nhà.
+KỂ: Cả nhà tôi, ai cũng đang gánh một phần *mà không nói ra*.
+
+CẢNH: nhà kho, chiều | Hưng, Đức
+KỂ: Chỉ có một người nhìn ra. Thằng Đức, bạn tôi từ hồi cấp hai.
+Đức (lo): Mày gầy rộc đi. Mày dính cá độ rồi phải không?
+Hưng (cáu): Mày lo việc của mày đi.
+[Đức: bốc vác]
+Đức (nghiêm): Tao bốc hàng ở kho này. Thiếu người. Mai mày ra làm với tao.
+Hưng (cười): Bốc hàng ba trăm nghìn một ngày à? Tao một trận ăn mấy triệu.
+Đức (buồn): Một trận ăn mấy triệu. Thế mày đang nợ bao nhiêu?
+[Hưng: cúi đầu]
+NGHĨ (Hưng): Nó nói đúng. Nhưng tao không chịu thua nó được.
+
+CẢNH: bờ sông, đêm | Hưng
+BẢNG: Nợ của Hưng sau tám tháng | ghi chú: Ví dụ trong phim, làm tròn
++ Vay ba app = 45.000.000
+KỂ: Ba cái app, lãi chồng lãi, gọi cho cả danh bạ.
++ Vay góp ngày = 50.000.000
+KỂ: Khoản của anh Bảy, ngày nào cũng phải góp.
++ Vay bạn bè = 25.000.000
+KỂ: Vay bạn bè, mỗi người một ít, nói dối mỗi người một kiểu.
++ *Tổng = 120.000.000
+KỂ: Một trăm hai mươi triệu. Bằng bố tôi chạy xe ôm *mười năm* để dành.
+NGHĨ (Hưng): Toàn đâu rồi? Nó bảo thua thì nó chịu cơ mà.
+KỂ: Toàn đã chặn số tôi *từ tháng trước*.
+NGHĨ (Hưng): Thằng bạn rủ mình chơi thì chạy mất. Thằng bạn mình mắng thì vẫn gọi.
+KỂ: Đêm ấy tôi ngồi đến sáng. Lần đầu tiên tôi *đếm thật* số nợ của mình.
+KỂ: Đếm xong, tôi mới thấy sợ. Không phải sợ anh Bảy. Sợ *bố mẹ biết*.
+
+PHẦN: Bố mẹ vẫn ở đây
+CẢNH: xóm trọ, sáng | Bố, Bảy
+KỂ: Sáng hôm sau cái đêm sơn cổng, anh Bảy đến tận nhà.
+Bảy (giận): Con ông nợ tôi năm mươi triệu. Hôm nay không trả thì đừng trách.
+Bố (bình thường): Nó nợ bao nhiêu, anh viết ra đây.
+Bảy (ngạc nhiên): Ông trả thay à?
+Bố (nghiêm): Tôi trả phần tiền gốc nó cầm. Còn lại thì ra phường mà nói.
+[Bảy: đi ra]
+
+CẢNH: phố, chiều | Bố
+KỂ: Chiều hôm ấy, bố tôi dắt xe ra đầu phố. Bố *bán chiếc xe máy*.
+CẬN: xe máy
+KỂ: Chiếc xe ấy chở bố đi làm xe ôm suốt mười năm.
+
+CẢNH: phòng khách, tối | Hưng, Bố, Na
+KỂ: Tối đó tôi về, chỗ để xe trống trơn. Chỉ còn *cái đinh* treo chìa khóa.
+Hưng (ngạc nhiên): Bố ơi, xe đâu?
+Bố (bình thường): Bố bán rồi. Trả cho người ta bớt đến nhà.
+Hưng (khóc): Bố bán xe thì lấy gì mà chạy?
+Bố (bình thường): Bố đi bộ được. Con thì phải đứng dậy được.
+[Na: đi vào]
+Na (buồn): Anh ơi, em có lợn đất. Em đập ra được tám trăm nghìn.
+Na (thương): Anh trả nợ đi, đừng để người ta sơn cổng nữa.
+[Hưng: khóc]
+KỂ: Năm ấy em tôi mười hai tuổi. Tiền ấy nó *nhịn ăn sáng* cả năm.
+NGHĨ (Hưng): Mình đã làm gì với cái nhà này thế này?
+Bố (nghiêm): Nợ thì trả. Nhưng con phải thôi chơi trước đã.
+Bố (thương, chốt): Mất tiền thì làm lại. Mất người thì bố không làm lại được.
+Hưng (khóc): Con xin lỗi bố. Con nói dối cả nhà một năm nay.
+Bố (bình thường): Bố biết. Bố chỉ chờ con tự nói ra.
+Hưng (ngạc nhiên): Sao bố biết mà bố không mắng con?
+Bố (buồn): Mắng thì con giấu kỹ hơn thôi. Bố cũng từng hai mươi tuổi.
+
+CẢNH: phòng ngủ, đêm | Hưng
+[Hưng: ngồi]
+KỂ: Đêm đó, app cá độ báo có *kèo thơm*.
+NGHĨ (Hưng): Một kèo cuối. Thắng là mua lại xe cho bố.
+KỂ: Ngón tay tôi để trên nút đặt cược rất lâu.
+KỂ: Rồi tôi nhớ cái đinh trống trên tường. Tôi *xóa ứng dụng*.
+
+PHẦN: Ba năm làm lại
+CẢNH: nhà kho, sáng | Hưng, Đức
+[Hưng: đi vào]
+Hưng (buồn): Đức ơi, chỗ bốc hàng còn thiếu người không?
+Đức (cười): Thiếu mỗi mày thôi. Năm giờ sáng có mặt nhé.
+KỂ: Tháng đầu, vai tôi *bật máu*. Tối về tôi chạy giao hàng đến mười giờ đêm.
+Đức (thương): Mày nợ tao năm triệu thì cứ để đấy. Trả nợ lãi cao trước.
+Hưng (ngạc nhiên): Sao mày tốt với tao thế?
+Đức (cười, chốt): Tốt gì. Mày trả xong thì còn đãi tao bát phở.
+
+CẢNH: quán ăn vỉa hè, tối | Hưng, Toàn
+KỂ: Một năm sau, Toàn tìm lại tôi.
+Toàn (cười): Hưng ơi, tao có kèo này chắc ăn. Gỡ lại hết cho mày.
+Hưng (bình thường): Mày còn nợ tao một câu xin lỗi.
+Toàn (cáu): Mày dạo này lên mặt nhỉ?
+Hưng (bình thường): Không. Tao chỉ không còn tiền để mất nữa.
+[Hưng: đi ra]
+KỂ: Từ chối Toàn khó hơn bốc một tấn hàng. Nhưng tôi *làm được*.
+
+CẢNH: phòng ngủ, đêm | Hưng
+[Hưng: đếm tiền]
+KỂ: Có một tối nhận lương, trong túi tôi có *tám triệu*.
+NGHĨ (Hưng): Đặt tám triệu kèo này, thắng là trả xong anh Bảy luôn.
+NGHĨ (Hưng): Không. Lần trước mày cũng nghĩ y như thế.
+KỂ: Tôi để tiền lên bàn, rồi gọi cho thằng Đức.
+Hưng (buồn): Đức ơi, tao đang thèm chơi lại. Mày nói gì đi.
+KỂ: Đức không giảng đạo lý. Nó chỉ bảo: *đưa tiền cho mẹ mày cầm*.
+KỂ: Tối đó tôi đưa hết lương cho mẹ. Từ đấy, tháng nào cũng thế.
+
+CẢNH: phòng khách, tối | Hưng, Mẹ
+KỂ: Có những tháng tôi muốn bỏ cuộc. Nợ trả mãi không thấy *vơi*.
+Hưng (buồn): Mẹ ơi, con trả mười tháng rồi mà vẫn còn bảy mươi triệu.
+Mẹ (thương): Con nợ một năm, thì trả ba năm. Sai nhanh, sửa chậm con ạ.
+Mẹ (cười): Nhưng con về nhà ăn cơm đúng giờ. Mẹ thấy thế là đủ rồi.
+NGHĨ (Hưng): Ba năm. Có những ngày mình chỉ muốn nằm im không dậy nữa.
+KỂ: Những ngày ấy, tôi nhìn cái đinh trên tường rồi *đi làm tiếp*.
+MỐC:
++ Tháng thứ mười = trả xong ba app
++ Tháng thứ hai mươi = trả xong anh Bảy
++ Tháng thứ ba mươi sáu = trả xong bạn bè
+
+CẢNH: quán ăn vỉa hè, tối | Hưng, Đức
+Hưng (cười): Đức ơi, năm triệu của mày đây. Thêm bát phở như đã hứa.
+[Hưng: đưa tiền]
+Đức (cười): Ba năm mới được bát phở. Lãi thế này thì tao thua rồi.
+Hưng (thương): Không có mày, tao không đứng dậy được đâu.
+Đức (cười, chốt): Thôi ăn đi. Nói nữa phở nguội, tao lại phải đợi ba năm.
+
+CẢNH: phố, sáng | Hưng, Bố, Na
+KỂ: Ba năm sau, tôi dắt về một chiếc xe máy cũ. Không mới, nhưng *tiền sạch*.
+CẬN: xe máy
+[Hưng: đi vào]
+Hưng (khóc): Bố ơi, con mua lại xe cho bố.
+Bố (ngạc nhiên): Mua xe làm gì? Bố quen đi bộ rồi.
+Na (cười): Bố nói thế thôi. Tối nào bố cũng nhìn cái đinh trên tường.
+[Bố: cười]
+Bố (thương, chốt): Chìa khóa thì con giữ. Từ giờ con chở bố.
+KỂ: Giờ tôi hai mươi bảy tuổi. Tôi lương không cao, nhưng *không nợ ai*.
+KỂ: Thứ tôi mất là ba năm. Thứ tôi giữ được là *cả nhà*.
+KỂ: Nếu bạn đang ngồi trước cổng nhà mình như tôi năm ấy, hãy bước vào. Nói thật với họ.
+
+CÒN NỮA
+KẾT: Sai thì nhanh, | sửa thì chậm, nhưng sửa được. | Bạn đã từng có ai ở bên mình lúc khó khăn nhất chưa?
+
+CHỮ BÌA: Nợ 120 triệu năm 23 tuổi | Bố bán xe trả nợ
+
+BÀI FACEBOOK:
+Năm hai mươi ba tuổi, tôi nợ một trăm hai mươi triệu vì cá độ.
+
+Bắt đầu từ một trận thắng hai triệu. Rồi năm triệu mẹ để dành cho tôi đi học, nằm trên một trận bóng. Rồi app vay, vay góp ngày, vay bạn bè.
+
+Đêm người ta sơn chữ đỏ lên cổng, bố tôi không mắng câu nào. Chiều hôm sau bố bán chiếc xe máy chạy xe ôm hai mươi năm.
+
+Ba năm bốc hàng, chạy giao hàng, tôi mới trả xong. Sai thì nhanh, sửa thì chậm, nhưng sửa được.
+
+Bạn đã từng có ai ở bên mình lúc khó khăn nhất chưa?
+
+#chuyendoi #cado #nonan #giadinh #lamlai
+
+BÀI TIKTOK:
+Bố bán chiếc xe chạy xe ôm hai mươi năm để trả nợ cá độ cho tôi. Ba năm sau... #chuyendoi #cado #nonan #giadinh
+
+BÀI YOUTUBE:
+TIÊU ĐỀ: Năm 23 tuổi tôi nợ 120 triệu vì cá độ, bố bán xe trả nợ
+
+Từ một trận thắng hai triệu đến món nợ một trăm hai mươi triệu. Người bạn rủ rê biến mất, người bạn thật ở lại, và bố mẹ không bỏ con. Ba năm để sửa một năm sai.
+
+Nhân vật và câu chuyện được hư cấu từ những hoàn cảnh có thật ngoài đời.
+
+#chuyendoi #cado #nonan #giadinh #nguoique
+
+BÌNH LUẬN GHIM: Lúc khó nhất, ai đã ở bên bạn? Kể cho mọi người nghe với.
+
+NGUỒN: Bộ luật Dân sự 2015, Điều 468 (lãi suất thỏa thuận không quá 20%/năm). Số tiền trong phim là ví dụ.
