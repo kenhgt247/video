@@ -7,7 +7,7 @@ VAI: Mẹ = mẹ
 VAI: Na = em gái
 VAI: Đức = nhân viên
 VAI: Toàn = nam
-VAI: Bảy = môi giới, giọng Thanh Bình
+VAI: Bảy = đòi nợ, giọng Thanh Bình
 
 PHẦN: Bốn mươi bảy cuộc gọi
 CẢNH: xóm trọ, đêm | Hưng
@@ -70,7 +70,7 @@ KỂ: Đó là lời nói dối đầu tiên. Sau đó, nói dối dễ như *th
 
 PHẦN: Vay chỗ này đắp chỗ kia
 CẢNH: phòng ngủ, đêm | Hưng
-[Hưng: ngồi]
+[Hưng: ngồi xem điện thoại]
 KỂ: Thua thì muốn gỡ. Gỡ thì cần tiền. Tôi vay *app* trên điện thoại.
 KỂ: Năm phút là có tiền. Không ai hỏi tôi vay để làm gì.
 NGHĨ (Hưng): Vay lần này thôi. Thắng là trả hết, không ai biết.
@@ -84,7 +84,7 @@ Hưng (ngạc nhiên): Để làm gì ạ?
 Bảy (cười, chốt): Để anh yên tâm. Anh quý người có gia đình lắm.
 KỂ: Tôi đưa số của bố. Đó là việc *tệ nhất* tôi từng làm.
 
-CẢNH: xóm trọ, sáng | Mẹ, Na
+CẢNH: chợ, sáng | Mẹ, Na
 [Mẹ: gọi điện]
 Mẹ (ngạc nhiên): Alô? Ai đấy? Con tôi nợ tiền á?
 Na (lo): Mẹ ơi, ai gọi mà mẹ run thế?
@@ -92,13 +92,13 @@ Mẹ (buồn): Không có gì đâu con. Đi học đi kẻo muộn.
 KỂ: Mẹ tôi giấu em tôi. Giống như tôi giấu cả nhà.
 KỂ: Cả nhà tôi, ai cũng đang gánh một phần *mà không nói ra*.
 
-CẢNH: nhà kho, chiều | Hưng, Đức
+CẢNH: công trường, chiều | Hưng, Đức
 KỂ: Chỉ có một người nhìn ra. Thằng Đức, bạn tôi từ hồi cấp hai.
 Đức (lo): Mày gầy rộc đi. Mày dính cá độ rồi phải không?
 Hưng (cáu): Mày lo việc của mày đi.
 [Đức: bốc vác]
-Đức (nghiêm): Tao bốc hàng ở kho này. Thiếu người. Mai mày ra làm với tao.
-Hưng (cười): Bốc hàng ba trăm nghìn một ngày à? Tao một trận ăn mấy triệu.
+Đức (nghiêm): Tao làm phụ hồ ở công trình này. Thiếu người. Mai mày ra làm với tao.
+Hưng (cười): Phụ hồ ba trăm nghìn một ngày à? Tao một trận ăn mấy triệu.
 Đức (buồn): Một trận ăn mấy triệu. Thế mày đang nợ bao nhiêu?
 [Hưng: cúi đầu]
 NGHĨ (Hưng): Nó nói đúng. Nhưng tao không chịu thua nó được.
@@ -129,9 +129,12 @@ Bố (nghiêm): Tôi trả phần tiền gốc nó cầm. Còn lại thì ra ph�
 [Bảy: đi ra]
 
 CẢNH: phố, chiều | Bố
+[Bố: dắt xe]
 KỂ: Chiều hôm ấy, bố tôi dắt xe ra đầu phố. Bố *bán chiếc xe máy*.
 CẬN: xe máy
 KỂ: Chiếc xe ấy chở bố đi làm xe ôm suốt mười năm.
+[Bố: dắt xe đi]
+KỂ: Bố dắt xe đi, không ngoảnh lại.
 
 CẢNH: phòng khách, tối | Hưng, Bố, Na
 KỂ: Tối đó tôi về, chỗ để xe trống trơn. Chỉ còn *cái đinh* treo chìa khóa.
@@ -153,30 +156,31 @@ Hưng (ngạc nhiên): Sao bố biết mà bố không mắng con?
 Bố (buồn): Mắng thì con giấu kỹ hơn thôi. Bố cũng từng hai mươi tuổi.
 
 CẢNH: phòng ngủ, đêm | Hưng
-[Hưng: ngồi]
+[Hưng: ngồi xem điện thoại]
 KỂ: Đêm đó, app cá độ báo có *kèo thơm*.
 NGHĨ (Hưng): Một kèo cuối. Thắng là mua lại xe cho bố.
 KỂ: Ngón tay tôi để trên nút đặt cược rất lâu.
 KỂ: Rồi tôi nhớ cái đinh trống trên tường. Tôi *xóa ứng dụng*.
 
 PHẦN: Ba năm làm lại
-CẢNH: nhà kho, sáng | Hưng, Đức
+CẢNH: công trường, sáng | Hưng, Đức
 [Hưng: đi vào]
-Hưng (buồn): Đức ơi, chỗ bốc hàng còn thiếu người không?
+Hưng (buồn): Đức ơi, công trình còn thiếu người không?
 Đức (cười): Thiếu mỗi mày thôi. Năm giờ sáng có mặt nhé.
 KỂ: Tháng đầu, vai tôi *bật máu*. Tối về tôi chạy giao hàng đến mười giờ đêm.
 Đức (thương): Mày nợ tao năm triệu thì cứ để đấy. Trả nợ lãi cao trước.
 Hưng (ngạc nhiên): Sao mày tốt với tao thế?
 Đức (cười, chốt): Tốt gì. Mày trả xong thì còn đãi tao bát phở.
 
-CẢNH: quán ăn vỉa hè, tối | Hưng, Toàn
+CẢNH: quán trà đá, chiều | Hưng, Toàn
+[Hưng: ngồi]
 KỂ: Một năm sau, Toàn tìm lại tôi.
 Toàn (cười): Hưng ơi, tao có kèo này chắc ăn. Gỡ lại hết cho mày.
 Hưng (bình thường): Mày còn nợ tao một câu xin lỗi.
 Toàn (cáu): Mày dạo này lên mặt nhỉ?
 Hưng (bình thường): Không. Tao chỉ không còn tiền để mất nữa.
 [Hưng: đi ra]
-KỂ: Từ chối Toàn khó hơn bốc một tấn hàng. Nhưng tôi *làm được*.
+KỂ: Từ chối Toàn khó hơn vác một tấn xi măng. Nhưng tôi *làm được*.
 
 CẢNH: phòng ngủ, đêm | Hưng
 [Hưng: đếm tiền]
@@ -200,7 +204,7 @@ MỐC:
 + Tháng thứ hai mươi = trả xong anh Bảy
 + Tháng thứ ba mươi sáu = trả xong bạn bè
 
-CẢNH: quán ăn vỉa hè, tối | Hưng, Đức
+CẢNH: quán ăn vỉa hè, chiều | Hưng, Đức
 Hưng (cười): Đức ơi, năm triệu của mày đây. Thêm bát phở như đã hứa.
 [Hưng: đưa tiền]
 Đức (cười): Ba năm mới được bát phở. Lãi thế này thì tao thua rồi.
@@ -208,10 +212,10 @@ Hưng (thương): Không có mày, tao không đứng dậy được đâu.
 Đức (cười, chốt): Thôi ăn đi. Nói nữa phở nguội, tao lại phải đợi ba năm.
 
 CẢNH: phố, sáng | Hưng, Bố, Na
+[Hưng: dắt xe]
 KỂ: Ba năm sau, tôi dắt về một chiếc xe máy cũ. Không mới, nhưng *tiền sạch*.
 CẬN: xe máy
-[Hưng: đi vào]
-Hưng (khóc): Bố ơi, con mua lại xe cho bố.
+Hưng (rưng rưng): Bố ơi, con mua lại xe cho bố.
 Bố (ngạc nhiên): Mua xe làm gì? Bố quen đi bộ rồi.
 Na (cười): Bố nói thế thôi. Tối nào bố cũng nhìn cái đinh trên tường.
 [Bố: cười]
@@ -220,7 +224,6 @@ KỂ: Giờ tôi hai mươi bảy tuổi. Tôi lương không cao, nhưng *khôn
 KỂ: Thứ tôi mất là ba năm. Thứ tôi giữ được là *cả nhà*.
 KỂ: Nếu bạn đang ngồi trước cổng nhà mình như tôi năm ấy, hãy bước vào. Nói thật với họ.
 
-CÒN NỮA
 KẾT: Sai thì nhanh, | sửa thì chậm, nhưng sửa được. | Bạn đã từng có ai ở bên mình lúc khó khăn nhất chưa?
 
 CHỮ BÌA: Nợ 120 triệu năm 23 tuổi | Bố bán xe trả nợ
@@ -232,7 +235,7 @@ Bắt đầu từ một trận thắng hai triệu. Rồi năm triệu mẹ đ�
 
 Đêm người ta sơn chữ đỏ lên cổng, bố tôi không mắng câu nào. Chiều hôm sau bố bán chiếc xe máy chạy xe ôm hai mươi năm.
 
-Ba năm bốc hàng, chạy giao hàng, tôi mới trả xong. Sai thì nhanh, sửa thì chậm, nhưng sửa được.
+Ba năm phụ hồ, chạy giao hàng, tôi mới trả xong. Sai thì nhanh, sửa thì chậm, nhưng sửa được.
 
 Bạn đã từng có ai ở bên mình lúc khó khăn nhất chưa?
 

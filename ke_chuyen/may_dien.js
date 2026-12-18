@@ -42,6 +42,9 @@ const NEN = {
   lop_hoc: { ve: 1, ten: 'Lớp học', k: 'lớp học|giảng đường|trường học|đến trường|lên lớp|thầy giáo|cô giáo|học tiếng|đại học', fx: 1180, gy: 1250, s: 1.5, amb: 'phong' },
   pho_dai: { ve: 1, ten: 'Phố đêm Đài Loan', k: 'phố đài loan|phố đài|phố đêm đài loan|chợ đêm|đài bắc|đài loan|đất khách|xứ người', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(70,50,140,.08)', amb: 'pho' },
   pho_viet: { ve: 1, ten: 'Phố Việt Nam', k: 'phố|phố xá|phố phường|đường phố|ngoài phố|ra phố|góc phố|con phố|dãy phố|mặt phố|thành phố|ngoài đường|ngõ|ngõ phố|ngõ nhỏ|con ngõ|trong ngõ|hà nội|sài gòn|hải phòng', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(255,190,120,.06)', amb: 'pho' },
+  cho: { ve: 1, ten: 'Chợ dân sinh', k: 'chợ|chợ dân sinh|chợ cóc|chợ phiên|chợ quê|sạp chợ|hàng chợ|ra chợ|đi chợ|ngoài chợ|trong chợ|bán hàng ở chợ|bán rau', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(255,190,120,.05)', amb: 'pho' },
+  cong_truong: { ve: 1, ten: 'Công trường', k: 'công trường|công trình|xây dựng|phụ hồ|làm hồ|thợ xây|thợ hồ|giàn giáo|đổ bê tông|khuân gạch', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(255,200,120,.05)', amb: 'xuong' },
+  tra_da: { ve: 1, ten: 'Quán trà đá', k: 'quán trà đá|trà đá|hàng nước|quán nước|quán nước vỉa hè|hàng trà đá|ghế nhựa|gốc cây', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(255,190,120,.06)', amb: 'pho' },
   bep_quan: { ve: 1, ten: 'Bếp quán ăn', k: 'bếp quán ăn|bếp|rửa bát|rửa chén|nhà hàng|quán ăn|phụ bếp', fx: 1150, gy: 1260, s: 1.5, amb: 'bep' },
 };
 
@@ -64,10 +67,11 @@ const DANG = {
   cho_vang: { cho: 1, long: '#e3a43f', bung: '#f8e2b0', tai: '#b06d24', vong: RED, be: .86, giong: 'Minh Đức' },
   cho_muc: { cho: 1, long: '#3f3735', bung: '#9a887b', tai: '#221d1c', vong: '#2f7fd0', be: .9, giong: 'Thiền Tâm Đức' },
   nhan_vien: { toc: 'mu', muMau: '#3f8f6b', ao: '#3f8f6b', quan: '#3d4656', giong: 'Adam bựa' },
+  giang_ho: { toc: 'troc', tocMau: '#3b3633', ao: '#26262b', quan: '#1d1d22', kinhDen: 1, dayVang: 1, seo: 1, giong: 'Thanh Bình' }, // người đòi nợ, cho vay nặng lãi
 };
 const VAI = [['cho muc|muc|cho den', 'cho_muc'], ['cho vang|vang|cho|cun', 'cho_vang'], ['em gai|be gai|chau be|con gai nho', 'em_gai'], ['ba noi|ba ngoai|ba cu|^ba$', 'ba'], ['ong noi|ong ngoai|ong cu|^ong$', 'ong'],
   ['nu tu van|chi tu van|co tu van', 'tu_van_nu'], ['tu van|anh tu van|giam doc|trung tam', 'tu_van'], ['co giao|giang vien nu', 'co_giao'], ['thay|giang vien|giao su', 'thay'],
-  ['ong chu|chu quan|chu xuong|quan doc|sep|moi gioi', 'chu'], ['nhan vien|thu ngan|phuc vu', 'nhan_vien'],
+  ['doi no|giang ho|chu no|xa hoi den|dan anh|cho vay nang lai|tin dung den', 'giang_ho'], ['ong chu|chu quan|chu xuong|quan doc|sep|moi gioi', 'chu'], ['nhan vien|thu ngan|phuc vu', 'nhan_vien'],
   ['me|ma|u', 'me'], ['bo|ba|cha|thay u', 'bo'], ['co tam|co hang xom|hang xom|ba tam|thim|di|co', 'co'],
   ['ban nu|ban gai|chi|lan|hoa|mai|huong|linh|trang|thao|ngoc|nhung|yen|vy', 'ban_nu'], ['nam|em|toi|con|hien|bac', 'nam'], ['ban|tuan|hung|dung|anh|long|minh|duc|tung|nguoi di truoc', 'ban_nam']];
 function dangCua(ten) {
@@ -83,7 +87,7 @@ function dangCua(ten) {
 const CAM = [['khóc|rơi nước mắt|nước mắt|nghẹn|nức nở|rưng rưng', 'khoc'], ['cười|vui|hạnh phúc|phấn khởi|mừng|tươi|tự hào', 'cuoi'], ['buồn|tủi thân|tủi|thất vọng|nhớ nhà|cô đơn|chán nản|chán', 'buon'], ['lo|lo lắng|băn khoăn|bối rối|sợ|hoảng|run|ngại', 'lo'],
   ['giận|cáu|tức|quát|bực', 'gian'], ['ngạc nhiên|bất ngờ|giật mình|hét|sốc', 'ngac'], ['mệt|mệt mỏi|kiệt sức|uể oải', 'met'], ['thương|ấm áp|ấm|dịu dàng|nhẹ nhàng|trăn trở', 'am'], ['nghiêm|nghiêm túc|lạnh', 'nghiem'], ['bình thường|thường', 'thuong']];
 const HANH = [['đi vào|bước vào|chạy vào', 'vao'], ['đi ra|bước ra|rời đi|quay đi|chạy ra', 'ra'], ['mở tủ|mở chiếc tủ|mở hòm|lục tủ', 'motu'], ['đếm tiền|cầm tiền|đếm đi', 'demtien'], ['đưa tiền|dúi tiền|dúi vào tay|đưa phong bì|giao tiền', 'duatien'],
-  ['nhận tiền|nhận phong bì', 'nhan'], ['gọi điện|nghe điện thoại|nghe máy|gọi về|gọi điện thoại', 'goidien'], ['kéo vali|xách vali|kéo va li', 'keovali'], ['kéo vali đi|kéo vali chạy', 'keovalidi'], ['vẫy tay|vẫy|tạm biệt', 'vay'], ['ôm đầu|vò đầu', 'omdau'], ['ôm nhau|ôm con|ôm mẹ|ôm chầm|ôm', 'om'],
+  ['nhận tiền|nhận phong bì', 'nhan'], ['gọi điện|nghe điện thoại|nghe máy|gọi về|gọi điện thoại', 'goidien'], ['xem điện thoại|bấm điện thoại|lướt điện thoại|cầm điện thoại|nhìn điện thoại|nhắn tin|lướt app|bấm app|xem app|xem kèo|lướt mạng', 'xemdt'], ['ngồi xem điện thoại|ngồi bấm điện thoại|ngồi lướt điện thoại|ngồi nhìn điện thoại|ngồi nhắn tin|ngồi xem kèo|ngồi lướt app', 'ngoidt'], ['dắt xe|dắt xe máy|dắt chiếc xe|giữ xe|vịn xe', 'datxe'], ['dắt xe đi|dắt xe ra|đẩy xe đi|dắt xe máy đi', 'datxedi'], ['kéo vali|xách vali|kéo va li', 'keovali'], ['kéo vali đi|kéo vali chạy', 'keovalidi'], ['vẫy tay|vẫy|tạm biệt', 'vay'], ['ôm đầu|vò đầu', 'omdau'], ['ôm nhau|ôm con|ôm mẹ|ôm chầm|ôm', 'om'],
   ['cúi đầu|cúi mặt|gằm mặt', 'cuidau'], ['bật khóc|khóc|lau nước mắt|gạt nước mắt|rơm rớm', 'khoc'], ['học bài|đọc sách|mở sách|học', 'hoc'], ['đọc hồ sơ|xem giấy|ký giấy|đọc hợp đồng|cầm giấy|đọc thư|ký hợp đồng', 'doc'], ['ăn mì|ăn cơm|ăn', 'an'],
   ['rửa bát|rửa chén', 'ruabat'], ['bốc vác|khuân|bê thùng|bê đồ|bưng đồ|vác', 'vac'], ['quét nhà|quét sân|quét dọn|lau nhà|cầm chổi', 'quet'], ['làm việc|làm máy|lắp ráp|tăng ca|đứng máy', 'lamviec'], ['chỉ tay|chỉ vào', 'chitay'], ['khoanh tay', 'khoanhtay'], ['chống nạnh', 'chongnanh'],
   ['nhảy cẫng|reo|mừng rỡ|giơ tay', 'mung'], ['giật mình', 'giatminh'], ['lắc đầu', 'lacdau'], ['gật đầu|gật gù', 'gatdau'], ['ngồi gục|gục đầu|gục', 'guc'], ['ngồi', 'ngoi'], ['xin lỗi|cúi người|cúi chào', 'cuinguoi'], ['nhìn xa|ngắm|nhìn trời|nhìn lên', 'nhinxa'], ['nhảy lên|nhảy', 'nhay'], ['đứng', 'dung'], ['đi bộ|đi dọc phố|đi dạo|đi', 'dibo'], ['chạy', 'chay']];
@@ -264,7 +268,7 @@ function parse(src) {
   const tenTrong = t => { const r = []; for (const n of Object.keys(kb.vai)) if (new RegExp('(^|[^\\p{L}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\p{L}])', 'iu').test(t)) r.push(n); return r; };
   const day = o => { can(); datPhan(); if (hai) hai.snap(sc,o); o.truoc = cho; cho = []; for (const d of o.truoc) if (d.ai && !sc.co.includes(d.ai)) sc.co.push(d.ai); if (o.ai && !sc.co.includes(o.ai)) sc.co.push(o.ai); sc.y.push(o); };
   // lượt 1: tìm vai có lời hoặc khai báo
-  for (const l of L) { let m = l.match(/^VAI\s*:\s*(.+)$/i); if (m) m[1].split(/[;|]/).forEach(p => { const [t, r] = p.split('='); if (!t.trim()) return; vai(t); if (r) { const g = r.match(/giọng\s+([^,]+)/i); const d = r.replace(/giọng\s+[^,]+/i, '').replace(/,/g, ' ').trim(); if (d) { kb.vai[t.trim()].dang = DANG[bo(d).replace(/ /g, '_')] ? bo(d).replace(/ /g, '_') : dangCua(d); kb.vai[t.trim()].giong = DANG[kb.vai[t.trim()].dang].giong; } if (g) kb.vai[t.trim()].giong = g[1].trim(); } }); }
+  for (const l of L) { let m = l.match(/^VAI\s*:\s*(.+)$/i); if (m) m[1].split(/[;|]/).forEach(p => { const [t, r] = p.split('='); if (!t.trim()) return; vai(t); if (r) { const g = r.match(/giọng\s+([^,]+)/i); const d = r.replace(/giọng\s+[^,]+/i, '').replace(/,/g, ' ').trim(); if (d) { kb.vai[t.trim()].dang = DANG[bo(d).replace(/ /g, '_')] ? bo(d).replace(/ /g, '_') : dangCua(d); kb.vai[t.trim()].giong = DANG[kb.vai[t.trim()].dang].giong; } if (g) { kb.vai[t.trim()].giong = g[1].trim(); kb.vai[t.trim()].rieng = 1; } } }); }
   const RN = /^([\p{Lu}][\p{L} ]{0,24}?)\s*(?:\(([^)]*)\))?\s*:\s*(.+)$/u;
   const CAM_TU = /^(NHÃN|LEO|ĐÁ RƠI|HẤT ĐÁ|LỊCH|NGÃ RẼ|CHỌN|BẬC THANG|HÓA ĐƠN|HOÁ ĐƠN|SO SÁNH|DANH SÁCH|BIỂU ĐỒ|MỐC|THẺ|DẤU|SỐ|NGHĨ|ĐẾM|KẾT|HẾT BẢNG|KIỂU|TÊN|TIÊU ĐỀ|CẢNH|KỂ|KE|DẪN|LỜI KỂ|NGƯỜI KỂ|BẢNG|CHỮ|CẬN|VAI|NHẠC|GIỌNG KỂ|NGUỒN|KIỂM TRA|GHI CHÚ|THỂ LOẠI|KỊCH BẢN.*|THỜI LƯỢNG|THÔNG ĐIỆP|LỜI MỜI|PHẦN)$/iu;
   const daC = L.findIndex(l => /^#?\s*Cảnh\s+\d+(\s*[–—:.-]|\s*$)/i.test(l)); if (daC > 0) { for (let i = 0; i < daC; i++) { const q = L[i].match(/^#?\s*(?:kịch bản|tập)[^:]*:\s*(.+)/i) || L[i].match(/^(?:TÊN|TIÊU ĐỀ)\s*:\s*(.+)$/i); if (q) kb.ten = q[1].trim(); L[i] = ''; } }
@@ -333,7 +337,8 @@ function parse(src) {
   kb.canh.forEach(c => c.y.forEach((y, i) => { if (y.khung && !y.hang.length && !y.dau && !y.hat && !y.chon && !c.y.slice(i + 1).some(z => z.khung === y.khung && (z.hang.length || z.dau || z.hat || z.chon))) { const dau = c.y.findIndex(z => z.khung === y.khung); if (dau !== i) y.khung = null; } }));
   const dem = {}; kb.canh.forEach(c => c.y.forEach(y => { if (y.ai) dem[y.ai] = (dem[y.ai] || 0) + 1; }));
   const tatCa = kb.canh.flatMap(c => c.y.map(y => y.loi)).join(' ');
-  const chinh = Object.keys(kb.vai).find(n => kb.vai[n].dang === 'nam') || Object.keys(kb.vai)[0] || vai('Nam');
+  const tuKe = kb.ke ? Object.keys(kb.vai).filter(n => kb.vai[n].rieng && kb.vai[n].giong === kb.ke) : []; // người tự kể: vai được khai cùng giọng với GIỌNG KỂ
+  const chinh = (tuKe.length === 1 && tuKe[0]) || Object.keys(kb.vai).find(n => kb.vai[n].dang === 'nam') || Object.keys(kb.vai)[0] || vai('Nam');
   { // soát phép tính trong HÓA ĐƠN: các khoản cộng trừ phải ra đúng dòng chốt
     const so = x => { const m = String(x).replace(/\s/g, '').match(/^([−–+-]?)(\d{1,3}(?:\.\d{3})+|\d+)(?![\d,.]|tr|k)/i); return m ? (/[−–-]/.test(m[1]) ? -1 : 1) * +m[2].replace(/\./g, '') : null; }, viet = v => (v < 0 ? '-' : '') + String(Math.abs(v)).replace(/\B(?=(\d{3})+$)/g, '.');
     new Set(kb.canh.flatMap(c => c.y.map(y => y.khung)).filter(B => B && B.kieu === 'hoadon')).forEach(B => { const q = B.d.findIndex(r => r.dam); if (q < 1) return; const v = B.d.slice(0, q).map(r => so(r.b)), chot = so(B.d[q].b); if (chot == null || v.includes(null)) return; const tong = v.reduce((x, y) => x + y, 0); if (tong !== chot) kb.bao.push(`Hóa đơn "${B.ten}" tính chưa khớp: cộng trừ ra ${viet(tong)} nhưng dòng "${B.d[q].a}" ghi ${B.d[q].b}. Hãy xem lại số.`); }); }
@@ -460,6 +465,7 @@ function toTien(x, y, s, r = 0, mau = '#8fc3a0') { g.save(); g.translate(x, y); 
 const CAM_DO = {
   choi: h => { const d = h[0] < 0 ? -1 : 1, x = h[0] + d * 46; P([[h[0] - d * 30, h[1] - 74], [x, -46]], { w: 9, col: '#8a5a34' }); P([[x - 12, -50], [x + 12, -50], [x + 40, -2], [x - 34, -2]], { close: 1, fill: '#e8c56a', w: 6 }); P([[x - 8, -30], [x - 12, -6]], { w: 4 }); P([[x + 8, -30], [x + 14, -6]], { w: 4 }); },
   dien_thoai: h => { g.save(); g.translate(h[0], h[1]); R(-13, -36, 26, 54, '#2c2a2e', 5); if (!HALO) { g.fillStyle = '#9fd0ea'; g.fillRect(-8, -29, 16, 38); } g.restore(); },
+  dt_xem: h => { g.save(); g.translate(h[0], h[1] - 6); g.rotate((h[0] < 0 ? 1 : -1) * .5); if (!HALO) { const q = g.createRadialGradient(0, -20, 4, 0, -20, 120); q.addColorStop(0, 'rgba(170,220,255,.45)'); q.addColorStop(1, 'rgba(170,220,255,0)'); g.fillStyle = q; g.fillRect(-120, -140, 240, 240); } R(-12, -34, 24, 50, '#2c2a2e', 5); if (!HALO) { g.fillStyle = '#bfe6ff'; g.fillRect(-7, -28, 14, 36); } g.restore(); },
   tien: h => { for (let i = 0; i < 3; i++) toTien(h[0] + 10 + i * 5, h[1] - 14 - i * 6, .74, -.25 + i * .16); },
   phong_bi: h => { g.save(); g.translate(h[0] + 16, h[1] - 8); g.rotate(-.12); R(-36, -24, 72, 48, '#f3dfb0', 5); P([[-36, -24], [0, 6], [36, -24]], { w: 4 }); g.restore(); },
   giay: h => { g.save(); g.translate(h[0] + 14, h[1] - 26); g.rotate(-.1); R(-30, -40, 60, 80, '#fffdf6', 5); if (!HALO) { g.strokeStyle = '#9b938a'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(-20, -26 + i * 13); g.lineTo(i == 4 ? 4 : 20, -26 + i * 13); g.stroke(); } } g.restore(); },
@@ -507,7 +513,7 @@ const VE_VAT = {
 
 /* ================= DÁNG ĐIỆU ================= */
 const GOC = { aF: [14, 24], aB: [-14, -4], l1: [10, 6], l2: [-10, -6], hip: 0, lean: 0, tilt: 0, look: 1, ly: 0, dx: 0, dy: 0 };
-const GIU = new Set(['goidien', 'hoc', 'an', 'ngoi', 'ruabat', 'vac', 'lamviec', 'keovali', 'guc', 'om', 'doc', 'demtien', 'khoanhtay', 'chongnanh', 'ra', 'quet']), DI = { dibo: 250, keovalidi: 290, chay: 540 }; // px mỗi giây khi đi trong cảnh
+const GIU = new Set(['xemdt', 'ngoidt', 'datxe', 'goidien', 'hoc', 'an', 'ngoi', 'ruabat', 'vac', 'lamviec', 'keovali', 'guc', 'om', 'doc', 'demtien', 'khoanhtay', 'chongnanh', 'ra', 'quet']), DI = { dibo: 250, keovalidi: 290, chay: 540, datxedi: 170 }; // px mỗi giây khi đi trong cảnh
 const NGOI = { hip: 104, l1: [82, 3], l2: [72, -5] };
 const s_ = (f, p = 0) => Math.sin(T * f + p);
 const buoc = v => { const a = Math.sin(T * v) * 30, c = Math.cos(T * v); return { l1: [a, a - Math.max(0, -c) * 34], l2: [-a, -a - Math.max(0, c) * 34], dy: -Math.abs(Math.sin(T * v)) * 8, aF: [-a * .8, -a * .8 + 16], aB: [a * .8, a * .8 + 12] }; };
@@ -516,7 +522,9 @@ const HD = {
   noi: (u, w, sd) => { const k = sd % 3; return k == 0 ? { aF: [38 + w * 22, 112 + s_(4.2) * 14 + w * 16] } : k == 1 ? { aF: [30 + w * 14, 96 + s_(3.6) * 16], aB: [-30 - w * 12, 34 + s_(3.6, 1) * 12] } : { aF: [58 + w * 14, 128 + s_(3.2) * 12], lean: 5 }; },
   vay: () => ({ aF: [124, 166 + s_(11) * 22] }), cuidau: () => ({ tilt: 15, ly: 13, look: .6, lean: 7, aF: [6, 4], aB: [-6, 2] }),
   khoc: () => ({ aF: [62, 168 + s_(7) * 5], tilt: 12, ly: 11, lean: 6, dy: Math.abs(s_(5)) * 4 }), omdau: () => ({ aF: [112, 214], aB: [-112, -214], tilt: 6, lean: 4 }),
-  goidien: () => ({ aF: [50, 172], do: 'dien_thoai' }), demtien: () => ({ aF: [44, 100 + s_(8) * 7], aB: [34, 92], ly: 13, tilt: 9, do: 'tien' }),
+  goidien: () => ({ aF: [50, 172], do: 'dien_thoai' }), xemdt: () => ({ aF: [26, 146 + s_(.9) * 3], aB: [18, 138], tilt: 15, ly: 14, look: .25, do: 'dt_xem' }),
+  ngoidt: () => ({ ...NGOI, aF: [30, 134 + s_(.9) * 3], aB: [22, 126], tilt: 17, ly: 14, look: .25, lean: 6, ghe: 1, do: 'dt_xem' }),
+  datxe: () => ({ aF: [55, 80], aB: [48, 84], xe: 1 }), datxedi: () => ({ ...buoc(6), aF: [55, 80], aB: [48, 84], lean: 5, xe: 1 }), demtien: () => ({ aF: [44, 100 + s_(8) * 7], aB: [34, 92], ly: 13, tilt: 9, do: 'tien' }),
   duatien: u => ({ aF: [30 + 54 * ez(u / .5), 40 + 52 * ez(u / .5)], lean: 9 * ez(u / .5), do: 'phong_bi' }), nhan: u => ({ aF: [72, 96], aB: [58, 92], tilt: 8, ly: 7 }),
   keovali: () => ({ aB: [-34, -16], keo: 1 }), om: u => ({ aF: [72, 64], aB: [66, 78], lean: 12, tilt: 12, dx: 1, nham: 1 }),
   ngoi: () => ({ ...NGOI, aF: [34, 70], aB: [24, 66], ghe: 1 }), hoc: () => ({ ...NGOI, aF: [44, 98], aB: [34, 92], ly: 14, tilt: 10, ghe: 1, do: 'sach' }),
@@ -581,12 +589,15 @@ function nguoi(o) {
   const mai = (a0, a1, dy2) => { if (HALO) return; g.beginPath(); g.arc(0, 0, RH, Math.PI * a0, Math.PI * a1); g.quadraticCurveTo(12 * f, dy2, -RH * .97, -10); g.closePath(); g.fillStyle = tm; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); };
   if (c.toc == 'dung') P([[-50, -50], [-58, -84], [-34, -70], [-22, -106], [-4, -76], [14, -108], [26, -74], [50, -90], [50, -50], [30, -60], [10, -54], [-12, -62], [-30, -54]], { close: 1, fill: tm, w: 7 });
   if (['bui', 'dai', 'haibim', 'bob'].includes(c.toc)) mai(1.03, 1.97, -44); if (c.toc == 'ngan') mai(1.06, 1.94, -58); if (c.toc == 're') { if (!HALO) { g.beginPath(); g.arc(0, 0, RH + 2, Math.PI * 1.04, Math.PI * 1.97); g.quadraticCurveTo(40 * f, -44, 18 * f, -56); g.quadraticCurveTo(-20 * f, -30, -70 * f, -16); g.closePath(); g.fillStyle = tm; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); } P([[10 * f, -70], [30 * f, -92], [52 * f, -66]], { fill: tm, w: 7 }); }
+  if (c.toc == 'troc') mai(1.12, 1.88, -64);
   if (c.toc == 'hoi') { E(-66 * f, -4, 13, 22, tm, 6); E(64 * f, -8, 8, 16, tm, 5); P([[-8, -72], [2, -86], [14, -72]], { w: 5 }); }
   const L = cl(p.look, -1.15, 1.15), ex = L * 17 * f, ey = p.ly + 2, chop = p.nham || ((t * .31 + (o.ph || 0)) % 1) > .968;
   if (!HALO) {
     if (m == 'cuoi' || m == 'am') { g.fillStyle = 'rgba(240,120,110,.32)'; for (const q of [-38, 38]) { g.beginPath(); g.ellipse(ex + q, ey + 20, 12, 8, 0, 0, 7); g.fill(); } }
     const mo = m == 'ngac' ? 1.5 : m == 'lo' ? 1.2 : 1; for (const q of [-21, 21]) { if (chop || m == 'khoc' && !noi) P([[ex + q - 11, ey + 1], [ex + q, ey + 5], [ex + q + 11, ey + 1]], { w: 6, jit: .5 }); else if (m == 'cuoi') P([[ex + q - 11, ey + 5], [ex + q, ey - 7], [ex + q + 11, ey + 5]], { w: 6.5, jit: .5 }); else { E(ex + q, ey, 8 * mo, (m == 'met' ? 6 : 11) * mo, INK, 0); g.fillStyle = '#fff'; g.beginPath(); g.arc(ex + q + 3 * f, ey - 4, 3, 0, 7); g.fill(); if (m == 'met') P([[ex + q - 12, ey - 6], [ex + q + 12, ey - 6]], { w: 6, jit: .5 }); } }
     const lm = { buon: [-19, -30], khoc: [-17, -30], lo: [-20, -31], am: [-25, -29], gian: [-29, -16], nghiem: [-24, -22], ngac: [-38, -38], met: [-21, -25] }[m]; if (lm) { P([[ex - 35, ey + lm[0]], [ex - 12, ey + lm[1]]], { w: 6.5, jit: .6 }); P([[ex + 35, ey + lm[0]], [ex + 12, ey + lm[1]]], { w: 6.5, jit: .6 }); }
+    if (c.kinhDen) { for (const q of [-21, 21]) R(ex + q - 19, ey - 13, 38, 26, '#151517', 7); P([[ex - 3, ey - 6], [ex + 3, ey - 6]], { w: 5 }); }
+    if (c.seo) P([[ex + 36 * f, ey + 18], [ex + 50 * f, ey + 36]], { w: 4, col: '#b4574e' });
     if (c.kinh) { E(ex - 21, ey + 1, 19, 18, 'rgba(200,225,240,.35)', 5); E(ex + 21, ey + 1, 19, 18, 'rgba(200,225,240,.35)', 5); P([[ex - 3, ey], [ex + 3, ey]], { w: 5 }); }
     if (c.gia) { g.strokeStyle = 'rgba(31,27,26,.4)'; g.lineWidth = 3; for (const q of [-1, 1]) { g.beginPath(); g.arc(ex + q * 38, ey + 10, 8, q > 0 ? -.9 : Math.PI - .9, q > 0 ? .9 : Math.PI + .9); g.stroke(); } }
     const my = ey + 34; if (noi > .05) { E(ex, my, 11 + noi * 4, 3 + noi * 15, '#7c2018', 5.5); if (noi > .5) { g.fillStyle = '#e2766b'; g.beginPath(); g.ellipse(ex, my + noi * 8, 7, noi * 5, 0, 0, 7); g.fill(); } } else { g.beginPath(); if (m == 'cuoi') { g.arc(ex, my - 9, 19, .15, Math.PI - .15); g.closePath(); g.fillStyle = '#7c2018'; g.fill(); } else if (m == 'ngac') { g.ellipse(ex, my + 4, 9, 13, 0, 0, 7); g.fillStyle = '#7c2018'; g.fill(); } else if (m == 'lo') for (let i = 0; i <= 8; i++) { const X = ex - 19 + i * 4.8, Y = my + (i % 2 ? 4 : -4); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } else if (['buon', 'khoc', 'gian'].includes(m)) g.arc(ex, my + 13, 15, Math.PI + .35, -.35); else if (m == 'nghiem' || m == 'met') { g.moveTo(ex - 13, my); g.lineTo(ex + 13, my); } else if (m == 'am') g.arc(ex, my - 11, 16, .4, Math.PI - .4); else g.arc(ex, my - 25, 27, Math.PI * .5 - .42, Math.PI * .5 + .42); g.lineWidth = 6.5; g.strokeStyle = INK; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
@@ -603,6 +614,7 @@ function nguoi(o) {
 function doSan(p, x, gy, s, f) { // đồ đạc đi kèm hành động
   g.save(); g.translate(x, gy); g.scale(s, s);
   if (p.tu != null) { const X = 118 * f, k = p.tu; g.translate(X, 0); P([[-84, -104], [-84 - 14 * k, -104 - 78 * k], [84 - 14 * k, -104 - 78 * k], [84, -104]], { close: 1, fill: '#7a4a28', w: 8 }); if (k > .2 && !HALO) { g.fillStyle = 'rgba(255,220,130,' + .5 * k + ')'; g.beginPath(); g.moveTo(-76, -104); g.lineTo(-120, -240); g.lineTo(120, -240); g.lineTo(76, -104); g.fill(); for (let i = 0; i < 4; i++) toTien(-40 + i * 26, -110 - k * 12 - (i % 2) * 8, .7, -.3 + i * .2); } R(-84, -104, 168, 104, '#94602f', 8); R(-84, -70, 168, 12, '#6b4020', 4); R(-14, -84, 28, 34, '#e8c56a', 5); }
+  if (p.xe) { g.restore(); g.save(); g.translate(x, gy); g.scale(s, s); xeMay(20 * f, 0, .78, '#3f6fb0', f); }
   if (p.ban) { const X = 112 * f; R(X - 92, -132, 184, 20, '#8d979b', 7); P([[X - 74, -112], [X - 74, 0]], { w: 11 }); P([[X + 74, -112], [X + 74, 0]], { w: 11 }); const q = (T * .35) % 1; R(X - 60 + q * 70 * f, -170, 52, 38, '#c99358', 5); }
   if (p.bon) { const X = 116 * f; R(X - 96, -134, 192, 24, '#d3dadd', 7); R(X - 84, -110, 168, 110, '#b9c4c8', 7); for (let i = 0; i < 5; i++) E(X + 44 * f, -142 - i * 13, 40, 9, '#fff', 4.5); if (!HALO) for (let i = 0; i < 5; i++) { const q = (T * .6 + i / 5) % 1; g.globalAlpha = 1 - q; E(X - 40 * f + i * 14, -146 - q * 110, 6 + i % 3 * 4, 6 + i % 3 * 4, 'rgba(255,255,255,.75)', 3, '#58a9e0'); g.globalAlpha = 1; } }
   g.restore(); }
@@ -667,6 +679,9 @@ const VE_NEN = {
     for (const X of [150, 2090]) { bongDo(X + 120, 1048, 190, 26); E(X + 30, 1010, 38, 38, '#2b2b33', 9); E(X + 210, 1010, 38, 38, '#2b2b33', 9); P([[X + 20, 990], [X + 60, 930], [X + 170, 930], [X + 200, 880], [X + 226, 990]], { close: 1, fill: X > 900 ? '#57b0a0' : '#e8e4d8', w: 8 }); P([[X + 196, 880], [X + 180, 850], [X + 214, 846]], { w: 9 }); R(X + 66, 912, 96, 20, '#2b2b33', 6); }
   },
   pho_viet() { FR(0, 0, WW, WH, '#c9c0b2'); g.save(); g.translate(0, 880 - QN); NQ.pho_viet('ngay'); g.restore(); },
+  cho() { FR(0, 0, WW, WH, '#c9c0b2'); g.save(); g.translate(0, 880 - QN); NQ.cho('ngay'); g.restore(); },
+  cong_truong() { FR(0, 0, WW, WH, '#c9c0b2'); g.save(); g.translate(0, 880 - QN); NQ.cong_truong('ngay'); g.restore(); },
+  tra_da() { FR(0, 0, WW, WH, '#c9c0b2'); g.save(); g.translate(0, 880 - QN); NQ.tra_da('ngay'); g.restore(); },
   bep_quan() {
     FR(0, 0, WW, 880, grad(0, 0, 0, 880, '#dfe9ea', '#c4d4d6')); g.strokeStyle = 'rgba(90,130,140,.28)'; g.lineWidth = 4; for (let y = 60; y < 880; y += 82) { g.beginPath(); g.moveTo(0, y); g.lineTo(WW, y); g.stroke(); } for (let x = 0; x < WW; x += 110) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 880); g.stroke(); }
     // chụp hút, bếp
@@ -765,7 +780,8 @@ function nguoiQ(o) {
   if (o.balo) P([[neck[0] - 14 * f, sh[1] - 2], [neck[0] - 62 * f, sh[1] + 10], [hip[0] - 64 * f, hip[1] - 14], [hip[0] - 12 * f, hip[1] - 10]], { close: 1, fill: RED, w: 7 });
   chan(p.l2); chan(p.l1); P([hip, neck], { w: LW, jit: 1.4 });
   if (o.dang !== 'nam') { const a = c.nu ? 25 : 26, b = c.nu ? 45 : 31, dd = c.nu ? 28 : 8, n = [Math.cos(r), Math.sin(r) * f]; P([[neck[0] - a * n[0], sh[1] - 4 - a * n[1]], [neck[0] + a * n[0], sh[1] - 4 + a * n[1]], [hip[0] + b, hip[1] + dd], [hip[0] - b, hip[1] + dd]], { close: 1, fill: c.ao, w: 7 });
-    if (c.cham) for (const [x, y] of [[-12, 30], [12, 52], [-20, 80], [16, 100], [-4, 122]]) E(neck[0] + x, sh[1] + y, 7, 7, c.cham, 0); if (c.cavat) P([[neck[0], sh[1]], [neck[0] + 9, sh[1] + 48], [neck[0], sh[1] + 64], [neck[0] - 9, sh[1] + 48]], { close: 1, fill: c.cavat, w: 4 }); }
+    if (c.cham) for (const [x, y] of [[-12, 30], [12, 52], [-20, 80], [16, 100], [-4, 122]]) E(neck[0] + x, sh[1] + y, 7, 7, c.cham, 0); if (c.cavat) P([[neck[0], sh[1]], [neck[0] + 9, sh[1] + 48], [neck[0], sh[1] + 64], [neck[0] - 9, sh[1] + 48]], { close: 1, fill: c.cavat, w: 4 });
+    if (c.dayVang && !HALO) { g.save(); g.lineWidth = 6; g.strokeStyle = '#e8b93a'; g.beginPath(); g.ellipse(neck[0], sh[1] + 4, 24, 20, 0, .15, Math.PI - .15); g.stroke(); g.restore(); } }
   const tl = (p.tilt + (noi ? s_(10) * 2.2 * noi : s_(1.7, o.ph || 0) * 1.4)) * f, dx = neck[0] + 4 * f + Math.sin(r) * 60 * f, dy = neck[1] - 62, tm = c.tocMau || INK;
   g.save(); g.translate(dx, dy); g.rotate(tl * Math.PI / 180);
   if (c.toc == 'bui') E(-46 * f, -46, 26, 25, tm, 7); if (c.toc == 'dai') P([[-46 * f, -36], [-76 * f, 10], [-70 * f, 84], [-24 * f, 86], [0, 30]], { close: 1, fill: tm, w: 7 }); if (c.toc == 'haibim') for (const s of [-1, 1]) E(s * 67, 16, 15, 28, tm, 7, INK, s * -.3); if (c.toc == 'bob') P([[-62, -16], [-72, 38], [-52, 58], [52, 58], [72, 38], [62, -16]], { close: 1, fill: tm, w: 7 });
@@ -773,11 +789,14 @@ function nguoiQ(o) {
   if (c.toc == 'dung') P([[-30, -57], [-34, -88], [-12, -66], [-4, -96], [12, -66], [30, -86], [30, -57]], { fill: INK, w: 6 });
   const mai = (a0, a1, cy, cx2) => { if (HALO) return; g.beginPath(); g.arc(0, 0, 64, Math.PI * a0, Math.PI * a1); g.quadraticCurveTo(cx2 || 0, cy, -62, -8); g.fillStyle = tm; g.fill(); };
   if (['bui', 'dai', 'haibim', 'bob'].includes(c.toc)) mai(1.04, 1.96, -38); if (c.toc == 'ngan') mai(1.08, 1.92, -54); if (c.toc == 're') { mai(1.05, 1.95, -62, 34 * f); P([[8 * f, -62], [24 * f, -84], [42 * f, -58]], { fill: tm, w: 6 }); }
+  if (c.toc == 'troc') { mai(1.13, 1.87, -58); if (!HALO) { g.fillStyle = 'rgba(255,255,255,.22)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-36 + i * 12, -54 + Math.abs(i - 3) * 2.5, 2, 0, 7); g.fill(); } } }
   if (c.toc == 'hoi') { E(-60 * f, -2, 11, 19, tm, 6); E(58 * f, -6, 7, 14, tm, 5); P([[-8, -64], [2, -80], [12, -64]], { w: 5 }); }
   const L = cl(p.look, -1.1, 1.1), ex = L * 16 * f, ey = p.ly + (['mu', 'non'].includes(c.toc) ? 8 : 0), bl = p.nham || ((t * .37 + (o.ph || 0)) % 1) > .965;
   if (!HALO) {
     for (const q of [-19, 19]) { if (bl || m == 'khoc' && !noi) P([[ex + q - 9, ey], [ex + q + 9, ey]], { w: 6, jit: .5 }); else if (m == 'cuoi' || m == 'am') P([[ex + q - 10, ey + 4], [ex + q, ey - 6], [ex + q + 10, ey + 4]], { w: 6, jit: .5 }); else E(ex + q, ey, m == 'ngac' ? 10 : m == 'lo' ? 8.5 : 7, m == 'ngac' ? 10 : m == 'met' ? 4 : 8, INK, 0); }
     const lm = { buon: [-18, -28], khoc: [-16, -28], lo: [-18, -28], met: [-17, -22], gian: [-27, -15], ngac: [-32, -32], nghiem: [-21, -20] }[m]; if (lm) { P([[ex - 32, ey + lm[0]], [ex - 12, ey + lm[1]]], { w: 6, jit: .6 }); P([[ex + 32, ey + lm[0]], [ex + 12, ey + lm[1]]], { w: 6, jit: .6 }); }
+    if (c.kinhDen) { for (const q of [-19, 19]) R(ex + q - 17, ey - 11, 34, 23, '#151517', 6); P([[ex - 3, ey - 5], [ex + 3, ey - 5]], { w: 5 }); g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(ex - 30, ey - 7, 7, 4); g.fillRect(ex + 8, ey - 7, 7, 4); }
+    if (c.seo) P([[ex + 34 * f, ey + 14], [ex + 46 * f, ey + 32]], { w: 4, col: '#b4574e' });
     if (c.kinh) { E(ex - 19, ey, 17, 16, null, 4.5); E(ex + 19, ey, 17, 16, null, 4.5); }
     const my = ey + 31; if (noi > .06) E(ex, my, 10 + noi * 3, 2 + noi * 15, '#7c2018', 5);
     else { g.beginPath(); if (m == 'ngac') g.ellipse(ex, my + 3, 8, 11, 0, 0, 7); else if (m == 'lo') for (let i = 0; i <= 8; i++) { const X = ex - 18 + i * 4.5, Y = my + (i % 2 ? 4 : -4); i ? g.lineTo(X, Y) : g.moveTo(X, Y); } else if (['buon', 'khoc', 'gian'].includes(m)) g.arc(ex, my + 12, 14, Math.PI + .3, -.3); else if (['nghiem', 'met'].includes(m)) { g.moveTo(ex - 12, my); g.lineTo(ex + 12, my); } else g.arc(ex, my - 9, 15, .25, Math.PI - .25); g.lineWidth = 6; g.strokeStyle = INK; g.lineCap = g.lineJoin = 'round'; g.stroke(); }
@@ -878,6 +897,66 @@ const NQ = {
     P([[1642, QN - 700], [1546, QN - 728]], { w: 10 }); E(1536, QN - 712, 34, 16, dem ? '#fff3c4' : '#ffe9a0', 6); // đèn đường
     datQ(dem ? '#8f8a86' : '#c9c0b2'); g.strokeStyle = 'rgba(60,50,40,.22)'; g.lineWidth = 4; g.beginPath(); for (let x = 0; x < WW + 200; x += 120) { g.moveTo(x, QN + 4); g.lineTo(x - 70, WH); } for (const y of [QN + 70, QN + 170]) { g.moveTo(0, y); g.lineTo(WW, y); } g.stroke(); // vỉa hè lát gạch
     xeMay(400, QN + 56, .62, '#e8e4d8', 1); xeMay(2000, QN + 56, .62, '#d8432b', -1); xeMay(2240, QN + 66, .62, '#4f7fa0', -1); }, // xe máy đậu trên vỉa hè
+  cho(q) { const dem = q === 'dem', chieu = q === 'chieu'; troiQ(q); // chợ dân sinh: dãy sạp che bạt, hàng bày trên mẹt, thúng rổ dưới chân
+    g.fillStyle = dem ? '#3a4676' : chieu ? '#e0b08e' : '#c9d9e2'; for (let i = 0; i < 19; i++) { const h = 430 + (i * 137) % 230; g.fillRect(i * 132 - 30, QN - h, 124, h); }
+    const NHA_C = ['#f2d38a', '#a9c4e4', '#f3b8a6', '#ece4cf', '#b9d98f', '#f0c27a']; [[-40, 420, 560], [380, 470, 620], [850, 420, 540], [1270, 460, 600], [1730, 430, 580], [2160, 320, 640]].forEach(([x, w, h], i) => { R(x, QN - h, w, h, NHA_C[i], 7); for (let r = 0; r < 2; r++) R(x + w * .25, QN - h + 50 + r * 150, w * .5, 96, dem && (i + r) % 2 ? '#f5cf6a' : dem ? '#2b3560' : '#8fbfd6', 6); });
+    datQ(dem ? '#7f7a76' : '#a9a39a'); for (let i = 0; i < 9; i++) { g.globalAlpha = .35; E(170 + i * 270, QN + 60 + (i % 3) * 70, 90 + (i % 2) * 40, 12, dem ? '#b9c1dc' : '#d9e3e8', 0); } g.globalAlpha = 1; // nền xi măng ướt, vũng nước
+    const BAT = [[RED, '#fff'], ['#3b7fb5', '#9fd0ea'], ['#2f8f6b', '#bfe3c6'], ['#e88b3a', '#fff3c4'], ['#8d3f8a', '#f3c8ea'], [RED, YEL]];
+    const HANG = ['RAU SẠCH', 'HOA QUẢ', 'CÁ TƯƠI', 'THỊT', 'GẠO', 'HOA'];
+    [-40, 380, 800, 1220, 1640, 2060].forEach((x, i) => { const w = 400, y0 = QN - 470, y1 = QN - 390, [a, b] = BAT[i];
+      for (const X of [x + 16, x + w - 16]) P([[X, y1], [X, QN - 20]], { w: 9, col: '#6b5a4c' }); // cọc tre
+      P([[x - 10, y0], [x + w + 10, y0], [x + w + 34, y1], [x - 34, y1]], { close: 1, fill: a, w: 8 }); g.save(); g.beginPath(); g.moveTo(x - 10, y0); g.lineTo(x + w + 10, y0); g.lineTo(x + w + 34, y1); g.lineTo(x - 34, y1); g.closePath(); g.clip(); g.fillStyle = b; for (let k = 0; k < 9; k += 2) g.fillRect(x - 34 + k * 52, y0, 52, 80); g.restore(); P([[x - 10, y0], [x + w + 10, y0], [x + w + 34, y1], [x - 34, y1]], { close: 1, w: 8 }); // bạt sọc
+      for (let k = 0; k < 8; k++) P([[x - 30 + k * 60, y1], [x - 18 + k * 60, y1 + 26], [x + 2 + k * 60, y1]], { close: 1, fill: a, w: 4 }); // diềm bạt
+      R(x + 40, y1 + 46, 150, 54, '#f3e6c8', 5); TT(HANG[i], x + 115, y1 + 74, HANG[i].length > 5 ? 22 : 28, { col: '#7a2a1a', mw: 136 }); // biển bìa các-tông
+      R(x + 20, QN - 190, w - 40, 30, '#a0764a', 7); for (const X of [x + 50, x + w - 50]) P([[X, QN - 160], [X, QN - 10]], { w: 10, col: '#6b5a4c' }); // sạp gỗ
+      for (let k = 0; k < 3; k++) { const cx = x + 90 + k * 110, cy = QN - 200; E(cx, cy + 6, 52, 14, '#c9a46a', 5); // mẹt
+        if (i === 0) for (let m = 0; m < 4; m++) E(cx - 24 + m * 16, cy - 10 - (m % 2) * 8, 20, 16, ['#5f9f4a', '#7dbb59', '#3f7f3a'][m % 3], 4);
+        else if (i === 1) for (let m = 0; m < 5; m++) E(cx - 26 + m * 13, cy - 10 - (m % 2) * 14, 15, 15, ['#f0a03a', YEL, RED, '#7dbb59'][(m + k) % 4], 4);
+        else if (i === 2) for (let m = 0; m < 3; m++) { E(cx - 6, cy - 6 - m * 10, 42, 11, '#b9c6cf', 4); P([[cx + 34, cy - 6 - m * 10], [cx + 50, cy - 16 - m * 10], [cx + 50, cy + 4 - m * 10]], { close: 1, fill: '#b9c6cf', w: 4 }); }
+        else if (i === 3) { R(cx - 36, cy - 30, 72, 30, '#e48f86', 4); R(cx - 20, cy - 48, 44, 20, '#f2c1b5', 4); }
+        else if (i === 4) { E(cx, cy - 18, 44, 26, '#f6f0e0', 5); for (let m = 0; m < 6; m++) FR(cx - 22 + m * 8, cy - 26 + (m % 2) * 6, 4, 3, '#d8cfb5'); }
+        else for (let m = 0; m < 5; m++) { P([[cx - 20 + m * 10, cy - 2], [cx - 26 + m * 12, cy - 54]], { w: 3, col: '#3f7f3a' }); E(cx - 26 + m * 12, cy - 58, 12, 12, ['#e2607f', YEL, '#f5a3b5', '#fff', RED][m], 3); } }
+      E(x + 110, QN - 70, 62, 44, '#c9a46a', 6); P([[x + 54, QN - 82], [x + 166, QN - 82]], { w: 4 }); R(x + 220, QN - 120, 120, 100, i % 2 ? '#3b7fb5' : RED, 6); for (let k = 1; k < 4; k++) P([[x + 220 + k * 30, QN - 116], [x + 220 + k * 30, QN - 24]], { w: 3 }); // thúng, két nhựa
+      if (dem) E(x + w / 2, y1 + 16, 14, 18, '#fff3c4', 4); });
+    for (const [X, s] of [[150, 1], [2250, -1]]) { E(X, QN + 110, 96, 56, '#c9a46a', 7); P([[X - 90, QN + 92], [X + 90, QN + 92]], { w: 5 }); for (let m = 0; m < 4; m++) E(X - 40 + m * 26, QN + 72, 22, 18, ['#5f9f4a', '#7dbb59'][m % 2], 4); P([[X + 70 * s, QN + 60], [X + 150 * s, QN - 30]], { w: 9, col: '#8a5a34' }); } }, // thúng rau trước mặt, đòn gánh
+  cong_truong(q) { const dem = q === 'dem', chieu = q === 'chieu'; troiQ(q); // công trường: khung bê tông dở dang, giàn giáo, cần cẩu, gạch cát xi măng
+    const VANG = '#f5b82e', BT = dem ? '#7d8188' : '#b9b8b2';
+    P([[1960, QN - 260], [1960, 120]], { w: 20 }); P([[2040, QN - 260], [2040, 120]], { w: 20 }); for (let y = 140; y < QN - 260; y += 70) { P([[1960, y], [2040, y + 70]], { w: 5 }); P([[2040, y], [1960, y + 70]], { w: 5 }); } P([[1960, QN - 260], [1960, 120]], { w: 10, col: VANG }); P([[2040, QN - 260], [2040, 120]], { w: 10, col: VANG }); // cột cẩu tháp
+    R(1300, 92, 1160, 40, VANG, 8); for (let x = 1300; x < 2440; x += 60) P([[x, 92], [x + 30, 132]], { w: 4 }); R(1940, 40, 120, 52, '#e88b3a', 7); P([[1600, 132], [1600, 420]], { w: 4 }); P([[1580, 420], [1620, 420], [1600, 446]], { close: 1, fill: '#8d979b', w: 5 }); // cần ngang, cabin, móc
+    R(1300, QN - 260, 1160, 260, '#3b7fb5', 8); for (let x = 1320; x < 2460; x += 46) P([[x, QN - 256], [x, QN - 4]], { w: 3, col: '#2d6496' }); R(1560, QN - 210, 640, 110, '#fff', 7); TT('CÔNG TRÌNH ĐANG THI CÔNG', 1880, QN - 176, 40, { col: RED, mw: 600 }); TT('AN TOÀN LÀ TRÊN HẾT', 1880, QN - 126, 32, { col: '#1f7a4a', mw: 600 }); // hàng rào tôn
+    for (const y of [QN - 340, QN - 640, QN - 940]) { R(60, y, 1040, 44, BT, 7); for (let k = 0; k < 14; k++) P([[80 + k * 74, y], [80 + k * 74, y - 50]], { w: 3, col: '#7a4a2a' }); } // sàn bê tông, sắt chờ
+    for (const X of [80, 420, 760, 1040]) R(X, QN - 940, 46, 940, BT, 7); // cột
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) if ((k + r) % 4 !== 0) R(130 + k * 70 + (r % 2) * 35, QN - 300 + r * 70 - 70 * 0, 66, 34, '#c0623f', 3); // tường gạch xây dở
+    g.save(); g.globalAlpha = .55; FR(470, QN - 900, 300, 560, '#3f8f6b'); g.globalAlpha = 1; g.strokeStyle = '#2c6b4f'; g.lineWidth = 3; for (let x = 470; x <= 770; x += 30) { g.beginPath(); g.moveTo(x, QN - 900); g.lineTo(x, QN - 340); g.stroke(); } for (let y = QN - 900; y <= QN - 340; y += 30) { g.beginPath(); g.moveTo(470, y); g.lineTo(770, y); g.stroke(); } g.restore(); // lưới che
+    for (const X of [20, 260, 500, 740, 980, 1180]) P([[X, QN + 10], [X, QN - 980]], { w: 10, col: '#5f7f99' }); for (let y = QN - 120; y > QN - 980; y -= 220) { P([[20, y], [1180, y]], { w: 9, col: '#5f7f99' }); for (let k = 0; k < 5; k++) P([[20 + k * 240, y], [260 + k * 240, y - 220]], { w: 5, col: '#5f7f99' }); R(20, y - 16, 1160, 16, '#a0764a', 4); } // giàn giáo, ván đi
+    datQ(dem ? '#8a7860' : '#c8a77a'); g.strokeStyle = 'rgba(80,55,30,.25)'; g.lineWidth = 5; for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo((i * 211) % WW, QN + 40 + (i * 53) % 200); g.lineTo((i * 211) % WW + 120, QN + 46 + (i * 53) % 200); g.stroke(); } // đất, vết bánh xe
+    P([[1840, QN + 90], [1960, QN - 90], [2040, QN - 110], [2200, QN + 90]], { close: 1, fill: '#e2c07a', w: 7 }); // đống cát
+    for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) R(2230 + k * 46 + (r % 2) * 20, QN + 60 - r * 30, 44, 28, '#c0623f', 3); // chồng gạch
+    for (let r = 0; r < 3; r++) for (let k = 0; k < 3 - r; k++) { R(90 + k * 120 + r * 60, QN + 40 - r * 56, 116, 54, '#d9d4c6', 5); TT('XI MĂNG', 148 + k * 120 + r * 60, QN + 68 - r * 56, 18, { col: RED, mw: 100 }); } // bao xi măng
+    E(560, QN + 100, 34, 34, '#2b2b33', 7); P([[470, QN + 10], [640, QN + 10], [600, QN + 70], [500, QN + 70]], { close: 1, fill: '#4f7fa0', w: 7 }); P([[470, QN + 10], [380, QN - 30]], { w: 8 }); P([[500, QN + 70], [480, QN + 110]], { w: 7 }); // xe rùa
+    if (dem) { P([[1180, QN - 980], [1120, QN - 1010]], { w: 8 }); E(1110, QN - 1000, 30, 20, '#fff3c4', 5); } }, // đèn pha công trường
+  tra_da(q) { const dem = q === 'dem', chieu = q === 'chieu'; troiQ(q); // quán trà đá vỉa hè: gốc bàng, tường vôi vàng, ghế nhựa, chõng tre
+    R(-20, QN - 760, WW + 40, 760, dem ? '#b59c6a' : chieu ? '#f0c27a' : '#ecd08a', 8); g.globalAlpha = .18; for (let i = 0; i < 14; i++) E((i * 331) % WW, QN - 200 - (i * 97) % 500, 70 + (i % 3) * 40, 30 + (i % 2) * 20, '#7a6040', 0); g.globalAlpha = 1; // tường vôi loang
+    R(-20, QN - 790, WW + 40, 40, '#d8d0c0', 7);
+    R(1480, QN - 560, 520, 560, dem ? '#2f5d4d' : '#3f8f6b', 8); for (let k = 1; k < 4; k++) P([[1480 + k * 130, QN - 556], [1480 + k * 130, QN - 4]], { w: 5 }); for (const y of [QN - 420, QN - 200]) P([[1484, y], [1996, y]], { w: 5 }); // cửa sắt xanh
+    R(820, QN - 640, 300, 240, dem ? '#f5cf6a' : '#8fbfd6', 7); for (let k = 1; k < 6; k++) P([[820 + k * 50, QN - 640], [820 + k * 50, QN - 400]], { w: 6 }); // cửa sổ song sắt
+    R(2140, QN - 690, 220, 60, '#fff', 6); TT('SỐ 27', 2250, QN - 660, 32, { col: BLUE });
+    for (const X of [2080]) { P([[X, QN + 10], [X + 6, QN - 1060]], { w: 24 }); P([[X, QN + 4], [X + 6, QN - 1054]], { w: 12, col: '#c9c2b4' }); } g.strokeStyle = INK; for (let k = 0; k < 6; k++) { g.lineWidth = k % 2 ? 3 : 5; g.beginPath(); g.moveTo(-40, QN - 980 + k * 18); g.quadraticCurveTo(1000, QN - 880 + k * 22, 2086, QN - 1000 + k * 10); g.quadraticCurveTo(2260, QN - 940, WW + 40, QN - 960 + k * 12); g.stroke(); } // cột điện, dây điện
+    R(440, QN - 820, 110, 840, '#7a5a3c', 8); for (let k = 0; k < 6; k++) P([[460 + (k % 3) * 28, QN - 760 + k * 120], [470 + (k % 3) * 28, QN - 690 + k * 120]], { w: 4, col: '#5a3f28' }); // thân bàng
+    for (const [x, y, r] of [[200, 120, 230], [480, 40, 260], [780, 130, 220], [330, 250, 180], [640, 260, 190], [40, 260, 170], [960, 70, 160]]) E(x, y, r, r * .62, dem ? '#2f5a3a' : '#5f9f4a', 7); for (let i = 0; i < 26; i++) E(60 + (i * 83) % 960, 40 + (i * 61) % 300, 26, 16, dem ? '#3d6e48' : '#7dbb59', 3, INK, i * .7); // tán bàng
+    R(380, QN - 560, 200, 80, '#f3e6c8', 6); TT('TRÀ ĐÁ', 480, QN - 520, 40, { col: '#7a2a1a', mw: 180 }); P([[400, QN - 560], [430, QN - 610]], { w: 3 }); P([[560, QN - 560], [530, QN - 610]], { w: 3 }); // biển treo gốc cây
+    R(70, QN - 190, 360, 28, '#c79a63', 7); for (const X of [96, 404]) P([[X, QN - 162], [X, QN - 10]], { w: 11, col: '#8a5a34' }); for (let k = 0; k < 6; k++) P([[80 + k * 60, QN - 190], [80 + k * 60, QN - 162]], { w: 3 }); // chõng tre
+    R(96, QN - 300, 70, 110, '#e8eef0', 5); E(131, QN - 300, 35, 10, '#e8eef0', 5); R(112, QN - 330, 38, 28, '#b9c6cf', 5); // lọ kẹo lạc
+    for (let m = 0; m < 8; m++) FR(106 + (m % 4) * 14, QN - 280 + (m >> 2) * 40, 10, 22, ['#f0c27a', '#e2607f', YEL, '#9fd0b8'][m % 4]);
+    R(196, QN - 290, 72, 100, '#e9e4d8', 5); E(232, QN - 290, 36, 10, '#c9c2b4', 5); P([[268, QN - 270], [296, QN - 250], [268, QN - 230]], { w: 6 }); // ấm nhôm
+    for (let k = 0; k < 4; k++) { const x = 296 + k * 34; P([[x, QN - 246], [x + 26, QN - 246], [x + 22, QN - 192], [x + 4, QN - 192]], { close: 1, fill: '#e0a24a', w: 4 }); FR(x + 6, QN - 238, 8, 8, 'rgba(255,255,255,.8)'); } // cốc trà đá
+    R(30, QN - 150, 90, 140, '#3b7fb5', 6); E(75, QN - 150, 45, 12, '#9fd0ea', 5); P([[120, QN - 120], [140, QN - 100], [120, QN - 80]], { w: 5 }); // bình đá
+    const ghe = (x, c) => { R(x - 52, QN + 40, 104, 20, c, 6); P([[x - 44, QN + 60], [x - 54, QN + 130]], { w: 9, col: c }); P([[x + 44, QN + 60], [x + 54, QN + 130]], { w: 9, col: c }); E(x, QN + 46, 18, 6, 'rgba(255,255,255,.4)', 0); }; // ghế nhựa thấp
+    datQ(dem ? '#8f8a86' : '#c9c0b2', QN + 140); g.strokeStyle = 'rgba(60,50,40,.22)'; g.lineWidth = 4; g.beginPath(); for (let x = 0; x < WW + 200; x += 120) { g.moveTo(x, QN + 144); g.lineTo(x - 50, WH); } g.stroke();
+    FR(0, QN, WW, 140, dem ? '#a39a8a' : '#d9cfbf'); P([[-20, QN], [WW + 20, QN]], { w: 8 }); for (let x = 0; x < WW; x += 140) P([[x, QN], [x - 20, QN + 140]], { w: 3, col: 'rgba(60,50,40,.3)' }); // vỉa hè lát gạch
+    ghe(250, BLUE); ghe(1990, RED);
+    xeMay(2260, QN + 150, .62, '#d8432b', -1);
+    if (dem) { P([[600, QN - 700], [600, QN - 600]], { w: 3 }); E(600, QN - 586, 16, 20, '#fff3c4', 4); } }, // bóng đèn treo dưới tán cây
   pho_dai(q) { troiQ(q === 'ngay' ? '' : 'dem'); NHA(380, 380, 600, '#6a79ab'); NHA(770, 320, 780, '#5f6e9f'); NHA(1100, 380, 520, '#7383b5'); NHA(1490, 330, 720, '#5f6e9f'); NHA(1830, 420, 560, '#6a79ab'); for (const [x, y, s, c] of [[700, 560, '牛肉麵', RED], [1420, 480, '珍珠奶茶', '#2f8f6b'], [1770, 620, '便當', '#e88b3a']]) { R(x, y, 92, s.length * 88 + 22, c, 9); [...s].forEach((z, i) => TT(z, x + 46, y + 56 + i * 88, 64, { col: '#fff' })); } datQ('#8f8a86'); },
   san_khau() { FR(0, 0, WW, WH, grad(0, 0, 0, QN, '#110f17', '#221e2c')); g.fillStyle = 'rgba(255,255,255,.028)'; for (let i = 0; i < 26; i++) g.fillRect(i * 96, 0, 40, QN); FR(0, QN, WW, WH - QN, grad(0, QN, 0, WH, '#2c2735', '#141118')); P([[-10, QN], [WW + 10, QN]], { w: 5, col: '#3d3649' }); },
   bep_quan() { gach('#dfe9ea', '#c3d5d9'); datQ('#a9b4b6'); dongHo(620, 250); R(1480, 420, 540, 26, '#8d979b', 8); for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) E(1570 + i * 180, 406 - k * 20, 66, 14, '#fff', 6); P([[900, 0], [900, 120], [820, 230], [1420, 230], [1340, 120], [1340, 0]], { close: 1, fill: '#b4bec1', w: 10 }); },
@@ -892,8 +971,9 @@ const DEN = { // nguồn sáng của từng nền: [x, y, kiểu]. tran đèn tr
   xuong_dai_loan: [0, 1, 2, 3, 4, 5].map(i => [420 + i * 320, 160, 'tran']), xuong_nhat: [0, 1, 2, 3, 4, 5].map(i => [420 + i * 320, 160, 'tran']),
   bo_song: [[745, 430, 'pho']], quan_an: [[1210, 560, 'bien'], [1210, 470, 'tran']], nha_kho: [[1210, 180, 'tran']], cua_hang: [[630, 640, 'cua'], [1140, 760, 'bien']],
   lop_hoc: [[545, 410, 'cua']], bep_quan: [[1120, 240, 'tran']], san_bay: [[1210, 520, 'cua']], nha_que: [[1730, 918, 'den']], nha_que_tet: [[1730, 918, 'den']],
-  pho_dai: [[746, 700, 'bien'], [1466, 660, 'bien'], [1816, 710, 'bien']], pho_viet: [[1536, 380, 'pho'], [90, 878, 'bien'], [660, 878, 'bien'], [1500, 878, 'bien'], [2070, 878, 'bien']] };
-const NGOAI = ['nha_que', 'nha_que_tet', 'lang_que', 'xom_tro', 'bo_song', 'quan_an', 'pho_dai', 'pho_viet'];
+  pho_dai: [[746, 700, 'bien'], [1466, 660, 'bien'], [1816, 710, 'bien']], pho_viet: [[1536, 380, 'pho'], [90, 878, 'bien'], [660, 878, 'bien'], [1500, 878, 'bien'], [2070, 878, 'bien']],
+  cho: [160, 580, 1000, 1420, 1840, 2260].map(x => [x, 720, 'bien']), cong_truong: [[1110, 90, 'den']], tra_da: [[600, 504, 'den']] };
+const NGOAI = ['nha_que', 'nha_que_tet', 'lang_que', 'xom_tro', 'bo_song', 'quan_an', 'pho_dai', 'pho_viet', 'cho', 'cong_truong', 'tra_da'];
 const quang = (x, y, r, c, a, sy = 1) => { g.save(); g.translate(x, y); g.scale(1, sy); const G = g.createRadialGradient(0, 0, 0, 0, 0, r); G.addColorStop(0, `rgba(${c},${a})`); G.addColorStop(.45, `rgba(${c},${a * .45})`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); };
 const chum = (x, y, w0, w1, y1, c, a, lech = 0) => { const G = g.createLinearGradient(0, y, 0, y1); G.addColorStop(0, `rgba(${c},${a})`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.beginPath(); g.moveTo(x - w0, y); g.lineTo(x + w0, y); g.lineTo(x + lech + w1, y1); g.lineTo(x + lech - w1, y1); g.fill(); };
 function anhSangNen(id, q) { if (id === 'may_bay') return; const dem = q === 'dem', chieu = q === 'chieu', ngoai = NGOAI.includes(id); g.save();
