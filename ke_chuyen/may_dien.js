@@ -23,7 +23,7 @@ const NEN = {
   nha_que: { ten: 'Sân nhà quê', k: 'nhà quê|sân nhà|quê nhà|ở nhà|về nhà|ở quê|gia đình|bố mẹ|làm ruộng|giấc mơ', fx: 1120, gy: 1225, s: 1.5, amb: 'que' },
   nha_que_tet: { ten: 'Nhà quê ngày Tết', k: 'tết|giao thừa|năm mới|hoa đào', fx: 960, gy: 1235, s: 1.5, amb: 'que' },
   san_khau: { ten: 'Sân khấu tối', k: 'sân khấu|sân khấu tối|ánh đèn sân khấu|đèn rọi', fx: 1210, gy: 1180, s: 1.5, amb: 'phong' },
-  lang_que: { ten: 'Cổng làng chiều', k: 'đầu ngõ|ngõ|cổng làng|làng quê|cánh đồng|đường làng|làng|rời quê|lên đường|lời nhắn gửi', fx: 1180, gy: 1225, s: 1.45, tint: 'rgba(255,170,60,.10)', amb: 'que' },
+  lang_que: { ten: 'Cổng làng chiều', k: 'đầu ngõ|cổng làng|làng quê|cánh đồng|đường làng|làng|rời quê|lên đường|lời nhắn gửi', fx: 1180, gy: 1225, s: 1.45, tint: 'rgba(255,170,60,.10)', amb: 'que' },
   phong_khach: { ten: 'Phòng khách nhà mình', k: 'phòng khách|mâm cơm|bữa cơm|trong nhà|cơm tối|gian nhà|tủ cũ|chiếc tủ|mở tủ|dành dụm', fx: 900, gy: 1290, s: 1.55, tint: 'rgba(255,170,70,.12)', amb: 'phong' },
   phong_ngu: { ten: 'Phòng ngủ đêm', k: 'phòng ngủ|nửa đêm|mất ngủ|đêm khuya', fx: 1150, gy: 1300, s: 1.5, tint: 'rgba(40,80,170,.22)', amb: 'dem' },
   ky_tuc_xa: { ten: 'Ký túc xá', k: 'ký túc xá|ký túc|kí túc xá|ktx|phòng trọ|cùng phòng|giường tầng|đồng lương|tháng lương|tiền lương|cuộc điện thoại|gọi điện', fx: 1240, gy: 1285, s: 1.5, tint: 'rgba(255,190,100,.08)', amb: 'phong' },
@@ -40,7 +40,8 @@ const NEN = {
   may_bay: { ve: 1, ten: 'Bầu trời, máy bay', k: 'máy bay|chuyến bay|bầu trời|bay qua|trên máy bay', fx: 1210, gy: 1700, s: 1.5, amb: 'may_bay' },
   cua_hang: { ve: 1, ten: 'Cửa hàng tiện lợi', k: 'cửa hàng tiện lợi|cửa hàng|mua đồ|siêu thị|tiện lợi', fx: 1150, gy: 1250, s: 1.5, amb: 'phong' },
   lop_hoc: { ve: 1, ten: 'Lớp học', k: 'lớp học|giảng đường|trường học|đến trường|lên lớp|thầy giáo|cô giáo|học tiếng|đại học', fx: 1180, gy: 1250, s: 1.5, amb: 'phong' },
-  pho_dai: { ve: 1, ten: 'Phố đêm Đài Loan', k: 'phố đài loan|phố đài|chợ đêm|đường phố|thành phố|đài bắc|đài loan|đất khách|xứ người|ngoài đường|phố', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(70,50,140,.08)', amb: 'pho' },
+  pho_dai: { ve: 1, ten: 'Phố đêm Đài Loan', k: 'phố đài loan|phố đài|phố đêm đài loan|chợ đêm|đài bắc|đài loan|đất khách|xứ người', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(70,50,140,.08)', amb: 'pho' },
+  pho_viet: { ve: 1, ten: 'Phố Việt Nam', k: 'phố|phố xá|phố phường|đường phố|ngoài phố|ra phố|góc phố|con phố|dãy phố|mặt phố|thành phố|ngoài đường|ngõ|ngõ phố|ngõ nhỏ|con ngõ|trong ngõ|hà nội|sài gòn|hải phòng', fx: 1210, gy: 1245, s: 1.5, tint: 'rgba(255,190,120,.06)', amb: 'pho' },
   bep_quan: { ve: 1, ten: 'Bếp quán ăn', k: 'bếp quán ăn|bếp|rửa bát|rửa chén|nhà hàng|quán ăn|phụ bếp', fx: 1150, gy: 1260, s: 1.5, amb: 'bep' },
 };
 
@@ -87,7 +88,7 @@ const HANH = [['đi vào|bước vào|chạy vào', 'vao'], ['đi ra|bước ra|
   ['rửa bát|rửa chén', 'ruabat'], ['bốc vác|khuân|bê thùng|bê đồ|bưng đồ|vác', 'vac'], ['quét nhà|quét sân|quét dọn|lau nhà|cầm chổi', 'quet'], ['làm việc|làm máy|lắp ráp|tăng ca|đứng máy', 'lamviec'], ['chỉ tay|chỉ vào', 'chitay'], ['khoanh tay', 'khoanhtay'], ['chống nạnh', 'chongnanh'],
   ['nhảy cẫng|reo|mừng rỡ|giơ tay', 'mung'], ['giật mình', 'giatminh'], ['lắc đầu', 'lacdau'], ['gật đầu|gật gù', 'gatdau'], ['ngồi gục|gục đầu|gục', 'guc'], ['ngồi', 'ngoi'], ['xin lỗi|cúi người|cúi chào', 'cuinguoi'], ['nhìn xa|ngắm|nhìn trời|nhìn lên', 'nhinxa'], ['nhảy lên|nhảy', 'nhay'], ['đứng', 'dung'], ['đi bộ|đi dọc phố|đi dạo|đi', 'dibo'], ['chạy', 'chay']];
 const VAT = [['sổ nợ|sổ vay|đi vay|khoản nợ|trả nợ|vay nợ', 'so_no'], ['phong bì', 'phong_bi'], ['vali mở|vali đồ ăn|vali của mẹ', 'vali_mo'], ['hũ ruốc|lọ ruốc|ruốc|giò|xúc xích', 'ruoc'], ['công thức', 'cong_thuc'], ['lá thư|tờ giấy|mảnh giấy|thư tay|thư', 'thu'], ['tiền|đồng lương|tháng lương', 'tien'], ['vé máy bay|tấm vé|vé', 've'], ['hộ chiếu|visa', 'ho_chieu'], ['hợp đồng|hồ sơ|giấy tờ|văn bản', 'giay'], ['vali|va li', 'vali'], ['điện thoại|cuộc gọi', 'dien_thoai'],
-  ['sách|vở', 'sach'], ['bát mì|mì tôm|mì gói|mì', 'mi'], ['đồng hồ', 'dong_ho'], ['tờ lịch|lịch', 'lich'], ['ảnh gia đình|bức ảnh|tấm ảnh', 'anh'], ['chìa khóa|chìa khoá', 'chia_khoa'], ['tấm bằng|bằng tốt nghiệp', 'bang']];
+  ['sách|vở', 'sach'], ['bát mì|mì tôm|mì gói|mì', 'mi'], ['đồng hồ', 'dong_ho'], ['tờ lịch|lịch', 'lich'], ['ảnh gia đình|bức ảnh|tấm ảnh', 'anh'], ['chìa khóa|chìa khoá', 'chia_khoa'], ['xe máy|chiếc xe máy|con xe|xe ôm|xe số|xe ga', 'xe_may'], ['tấm bằng|bằng tốt nghiệp', 'bang']];
 // khi máy tự đoán từ văn xuôi thì bỏ các từ quá chung (học, ăn, đi...) để khỏi diễn sai
 const HANH_DOAN = HANH.map(([k, v]) => [k.split('|').filter(w => /\s/.test(w) || ['khóc', 'khuân', 'vẫy'].includes(w)).join('|'), v]).filter(x => x[0]);
 const coDau = t => bo(t) !== t;
@@ -467,7 +468,19 @@ const CAM_DO = {
   thung: h => { R(h[0] - 18, h[1] - 74, 104, 84, '#c99358', 6); R(h[0] + 22, h[1] - 74, 24, 84, '#e0b57f', 3); },
   dia: h => E(h[0] + 24, h[1] - 8, 38, 32, '#fff', 5),
 };
+// xe máy số kiểu Việt Nam, nhìn ngang; (x, y) là điểm chạm đất ở giữa, f = 1 đầu xe quay phải, -1 quay trái
+function xeMay(x, y, s, c = '#d8432b', f = 1) { bongDo(x, y + 4 * s, 250 * s, 26 * s); g.save(); g.translate(x, y); g.scale(s * f, s);
+  for (const X of [-165, 170]) { E(X, -72, 72, 72, '#2b2b33', 10); E(X, -72, 30, 30, '#b9c4c8', 7); } P([[170, -72], [122, -270]], { w: 15 });
+  P([[-40, -84], [-250, -96]], { w: 24 }); P([[-40, -84], [-250, -96]], { w: 12, col: '#b9c4c8' }); E(-40, -98, 54, 36, '#8d979b', 8);
+  P([[-252, -150], [-215, -205], [-30, -212], [40, -160], [10, -116], [-200, -118]], { close: 1, fill: c, w: 9 });
+  R(-212, -244, 210, 36, '#2b2b33', 8); R(-262, -194, 54, 34, '#fffdf6', 5); R(-268, -150, 26, 22, RED, 5);
+  P([[10, -116], [78, -128], [118, -262]], { w: 24 }); P([[10, -116], [78, -128], [118, -262]], { w: 12, col: c });
+  P([[64, -126], [100, -256], [150, -266], [134, -146]], { close: 1, fill: c, w: 8 });
+  const vanh = (w, col) => { g.beginPath(); g.arc(170, -72, 92, -2.75, -.45); g.lineWidth = w; g.strokeStyle = col; g.lineCap = 'round'; g.stroke(); }; vanh(26, INK); vanh(12, c); // chắn bùn trước
+  P([[94, -294], [156, -280]], { w: 13 }); E(166, -268, 22, 18, '#ffe9a0', 6); P([[122, -284], [104, -336]], { w: 6 }); E(100, -346, 17, 12, '#cfe0f5', 5);
+  g.restore(); }
 const VE_VAT = {
+  xe_may: () => { g.rotate(Math.sin(T * 2) * .01); xeMay(0, 190, 1.2, '#d8432b'); },
   vali_mo() { R(-330, -300, 660, 270, '#2f6f9f', 12); R(-296, -268, 592, 206, '#e9dcc0', 6); for (let i = 1; i < 4; i++) P([[-296, -268 + i * 52], [296, -268 + i * 52]], { w: 3, col: '#cdbb94' }); // nắp
     const lo = (x, y, c) => { R(x - 48, y - 130, 96, 130, '#f7efdc', 8); R(x - 42, y - 96, 84, 90, c, 0); R(x - 54, y - 154, 108, 30, RED, 8); }; lo(-212, 46, '#c98f55'); lo(-92, 30, '#c98f55'); lo(212, 46, '#c98f55');
     for (let i = 0; i < 4; i++) { g.save(); g.translate(36 + i * 34, 10 - (i % 2) * 22); g.rotate(-.25 + i * .16); g.beginPath(); g.roundRect(-17, -120, 34, 150, 17); g.fillStyle = '#d8604a'; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); g.restore(); }
@@ -653,6 +666,7 @@ const VE_NEN = {
     // xe máy đậu
     for (const X of [150, 2090]) { bongDo(X + 120, 1048, 190, 26); E(X + 30, 1010, 38, 38, '#2b2b33', 9); E(X + 210, 1010, 38, 38, '#2b2b33', 9); P([[X + 20, 990], [X + 60, 930], [X + 170, 930], [X + 200, 880], [X + 226, 990]], { close: 1, fill: X > 900 ? '#57b0a0' : '#e8e4d8', w: 8 }); P([[X + 196, 880], [X + 180, 850], [X + 214, 846]], { w: 9 }); R(X + 66, 912, 96, 20, '#2b2b33', 6); }
   },
+  pho_viet() { FR(0, 0, WW, WH, '#c9c0b2'); g.save(); g.translate(0, 880 - QN); NQ.pho_viet('ngay'); g.restore(); },
   bep_quan() {
     FR(0, 0, WW, 880, grad(0, 0, 0, 880, '#dfe9ea', '#c4d4d6')); g.strokeStyle = 'rgba(90,130,140,.28)'; g.lineWidth = 4; for (let y = 60; y < 880; y += 82) { g.beginPath(); g.moveTo(0, y); g.lineTo(WW, y); g.stroke(); } for (let x = 0; x < WW; x += 110) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 880); g.stroke(); }
     // chụp hút, bếp
@@ -845,6 +859,25 @@ const NQ = {
   may_bay(q) { FR(0, 0, WW, WH, q === 'dem' ? grad(0, 0, 0, WH, '#1b2748', '#5566a0') : grad(0, 0, 0, WH, '#8fcbe8', '#e3f3ee')); E(1800, 260, 74, 74, q === 'dem' ? '#f7e6a6' : YEL, 9); for (const [x, y, s] of [[480, 330, 1.2], [1250, 220, .8], [620, 1000, 1.9], [1500, 1060, 2.2], [1000, 1180, 2.4], [300, 1200, 2]]) mayQ(x, y, s); },
   cua_hang(q) { FR(0, 0, WW, WH, '#dff0ea'); R(-20, -20, WW + 40, 260, '#3f8f6b', 9); TT('CỬA HÀNG TIỆN LỢI 24H', 1210, 172, 62, { col: '#fff' }); R(480, 260, 300, 830, q === 'ngay' ? '#a9d8ea' : TOI, 10); P([[630, 260], [630, 1090]], { w: 9 }); if (q !== 'ngay') E(560, 380, 34, 34, '#f7e6a6', 0); const C = [RED, YEL, BLUE, '#3f8f6b', '#e88b3a', '#8d5a86']; R(880, 480, 520, 610, '#fffaf0', 9); for (let r = 0; r < 3; r++) { const y = 660 + r * 200; for (let i = 0; i < 6; i++) { const h = 84 + ((i * 7 + r * 5) % 4) * 15; R(904 + i * 81, y - h, 62, h, C[(i + r * 2) % 6], 6); } P([[880, y], [1400, y]], { w: 9 }); } datQ('#b9cfc8'); R(1540, 800, 520, 290, '#c98f55', 10); R(1516, 764, 568, 46, '#e7b87c', 10); R(1860, 620, 160, 144, '#4d4a48', 9); R(1880, 640, 120, 64, '#9fe0b8', 6); },
   lop_hoc(q) { FR(0, 0, WW, WH, '#f4e8c9'); datQ('#c79a63'); R(760, 180, 900, 430, '#8a5a34', 12); R(786, 206, 848, 378, '#2f5d4d', 8); TT('你好！', 1000, 372, 100, { col: '#fff' }); TT('谢谢', 1410, 372, 100, { col: '#fff' }); TX('Nǐ hǎo', 1000, 490, 50, { w: 600, col: '#f7dd8a' }); TX('Xièxie', 1410, 490, 50, { w: 600, col: '#f7dd8a' }); cuaSo(420, 250, 250, 320, q === 'dem' ? 'dem' : 'ngay'); dongHo(1840, 330); for (const x of [420, 1620]) { banQ(x, 400, 930, '#dca963'); chongSach(x + 60, 930, 2); } },
+  pho_viet(q) { const dem = q === 'dem', chieu = q === 'chieu'; troiQ(q);
+    g.fillStyle = dem ? '#3a4676' : chieu ? '#e0b08e' : '#c9d9e2'; for (let i = 0; i < 19; i++) { const h = 470 + (i * 137) % 250; g.fillRect(i * 132 - 30, QN - h, 124, h); }
+    const MAU = ['#f2d38a', '#9fd0b8', '#f3b8a6', '#a9c4e4', '#ece4cf', '#f0c27a', '#c8b3dd', '#b9d98f', '#f2d38a'], NEP = [RED, YEL, BLUE, '#57b0a0', '#f08fa6'];
+    const BIEN = [['TẠP HÓA', RED, '#fff3c4'], ['SỬA XE', BLUE, '#fff'], ['PHỞ BÒ', '#2f8f6b', '#fff'], ['CẮT TÓC', '#8d3f8a', '#fff'], ['SIM THẺ', '#e88b3a', '#fff'], ['CƠM BÌNH DÂN', RED, '#fff'], ['THUỐC', '#2f8f6b', '#fff'], ['ĐIỆN THOẠI', BLUE, '#fff'], ['GẠO', '#8a5a34', '#fff3c4']];
+    [[-60, 300, 700], [240, 270, 820], [510, 300, 640], [810, 260, 760], [1070, 290, 700], [1360, 280, 850], [1640, 300, 650], [1940, 260, 790], [2200, 280, 720]].forEach(([x, w, h], i) => { const top = QN - h, tang = 250;
+      R(x, top, w, h, MAU[i], 8); R(x - 8, top - 24, w + 16, 30, '#d8d0c0', 7); // nhà ống, mái bằng
+      if (i % 3 !== 1) { R(x + w - 110, top - 110, 76, 86, '#c9d2d6', 6); E(x + w - 72, top - 110, 38, 12, '#c9d2d6', 6); } // téc nước inox
+      for (let y = QN - tang - 170, n = 0; y > top + 40; y -= 170, n++) { const sang = dem && (i * 3 + n) % 3 !== 0; // mỗi tầng: cửa chớp xanh, ban công lan can
+        R(x + w * .24, y + 26, w * .52, 104, sang ? '#f5cf6a' : dem ? '#2b3560' : '#8fbfd6', 6); P([[x + w / 2, y + 26], [x + w / 2, y + 130]], { w: 5 }); R(x + w * .1, y + 26, w * .13, 104, '#3f8f6b', 5); R(x + w * .77, y + 26, w * .13, 104, '#3f8f6b', 5);
+        R(x - 6, y + 136, w + 12, 14, '#b9b0a4', 5); P([[x, y + 96], [x + w, y + 96]], { w: 5 }); for (let k = 1; k < 8; k++) P([[x + k * w / 8, y + 96], [x + k * w / 8, y + 136]], { w: 4 }); if (n === 1 && i % 2) for (let k = 0; k < 3; k++) E(x + 30 + k * 34, y + 86, 18, 14, '#6fae55', 4); }
+      const [ten, mb, mc] = BIEN[i], cy = QN - tang + 72, ch = tang - 72; R(x + 10, QN - tang, w - 20, 72, mb, 7); TT(ten, x + w / 2, QN - tang + 38, ten.length > 8 ? 32 : 44, { col: mc, mw: w - 44 }); // biển hiệu tầng trệt
+      if (i % 3 === 1) { R(x + 18, cy, w - 36, ch, dem ? '#7d8188' : '#b9bdc2', 6); for (let k = 1; k < 9; k++) P([[x + 20, cy + k * ch / 9], [x + w - 20, cy + k * ch / 9]], { w: 3, col: '#80858c' }); } // cửa cuốn kéo xuống
+      else { R(x + 18, cy, w - 36, ch, dem ? '#f1c77a' : '#6b5a4c', 6); for (let k = 0; k < 2; k++) { const yy = cy + 54 + k * 66; P([[x + 26, yy], [x + w - 26, yy]], { w: 5 }); for (let j = 0; j < 4; j++) R(x + 36 + j * (w - 72) / 4, yy - 34, (w - 72) / 4 - 14, 34, NEP[(i + j + k) % 5], 4); } } });
+    for (const X of [506, 1636]) { P([[X, QN + 10], [X + 6, QN - 820]], { w: 24 }); P([[X, QN + 4], [X + 6, QN - 814]], { w: 12, col: '#c9c2b4' }); R(X - 74, QN - 764, 160, 16, '#8a8478', 5); R(X - 38, QN - 650, 88, 72, '#8d979b', 6); } // cột điện, hộp công tơ
+    g.strokeStyle = INK; for (let k = 0; k < 9; k++) { g.lineWidth = k % 3 ? 3 : 5; const y0 = QN - 758 + (k % 5) * 14, v = 60 + k * 13; g.beginPath(); g.moveTo(-40, y0 + 20 + k * 6); g.quadraticCurveTo(250, y0 + v, 510, y0); g.quadraticCurveTo(1073, y0 + v + 30 - k * 4, 1640, y0 + (k % 3) * 8); g.quadraticCurveTo(2030, y0 + v * .8, WW + 40, y0 + 30 + k * 4); g.stroke(); } // dây điện chằng chịt
+    for (const X of [509, 1639]) for (let k = 0; k < 5; k++) { g.lineWidth = 4; g.beginPath(); g.ellipse(X, QN - 600 + k * 10, 40 + k * 8, 16 + k * 3, k * .3, 0, 7); g.stroke(); } // cuộn dây rối trên cột
+    P([[1642, QN - 700], [1546, QN - 728]], { w: 10 }); E(1536, QN - 712, 34, 16, dem ? '#fff3c4' : '#ffe9a0', 6); // đèn đường
+    datQ(dem ? '#8f8a86' : '#c9c0b2'); g.strokeStyle = 'rgba(60,50,40,.22)'; g.lineWidth = 4; g.beginPath(); for (let x = 0; x < WW + 200; x += 120) { g.moveTo(x, QN + 4); g.lineTo(x - 70, WH); } for (const y of [QN + 70, QN + 170]) { g.moveTo(0, y); g.lineTo(WW, y); } g.stroke(); // vỉa hè lát gạch
+    xeMay(400, QN + 56, .62, '#e8e4d8', 1); xeMay(2000, QN + 56, .62, '#d8432b', -1); xeMay(2240, QN + 66, .62, '#4f7fa0', -1); }, // xe máy đậu trên vỉa hè
   pho_dai(q) { troiQ(q === 'ngay' ? '' : 'dem'); NHA(380, 380, 600, '#6a79ab'); NHA(770, 320, 780, '#5f6e9f'); NHA(1100, 380, 520, '#7383b5'); NHA(1490, 330, 720, '#5f6e9f'); NHA(1830, 420, 560, '#6a79ab'); for (const [x, y, s, c] of [[700, 560, '牛肉麵', RED], [1420, 480, '珍珠奶茶', '#2f8f6b'], [1770, 620, '便當', '#e88b3a']]) { R(x, y, 92, s.length * 88 + 22, c, 9); [...s].forEach((z, i) => TT(z, x + 46, y + 56 + i * 88, 64, { col: '#fff' })); } datQ('#8f8a86'); },
   san_khau() { FR(0, 0, WW, WH, grad(0, 0, 0, QN, '#110f17', '#221e2c')); g.fillStyle = 'rgba(255,255,255,.028)'; for (let i = 0; i < 26; i++) g.fillRect(i * 96, 0, 40, QN); FR(0, QN, WW, WH - QN, grad(0, QN, 0, WH, '#2c2735', '#141118')); P([[-10, QN], [WW + 10, QN]], { w: 5, col: '#3d3649' }); },
   bep_quan() { gach('#dfe9ea', '#c3d5d9'); datQ('#a9b4b6'); dongHo(620, 250); R(1480, 420, 540, 26, '#8d979b', 8); for (let i = 0; i < 3; i++) for (let k = 0; k < 4; k++) E(1570 + i * 180, 406 - k * 20, 66, 14, '#fff', 6); P([[900, 0], [900, 120], [820, 230], [1420, 230], [1340, 120], [1340, 0]], { close: 1, fill: '#b4bec1', w: 10 }); },
@@ -859,8 +892,8 @@ const DEN = { // nguồn sáng của từng nền: [x, y, kiểu]. tran đèn tr
   xuong_dai_loan: [0, 1, 2, 3, 4, 5].map(i => [420 + i * 320, 160, 'tran']), xuong_nhat: [0, 1, 2, 3, 4, 5].map(i => [420 + i * 320, 160, 'tran']),
   bo_song: [[745, 430, 'pho']], quan_an: [[1210, 560, 'bien'], [1210, 470, 'tran']], nha_kho: [[1210, 180, 'tran']], cua_hang: [[630, 640, 'cua'], [1140, 760, 'bien']],
   lop_hoc: [[545, 410, 'cua']], bep_quan: [[1120, 240, 'tran']], san_bay: [[1210, 520, 'cua']], nha_que: [[1730, 918, 'den']], nha_que_tet: [[1730, 918, 'den']],
-  pho_dai: [[746, 700, 'bien'], [1466, 660, 'bien'], [1816, 710, 'bien']] };
-const NGOAI = ['nha_que', 'nha_que_tet', 'lang_que', 'xom_tro', 'bo_song', 'quan_an', 'pho_dai'];
+  pho_dai: [[746, 700, 'bien'], [1466, 660, 'bien'], [1816, 710, 'bien']], pho_viet: [[1536, 380, 'pho'], [90, 878, 'bien'], [660, 878, 'bien'], [1500, 878, 'bien'], [2070, 878, 'bien']] };
+const NGOAI = ['nha_que', 'nha_que_tet', 'lang_que', 'xom_tro', 'bo_song', 'quan_an', 'pho_dai', 'pho_viet'];
 const quang = (x, y, r, c, a, sy = 1) => { g.save(); g.translate(x, y); g.scale(1, sy); const G = g.createRadialGradient(0, 0, 0, 0, 0, r); G.addColorStop(0, `rgba(${c},${a})`); G.addColorStop(.45, `rgba(${c},${a * .45})`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); };
 const chum = (x, y, w0, w1, y1, c, a, lech = 0) => { const G = g.createLinearGradient(0, y, 0, y1); G.addColorStop(0, `rgba(${c},${a})`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.beginPath(); g.moveTo(x - w0, y); g.lineTo(x + w0, y); g.lineTo(x + lech + w1, y1); g.lineTo(x + lech - w1, y1); g.fill(); };
 function anhSangNen(id, q) { if (id === 'may_bay') return; const dem = q === 'dem', chieu = q === 'chieu', ngoai = NGOAI.includes(id); g.save();
@@ -1049,8 +1082,14 @@ function anhCho(cx, cy, r) { // hình đại diện kênh YouTube: chó Vàng n�
   g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fillStyle = '#7fc4e8'; g.fill(); g.clip(); const s = r / 92, o = sd; sd = 4343;
   g.translate(cx - 96 * s, cy + 92 * s); g.scale(s, s); choQ({ dang: 'cho_vang', f: 1, p: { ...GOC, ghe: 1, cho: 1, look: .2 }, cam: 'cuoi', noi: 0, ph: .2 }); sd = o; g.restore();
   g.beginPath(); g.arc(cx, cy, r, 0, 7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
-const anhKenh = (cx, cy, r) => CHE === 'yt' ? anhCho(cx, cy, r) : anhBac(cx, cy, r);
-function tenKenh() { if (CHE !== 'yt') return ['Bùi Văn Bắc', 'Chuyện du học']; const t = (CH || '').split(/\s*[·|]\s*/); return [t[0] || '', t.slice(1).join(' · ') || (t[0] ? 'Ở cái làng này' : '')]; }
+function anhDoi(cx, cy, r) { // hình đại diện kênh Chuyện Đời: người que trước dãy phố lúc chiều
+  g.save(); g.beginPath(); g.arc(cx, cy, r, 0, 7); g.clip(); FR(cx - r, cy - r, 2 * r, 2 * r, grad(cx, cy - r, cx, cy + r, '#f39a6b', '#fde3b8')); const s = r / 100, o = sd; sd = 4444;
+  for (let k = 0; k < 6; k++) { const x = cx - r + k * 36 * s, h = (70 + (k * 37) % 50) * s; FR(x, cy + 40 * s - h, 32 * s, h + 80 * s, ['#c4765a', '#b8664f', '#d08a64'][k % 3]); FR(x + 10 * s, cy + 52 * s - h, 12 * s, 14 * s, '#ffe3a0'); }
+  g.translate(cx - 6 * s, cy + 372 * s); g.scale(1.08 * s, 1.08 * s); nguoiQ({ dang: 'nam', f: 1, p: { ...GOC, look: .2 }, cam: 'cuoi', noi: 0, ph: .2 }); sd = o; g.restore();
+  g.beginPath(); g.arc(cx, cy, r, 0, 7); g.lineWidth = 7; g.strokeStyle = INK; g.stroke(); }
+const coChoKB = tl => !!(tl && Object.values(tl.kb.vai || {}).some(v => DANG[v.dang] && DANG[v.dang].cho));
+const anhKenh = (cx, cy, r, tl) => CHE !== 'yt' ? anhBac(cx, cy, r) : coChoKB(tl) ? anhCho(cx, cy, r) : anhDoi(cx, cy, r);
+function tenKenh(tl) { if (CHE !== 'yt') return ['Bùi Văn Bắc', 'Chuyện du học']; const t = (CH || '').split(/\s*[·|]\s*/); return [t[0] || '', t.slice(1).join(' · ') || (t[0] ? (coChoKB(tl) ? 'Ở cái làng này' : 'Kể chuyện đời thường') : '')]; }
 const NUT_KET = () => CHE === 'yt' ? ['Thích', 'Đăng ký', 'Lưu', 'Chia sẻ'] : ['Tim', 'Theo dõi', 'Lưu', 'Chia sẻ'];
 function nhanKenh(tl, S) { const gc = GC ? (GC === GC0 && tl.kb.that ? 'Dựa trên chuyện thật, tên nhân vật đã thay đổi' : GC) : '';
   if (NHAN === 'tren') { if (CH) TT(CH, 540, 46, 34, { col: '#4b4542' }); if (gc) TX(gc, 540, 88, 24, { w: 500, col: '#857c73' }); return; }
@@ -1069,12 +1108,12 @@ function ketThuongHieu(S, t, tl) { // màn kết: huy hiệu người kể + m�
   const t0 = S.moi != null ? Math.max(S.moi, S.hoi + .6) : (S.hoi != null ? S.hoi : S.t0 + .8) + 1.4, u = t - t0; if (u < 0) return; const vao = ez(cl(u / .45)), y0 = 720 + (1 - vao) * 540, of = FT, o = sd; sd = 5151;
   if (NG) { // bản ngang (YouTube): một thẻ dài ở giữa, dưới câu hỏi, không che hai người hai bên
     g.save(); g.translate(QM, 690 + (1 - vao) * 420); R(-550, -115, 1100, 230, '#fffdf6', 8);
-    { const [a, b] = tenKenh(); anhKenh(-466, 0, 72); FT = FTT; if (a) TX(a, -378, b ? -26 : 0, 46, { w: 800, al: 'left', mw: 330 }); if (b) TX(b, -378, 32, 34, { w: 700, al: 'left', col: RED, mw: 330 }); FT = of; }
+    { const [a, b] = tenKenh(tl); anhKenh(-466, 0, 72, tl); FT = FTT; if (a) TX(a, -378, b ? -26 : 0, 46, { w: 800, al: 'left', mw: 330 }); if (b) TX(b, -378, 32, 34, { w: 700, al: 'left', col: RED, mw: 330 }); FT = of; }
     NUT_KET().forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = 50 + i * 140, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, -22); g.scale(k * nhip * .78, k * nhip * .78); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 80, 30, { w: 800 }); g.restore(); });
     if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(400, -142); g.rotate(-.06); g.scale(k, k); FT = FTT; const w = (g.font = `800 42px ${FTT}`, g.measureText('Còn nữa…').width) + 56; R(-w / 2, -36, w, 72, RED, 7); TX('Còn nữa…', 0, 3, 42, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
     g.restore(); sd = o; return; }
   g.save(); g.translate(QM - 40, y0); R(-410, -252, 820, 500, '#fffdf6', 8); // lệch trái để tránh cột nút TikTok
-  { const [a, b] = tenKenh(); anhKenh(-296, -136, 84); FT = FTT; if (a) TX(a, -190, b ? -170 : -140, 52, { w: 800, al: 'left', mw: 560 }); if (b) TX(b, -190, -108, 38, { w: 700, al: 'left', col: RED, mw: 560 }); FT = of; }
+  { const [a, b] = tenKenh(tl); anhKenh(-296, -136, 84, tl); FT = FTT; if (a) TX(a, -190, b ? -170 : -140, 52, { w: 800, al: 'left', mw: 560 }); if (b) TX(b, -190, -108, 38, { w: 700, al: 'left', col: RED, mw: 560 }); FT = of; }
   NUT_KET().forEach((nh, i) => { const k = back((u - .35 - i * .16) / .35); if (k <= 0) return; const x = -300 + i * 200, nhip = i === 0 ? 1 + .07 * Math.max(0, Math.sin((u - .9) * 7)) : 1; g.save(); g.translate(x, 66); g.scale(k * nhip, k * nhip); bieuTuong(i); g.restore(); g.save(); g.globalAlpha = cl(k); TX(nh, x, 176, 34, { w: 800 }); g.restore(); });
   if (tl.kb.con) { const k = back((u - .2) / .35); if (k > 0) { g.save(); g.translate(250, -252); g.rotate(-.1); g.scale(k, k); FT = FTT; const w = (g.font = `800 46px ${FTT}`, g.measureText('Còn nữa…').width) + 60; R(-w / 2, -40, w, 80, RED, 7); TX('Còn nữa…', 0, 3, 46, { w: 800, col: '#fff' }); FT = of; g.restore(); } }
   g.restore(); sd = o; }
