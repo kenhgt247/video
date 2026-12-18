@@ -227,13 +227,13 @@ const choCho = () => CHE === 'yt' && $('loai').value === 'cho', mauNay = () => C
 function mau() { const M = mauNay(); if ($('kb').value.trim() && $('kb').value !== M && !confirmNhe('mau')) return; $('kb').value = M; gio = 0; doc(); }
 const hoi = {}; function confirmNhe(k) { if (hoi[k]) { hoi[k] = 0; $('tt').textContent = ''; return true; } hoi[k] = 1; $('tt').innerHTML = '<b>Kịch bản đang có sẽ bị thay. Bấm lần nữa để đồng ý.</b>'; setTimeout(() => hoi[k] = 0, 5000); return false; }
 function cauLenh(lau) { const lo = lau === 7; if (lo) lau = 0; const t = KC.tuDien(), s = +$('dai').value, tu = `${Math.round(s * 2.6)} đến ${Math.round(s * 3)} tiếng, tính cả lời kể và lời thoại`; const yt = CHE === 'yt', kn = $('kenh').value.trim(); const cho = choCho(), dai = yt && s >= 480, ph = s >= 900 ? 5 : s >= 600 ? 4 : 3, thoi = s >= 240 ? `khoảng ${Math.round(s / 60)} phút` : `khoảng ${s} giây`, soCanh = `${Math.max(5, Math.round(s / 24))} đến ${Math.max(9, Math.round(s / 15))}`;
-  let lenh = `${yt ? cho ? `Bạn là biên kịch phim hoạt hình người que cho kênh YouTube chuyện đời${kn ? ` "${kn}"` : ''}, loạt "Ở cái làng này": hai con chó Vàng và Mực nằm đầu ngõ, bình luận chuyện người trong làng. Phim khung ngang, ${thoi} (${tu}).` : `Bạn là biên kịch phim hoạt hình người que cho kênh YouTube${kn ? ` "${kn}"` : ''}. Mỗi tập là một câu chuyện đời trọn vẹn của người Việt (đời thường, nghịch cảnh hoặc éo le: ở làng quê, phố thị hay đi làm xa), có người kể dẫn chuyện và nhiều nhân vật. Phim khung ngang, ${thoi} (${tu}).` : CHE === 'sankhau' ? `Bạn là biên kịch phim ngắn dạng "sân khấu ẩn dụ" cho kênh${kn ? ` "${kn}"` : ''} (người Việt đi du học, đi làm, tự lập; chủ yếu ở Đài Loan). Người que đứng trên sân khấu tối có đèn rọi, trên đầu mỗi người là một chữ cho biết họ đại diện cho điều gì, và một cầu thang cho thấy ai đi được tới đâu. Phim khung dọc, khoảng ${s} giây (${tu}).` : CHE === 'doi' ? `Bạn là biên kịch phim ngắn dạng "Hai cuộc đời" cho kênh${kn ? ` "${kn}"` : ''} (người Việt đi du học, đi làm; chủ yếu ở Đài Loan). Màn hình chia đôi: hai người cùng xuất phát nhưng khác một quyết định, chạy song song qua các mốc thời gian, mỗi bên có bảng tiền tiết kiệm, nợ và tiến độ học. Phim người que, khung dọc, khoảng ${s} giây (${tu}).` : `Bạn là biên kịch phim ngắn cho kênh "Bùi Văn Bắc – Chuyện du học" (người Việt đi du học, chủ yếu Đài Loan). Phim người que, khoảng ${s} giây (${tu}).`}
+  let lenh = `${yt ? cho ? `Bạn là biên kịch phim hoạt hình người que cho kênh YouTube chuyện đời${kn ? ` "${kn}"` : ''}, loạt "Ở cái làng này": hai con chó Vàng và Mực nằm đầu ngõ, bình luận chuyện người trong làng. Phim khung ngang, ${thoi} (${tu}).` : `Bạn là biên kịch phim hoạt hình người que cho kênh YouTube${kn ? ` "${kn}"` : ''}. Mỗi tập là một câu chuyện đời trọn vẹn của người trẻ Việt Nam ở phố, do chính người trong cuộc xưng "tôi" kể lại: sa vào nợ nần (cờ bạc, cá độ, làm ăn thua lỗ, tin nhầm người, vay lãi ngoài), chạm đáy, rồi bền bỉ làm lại nhờ gia đình và người bạn tốt. Có nhiều nhân vật, kết có hậu. Phim khung ngang, ${thoi} (${tu}).` : CHE === 'sankhau' ? `Bạn là biên kịch phim ngắn dạng "sân khấu ẩn dụ" cho kênh${kn ? ` "${kn}"` : ''} (người Việt đi du học, đi làm, tự lập; chủ yếu ở Đài Loan). Người que đứng trên sân khấu tối có đèn rọi, trên đầu mỗi người là một chữ cho biết họ đại diện cho điều gì, và một cầu thang cho thấy ai đi được tới đâu. Phim khung dọc, khoảng ${s} giây (${tu}).` : CHE === 'doi' ? `Bạn là biên kịch phim ngắn dạng "Hai cuộc đời" cho kênh${kn ? ` "${kn}"` : ''} (người Việt đi du học, đi làm; chủ yếu ở Đài Loan). Màn hình chia đôi: hai người cùng xuất phát nhưng khác một quyết định, chạy song song qua các mốc thời gian, mỗi bên có bảng tiền tiết kiệm, nợ và tiến độ học. Phim người que, khung dọc, khoảng ${s} giây (${tu}).` : `Bạn là biên kịch phim ngắn cho kênh "Bùi Văn Bắc – Chuyện du học" (người Việt đi du học, chủ yếu Đài Loan). Phim người que, khoảng ${s} giây (${tu}).`}
 
 ${lau ? `CÁCH LÀM VIỆC TRONG CUỘC TRÒ CHUYỆN NÀY:
 - Mỗi lần tôi nhắn một chủ đề, bạn viết ngay một kịch bản hoàn chỉnh theo đúng các quy định dưới đây. Không bàn lan man.
 - Nếu thiếu chi tiết thật, vẫn viết bằng tình huống đời thường hợp lý, rồi SAU khối kịch bản hỏi tôi tối đa 2 câu để làm hay hơn.
 - Khi tôi góp ý, trả lại TOÀN BỘ kịch bản đã sửa trong một khối chữ, không chỉ đưa đoạn sửa.` : `Ý CÂU CHUYỆN:
-${$('y').value.trim() || (yt ? (cho ? '(hãy đề xuất một chuyện làng hợp loạt phim rồi viết luôn)' : '(hãy tự nghĩ 3 ý chuyện đời khác nhau, chọn ý có cú lật hay nhất rồi viết luôn; ghi 2 ý còn lại ở cuối để tôi dùng tập sau)') : CHE === 'sankhau' || CHE === 'doi' ? '(hãy tự chọn một chủ đề người trẻ đi du học, đi làm hay gặp, rồi viết luôn)' : '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)')}`}
+${$('y').value.trim() || (yt ? (cho ? '(hãy đề xuất một chuyện làng hợp loạt phim rồi viết luôn)' : '(hãy tự nghĩ 3 ý chuyện khác nhau, mỗi ý một nguyên nhân nợ khác nhau trong số: cờ bạc, cá độ, làm ăn thua lỗ, tin nhầm người, vay lãi ngoài; chọn ý có diễn biến tâm lý thật nhất rồi viết luôn; ghi 2 ý còn lại ở cuối để tôi dùng tập sau)') : CHE === 'sankhau' || CHE === 'doi' ? '(hãy tự chọn một chủ đề người trẻ đi du học, đi làm hay gặp, rồi viết luôn)' : '(hãy hỏi tôi 3 câu để lấy chuyện thật trước khi viết)')}`}
 
 CÔNG THỨC: 30% HÀI HƯỚC, 30% KIẾN THỨC THỰC TẾ, 40% TÌNH NGƯỜI
 - 30% đầu, HÀI: 3 giây đầu là một câu nói buồn cười hoặc một hiểu lầm, do nhân vật nói ra. Không chào hỏi, không giới thiệu.
@@ -353,28 +353,31 @@ const NV_YT = `NHÂN VẬT: bắt buộc có dòng ngay dưới NHẠC: "VAI: V�
 Loạt này không có người kể: không dùng dòng KỂ, mọi lời là lời thoại (phụ đề tự hiện theo lời thoại).
 Người trong làng máy vẽ sẵn: Bà Tư (bà), Ông Tư (ông), Cô Tám (hàng xóm, hay buôn chuyện), Mẹ, Bố. Thêm người thì khai VAI: Tên = kiểu người, ví dụ "VAI: Hùng = bạn nam" (con trai đi làm xa), "VAI: Chú Ba = chú". Kiểu người có: bố, mẹ, bà, ông, cô, chú, bạn nam, bạn nữ, nhân viên.
 Tính cách giữ nguyên qua mọi tập: Vàng ngây thơ, hay hóng chuyện. Mực từng trải, nói câu chốt.`;
-const CT_DOI = `CÔNG THỨC CHO KÊNH CHUYỆN ĐỜI (YouTube: người xem ngồi lâu, phải giữ họ đến phút cuối):
-- Mỗi tập là MỘT câu chuyện trọn vẹn: một nhân vật chính người xem thương được, một điều họ khao khát, và thứ chặn đường họ (nghèo, hiểu lầm, bệnh tật, lời hứa, người thân…).
-- 30 giây đầu: mở bằng khoảnh khắc gay cấn nhất của chuyện, hoặc một câu lạ khiến người xem phải hỏi "vì sao?", rồi mới quay lại kể từ đầu. Không chào hỏi, không giới thiệu kênh.
-- Chuyện phải đổi hướng ít nhất 3 lần. Gần cuối có một cú lật: điều nhân vật (và người xem) tưởng hoá ra khác hẳn.
-- Cài một đồ vật hoặc một câu nói ở đầu phim, cho nó quay lại ở cuối với nghĩa khác.
-- Diễn bằng cảnh và lời thoại là chính. Người kể chỉ nối các cảnh và kể điều không diễn được; không để quá 3 câu KỂ liền nhau.
-- Người kể xưng "tôi" nếu là người trong chuyện, hoặc kể như người làng kể lại. Câu ngắn, dưới 14 tiếng, giọng miền Bắc, như đang nói chuyện.
-- Có lúc cho người xem cười nhẹ (một câu chốt của nhân vật phụ), để đoạn buồn thấm hơn.
-- Kết có hậu hay buồn đều được, nhưng phải có người đáp lại bằng một câu ngắn bất ngờ. Không kết bằng lời răn dạy.
-- Khung giải thích chỉ dùng khi câu chuyện cần một con số thật (nợ, lương, viện phí).
+const CT_DOI = `CÔNG THỨC CHO KÊNH CHUYỆN ĐỜI (YouTube: người xem ngồi lâu, phải giữ họ đến phút cuối; họ đến để thấy mình trong câu chuyện và ngẫm):
+- Người kể là nhân vật chính, xưng "tôi", kể lại chuyện của chính mình sau khi đã qua. Giọng thật, không thanh minh, dám nhận cái sai của mình.
+- Mỗi tập là MỘT câu chuyện trọn vẹn về một người trẻ ở phố: nợ vì cờ bạc, cá độ, làm ăn thua lỗ, tin nhầm người hoặc vay lãi ngoài. Chọn một nguyên nhân chính cho mỗi tập.
+- Nơi chốn là phố xá Việt Nam đời thường: xóm trọ, ngõ nhỏ, quán vỉa hè, tiệm sửa xe, chợ, công trường, phòng trọ chật, nhà bố mẹ. Không dùng làng quê hay hai con chó.
+- 30 giây đầu: mở bằng đêm chạm đáy (cuộc gọi đòi nợ, chữ sơn trước cổng, ngồi gục không dám về nhà), rồi mới quay lại kể từ đầu. Không chào hỏi, không giới thiệu kênh.
+- Đi theo năm chặng: đêm chạm đáy, cái sai đầu tiên (thường là một lần thắng hay một lời rủ), nợ chồng nợ và nói dối, gia đình vẫn ở bên, những năm làm lại.
+- Diễn biến tâm lý là phần chính: mỗi cảnh cho thấy nhân vật đang nghĩ gì và đang tự đấu với mình ra sao. Dùng NGHĨ cho những ý không dám nói ra (ví dụ "Một kèo nữa thôi là gỡ hết"). Có lúc nhân vật yếu lòng, quay lại cái sai một lần nữa.
+- Luôn có ba kiểu người quanh nhân vật: một người bạn tốt (nói thẳng, giúp thật, không cho vay để đánh tiếp), một người xấu (rủ rê, cho vay lãi, lừa) và gia đình (bố, mẹ, vợ hoặc con) luôn ở bên dù giận. Người xấu không bị bôi đen quá đà; người tốt không thánh thiện.
+- Cài một đồ vật ở đầu phim (chìa khóa xe, cái điện thoại cũ, chiếc nhẫn của mẹ…), dùng CẬN để quay vào nó, rồi cho nó quay lại ở cuối với nghĩa khác.
+- Kết luôn có hậu nhưng chậm và thật: sai thì nhanh, sửa thì lâu. Nợ trả dần bằng năm tháng làm việc thật, không trúng số, không gặp quý nhân bất ngờ. Câu cuối ngắn, để người xem tự ngẫm; không kết bằng lời răn dạy.
+- Diễn bằng cảnh và lời thoại là chính. Người kể nối các cảnh và kể điều không diễn được; không để quá 3 câu KỂ liền nhau. Câu ngắn, dưới 14 tiếng, giọng miền Bắc, như đang nói chuyện.
+- Có lúc cho người xem cười nhẹ (một câu chốt của em nhỏ hay ông bạn), để đoạn buồn thấm hơn.
+- Khung giải thích chỉ dùng khi câu chuyện cần một con số thật (lãi vay, tiền nợ, lương), và cho người xem thấy cái bẫy nằm ở đâu.
 CHIA_PHAN
-- Chuyện hư cấu, không nêu tên người thật hay địa danh nhận ra được. Không cười người nghèo, người khuyết tật, không bôi xấu nghề nào hay người đi làm xa.
-- Mỗi tập phải là chuyện mới, khác hẳn các tập trước, không lặp khuôn: YouTube không trả tiền cho video lặp lại một kiểu.
+- Chuyện hư cấu, không nêu tên người thật, tên nhà cái hay địa danh nhận ra được. Không hướng dẫn cách cá độ hay cách vay, không cười người nghèo, không bôi xấu nghề nào.
+- Mỗi tập phải là chuyện mới, khác hẳn các tập trước (nguyên nhân nợ, nghề, đồ vật, người giúp đều khác), không lặp khuôn: YouTube không trả tiền cho video lặp lại một kiểu.
 - Tập chưa hết chuyện thì thêm dòng CÒN NỮA ngay trước KẾT.
 
 SỰ THẬT:
-- Con số về lương, nợ, phí phải đúng với đời thật. Không chắc thì bỏ con số, không đoán.`;
-const NV_DOI = `NHÂN VẬT: mỗi tập là nhân vật mới, đặt tên riêng như người thật (Hạnh, ông Lộc, bà Tâm…), không dùng lại Nam, Tuấn, Lan của kênh du học.
-Khai báo mỗi nhân vật một dòng ngay dưới NHẠC, dạng "VAI: Tên = kiểu người", ví dụ "VAI: Hạnh = bạn nữ", "VAI: Ông Lộc = ông". Người kể không cần khai.
-Kiểu người máy vẽ sẵn: ông, bà, bố, mẹ, chú, cô, bạn nam (thanh niên, chồng trẻ), bạn nữ (thiếu nữ, vợ trẻ), nam (cậu con trai), em gái (bé gái), thầy, cô giáo, nhân viên, tư vấn. Người cùng kiểu trông giống nhau, nên trong một cảnh đừng để hai người cùng kiểu; mỗi cảnh tối đa 3 người.
-Xưng hô kiểu miền Bắc (bố, mẹ, ông, bà, anh, chị, em) và giữ nguyên từ đầu đến cuối.
-Muốn có hai con chó đầu ngõ bình phẩm vài câu thì khai thêm "VAI: Vàng = chó vàng; Mực = chó mực", nhưng không bắt buộc.`;
+- Con số về lương, nợ, lãi phải đúng với đời thật. Không chắc thì bỏ con số, không đoán.`;
+const NV_DOI = `NHÂN VẬT: mỗi tập là nhân vật mới, đặt tên riêng như người thật (Hưng, Toàn, chị Hạnh, ông Lộc…), không dùng lại Nam, Tuấn, Lan của kênh du học.
+Khai báo mỗi nhân vật một dòng ngay dưới NHẠC, dạng "VAI: Tên = kiểu người", ví dụ "VAI: Hưng = bạn nam", "VAI: Bảy = môi giới". Nhân vật chính cũng là người kể, nên khai thêm giọng cho cả hai giống nhau, ví dụ "VAI: Hưng = bạn nam, giọng Quốc Tuấn" khi GIỌNG KỂ là Quốc Tuấn.
+Kiểu người máy vẽ sẵn: ông, bà, bố, mẹ, chú, cô, bạn nam (thanh niên, chồng trẻ), bạn nữ (thiếu nữ, vợ trẻ), nam (cậu con trai), em gái (bé gái), thầy, cô giáo, nhân viên, tư vấn, môi giới (người cho vay, kẻ rủ rê). Người cùng kiểu trông giống nhau, nên trong một cảnh đừng để hai người cùng kiểu; mỗi cảnh tối đa 3 người.
+Nơi ở phố viết là "phố", "ngõ", "xóm trọ" hoặc "quán vỉa hè"; đồ vật cận cảnh có thể dùng "xe máy", "điện thoại".
+Xưng hô kiểu miền Bắc (bố, mẹ, anh, chị, em, mày tao giữa bạn thân) và giữ nguyên từ đầu đến cuối.`;
 const CT_SK = `CÔNG THỨC SÂN KHẤU ẨN DỤ:
 - Mỗi phim là MỘT cặp đối lập rõ ràng, đặt thành chữ trên đầu hai người: KỶ LUẬT và HỨNG, TIẾT KIỆM và TIÊU HẾT, KỲ VỌNG và THỰC TẾ… Người xem tắt tiếng, chỉ nhìn chữ và cầu thang vẫn hiểu.
 - Cảnh đầu: hai người và hai chữ trên đầu, mỗi người một câu cho thấy cách nghĩ của mình. Câu đầu tiên phải gây tò mò, không chào hỏi.
