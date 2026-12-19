@@ -5,6 +5,8 @@ workers_dev = true
 
 [vars]
 REPO = "kenhgt247/video"
+# Nhánh của kho Phim-hay dùng để dựng phim hoạt hình 2D
+PH_REF = "main"
 
 [[rules]]
 type = "Text"

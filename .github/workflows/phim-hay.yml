@@ -1,0 +1,94 @@
+name: Dung Phim Hay
+run-name: "ph ${{ inputs.job_id || 'thu' }}"
+
+# Phim hoạt hình 2D (Phim Hay). Máy dựng nằm ở kho kenhgt247/Phim-hay (thư mục phim3),
+# nhân vật anh tự thêm trên trang web nằm ở phim_hay/nhan_vat trong kho này.
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: "Mã phim"
+        required: true
+      job:
+        description: "Nội dung (JSON: script, khung, giong...)"
+        required: true
+      ph_ref:
+        description: "Nhánh của kho Phim-hay"
+        required: false
+        default: "main"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ph-${{ inputs.job_id || 'thu' }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PHIM3_HOME: ${{ github.workspace }}/ph_data
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: phim_hay
+      - uses: actions/checkout@v4
+        with:
+          repository: kenhgt247/Phim-hay
+          ref: ${{ inputs.ph_ref || 'main' }}
+          path: ph
+          persist-credentials: false
+          sparse-checkout: |
+            phim3
+            phan_mem/am_thanh.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Nho thu vien
+        id: venv
+        uses: actions/cache@v4
+        with:
+          path: ~/venv
+          key: ph-venv-${{ runner.os }}-py312-${{ hashFiles('ph/phim3/requirements.txt') }}-v1
+      - name: Nho mo hinh giong doc
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/vieneu
+          key: ph-models-v1
+      - name: Cai thu vien
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv ~/venv
+          ~/venv/bin/pip install -r ph/phim3/requirements.txt
+          ~/venv/bin/pip install vieneu --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Nhan vat tu them
+        run: |
+          mkdir -p "$PHIM3_HOME/nhan_vat"
+          if [ -d phim_hay/nhan_vat ]; then cp -r phim_hay/nhan_vat/. "$PHIM3_HOME/nhan_vat/"; fi
+      - name: Dung phim
+        env:
+          JOB: ${{ inputs.job }}
+        run: |
+          printf '%s' "$JOB" > job.json
+          cd ph/phim3 && ~/venv/bin/python -u chay_web.py ../../job.json ../../out
+      - name: Dua video len
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_ID: ${{ inputs.job_id || 'thu' }}
+        run: |
+          mkdir -p out; [ -f out/info.json ] || echo '{"ok": false, "loai": "phim_hay", "error": "Máy dựng bị dừng giữa chừng."}' > out/info.json
+          TAG="ph-$JOB_ID"
+          ASSETS="out/info.json"
+          if [ -f out/video.mp4 ] && grep -q '"ok": true' out/info.json; then
+            FILE=$(python3 -c "import json;print(json.load(open('out/info.json')).get('file','video.mp4'))")
+            mv out/video.mp4 "out/$FILE"; ASSETS="$ASSETS out/$FILE"
+            NGANG=$(python3 -c "import json;print(json.load(open('out/info.json')).get('file_ngang') or '')")
+            if [ -n "$NGANG" ] && [ -f out/video_ngang.mp4 ]; then mv out/video_ngang.mp4 "out/$NGANG"; ASSETS="$ASSETS out/$NGANG"; fi
+          fi
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" $ASSETS --title "$TAG" --notes-file out/info.json --prerelease
