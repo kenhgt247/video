@@ -31,6 +31,11 @@ canvas{width:100%;border-radius:12px;background:repeating-conic-gradient(#eee 0 
 <div id=login class=an><div><h2>Phim Hay</h2><p>Nhập mật khẩu của trang (giống trang Vẽ Tay).</p><input id=pw type=password autocomplete=current-password><button class=green id=enter style="width:100%">Vào</button><p class=err id=pwErr></p></div></div>
 <header><div>▶　Phim Hay <em>web</em></div><small style="color:#bbd9cf">Dựng trên máy chủ GitHub · giọng VieNeu</small></header>
 <main><section>
+<details id=gptBox><summary>✍ Viết kịch bản bằng ChatGPT</summary>
+<label>Chủ đề hoặc cốt truyện<textarea id=topic style="height:110px;font-size:15px" placeholder="Ví dụ: Nam sang Đài Loan được một tháng, lần đầu gọi video về nhà đúng bữa cơm. Mẹ vẫn lấy ba cái bát..."></textarea></label>
+<nav><label>Độ dài<select id=len><option value=1>Khoảng 1 phút</option><option value=3 selected>Khoảng 3 phút</option><option value=6>Khoảng 6 phút</option></select></label><label>Giọng văn<select id=tone><option>ấm áp, cảm động</option><option>hài hước, đời thường</option><option>căng thẳng, kịch tính</option><option>bí ẩn</option></select></label></nav>
+<button class=green id=copyGpt style="width:100%">Chép câu lệnh cho ChatGPT</button>
+<p>Dán vào ChatGPT hoặc Gemini, rồi chép kịch bản trả về vào ô Kịch bản bên dưới. Câu lệnh tự cập nhật theo nhân vật, bối cảnh có trong phần mềm.</p></details>
 <article><div class=row><h2>Kịch bản</h2><div><button class=soft id=sample>Nạp mẫu</button><button id=clear>Xóa</button></div></div>
 <textarea id=script placeholder="Dán kịch bản từ ChatGPT vào đây…" spellcheck=false></textarea>
 <div class=row><small id=count></small><small>Tự lưu trên thiết bị</small></div>
@@ -148,6 +153,58 @@ async function films(){
    const g=document.createElement('span');g.append(a,' ',x);row.append(g);$('films').append(row)
   }
  }catch(e){$('films').textContent=e.message}
+}
+// ---------- câu lệnh ChatGPT ----------
+function gptPrompt(){
+ const min=+$('len').value,words=min*150,teller=catalog.actor[catalog.teller]
+ const roles=catalog.actor.map((a,i)=>'- '+a+(i===catalog.teller?' (nhân vật chính, đọc luôn lời kể KỂ:)':'')).join('\n')
+ return `Bạn là biên kịch và đạo diễn phim hoạt hình 2D ngắn tiếng Việt (giọng miền Bắc). Viết MỘT kịch bản theo đúng định dạng máy đọc dưới đây. Phần mềm tự dựng hình, giọng đọc, nhấp miệng, góc máy, nhạc và phụ đề từ kịch bản này.
+
+CHỦ ĐỀ / CỐT TRUYỆN:
+${$('topic').value.trim()||'(tự nghĩ một câu chuyện đời thường về du học sinh Việt Nam và gia đình ở quê)'}
+
+YÊU CẦU NỘI DUNG
+- Độ dài khoảng ${min} phút, tức khoảng ${words} chữ lời thoại (cả phim).
+- Giọng văn: ${$('tone').value}. Công thức: 30% hài, 30% kiến thức thực tế, 40% tình người.
+- 3 giây đầu phải có câu móc người xem. Có một chi tiết nhỏ đắt giá làm điểm nhấn (đồ vật, thói quen). Kết bằng một câu đọng lại, không giảng đạo lý.
+- Lời thoại tự nhiên như người miền Bắc nói chuyện, câu ngắn, mỗi dòng một câu hoặc hai câu ngắn (dưới 22 chữ).
+- Không viết lời bình về góc máy, không mô tả hành động dài dòng: hình ảnh do phần mềm lo.
+
+CHỈ ĐƯỢC DÙNG CÁC VAI SAU (viết đúng tên):
+${roles}
+Vai không có trong danh sách sẽ bị ${teller} đọc thay, nên KHÔNG tự thêm vai mới.
+
+CHỈ ĐƯỢC DÙNG CÁC BỐI CẢNH SAU (viết đúng tên sau "CẢNH:"):
+${catalog.scene.join(', ')}
+
+ĐỊNH DẠNG (mỗi dòng một lệnh, không đánh số, không in đậm, không chú thích):
+TÊN: <tên phim ngắn gọn>
+CẢNH: <tên bối cảnh>
+<Tên vai> (<chỉ dẫn>): <lời thoại>
+KỂ: <lời kể của ${teller}, dùng ít>
+${teller} [kéo vali]   ← dòng riêng, cho ${teller} kéo vali đi qua màn hình (chỉ dùng khi đến nơi mới)
+
+Chỉ dẫn trong ngoặc gồm tối đa 3 thứ, cách nhau dấu phẩy, đều có thể bỏ trống:
+1) Biểu cảm (chọn 1): ${catalog.pose.join(', ')}
+2) Chuyển động (chọn 1): ${catalog.motion.join(', ')}
+3) Góc máy (chỉ ghi khi thật cần): toàn cảnh, trung cảnh, cận cảnh
+Ví dụ: Mẹ (lo lắng, cúi đầu): Bên ấy có lạnh không con?
+Ví dụ: Bố (cận cảnh, tức giận, nhấn mạnh): Thế mà không nói với bố một câu!
+
+QUY TẮC ĐẠO DIỄN
+- Mỗi cảnh nên có 2 vai trò chuyện để phần mềm dựng toàn cảnh hai người; cảnh một người thì chỉ trung và cận.
+- Phần mềm tự chọn góc máy: mở cảnh là toàn cảnh, câu tức giận / lo lắng / ngạc nhiên là cận cảnh. Chỉ ghi góc máy khi muốn khác đi.
+- Gọi điện thoại giữa hai nơi: tách thành hai CẢNH xen kẽ, vai đang gọi dùng biểu cảm "điện thoại".
+- Đổi biểu cảm thường xuyên để nhân vật sống động; dùng "cười", "ngạc nhiên" cho chỗ hài.
+- Không viết các dòng KHUNG, NHẠC, PHỤ ĐỀ, THỜI LƯỢNG (chọn trên trang).
+
+Trả về DUY NHẤT kịch bản trong một khối \`\`\` để dễ chép.`
+}
+$('copyGpt').onclick=async()=>{
+ const t=gptPrompt()
+ try{await navigator.clipboard.writeText(t);$('copyGpt').textContent='Đã chép · dán vào ChatGPT'}
+ catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();$('copyGpt').textContent='Đã chép'}
+ setTimeout(()=>$('copyGpt').textContent='Chép câu lệnh cho ChatGPT',3000)
 }
 // ---------- thêm nhân vật ----------
 const cv=$('sheet'),g=cv.getContext('2d'),poseNames=['bình thường','vẫy tay','chỉ tay','tức giận','lo lắng','ngạc nhiên','cười','điện thoại','suy nghĩ']
