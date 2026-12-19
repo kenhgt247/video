@@ -1,0 +1,232 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Phim Hay · Xưởng phim</title>
+<link rel=apple-touch-icon href=/apple-touch-icon.png><meta name=theme-color content="#103e3b">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#173836;font:15px system-ui,sans-serif}
+header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{padding:15px max(4%,(100% - 1140px)/2);background:#103e3b;color:white;font-size:21px;font-weight:850}em{color:#ffc369;font-style:normal}
+button,select,textarea,input{font:inherit;color:inherit;border:1px solid #dadfd8;border-radius:11px;background:white;padding:10px}
+button{cursor:pointer;font-size:14px;font-weight:650}button:hover,select:hover,textarea:focus{border-color:#27897a}button:disabled{opacity:.55}
+main{max-width:1180px;margin:auto;padding:22px 18px 140px;display:grid;grid-template-columns:1.08fr 1fr;gap:22px}section,aside{min-width:0}
+article,details{background:white;border:1px solid #e6e6dd;padding:18px;border-radius:19px;margin-bottom:15px}h2{margin:0;font-size:18px}
+small,p,label,li{font-size:13px;color:#58706b;line-height:1.55}p{margin:10px 0 0}
+textarea{margin:12px 0 4px;width:100%;height:290px;resize:vertical;line-height:1.65;padding:14px;font-size:16px;background:#fbfbf8}
+summary{cursor:pointer;font-weight:800;font-size:17px}
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin:12px 0}.cast button{padding:3px 3px 8px;background:#f6f4ed}
+.cast i{display:block;aspect-ratio:1;background-size:300%;margin-bottom:6px}.cast button[aria-pressed=true]{border-color:#007962;box-shadow:0 0 0 1px #007962;background:#dff5ea}
+nav{margin:12px 0;flex-wrap:wrap}label{flex:1;min-width:110px}select,input.w{width:100%;display:block;margin-top:4px;font-size:15px}
+#still{background:center/cover;aspect-ratio:16/9;margin:12px auto;border-radius:14px;position:relative;overflow:hidden}#still.v{aspect-ratio:9/16;height:clamp(270px,38vh,410px);max-width:100%}
+#person{position:absolute;height:90%;aspect-ratio:1;left:50%;transform:translateX(-50%);bottom:0;background-size:300%}#still.v #person{height:60%}
+#still small{position:absolute;left:8px;top:9px;background:#13322ccc;color:white;padding:4px 11px;border-radius:20px}
+video{background:#112321;display:block;width:100%;max-height:60vh;border-radius:12px;margin:10px 0}
+.btn,#go{background:#ffbb55;color:#213530;text-decoration:none;padding:14px 18px;text-align:center;display:block;border:0;font-weight:800;font-size:15px;border-radius:11px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#103e3b;color:white;padding:13px max(4%,(100% - 1140px)/2) max(13px,env(safe-area-inset-bottom));z-index:2}
+#go{min-width:240px}footer div{flex:1}progress{width:95%;height:7px;accent-color:#ffbe55;display:block;margin-top:5px}
+[hidden],.an{display:none!important}.green{background:#12665c;color:white;border:0}.soft{color:#12665c;border:0;padding:8px}.row{flex-wrap:wrap}
+#login{position:fixed;inset:0;background:#103e3b;display:grid;place-items:center;z-index:9}#login div{background:white;padding:26px;border-radius:20px;width:min(90%,360px)}
+#login input{width:100%;margin:12px 0}.list>div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #eee;padding:9px 0}.list button{padding:6px 11px}
+canvas{width:100%;border-radius:12px;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/24px 24px;cursor:crosshair}
+#step{font-weight:800;color:#12665c;margin:8px 0;min-height:22px}.err{color:#a3402b;font-weight:700}
+@media(max-width:760px){main{display:block;padding:12px 10px 150px}article,details{padding:14px}header{font-size:18px}textarea{height:220px}#go{min-width:0;font-size:14px;padding:13px}footer{font-size:12px}#still.v{height:300px}button{min-height:40px}}
+</style>
+<div id=login class=an><div><h2>Phim Hay</h2><p>Nhập mật khẩu của trang (giống trang Vẽ Tay).</p><input id=pw type=password autocomplete=current-password><button class=green id=enter style="width:100%">Vào</button><p class=err id=pwErr></p></div></div>
+<header><div>▶　Phim Hay <em>web</em></div><small style="color:#bbd9cf">Dựng trên máy chủ GitHub · giọng VieNeu</small></header>
+<main><section>
+<article><div class=row><h2>Kịch bản</h2><div><button class=soft id=sample>Nạp mẫu</button><button id=clear>Xóa</button></div></div>
+<textarea id=script placeholder="Dán kịch bản từ ChatGPT vào đây…" spellcheck=false></textarea>
+<div class=row><small id=count></small><small>Tự lưu trên thiết bị</small></div>
+<nav><label>Khung phim<select id=khung><option value=doc>Dọc · 9:16</option><option value=ngang>Ngang · 16:9</option><option value=ca_hai>Cả hai</option></select></label><label>Độ phân giải<select id=quality><option>1080p</option><option>720p</option></select></label></nav>
+<p>Mỗi câu thoại một dòng, ví dụ “Mẹ (cười): Con ăn cơm chưa?”. “CẢNH: Sân bay” để chuyển cảnh. Nam đọc phần “KỂ:”. Phần mềm tự chọn góc máy; muốn ép thì viết “Mẹ (cận cảnh, lo lắng): …”.</p></article>
+<article><div class=row><h2>Nhân vật</h2><small>Chọn ảnh để soạn lời</small></div><div class=cast id=cast></div>
+<nav><label>Biểu cảm<select id=pose></select></label><label>Chuyển động<select id=motion></select></label><label>Góc máy<select id=shot><option value="">Tự động</option><option value="toàn cảnh">Toàn cảnh</option><option value="trung cảnh">Trung cảnh</option><option value="cận cảnh">Cận cảnh</option></select></label></nav>
+<div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Kéo vali</button></div></article>
+<details id=addBox><summary>+ Thêm nhân vật mới</summary>
+<p>Nhờ ChatGPT hoặc Gemini vẽ <b>một ảnh vuông, lưới 3 × 3</b>, cùng một người, nền trắng trơn, thứ tự: bình thường, vẫy tay, chỉ tay / tức giận, lo lắng, ngạc nhiên / cười, cầm điện thoại, suy nghĩ. <button class=soft id=copyPrompt>Chép lời nhắn</button></p>
+<nav><label>Tên vai<input class=w id=nvName maxlength=20 placeholder="Bà"></label><label>Giọng<select id=nvVoice></select></label></nav>
+<label>Ảnh bảng tư thế<input class=w id=nvFile type=file accept="image/png,image/jpeg,image/webp"></label>
+<div id=step></div><canvas id=sheet width=1254 height=1254 hidden></canvas>
+<div class=row style="margin-top:8px"><button id=undo>↶ Bấm lại điểm trước</button><button id=reset>Làm lại</button><button id=nvSave class=green disabled>Lưu nhân vật</button></div>
+<p id=nvMsg></p><div class=list id=added></div></details>
+</section><aside>
+<article id=result hidden><h2 id=resTitle>Phim vừa dựng</h2><video id=movie controls playsinline></video><a class=btn id=save>Tải MP4</a>
+<div id=ngangBox hidden><video id=movie2 controls playsinline></video><a class=btn id=save2>Tải bản ngang</a></div></article>
+<article><div class=row><h2>Minh họa cảnh</h2><small>25 bối cảnh</small></div><div id=still class=v><div id=person></div><small id=tag></small></div>
+<div class=row><label>Bối cảnh<select id=scene></select></label><button id=addScene style="align-self:end">Chèn cảnh</button></div></article>
+<details open><summary>Giọng đọc và âm thanh</summary><nav><label>Bộ giọng<select id=voice><option value=vieneu>VieNeu · giọng miền Bắc</option><option value=piper>Piper · bản nhẹ</option></select></label><label>Nhạc nền<select id=music><option>ấm áp</option><option>buồn</option><option>căng thẳng</option><option>bí ẩn</option><option>tắt</option></select></label></nav>
+<div class=row><label id=voiceLabel>Giọng cho vai đang chọn<select id=speaker></select></label><button id=listen style="align-self:end">▶ Nghe thử</button></div><audio id=audio controls hidden style="width:100%;margin-top:8px"></audio><p id=hint></p>
+<nav><label style="min-width:100%">Tên kênh trên phim<input class=w id=brand maxlength=60></label></nav>
+<nav><label><input type=checkbox checked id=subs> Phụ đề tự động</label><label><input type=checkbox id=intro> Mở đầu kéo vali</label></nav></details>
+<details><summary>Phim đã làm</summary><div class=list id=films><small>Đang tải…</small></div></details>
+</aside></main>
+<footer><div><span id=status role=status>Đang kết nối…</span><progress id=bar max=100 hidden></progress></div><button id=go disabled>▶　Dựng phim</button></footer>
+<script>
+const $=id=>document.getElementById(id),scriptBox=$('script')
+const values=['script','khung','quality','voice','music','intro','subs','scene','pose','motion','shot','brand']
+const prop=id=>$(id).type==='checkbox'?'checked':'value'
+let catalog,actor=0,cast=[],example='',timer,samples=null
+const say=s=>$('status').textContent=s
+async function api(p,b){
+ const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{})
+ const d=await r.json().catch(()=>({}))
+ if(r.status===401&&p!=='/api/login'){$('login').classList.remove('an');throw Error('Cần đăng nhập')}
+ if(!r.ok||d.error)throw Error(d.error||'Lỗi '+r.status)
+ return d
+}
+function refresh(){
+ if(started)try{localStorage.setItem('phweb',JSON.stringify({...Object.fromEntries(values.map(id=>[id,$(id)[prop(id)]])),actor,cast:castNames()}))}catch{}
+ $('count').textContent=(scriptBox.value.match(/\S+/g)||[]).length+' từ'
+ const n=$('scene').selectedIndex,i=$('pose').selectedIndex
+ $('still').className=$('khung').value==='ngang'?'':'v'
+ $('still').style.backgroundImage='url(/ph/canh/'+Math.max(0,n)+'.jpg)'
+ $('person').style.backgroundImage='url(/ph/nv/'+actor+'.png)'
+ $('person').style.backgroundPosition=(i%3*50)+'% '+(Math.floor(i/3)*50)+'%'
+ $('tag').textContent=$('scene').value
+}
+const castNames=()=>Object.fromEntries((catalog?.actor||[]).map((a,i)=>[a,catalog.voices[cast[i]]]))
+function selectRole(i){
+ actor=i
+ for(const b of $('cast').children)b.setAttribute('aria-pressed',String(+b.value===i))
+ const name=catalog.actor[i],vie=$('voice').value==='vieneu'
+ $('add').textContent='+ Lời của '+name
+ $('voiceLabel').firstChild.nodeValue='Giọng cho '+name
+ $('speaker').replaceChildren();(vie?catalog.voices:catalog.piper).forEach((n,j)=>$('speaker').add(new Option(n,j)))
+ $('speaker').value=cast[i]
+ $('walk').hidden=!catalog.walker[i];$('walk').textContent=name+' kéo vali'
+ $('listen').hidden=!vie
+ $('hint').textContent=vie?'Giọng VieNeu miền Bắc, đọc trên máy chủ GitHub.':'Piper: một giọng chỉnh cao độ, nghe kém tự nhiên hơn VieNeu.'
+ $('audio').pause();$('audio').hidden=true;refresh()
+}
+function insert(t){
+ const p=scriptBox.selectionStart,q=scriptBox.selectionEnd
+ const pre=p&&scriptBox.value[p-1]!='\n'?'\n':'',post=q<scriptBox.value.length&&scriptBox.value[q]!='\n'?'\n':''
+ scriptBox.setRangeText(pre+t+post,p,q,'end');const pos=p+pre.length+t.length
+ scriptBox.focus();scriptBox.setSelectionRange(pos,pos);refresh()
+}
+async function listen(){
+ const name=catalog.voices[cast[actor]]
+ try{
+  if(!samples)samples=(await api('/api/nghethu')).items||[]
+  const it=samples.find(x=>x.label.toLowerCase().includes(name.toLowerCase()))
+  if(!it){say('Chưa có đoạn nghe thử cho giọng '+name+'. Mở trang Vẽ Tay → Nghe thử giọng để tạo.');return}
+  $('audio').src='/a/giong/'+it.id;$('audio').hidden=false;$('audio').play().catch(()=>{})
+ }catch(e){say(e.message)}
+}
+function showFilm(id,info){
+ $('result').hidden=false;$('resTitle').textContent=info.title||'Phim vừa dựng'
+ $('movie').src='/ph/v/'+id;$('save').href='/ph/v/'+id+'/tai'
+ $('ngangBox').hidden=!info.file_ngang
+ if(info.file_ngang){$('movie2').src='/ph/v/'+id+'/ngang';$('save2').href='/ph/v/'+id+'/ngang_tai'}
+}
+async function poll(id){
+ clearTimeout(timer)
+ try{
+  const s=await api('/api/ph/trangthai/'+id)
+  if(s.state==='xong'){localStorage.removeItem('phjob');$('bar').hidden=true;$('go').disabled=false;say('Phim đã xong · '+(s.info.seconds||'')+' giây');showFilm(id,s.info);films();return}
+  if(s.state==='loi'){localStorage.removeItem('phjob');$('bar').hidden=true;$('go').disabled=false;say('Lỗi: '+s.error);return}
+  const since=s.since?Math.round((Date.now()-Date.parse(s.since))/60000):0
+  say(s.state==='cho'?'Đang chờ máy dựng nhận việc…':'Máy đang dựng phim · '+since+' phút (thường 3–10 phút). Có thể tắt trang, lát mở lại.')
+  $('bar').hidden=false;$('bar').removeAttribute('value')
+ }catch(e){say(e.message)}
+ timer=setTimeout(()=>poll(id),8000)
+}
+async function render(){
+ $('go').disabled=true
+ try{
+  const d=await api('/api/ph/tao',{script:scriptBox.value,voice:$('voice').value,khung:$('khung').value,hd:$('quality').value==='1080p',
+   music:$('music').value,intro:$('intro').checked,subs:$('subs').checked,kenh:$('brand').value.trim(),giong:castNames()})
+  localStorage.setItem('phjob',d.id);$('result').hidden=true;poll(d.id)
+ }catch(e){say(e.message);$('go').disabled=false}
+}
+async function films(){
+ try{
+  const {items}=await api('/api/ph/ds');$('films').replaceChildren()
+  if(!items.length)$('films').innerHTML='<small>Chưa có phim nào.</small>'
+  for(const it of items){
+   const row=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button')
+   row.append((it.title||it.id)+' · '+Math.round(it.seconds||0)+'s');a.textContent='Xem';x.textContent='Xóa'
+   a.onclick=()=>{showFilm(it.id,{title:it.title,file_ngang:it.ngang});$('result').scrollIntoView({behavior:'smooth'})}
+   x.onclick=async()=>{if(confirm('Xóa phim '+(it.title||'')+'?')){await api('/api/ph/xoa',{id:it.id});films()}}
+   const g=document.createElement('span');g.append(a,' ',x);row.append(g);$('films').append(row)
+  }
+ }catch(e){$('films').textContent=e.message}
+}
+// ---------- thêm nhân vật ----------
+const cv=$('sheet'),g=cv.getContext('2d'),poseNames=['bình thường','vẫy tay','chỉ tay','tức giận','lo lắng','ngạc nhiên','cười','điện thoại','suy nghĩ']
+let img=null,pts=[]
+const steps=[...poseNames.map((p,i)=>[i,'Bấm vào GIỮA MIỆNG ở ô '+(i+1)+' · '+p]),[0,'Bấm vào GIỮA MẮT TRÁI ở ô 1'],[0,'Bấm vào GIỮA MẮT PHẢI ở ô 1']]
+function draw(){
+ g.clearRect(0,0,1254,1254);if(img)g.drawImage(img,0,0,1254,1254)
+ g.strokeStyle='#12665c88';g.lineWidth=3
+ for(const v of [418,836]){g.beginPath();g.moveTo(v,0);g.lineTo(v,1254);g.moveTo(0,v);g.lineTo(1254,v);g.stroke()}
+ const cur=steps[pts.length]
+ if(img&&cur){const c=cur[0];g.strokeStyle='#ffbb55';g.lineWidth=8;g.strokeRect(c%3*418+4,Math.floor(c/3)*418+4,410,410)}
+ pts.forEach((p,i)=>{g.fillStyle=i<9?'#e8433a':'#1f7ae0';g.beginPath();g.arc(p[0],p[1],11,0,7);g.fill();g.strokeStyle='white';g.lineWidth=3;g.stroke()})
+ $('step').textContent=!img?'':cur?'Bước '+(pts.length+1)+'/11: '+cur[1]:'Xong. Kiểm tra các chấm rồi bấm Lưu nhân vật.'
+ $('nvSave').disabled=!img||pts.length<11;cv.hidden=!img
+}
+cv.onclick=e=>{
+ if(!img||pts.length>=11)return
+ const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*1254/r.width,y=(e.clientY-r.top)*1254/r.height,c=steps[pts.length][0]
+ if(x<c%3*418||x>=c%3*418+418||y<Math.floor(c/3)*418||y>=Math.floor(c/3)*418+418){$('nvMsg').textContent='Hãy bấm trong ô đang tô vàng.';return}
+ $('nvMsg').textContent='';pts.push([x,y]);draw()
+}
+$('undo').onclick=()=>{pts.pop();draw()};$('reset').onclick=()=>{pts=[];draw()}
+$('copyPrompt').onclick=()=>{navigator.clipboard?.writeText('Vẽ một ảnh vuông 1254x1254, chia lưới 3 hàng x 3 cột bằng nhau, không kẻ đường viền, nền trắng trơn hoàn toàn. Cả 9 ô là CÙNG MỘT nhân vật [mô tả: tuổi, giới tính, tóc, quần áo], phong cách hoạt hình 2D nét mực, chỉ vẽ nửa người từ ngực trở lên, mặt nhìn thẳng, đầu ở cùng vị trí và cùng cỡ trong mỗi ô, miệng ngậm.\nThứ tự ô (trái sang phải, trên xuống dưới):\n1 bình thường, 2 vẫy tay chào, 3 chỉ tay,\n4 tức giận, 5 lo lắng, 6 ngạc nhiên,\n7 cười, 8 cầm điện thoại nghe, 9 suy nghĩ tay chống cằm.');$('copyPrompt').textContent='Đã chép'}
+$('nvFile').onchange=()=>{
+ const f=$('nvFile').files[0];if(!f)return
+ const im=new Image();im.onload=()=>{const r=im.naturalWidth/im.naturalHeight;if(r<0.8||r>1.25){$('nvMsg').textContent='Ảnh cần gần vuông (lưới 3 × 3).';return}img=im;pts=[];draw()}
+ im.onerror=()=>$('nvMsg').textContent='Không mở được ảnh.';im.src=URL.createObjectURL(f)
+}
+const rel=(p,c)=>[(p[0]-c%3*418)/418,(p[1]-Math.floor(c/3)*418)/418]
+$('nvSave').onclick=async()=>{
+ $('nvSave').disabled=true;$('nvMsg').className='';$('nvMsg').textContent='Đang lưu lên GitHub…'
+ const out=document.createElement('canvas');out.width=out.height=1254;out.getContext('2d').drawImage(img,0,0,1254,1254)
+ try{
+  await api('/api/ph/them-nv',{ten:$('nvName').value.trim(),giong:catalog.voices[+$('nvVoice').value],anh:out.toDataURL('image/png'),
+   mieng:pts.slice(0,9).map((p,i)=>rel(p,i)),mat:pts.slice(9).map(p=>rel(p,0))})
+  $('nvMsg').textContent='Đã lưu. Nền trắng sẽ được xóa khi dựng phim.';img=null;pts=[];draw();await load()
+ }catch(e){$('nvMsg').className='err';$('nvMsg').textContent=e.message;$('nvSave').disabled=false}
+}
+// ---------- khởi động ----------
+async function load(){
+ catalog=await api('/api/ph/catalog')
+ const saved=JSON.parse(localStorage.getItem('phweb')||'{}')
+ cast=catalog.actor.map((a,i)=>{const v=saved.cast&&saved.cast[a];const k=catalog.voices.indexOf(v);return k>=0?k:catalog.default_cast[i]})
+ $('cast').replaceChildren()
+ for(const i of [catalog.teller,...catalog.actor.map((_,i)=>i).filter(i=>i!==catalog.teller)]){
+  const b=document.createElement('button'),pic=document.createElement('i')
+  pic.style.backgroundImage='url(/ph/nv/'+i+'.png)';b.value=i;b.append(pic,catalog.actor[i]);b.onclick=()=>selectRole(i);$('cast').append(b)
+ }
+ $('nvVoice').replaceChildren();catalog.voices.forEach((n,i)=>$('nvVoice').add(new Option(n,i)))
+ $('added').replaceChildren()
+ for(const n of catalog.added){
+  const row=document.createElement('div'),x=document.createElement('button');row.append(n);x.textContent='Xóa'
+  x.onclick=async()=>{if(confirm('Xóa nhân vật '+n+'?')){await api('/api/ph/xoa-nv',{ten:n});load()}};row.append(x);$('added').append(row)
+ }
+ selectRole(Number.isInteger(saved.actor)&&saved.actor<catalog.actor.length?saved.actor:catalog.teller)
+}
+let started=false
+async function init(){
+ const saved=JSON.parse(localStorage.getItem('phweb')||'{}')
+ await load()
+ if(started)return
+ started=true
+ example=await (await fetch('/ph/mau.txt')).text()
+ for(const id of ['scene','pose','motion'])catalog[id].forEach(s=>$(id).add(new Option(s,s)))
+ scriptBox.value=example;$('scene').value='Ký túc xá';$('pose').value='điện thoại';$('brand').value=catalog.brand
+ for(const id of values){if(id in saved)$(id)[prop(id)]=saved[id];$(id).oninput=refresh}
+ $('speaker').onchange=()=>{cast[actor]=+$('speaker').value;selectRole(actor)}
+ $('voice').onchange=()=>selectRole(actor)
+ $('sample').onclick=()=>{if(!scriptBox.value||confirm('Thay kịch bản đang soạn?')){scriptBox.value=example;refresh()}}
+ $('clear').onclick=()=>{if(confirm('Xóa kịch bản?')){scriptBox.value='';refresh()}}
+ $('add').onclick=()=>insert(catalog.actor[actor]+' ('+($('shot').value?$('shot').value+', ':'')+$('pose').value+', '+$('motion').value+'): ')
+ $('walk').onclick=()=>insert(catalog.actor[actor]+' [kéo vali]\n')
+ $('addScene').onclick=()=>insert('CẢNH: '+$('scene').value+'\n')
+ $('go').onclick=render;$('listen').onclick=listen
+ refresh();films()
+ const job=localStorage.getItem('phjob')
+ if(job){$('go').disabled=true;poll(job)}else{$('go').disabled=false;say('Sẵn sàng')}
+}
+$('enter').onclick=async()=>{try{await api('/api/login',{pw:$('pw').value});$('login').classList.add('an');init()}catch(e){$('pwErr').textContent=e.message}}
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('enter').click()}
+init().catch(e=>say(e.message))
+</script></html>

@@ -109,3 +109,12 @@ Máy quay trong khung giải thích (`mocQuay`, `camKhung`): tự phóng vào d�
 Phụ đề từng chữ (`chiaTu`, `phuDe`): từ đang đọc nằm trong ô vàng. Giờ của từng từ tính theo chỗ có tiếng trong file giọng (`nhip_cau` trong `dung_phim.py`), giọng ngừng thì chữ ngừng.
 
 Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `kéo vali đi` thì máy quay chạy theo.
+
+## Phim Hay – phim hoạt hình 2D (trang `/phim-hay`)
+
+Dán kịch bản kiểu `Mẹ (cười): Con ăn cơm chưa?`, chọn giọng VieNeu miền Bắc cho từng vai, bấm **Dựng phim**. Máy dựng của GitHub chạy khoảng 3–10 phút rồi trả MP4 dọc, ngang hoặc cả hai.
+
+- Máy dựng nằm ở kho `kenhgt247/Phim-hay` (thư mục `phim3`), nhánh ghi ở `PH_REF` trong `web/wrangler.toml`.
+- `.github/workflows/phim-hay.yml` tải kho Phim-hay, dựng bằng `phim3/chay_web.py`, đưa video lên Releases với nhãn `ph-<mã>`.
+- Nhân vật thêm trên trang (ảnh lưới 3×3 + điểm miệng, mắt) lưu ở `phim_hay/nhan_vat/` của kho này; nền trắng được xóa lúc dựng.
+- Dùng chung mật khẩu, mã GitHub và Cloudflare với trang Vẽ Tay, không cần cài thêm gì.
