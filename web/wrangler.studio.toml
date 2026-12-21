@@ -1,0 +1,32 @@
+# Bản nhiều người dùng độc lập; KHÔNG thay wrangler.toml của HD Vẽ Tay.
+name = "lamchoi-video-studio"
+main = "src/studio.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+REPO = "kenhgt247/video"
+PH_REF = "main"
+DAILY_LIMIT = "3"
+QUEUE_LIMIT = "20"
+# Đổi sang "true" sau khi máy dựng riêng đã kết nối.
+RENDER_ENABLED = "false"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lamchoi-video-studio"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "lamchoi-video-private"
+
+# Sau khi xác minh lamchoi.app thuộc tài khoản Cloudflare, có thể bỏ chú thích:
+# [[routes]]
+# pattern = "video.lamchoi.app"
+# custom_domain = true
