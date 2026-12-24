@@ -1,0 +1,26 @@
+TÊN: Nếu cả nhà quên bạn
+KIỂU: phim
+NHẠC: trầm
+VAI: Mực = chó mực
+
+CẢNH: bếp nhà quê, đêm, bàn ăn | Nam, Bố, Em gái, Mẹ
+[Bố: ngồi]
+[Em gái: ngồi]
+[Mẹ: cầm cốc]
+[Nam: mờ đi, buồn]
+KỂ: Nếu một sáng thức dậy, cả nhà đều *quên bạn*, trừ chú chó, thì sao?
+KỂ: Bạn bước vào bếp.
+KỂ: Và chiếc cốc trên tay mẹ, rơi xuống.
+Mẹ (ngạc nhiên): Cháu là ai?
+Mẹ (lo): Cháu vào đây bằng cách nào?
+[Nam: buồn]
+Nam (buồn): Mẹ… con đây mà.
+
+CẢNH: bếp nhà quê, đêm, đèn vàng | Nam, Mực
+[Nam: mờ đi, buồn]
+[Mực: chạy vào, cười]
+KỂ: Chỉ có Mực lao tới, vẫy đuôi như mọi ngày.
+[Nam: rõ lại, ngạc nhiên]
+KỂ: Nó đánh hơi bàn tay bạn.
+[Nam: cười, ngồi]
+KỂ: Và lần đầu tiên trong đêm ấy, có người nhận ra bạn.
