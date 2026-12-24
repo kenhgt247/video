@@ -13,7 +13,7 @@ BỐ CỤC (rất quan trọng, vì tôi sẽ đặt nhân vật vào sau):
 - Chữ trên biển hiệu: ít thôi, ngắn, đúng chữ phồn thể ghi trong danh sách. Không chắc thì để biển trống. Không vẽ logo hay tên thương hiệu thật.
 
 CÁCH LÀM:
-- Mỗi lần vẽ MỘT hình. Trên hình ghi cho tôi đúng một dòng: mã hình (chữ trước dấu | đầu tiên), để tôi biết tải lên chỗ nào.
+- Mỗi lần vẽ MỘT hình. KHÔNG ghi mã hay tên vào trong hình. Mã hình (chữ trước dấu | đầu tiên) chỉ viết ở tin nhắn phía trên hình, để tôi biết tải lên chỗ nào.
 - Vẽ xong hình 1 thì dừng. Tôi nhắn "tiếp" thì vẽ hình kế tiếp theo thứ tự. Tôi nhắn một mã hình thì vẽ lại đúng hình đó.
 - Không hỏi lại, không giải thích dài.
 
