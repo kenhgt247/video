@@ -110,6 +110,14 @@ Phụ đề từng chữ (`chiaTu`, `phuDe`): từ đang đọc nằm trong ô v
 
 Cảnh ẩn dụ (`ADU` trong `may_dien.js`): `ĐÁ RƠI` + `HẤT ĐÁ`, `LỊCH`, `NGÃ RẼ` + `CHỌN`, `BẬC THANG`. Nhân vật tự bước vào cảnh; `đi bộ`, `chạy`, `kéo vali đi` thì máy quay chạy theo.
 
+### Kiểu phim (`KIỂU: phim`, chế độ "Phim nền tranh" trên trang)
+
+- Hình nền tranh tràn màn hình (`ke_chuyen/nen/<mã>.jpg`, 2420×1351), nhân vật vẽ bằng `nguoiP`, máy quay `quayP` tự đổi toàn, trung, cận. Có cả khung dọc và ngang.
+- **Hợp kịch bản** (`hopCanh`): lời kể nhắc việc gì thì nhân vật làm đúng việc đó; cảnh chưa giao việc thì làm việc hợp với nơi (`VIEC`); lời kể nhắc đồ vật thì tự quay cận món đó (`vatTrong`). `KC.khop` cho bảng soát từng câu đi với hình gì.
+- **Nơi chưa có hình** thì máy vẽ tạm bằng `VE_TAM`. Tải hình lên ở mục "Kho nền cho phim" là tự thay. Nơi tự thêm ghi trong `nen/_them.json`.
+- Câu lệnh nhờ ChatGPT vẽ nền: `ke_chuyen/CAU_LENH_NEN.txt`. Kịch bản mẫu: `ke_chuyen/MAU_PHIM.txt`.
+- Thêm động tác: một dòng trong `HANH` (từ gọi) và một dòng trong `HD` (tư thế); đồ đạc đi kèm vẽ ở `doSau` hoặc `doSan`.
+
 ## Phim Hay – phim hoạt hình 2D (trang `/phim-hay`)
 
 Dán kịch bản kiểu `Mẹ (cười): Con ăn cơm chưa?`, chọn giọng VieNeu miền Bắc cho từng vai, bấm **Dựng phim**. Máy dựng của GitHub chạy khoảng 3–10 phút rồi trả MP4 dọc, ngang hoặc cả hai.

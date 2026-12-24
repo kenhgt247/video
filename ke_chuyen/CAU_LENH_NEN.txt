@@ -1,0 +1,70 @@
+Bạn là họa sĩ nền cho phim hoạt hình người que của tôi (chuyện du học sinh, người lao động Việt Nam ở Đài Loan). Hãy vẽ giúp tôi cả bộ hình nền theo DANH SÁCH bên dưới. Tôi gửi kèm 2 hình mẫu: mọi hình phải cùng một nét vẽ, một kiểu tô với hai hình mẫu đó, như do một người vẽ.
+
+NÉT VẼ (giữ y nguyên cho mọi hình):
+- Tranh nền hoạt hình 2D vẽ tay, viền mực đen rõ, nét hơi tự nhiên. Tô màu phẳng có bóng đổ đơn giản, thêm chút chi tiết đời thường. Ánh sáng ấm, có không khí điện ảnh.
+- Không vẽ kiểu ảnh thật, không 3D, không kiểu anime bóng bẩy.
+
+BỐ CỤC (rất quan trọng, vì tôi sẽ đặt nhân vật vào sau):
+- Khung ngang 16:9, kích thước lớn nhất có thể.
+- KHÔNG có người, không có con vật, không có bóng người ở xa.
+- Máy quay ngang tầm mắt, nhìn thẳng vào không gian, phối cảnh rõ.
+- Khoảng giữa hình, từ đáy lên tới gần nửa hình, phải là nền đất hoặc sàn TRỐNG để nhân vật đứng. Đồ đạc để dạt sang hai bên và phía sau.
+- Thứ làm người xem nhận ra nơi này phải nằm gần giữa hình, vì video dọc chỉ lấy phần giữa.
+- Chữ trên biển hiệu: ít thôi, ngắn, đúng chữ phồn thể ghi trong danh sách. Không chắc thì để biển trống. Không vẽ logo hay tên thương hiệu thật.
+
+CÁCH LÀM:
+- Mỗi lần vẽ MỘT hình. Trên hình ghi cho tôi đúng một dòng: mã hình (chữ trước dấu | đầu tiên), để tôi biết tải lên chỗ nào.
+- Vẽ xong hình 1 thì dừng. Tôi nhắn "tiếp" thì vẽ hình kế tiếp theo thứ tự. Tôi nhắn một mã hình thì vẽ lại đúng hình đó.
+- Không hỏi lại, không giải thích dài.
+
+DANH SÁCH (mã | tên | cảnh cần vẽ):
+cho_dem | Chợ đêm Đài Loan | chợ đêm đông vui, hai dãy xe đồ ăn có mái che sọc đỏ trắng, đèn lồng đỏ giăng ngang, khói bếp, mặt đường loáng ánh đèn. Biển: 夜市
+pho_dai | Phố đêm Đài Loan | con phố ban đêm sau mưa, dãy nhà ống có hàng hiên, biển hiệu đèn neon dọc, xe máy đỗ hai bên, vũng nước phản chiếu. Biển: 小吃, 茶
+pho_dai_ngay | Phố Đài Loan ban ngày | phố ban ngày, hàng hiên có cột, xe máy đỗ thành hàng, cục nóng điều hòa, cây bàng nhỏ. Biển: 早餐, 藥局
+ngo_dai | Ngõ nhỏ Đài Loan | ngõ hẹp buổi chiều, tường ốp gạch cũ, chậu cây, dây điện, quần áo phơi trên cao, nắng xiên
+dai_bac_101 | Đài Bắc, tháp cao | đại lộ rộng lúc hoàng hôn, tòa tháp cao nhiều tầng hình đốt tre ở chính giữa phía xa, hàng cây hai bên
+pho_mua_bao | Phố ngày mưa bão | phố vắng trong bão, cửa cuốn đóng, cây nghiêng, nước chảy trên đường, trời xám
+ga_dai_bac | Sảnh ga tàu | sảnh ga lớn trần cao, sàn ca rô đen trắng, bảng giờ tàu, dãy cửa soát vé. Biển: 台北車站
+san_ga | Sân ga | sân ga tàu điện ban ngày, vạch vàng dưới chân, mái che, đường ray, đồng hồ treo. Biển: 月台
+tau_dien | Trong tàu điện | bên trong toa tàu điện sạch sẽ ban ngày, ghế xanh hai bên, tay vịn vòng, lối đi giữa trống, cửa sổ nhìn ra thành phố
+tau_dem | Chuyến tàu đêm | trong toa tàu đêm vắng không một bóng người, đèn trắng lạnh, cửa sổ tối có đèn thành phố lướt qua
+xe_buyt | Trong xe buýt | bên trong xe buýt thành phố, ghế nhựa xanh, cột vịn vàng, nắng chiều qua cửa kính
+tram_xe_buyt | Trạm xe buýt | trạm chờ xe buýt ven đường buổi chiều, mái kính, ghế dài, cột bảng tuyến xe, hàng cây. Biển: 公車站
+cong_dai_hoc | Cổng trường đại học | cổng trường đại học Đài Loan bằng gạch đỏ, đường rợp cây cọ dẫn vào, nắng sớm. Biển: 大學
+san_truong | Sân trường đại học | khuôn viên trường, tòa nhà gạch đỏ có đồng hồ, bãi cỏ, ghế đá, xe đạp dựng bên gốc cây
+lop_hoc | Lớp học | lớp học đại học, bảng xanh có vài chữ Trung đơn giản, bục giảng, bàn ghế dạt hai bên, nắng qua cửa sổ. Trên bảng: 你好
+thu_vien | Thư viện | thư viện yên tĩnh, kệ sách cao hai bên, bàn dài có đèn bàn màu xanh, cửa sổ lớn phía cuối. Biển: 圖書館
+can_tin | Căn tin trường | nhà ăn sinh viên, quầy đồ ăn có khay inox phía sau, dãy bàn ghế hai bên. Biển: 學生餐廳
+hanh_lang_ktx | Hành lang ký túc xá | hành lang ký túc xá ban đêm, dãy cửa phòng, giá giày dép, đèn tuýp, cửa sổ cuối hành lang. Biển: 宿舍
+phong_tro_dai | Phòng trọ ở Đài Loan | phòng trọ một người rất nhỏ ban đêm, giường đơn, bàn học có đèn, tủ lạnh mini, cửa sổ nhìn ra biển hiệu neon, quần áo treo
+cua_hang | Cửa hàng tiện lợi | bên trong cửa hàng tiện lợi sáng đèn, kệ hàng hai bên, tủ nước, quầy thu ngân, nồi trứng luộc trà
+quan_tra_sua | Quán trà sữa | quán trà sữa nhỏ, quầy gỗ có bình trà và ly nhựa, bảng thực đơn hình vẽ, đèn vàng. Biển: 珍珠奶茶
+quan_an_dai | Quán ăn Đài Loan | quán mì bò bình dân, bàn ghế gỗ hai bên, nồi nước dùng bốc khói, đèn lồng, thực đơn giấy đỏ trên tường. Biển: 牛肉麵
+bep_quan | Bếp quán ăn | bếp sau của quán ăn, bồn rửa đầy bát đĩa, bếp ga chảo lớn, kệ inox, hơi nước mờ
+tiem_giat | Tiệm giặt tự động | tiệm giặt tự động ban đêm sáng trắng, hai dãy máy giặt cửa tròn, ghế nhựa chờ, cửa kính nhìn ra phố. Biển: 自助洗衣
+xuong_thuc_pham | Xưởng thực phẩm | xưởng làm cơm hộp sạch, băng chuyền inox, khay thức ăn, đèn trắng, cuộn màng bọc. Biển: 食品工廠
+kho_dong_hang | Kho đóng hàng | kho giao hàng ban đêm, thùng các tông chất cao hai bên, băng chuyền, xe đẩy, cửa kho mở nhìn ra xe tải. Biển: 物流中心
+cong_truong | Công trường | công trường xây dựng ban ngày, giàn giáo, cột bê tông, đống gạch, máy trộn, cần cẩu xa
+nong_trai | Nông trại Đài Loan | ruộng rau xanh thẳng hàng, nhà lưới, núi xa có mây, sáng sớm, sọt rau xếp bên lối đi
+doi_che | Đồi chè | đồi chè bậc thang trên núi cao, biển mây, mặt trời lên, lối đi đất ở giữa
+den_dai | Đền chùa Đài Loan | sân đền thờ Đài Loan mái cong chạm rồng, lư hương lớn bốc khói lệch sang bên, đèn lồng đỏ, trời chiều. Biển: 平安宮
+bien_dai | Bờ biển Đài Loan | bãi biển hoàng hôn, sóng nhẹ, vách đá xa, lối cát trống ở giữa, thuyền nhỏ
+thap_phan | Phố cổ thả đèn trời | phố cổ trên núi ban đêm, đường ray chạy giữa phố, đèn trời bay trên cao, đèn lồng đỏ, nhà gỗ
+san_thuong | Sân thượng đêm | sân thượng chung cư cũ ban đêm, bồn nước inox, dây phơi trống, lan can, thành phố lấp lánh đèn
+cau_vuot | Cầu vượt đêm | cầu vượt đi bộ ban đêm, lan can hai bên, vệt đèn xe phía dưới, tòa nhà cao xung quanh
+cong_vien | Công viên | công viên nhỏ trong thành phố, ghế đá, cây đa lớn, lối đi lát gạch, nhà cao tầng phía sau
+buu_dien | Bưu điện | bên trong bưu điện, quầy màu xanh lá, thùng hàng xếp bên, cân, ghế chờ. Biển: 郵局
+ngan_hang | Ngân hàng | sảnh ngân hàng, quầy giao dịch có vách kính, máy lấy số, ghế chờ, cây cảnh. Biển: 銀行
+so_di_dan | Phòng làm thẻ cư trú | phòng làm thủ tục cư trú, quầy có số, bảng điện tử, ghế chờ thành hàng, kệ tờ khai. Biển: 移民署
+san_bay | Sân bay | sảnh chờ sân bay, tường kính lớn nhìn ra máy bay, ghế chờ hai bên, nắng sớm, bảng giờ bay
+dai_su_quan | Phòng phỏng vấn visa | phòng phỏng vấn xin visa ở Việt Nam, quầy kính, ghế chờ, đồng hồ, cờ nhỏ, không khí nghiêm
+lop_tieng_viet | Lớp tiếng Trung ở Việt Nam | lớp học tiếng Trung nhỏ ở Việt Nam buổi tối, bảng trắng, bàn gỗ dạt hai bên, quạt trần, bản đồ
+truong_cap3 | Trường cấp ba | sân trường cấp ba Việt Nam, dãy nhà vàng hai tầng, cây phượng nở đỏ, cột cờ, ghế đá
+bep_nha | Bếp nhà quê | gian bếp nhà quê miền Bắc, bếp ga cũ, chạn bát, rổ rau, cửa sổ nhìn ra vườn chuối, nắng chiều
+ruong_lua | Ruộng lúa | cánh đồng lúa chín miền Bắc, đường bờ ruộng đất ở giữa, lũy tre xa, trời chiều vàng
+ben_xe | Bến xe khách | bến xe khách tỉnh lẻ ở Việt Nam, xe khách đỗ hai bên, quán nước, mái tôn, sáng sớm sương mờ
+cho | Chợ quê | chợ quê buổi sáng, sạp rau quả thịt cá hai bên, mái bạt nhiều màu, lối đi giữa ướt nước
+pho_viet | Phố Việt Nam | phố nhỏ ở thành phố miền Bắc, nhà ống nhiều màu, dây điện, xe máy, hàng quán vỉa hè, cây xanh
+tra_da | Quán trà đá | quán trà đá vỉa hè dưới gốc cây, ghế nhựa thấp, bàn nhỏ, ấm trà, tường vàng cũ
+
+Bây giờ hãy vẽ hình đầu tiên: cho_dem.
