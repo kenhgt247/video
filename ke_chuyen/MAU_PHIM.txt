@@ -1,0 +1,56 @@
+TÊN: Ba năm ở Đài, một ngày về làng
+KIỂU: phim
+NHẠC: nhẹ
+
+CẢNH: xưởng Đài Loan | Nam
+[Nam: làm việc, mệt]
+KỂ: Ba năm ở Đài, hôm nào gọi về, tôi cũng bảo *con khỏe*.
+[Nam: lau mồ hôi, mệt]
+KỂ: Tan ca mười giờ đêm, áo ướt hai lần.
+
+CẢNH: chuyến tàu đêm | Nam
+[Nam: nắm tay vịn, buồn]
+KỂ: Chuyến tàu cuối, cả toa chỉ có mình tôi.
+
+CẢNH: phòng trọ ở Đài Loan | Nam
+[Nam: ăn mì]
+KỂ: Bữa tối là bát mì gói, ăn cho xong.
+
+CẢNH: ký túc xá, đêm + bếp nhà quê | Nam, Mẹ
+[Nam: gọi điện, cười]
+[Mẹ: gọi điện]
+Mẹ (ấm áp): Con ăn cơm chưa?
+Nam (cười): Con ăn rồi. Có cả canh cá mẹ ạ.
+KỂ: Mẹ im một lúc.
+Mẹ (ấm áp, chốt): Canh cá mà mẹ nghe tiếng xé gói mì?
+
+BẢNG: Một tháng của tôi | ghi chú: Ví dụ, đơn vị Đài tệ
++ Lương làm thêm = 15.680
++ Ăn, ở, bảo hiểm = -12.326
+KỂ: Làm thêm hai mươi giờ một tuần, trừ ăn, trừ ở.
++ Còn lại = 3.354
+KỂ: Còn hơn ba nghìn Đài tệ, tôi bỏ riêng vào phong bì.
+
+CẢNH: sân bay | Nam
+[Nam: kéo vali đi]
+KỂ: Ra trường, tôi mua *vé một chiều* về nhà.
+
+CẢNH: cổng làng, chiều | Nam
+[Nam: đạp xe, cười]
+KỂ: Từ bến xe về, tôi mượn cái xe đạp cũ.
+KỂ: Đường làng vẫn thế, chỉ có tôi là khác.
+
+CẢNH: sân nhà quê | Mẹ
+[Mẹ: phơi đồ]
+KỂ: Mẹ đang phơi đồ. Chưa biết gì cả.
+
+CẢNH: sân nhà quê | Mẹ, Nam
+[Nam: cười, vẫy tay]
+Nam (cười): Mẹ ơi, con về rồi!
+Mẹ (ngạc nhiên, giật mình): Ơ… thằng Nam!
+[Nam: ôm mẹ]
+KỂ: Tôi định nói nhiều lắm. Cuối cùng chẳng nói được câu nào.
+Mẹ (ấm áp): Ăn cơm chưa con?
+
+KẾT: Đi xa mấy năm, | mẹ vẫn hỏi một câu. | Mẹ bạn hay hỏi câu gì?
+NGUỒN: Con số trong bảng chỉ là ví dụ, tính theo hai mươi giờ làm thêm một tuần.
