@@ -1,0 +1,52 @@
+TÊN: Tuyết đầu mùa, câu nói dối đầu tiên
+KIỂU: phim
+NHẠC: nhẹ
+
+CẢNH: phố tuyết Hàn Quốc | Nam
+[Nam: đi bộ lại gần, cười]
+KỂ: Lần đầu thấy tuyết, tôi vui như *trẻ con*.
+[Nam: chụp ảnh, cười]
+KỂ: Chụp một phát, gửi ngay cho mẹ.
+
+CẢNH: phố tuyết Hàn Quốc, đêm + bếp nhà quê | Nam, Mẹ
+[Nam: gọi điện, cười]
+[Mẹ: gọi điện]
+Mẹ (ấm áp): Có lạnh không con?
+Nam (cười): Không lạnh tí nào mẹ ạ!
+Mẹ (nghiêm, chốt): Thế sao răng con va lập cập?
+
+CẢNH: bếp quán ăn Hàn Quốc | Nam
+[Nam: rửa bát, mệt]
+KỂ: Thật ra tối nào tôi cũng rửa bát tới khuya.
+[Nam: lau mồ hôi, mệt]
+KỂ: Trong bếp thì nóng, ra cửa thì cóng.
+
+CẢNH: cửa hàng tiện lợi Hàn Quốc | Nam
+[Nam: ăn mì]
+KỂ: Tan ca, tôi vào ăn bát mì cho ấm.
+[Nam: đếm tiền, buồn]
+KỂ: Áo phao thì đắt, thôi để tháng sau.
+
+CẢNH: phòng siêu nhỏ ở Hàn | Nam
+[Nam: nằm ngủ]
+KỂ: Phòng bé xíu, tôi mặc cả ba áo đi ngủ.
+
+CẢNH: ngõ dốc Hàn Quốc | Nam
+[Nam: bê thùng, ngạc nhiên]
+KỂ: Hai tuần sau, có thùng hàng từ quê gửi sang.
+
+CẢNH: phòng siêu nhỏ ở Hàn | Nam
+[Nam: xếp vali, ngạc nhiên]
+KỂ: Bên trong là cái *áo bông cũ* của bố.
+[Nam: đọc thư, buồn]
+KỂ: Kèm lá thư, chữ mẹ nguệch ngoạc.
+[Nam: ngồi, khóc]
+KỂ: Bố bảo ở nhà không lạnh, con mặc đi.
+
+CẢNH: sân trường hoa anh đào | Nam
+[Nam: đi bộ lại gần, cười]
+KỂ: Hoa nở rồi, tôi vẫn mặc cái áo ấy.
+KỂ: Giờ tôi mới biết mình nói dối giống ai.
+
+KẾT: Cả nhà ai cũng bảo, | không lạnh tí nào. | Bố mẹ bạn hay nói dối câu gì?
+CHỮ BÌA: Không lạnh | tí nào
