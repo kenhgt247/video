@@ -269,7 +269,7 @@ const hoi = {}; function confirmNhe(k) { if (hoi[k]) { hoi[k] = 0; $('tt').textC
 /* ---- câu lệnh riêng cho kiểu phim nền tranh ---- */
 const CHU_DE = [['Ngày đầu sang Đài', 'lạc đường, không biết tiếng, bữa ăn đầu tiên, nhận phòng'], ['Làm thêm, tan ca', 'ca đêm, đồng nghiệp, ông chủ, lần đầu nhận lương'], ['Gọi điện về nhà', 'nói dối là ổn, mẹ đoán ra, bố cầm máy rồi im lặng'], ['Tiền nong, tiết kiệm', 'cuối tháng hết tiền, bẻ từng khoản chi, gửi tiền về'], ['Tình bạn cùng phòng', 'giận nhau vì chuyện nhỏ, chăm nhau lúc ốm, chia nhau bát mì'], ['Tình yêu xa', 'lệch giờ, cuộc gọi hụt, món quà gửi về'], ['Tết xa nhà', 'giao thừa trong ca làm, nồi bánh chưng ở ký túc xá'], ['Học hành, thi cử', 'nghe giảng không hiểu, thi tiếng Trung, thuyết trình'], ['Hiểu lầm hài hước', 'nói sai tiếng Trung, gọi nhầm món, đi nhầm tàu'], ['Đồ ăn và nỗi nhớ', 'nấu món mẹ hay nấu, chợ đêm, gói gia vị giấu trong vali'], ['Về thăm quê', 'về không báo trước, làng thay đổi, bố mẹ già đi'], ['Bão, động đất, ốm đau', 'ngày bão nghỉ học, một mình đi viện, người lạ giúp đỡ'], ['Trước ngày đi', 'xếp vali, bữa cơm cuối, bố chở ra bến xe'], ['Ra trường, chọn đường', 'ở lại hay về, đi xin việc, buổi phỏng vấn']];
 const phimCu = () => [...new Set((window.DS || []).filter(v => ['phim', 'duhoc'].includes(v.che || 'duhoc')).map(v => v.title).filter(Boolean))].slice(0, 25);
-const noiPhim = () => { const co = [], tam = []; Object.entries(KC.NEN).forEach(([id, n]) => { if (['san_khau', 'may_bay'].includes(id)) return; (NEN_CO && NEN_CO.has(n.file || id) ? co : tam).push(n.ten.includes(',') ? n.k.split('|')[0].replace(/^./, c => c.toUpperCase()) : n.ten); }); return `Nơi ĐÃ CÓ tranh đẹp, dùng nhiều nhất có thể: ${co.join(', ') || '(chưa có)'}.\nNơi máy vẽ tạm, chỉ dùng khi chuyện thật sự cần: ${tam.join(', ') || '(không còn)'}.`; };
+const noiPhim = () => { const co = [], tam = []; Object.entries(KC.NEN).forEach(([id, n]) => { if (['san_khau', 'may_bay'].includes(id)) return; (NEN_CO && NEN_CO.has(n.file || id) ? co : tam).push(n.ten.includes(',') ? n.k.split('|')[0].replace(/^./, c => c.toUpperCase()) : n.ten); }); return `Nơi ĐÃ CÓ tranh, gần như mọi cảnh phải chọn trong đây: ${co.join(', ') || '(chưa có)'}.\n${tam.length ? `Nơi CHƯA có tranh, cả phim nhiều nhất 1 cảnh, tốt nhất là không dùng: ${tam.join(', ')}.` : ''}`; };
 function luatPhim(nhieu) { const t = KC.tuDien(), s = +$('dai').value, soCanh = s <= 60 ? '6 đến 8' : s <= 90 ? '7 đến 10' : '11 đến 16', soTu = `${Math.round(s * 2.6)} đến ${Math.round(s * 3)}`; return `PHIM: khung dọc, khoảng ${s} giây, tổng ${soTu} tiếng tính cả lời kể và lời thoại, ${soCanh} cảnh, ít nhất ${s <= 60 ? 4 : s <= 90 ? 5 : 7} nơi khác nhau. Mỗi cảnh 1 đến 4 câu.
 
 CÂU CHUYỆN
@@ -294,7 +294,8 @@ HÌNH PHẢI KHỚP LỜI (quan trọng nhất)
 - Ngoài đường, máy cho người đi dọc theo con đường trong tranh. Viết [Nam: đi bộ lại gần] để thấy mặt, hợp lúc nói chuyện hay mới tới nơi. Viết [Nam: đạp xe ra xa] để thấy lưng, hợp lúc rời đi, ngắm cảnh, cô đơn.
 - Dùng được với: đi bộ, chạy, đạp xe, đi xe máy, kéo vali đi. Mỗi phim nên có 2 đến 3 cảnh di chuyển, đổi hướng cho khác nhau.
 - Ăn ngoài phố hay chợ đêm: viết [Nam: ăn mì], máy tự đặt bàn ghế cạnh quán, người đi cùng tự ngồi chung bàn.
-- Ngồi nghỉ ngoài đường: [Nam: ngồi], máy tự đặt ghế bên đường.
+- Ngồi nghỉ ngoài đường, trên tàu, trên xe buýt: [Nam: ngồi], máy tự chọn đúng chỗ có ghế.
+- Trong phòng trọ ở Đài Loan: [Nam: nằm ngủ] là nằm đúng giường, [Nam: mở tủ lạnh] là mở đúng cái tủ lạnh trong phòng. Buổi tối nhớ ghi đêm: CẢNH: phòng trọ ở Đài Loan, đêm.
 
 VIẾT ĐÚNG MẪU NÀY (máy đọc từng dòng, sai chữ là hỏng):
 TÊN: vế một, vế hai   (ngắn, vế hai gây tò mò)

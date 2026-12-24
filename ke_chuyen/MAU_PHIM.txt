@@ -12,7 +12,7 @@ CẢNH: chuyến tàu đêm | Nam
 [Nam: nắm tay vịn, buồn]
 KỂ: Chuyến tàu cuối, cả toa chỉ có mình tôi.
 
-CẢNH: phòng trọ ở Đài Loan | Nam
+CẢNH: phòng trọ ở Đài Loan, đêm | Nam
 [Nam: ăn mì]
 KỂ: Bữa tối là bát mì gói, ăn cho xong.
 
