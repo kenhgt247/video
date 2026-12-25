@@ -1,0 +1,53 @@
+TÊN: Tiền Mất Giá Một Triệu Lần - Tập 1
+KIỂU: một người kể
+KHUNG: TIỀN CẢ NƯỚC MẤT GIÁ | TRỪ TIỀN NÉM VÀO TÔI
+VAI: Ngọc = nữ chính nghèo; Tuấn = thiếu gia; Bà Nga = mẹ chồng; Linh = trà xanh; Cô Tư = cô hàng xóm; Chú Ba = bảo vệ; Ông Lâm = lão gia chủ tịch; Phong = tổng tài
+NGƯỜI KỂ: Ngọc
+CẢNH: biệt thự
+KỂ: Chồng tôi ném hai triệu xuống đất, bảo tôi nhặt rồi cút. | Tuấn (vênh, chỉ tay, nói); Ngọc (ái ngại)
+KỂ: Tôi quỳ xuống, nhặt từng tờ. | Ngọc (ái ngại, quỳ); Bà Nga (cười, chống nạnh)
+KỂ: Mẹ chồng giẫm chân lên tờ cuối cùng. | Bà Nga (vênh, khoanh tay)
+KỂ: Bà hỏi, ba năm làm dâu, chừng này còn nhiều quá phải không? | Bà Nga (cười, nói); Linh (cười, che miệng)
+KỂ: Họ không biết, mười phút nữa, hai triệu này mua được cả căn nhà họ đang đứng. | HÌNH: tiền (HAI TRIỆU)
+KỂ: Chính tôi cũng chưa biết. | Ngọc (ngơ)
+CẢNH: quán cà phê
+KỂ: Chín giờ đúng, ti vi trong quán tắt phụt, rồi sáng trở lại. | HÌNH: ti vi (TIN KHẨN)
+KỂ: Tiền cả nước vừa mất giá một triệu lần. | HÌNH: biểu đồ (SẬP GIÁ)
+KỂ: Cốc trà đá năm nghìn, bây giờ là năm tỷ. | HÌNH: cốc nước (NĂM TỶ)
+KỂ: Cô chủ quán ôm két tiền, gào khóc giữa nhà. | Cô Tư (khóc, ôm đầu)
+KỂ: Tôi run run đưa cô một tờ năm mươi nghìn, xin cô đừng mắng. | Ngọc (ái ngại, đưa tay); Cô Tư (khóc)
+KỂ: Máy soi tiền kêu một tiếng. Cô tái mặt. | Cô Tư (sốc, che miệng)
+KỂ: Tờ này vẫn còn nguyên giá trị. | HÌNH: tiền (CÒN NGUYÊN GIÁ)
+KỂ: Tôi rút tờ khác, tiền lương của chính tôi. Nó là giấy vụn. | HÌNH: giấy xé
+KỂ: Vậy là, chỉ có tiền chồng tôi ném xuống mới còn giá. | NỔI BẬT: Ngọc (sốc, nhìn tay)
+KỂ: Hai triệu trong túi tôi, giờ bằng hai nghìn tỷ. | HÌNH: tiền (HAI NGHÌN TỶ)
+CẢNH: ngân hàng
+KỂ: Tôi chạy tới ngân hàng, bảo vệ chặn lại vì tôi đi dép lê. | Chú Ba (giận, chỉ tay, nói); Ngọc (lạnh)
+KỂ: Đúng lúc đó, chồng tôi bước vào cùng cô bồ. | VÀO: Tuấn (ái ngại, ôm đầu)
+KỂ: Nhà họ có trăm tỷ. Sáng nay, trăm tỷ ấy chỉ mua được hai mươi cốc trà đá. | Tuấn (sốc, ôm đầu); Linh (khóc)
+KỂ: Vậy mà thấy tôi, anh ta vẫn cố cười. | Tuấn (vênh, đút túi); Ngọc (lạnh)
+KỂ: Anh ta hỏi, theo tôi tới tận đây để xin thêm à? | Tuấn (vênh, chỉ tay, nói); Linh (cười)
+KỂ: Tôi nói, đúng rồi, anh ném thêm đi. | Ngọc (vênh, đưa tay, nói); Tuấn (ngơ)
+KỂ: Anh ta tưởng tôi điên, móc ví, ném cả xấp vào mặt tôi. | HÌNH: tiền (NĂM MƯƠI TRIỆU)
+KỂ: Trong tay anh ta, đó là giấy vụn. Rơi xuống chân tôi, nó thành năm mươi nghìn tỷ. | Ngọc (cười, khoanh tay); Tuấn (cười)
+KỂ: Giám đốc ngân hàng lao ra, giày còn chưa kịp xỏ. | VÀO: Ông Lâm (sốc, run)
+KỂ: Ông chạy lướt qua chồng tôi, rồi cúi gập người trước tôi. | Ông Lâm (sốc, cúi chào); Ngọc (lạnh)
+KỂ: Nụ cười trên mặt anh ta tắt ngấm. | Tuấn (sốc)
+KỂ: Tôi chỉ hỏi một câu: căn nhà của họ còn nợ bao nhiêu? | Ngọc (lạnh, nói); Ông Lâm (ái ngại)
+KỂ: Mười lăm phút sau, sổ đỏ mang tên tôi. | HÌNH: giấy tờ (SỔ ĐỎ)
+CẢNH: biệt thự
+KỂ: Tôi quay về, đứng đúng chỗ sáng nay tôi đã quỳ. | Ngọc (vênh, khoanh tay); Bà Nga (giận, chỉ tay, nói)
+KỂ: Bà giơ tay định tát. Tôi chìa sổ đỏ ra. | HÌNH: giấy tờ (CHỦ NHÀ MỚI)
+KỂ: Bàn tay bà khựng lại giữa không trung. | Bà Nga (sốc, giơ tay)
+KỂ: Tôi thả hai triệu xuống sàn, và nói, nhặt đi. | Ngọc (lạnh, chỉ tay, nói); Bà Nga (sốc)
+KỂ: Cả nhà họ quỳ xuống nhặt từng tờ. | Tuấn (khóc, quỳ); Bà Nga (khóc, quỳ)
+KỂ: Nhưng tay họ vừa chạm vào, tiền hóa thành giấy vụn. | HÌNH: giấy xé
+KỂ: Lúc đó tôi mới hiểu ra một điều đáng sợ. | NỔI BẬT: Ngọc (sốc, ôm đầu)
+KỂ: Tiền chỉ có giá trị, khi người ta khinh tôi. | HÌNH: tim vỡ
+KỂ: Nghĩa là từ giờ, ai tử tế với tôi, tôi sẽ mất trắng. | Ngọc (khóc)
+CẢNH: cổng biệt thự
+KỂ: Ngoài cổng, dưới mưa, có một người đàn ông đang đứng chờ. | VÀO: Phong (dịu dàng)
+KỂ: Anh nói, em khổ đủ rồi, để anh lo cho em. | Phong (dịu dàng, đưa tay, nói); Ngọc (sốc)
+KỂ: Điện thoại tôi rung lên. Tài khoản vừa bay mất một nửa. | HÌNH: điện thoại (MẤT MỘT NỬA)
+KẾT: Giữ tiền, hay giữ người? | Xem tiếp tập 2
+BÀI ĐĂNG: Cả nước mất trắng, chỉ có tiền người ta ném vào mặt cô ấy là còn giá trị. Càng bị khinh càng giàu, vậy nếu có người thương cô thật lòng thì sao? #phimngan #tienmatgia #vamat #phimhoathinh #xuhuong
