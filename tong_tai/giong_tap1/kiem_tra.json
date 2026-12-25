@@ -1,0 +1,97 @@
+[
+ {
+  "cau": "Tôi là Trần Bách, tổng tài nghìn tỷ.",
+  "nghe": "Tôi là Trần Bách, tổng tài nghiệm tỷ.",
+  "diem": 0.93
+ },
+ {
+  "cau": "Sáng nay tôi mua luôn cả tòa nhà, chỉ vì thang máy chậm ba giây.",
+  "nghe": "Sáng nay tôi mua luôn cả to nhà, chỉ vì thang máy chậm 3 giây.",
+  "diem": 0.98
+ },
+ {
+  "cau": "Chủ tịch! Cẩn thận vỏ chuối!",
+  "nghe": "Chủ tịch, cẩn thận vỏ chuối.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Bách ơi! Dậy đi phụ hồ, muộn rồi con!",
+  "nghe": "Bác ơi, dậy đi phụ hồ muộn rồi con.",
+  "diem": 0.99
+ },
+ {
+  "cau": "Bà là ai? Trợ lý của tôi đâu?",
+  "nghe": "Bà là ai? Chợ lý của tôi đâu?",
+  "diem": 0.93
+ },
+ {
+  "cau": "Tao là mẹ mày! Trợ lý là cái gì, có ăn được không?",
+  "nghe": "Tao là mẹ máy trợ lý là cái gì có ăn được không?",
+  "diem": 0.98
+ },
+ {
+  "cau": "Tờ lịch ghi năm hai nghìn không trăm linh năm. Còn tôi là thằng phụ hồ, nợ ba mươi triệu.",
+  "nghe": "Tờ lịch ghi năm 2000 năm, còn tôi là thằng Phụ Hồ nỡ 30 triệu.",
+  "diem": 0.76
+ },
+ {
+  "cau": "Bà con nghe đây! Sau này, ai cũng dùng điện thoại không có nút bấm!",
+  "nghe": "Bà con nghe đây, sau này ai cũng dùng điện thoại không có nút bấm.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Không có nút, thì bấm vào đâu hả cháu?",
+  "nghe": "Không có lút. Thì bấm vào đâu hả cháu?",
+  "diem": 0.97
+ },
+ {
+  "cau": "Quẹt! Quẹt bằng ngón tay!",
+  "nghe": "Quệt, quệt bằng ngón tay.",
+  "diem": 0.91
+ },
+ {
+  "cau": "Khổ thân. Chắc hôm qua ngã, đập đầu vào đống gạch.",
+  "nghe": "Khổ thân chắc không qua ngã, đập đầu vào đống gạch.",
+  "diem": 0.96
+ },
+ {
+  "cau": "Thằng Bách! Ba mươi triệu, bao giờ trả?",
+  "nghe": "Thằng Bách 30 triệu bao giờ trả?",
+  "diem": 0.91
+ },
+ {
+  "cau": "Ba mươi triệu? Bằng tiền tôi boa cho bảo vệ!",
+  "nghe": "30 triệu, bằng tiền tôi boa cho bảo vệ.",
+  "diem": 0.92
+ },
+ {
+  "cau": "Thế thì boa cho tao đi!",
+  "nghe": "Thế thì bóa cho tao đi.",
+  "diem": 0.95
+ },
+ {
+  "cau": "Túi tôi có đúng hai nghìn đồng, và một cái vỏ chuối.",
+  "nghe": "Tui tôi có đúng 2 nghìn đồng và 1 cái vỏ chuối.",
+  "diem": 0.98
+ },
+ {
+  "cau": "Ba ngày nữa không trả, tao lấy mảnh ruộng nhà mày!",
+  "nghe": "3 ngày nữa không trả, tao lấy mảnh ruộn nhà mày.",
+  "diem": 0.99
+ },
+ {
+  "cau": "Ông ta đâu biết, hai mươi năm sau, mảnh ruộng ấy là trung tâm thương mại nghìn tỷ.",
+  "nghe": "Ông ta đấu biết 20 năm sau, mảnh ruộng ấy là trung tâm thương mại nghìn tỷ.",
+  "diem": 0.95
+ },
+ {
+  "cau": "Mẹ! Mảnh ruộng nhà mình, tuyệt đối không được bán!",
+  "nghe": "Mẹ, mảnh ruộn nhà mình tuyệt đối không được bán.",
+  "diem": 0.99
+ },
+ {
+  "cau": "Ruộng à? Mẹ vừa đổi lấy con lợn này rồi!",
+  "nghe": "Rộng à? Mẹ vừa đổi lấy con lợn này rồi.",
+  "diem": 0.99
+ }
+]
