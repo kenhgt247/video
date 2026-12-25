@@ -3,10 +3,12 @@
 import PAGE from './page.html';
 import KC_PAGE from './ke_chuyen.html';
 import PH_PAGE from './phim_hay.html';
+import KT_PAGE from './kich_tinh.html';
 
 const WF = 'render.yml';
 const KC_WF = 'ke-chuyen.yml';        // phim người que (kênh Chuyện du học)
 const PH_WF = 'phim-hay.yml';         // phim hoạt hình 2D, máy dựng ở kho kenhgt247/Phim-hay
+const KT_WF = 'kich-tinh.yml';        // phim kịch tính (tổng tài, thần y, xuyên không), máy dựng ở tong_tai/
 const enc = new TextEncoder();
 
 async function sha256(s) {
@@ -254,6 +256,9 @@ export default {
     if (p === '/phim-hay' || p === '/phim-hay/') {
       return new Response(PH_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
+    if (p === '/kich-tinh' || p === '/kich-tinh/') {
+      return new Response(KT_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+    }
     if (p === '/ke-chuyen' || p === '/ke-chuyen/') {
       return new Response(KC_PAGE, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
@@ -381,6 +386,51 @@ export default {
         const keep = list.filter(nv => nv.ten !== ten);
         if (keep.length === list.length) return err('Chỉ xóa được nhân vật anh tự thêm.');
         await phSaveUser(env, keep, sha, 'Phim Hay: xóa nhân vật ' + ten);
+        return json({ ok: true });
+      }
+      // ---------- PHIM KỊCH TÍNH ----------
+      let kt = p.match(/^\/kt\/(nhan_vat|kho|may)\.js$/);
+      if (kt || p === '/kt/mau.txt') {
+        const r = await rawFile(env, kt ? `tong_tai/${kt[1]}.js` : 'tong_tai/phim/trong_sinh_thu.txt');
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': (kt ? 'text/javascript' : 'text/plain') + '; charset=utf-8', 'cache-control': 'private, max-age=60' } });
+      }
+      kt = p.match(/^\/kt\/nen\/(cu\/)?([a-z0-9_]+\.jpg)$/);
+      if (kt) {
+        const r = await rawFile(env, `${kt[1] ? 'ke_chuyen' : 'tong_tai'}/nen/${kt[2]}`);
+        if (!r.ok) return new Response('Không có', { status: 404 });
+        return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'private, max-age=604800' } });
+      }
+      if (p === '/api/kt/tao' && req.method === 'POST') {
+        const d = await req.json(), script = String(d.script || '');
+        if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
+        if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút). Hãy chia thành nhiều tập.');
+        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50 });
+        const r = await gh(env, `/actions/workflows/${KT_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
+        if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
+        return json({ ok: true, id });
+      }
+      kt = p.match(/^\/api\/kt\/trangthai\/([a-z0-9]+)$/);
+      if (kt) return json(await status(env, kt[1], 'kt', KT_WF));
+      kt = p.match(/^\/kt\/v\/([a-z0-9]+)(?:\/(tai|bia|ngang|ngang_tai))?$/);
+      if (kt) return videoProxy(req, env, kt[1], kt[2] === 'tai' ? '1' : kt[2] || '', 'kt');
+      if (p === '/api/kt/ds') {
+        const items = [];
+        for (const r of await ghJson(env, '/releases?per_page=60') || []) {
+          if (!r.tag_name.startsWith('kt-')) continue;
+          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, file_ngang: info.file_ngang, co_doc: info.co_doc, bai: info.bai || '', script: info.script || '', doc_chua_ro: info.doc_chua_ro || [] });
+        }
+        return json({ items });
+      }
+      if (p === '/api/kt/xoa' && req.method === 'POST') {
+        const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
+        const rel = id && await ghJson(env, `/releases/tags/kt-${id}`);
+        if (rel) {
+          await gh(env, `/releases/${rel.id}`, { method: 'DELETE' });
+          await gh(env, `/git/refs/tags/kt-${id}`, { method: 'DELETE' });
+        }
         return json({ ok: true });
       }
       // ---------- KỂ CHUYỆN (phim người que) ----------
