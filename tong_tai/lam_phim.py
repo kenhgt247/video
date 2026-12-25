@@ -13,7 +13,7 @@ def mo(p, script):
     try: b = p.chromium.launch(args=a)
     except Exception: b = p.chromium.launch(args=a, channel='chrome')
     pg = b.new_page(); loi = []; pg.on('pageerror', lambda e: loi.append(str(e))); pg.goto(f'file://{O}/may.html')
-    kb = pg.evaluate('s=>{window.kb=doc(s);return {ten:kb.ten,nhac:kb.nhac,loi:kb.loi,bao:kb.bao,bai:kb.bai,canh:kb.canh.length}}', script); return b, pg, loi, kb
+    kb = pg.evaluate('s=>{window.kb=doc(s);return {ten:kb.ten,kieu:kb.kieu,nhac:kb.nhac,loi:kb.loi,bao:kb.bao,bai:kb.bai,canh:kb.canh.length}}', script); return b, pg, loi, kb
 anh = lambda pg, js, *a: base64.b64decode(pg.evaluate(js, *a).split(',')[1])
 def phan(tam, n, a, b):  # một tiến trình dựng một khúc hình
     d = json.load(open(f'{tam}/du_lieu.json', encoding='utf-8')); ng = int(n == 'ngang'); ra = f'{tam}/{n}_{a:06d}.mp4'
@@ -24,6 +24,8 @@ def phan(tam, n, a, b):  # một tiến trình dựng một khúc hình
             for u in pg.evaluate("([a,n,g])=>{const r=[];for(let i=a;i<n;i++){ve(i/30,g);r.push(C.toDataURL('image/jpeg',.92))}return r}", [i, min(b, i + 10), ng]): f.stdin.write(base64.b64decode(u.split(',')[1]))
         f.stdin.close(); assert f.wait() == 0 and not loi, loi
     os.rename(ra + '.t.mp4', ra)
+def nhanh(x, k):  # kể liền mạch: đọc nhanh hơn một chút, giữ nguyên cao độ
+    y = subprocess.run([FF, '-v', 'error', '-f', 'f32le', '-ar', str(D.SR), '-ac', '1', '-i', '-', '-af', f'atempo={k}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes(), capture_output=True).stdout; return np.frombuffer(y, np.float32).copy()
 def lam(job, out, gd=None, che='ca'):
     t0 = time.time(); os.makedirs(out, exist_ok=True); tam = f'{out}/_tam'; os.makedirs(tam, exist_ok=True); kt = []
     with sync_playwright() as p:
@@ -31,6 +33,7 @@ def lam(job, out, gd=None, che='ca'):
         if not kb['loi']: raise RuntimeError('Kịch bản chưa có câu thoại nào đúng dạng "Tên (nét mặt): lời". Hãy xem kịch bản mẫu.')
         if gd: giong = [D.doc_wav(f'{gd}/{i:02d}.wav') for i in range(len(kb['loi']))]
         else: giong, kt = D.doc_giong(kb['loi'], tam)
+        if kb['kieu'] == 'ke': giong = [nhanh(x, 1.1) for x in giong]
         D.log(f'Giọng xong sau {time.time() - t0:.0f}s'); dai = [round(len(x) / D.SR, 3) for x in giong]; tl = pg.evaluate('d=>dung(kb,d)', dai)
         w, env = D.tron_tieng(tl, giong, job.get('nhac') or kb['nhac'], float(job.get('nhac_vol', 50)), tam); json.dump({'script': job['script'], 'dai': dai, 'env': env}, open(f'{tam}/du_lieu.json', 'w', encoding='utf-8'), ensure_ascii=False)
         ban = [n for n in ('doc', 'ngang') if che in ('ca', n)]; pg.evaluate('async()=>{await nap(kb)}')
@@ -47,7 +50,7 @@ def lam(job, out, gd=None, che='ca'):
     for n in ban:
         ds = sorted(f for f in os.listdir(tam) if f.startswith(n + '_') and f.endswith('.mp4') and not f.endswith('.t.mp4')); open(f'{tam}/{n}.txt', 'w').write(''.join(f"file '{f}'\n" for f in ds)); tep[n] = ten + ('_ngang_16x9' if n == 'ngang' else '') + '.mp4'
         subprocess.run([FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tam}/{n}.txt', '-i', aac, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', f'{out}/{tep[n]}'], check=True)
-    return {'ok': True, 'loai': 'kich_tinh', 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': tep.get('doc') or tep.get('ngang'), 'file_ngang': tep.get('ngang', ''), 'co_doc': 'doc' in tep, 'canh_bao': kb['bao'], 'bai': kb['bai'][:3000], 'doc_chua_ro': [k['cau'] for k in kt if k['diem'] < .8][:20], 'phut_dung': round((time.time() - t0) / 60, 1), 'script': job['script']}
+    return {'ok': True, 'loai': 'kich_tinh', 'kieu': kb['kieu'], 'title': kb['ten'], 'seconds': round(tl['T'], 1), 'file': tep.get('doc') or tep.get('ngang'), 'file_ngang': tep.get('ngang', ''), 'co_doc': 'doc' in tep, 'canh_bao': kb['bao'], 'bai': kb['bai'][:3000], 'doc_chua_ro': [k['cau'] for k in kt if k['diem'] < .8][:20], 'phut_dung': round((time.time() - t0) / 60, 1), 'script': job['script']}
 if __name__ == '__main__':
     if sys.argv[1] == '--phan': phan(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5])); sys.exit()
     f, out = sys.argv[1:3]; che = sys.argv[3] if len(sys.argv) > 3 else 'ca'; os.makedirs(out, exist_ok=True)
