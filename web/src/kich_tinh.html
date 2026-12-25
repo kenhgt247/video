@@ -14,7 +14,7 @@ button,.nut{border:1.5px solid var(--den);background:#fff;border-radius:13px;pad
 .chinh{background:var(--do);border-color:var(--do);color:#fff}.toi{background:var(--den);color:var(--vang)}button:disabled{opacity:.45;cursor:default}.rong{width:100%}.to{min-height:56px;font-size:17px}.hang{display:flex;gap:8px;flex-wrap:wrap}.hang>*{flex:1}
 .nho{padding:7px 12px;min-height:44px;font-size:14px}.ds button{display:block;width:100%;text-align:left;margin-top:9px;padding:13px 15px}.ds small{display:block;font-weight:500;color:var(--phu);font-size:13px;line-height:1.4}.ds .chinh small{color:#ffdcd8}
 .mo3{margin-top:14px}.mo3 .nut{font-size:14px;border-color:var(--vien)}
-#kb{height:300px;font-size:15px}#dem{font-size:14px;font-weight:700;margin:10px 0}#bao{margin:8px 0 0;padding:0;list-style:none;font-size:14px}#bao button{background:#ffeccd;border:0;border-radius:10px;padding:9px 12px;margin-top:6px;width:100%;justify-content:flex-start;text-align:left;font-weight:600;min-height:44px;font-size:14px}
+#kb{height:300px;font-size:15px}#dem{font-size:14px;font-weight:700;margin:10px 0}#thieu{background:#c8202f;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;font-weight:600}#bao{margin:8px 0 0;padding:0;list-style:none;font-size:14px}#bao button{background:#ffeccd;border:0;border-radius:10px;padding:9px 12px;margin-top:6px;width:100%;justify-content:flex-start;text-align:left;font-weight:600;min-height:44px;font-size:14px}
 #khungxem{background:var(--den);border-radius:16px;overflow:hidden;display:grid;place-items:center;position:relative;cursor:pointer}canvas#c{display:block;max-width:100%;max-height:60vh}
 #play{position:absolute;width:74px;height:74px;border-radius:50%;background:rgba(200,32,44,.94);border:0;padding:0 0 0 6px;pointer-events:none}#play svg{width:30px;fill:#fff}
 #thanh{width:100%;accent-color:var(--do);margin:12px 0 4px;padding:0;border:0;background:none;height:34px}.gio{display:flex;justify-content:space-between;font-size:13px;color:var(--phu);font-weight:600;margin-bottom:10px}
@@ -51,14 +51,14 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <div class=hang style="margin:10px 0 14px"><button id=layloi>Lấy lời</button><button id=l6 class=toi>Chép lệnh học phim</button></div></details>
 <div class=ds>
 <button id=l1>Chép lệnh A: dàn ý cả bộ <span id=sbo>10</span> tập<small>Làm đầu tiên. AI nghĩ cả bộ phim, chưa viết chi tiết.</small></button>
-<button id=l2 class=chinh>Chép lệnh B: viết tập <span id=stap>1</span><small>Dán tiếp vào cùng cuộc trò chuyện đó, mỗi tập một lần.</small></button>
+<button id=l2 class=chinh>Chép lệnh B: viết tập <span id=stap>1</span><small>Dán tiếp vào cùng cuộc trò chuyện đó, mỗi tập một lần.<span id=sphan></span></small></button>
 <button id=l5>Chép lệnh sửa cho cuốn<small>Dán ngay sau khi AI viết xong một tập. Nó tự chấm điểm, tìm chỗ nhạt rồi viết lại.</small></button>
 <button id=l4>Chép lệnh C: tóm tắt 1 phút cho TikTok<small>Một người kể, dừng lúc gay cấn để kéo người xem sang bản trọn bộ.</small></button>
 <button id=l3>Chép lệnh D: cắt 3 đoạn hay của tập<small>Giữ lời thoại các vai, mỗi đoạn khoảng 1 phút.</small></button></div>
 <div class="hang mo3"><a class="nut nho" href="https://gemini.google.com/app" target=_blank rel=noopener>Mở Gemini</a><a class="nut nho" href="https://chatgpt.com/" target=_blank rel=noopener>ChatGPT</a><a class="nut nho" href="https://claude.ai/new" target=_blank rel=noopener>Claude</a></div></section>
 <section data-b=2><h2>Dán kịch bản</h2><p>AI viết làm nhiều phần thì bấm Dán thêm cho từng phần.</p>
 <div class=hang style="margin-bottom:8px"><button id=dan class=chinh>Dán thêm</button><button id=xoa>Xóa hết</button><button id=mau>Kịch bản mẫu</button></div>
-<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><ul id=bao></ul><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
+<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><div id=thieu hidden></div><ul id=bao></ul><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
 <section data-b=2><details id=kho><summary>Kho nhân vật và bối cảnh</summary><p>Bấm để chèn tên vào chỗ con trỏ trong kịch bản.</p><div id=khoc></div></details></section>
 </div><div class=cot>
 <section data-b=3><h2>Xem thử rồi dựng phim</h2><p>Chạm vào hình để chạy. Bản xem thử chưa có tiếng.</p>
@@ -131,7 +131,7 @@ BƯỚC 1. CHẤM ĐIỂM từng mục theo thang 10, mỗi mục trích một c
 
 BƯỚC 2. TÌM LỖI: những chỗ người xem sẽ lướt qua, câu thừa, tính từ sáo, chi tiết tự mâu thuẫn, con số tính sai, chỗ nhân vật chính thắng quá dễ.
 
-BƯỚC 3. VIẾT LẠI TOÀN BỘ kịch bản để mục nào cũng từ 8 điểm trở lên. Giữ nguyên định dạng các dòng lệnh, giữ độ dài, chỉ dùng nhân vật, bối cảnh, đồ vật có trong danh sách cũ. Kịch bản đặt trong một khối mã.
+BƯỚC 3. VIẾT LẠI TOÀN BỘ kịch bản để mục nào cũng từ 8 điểm trở lên. Giữ nguyên định dạng các dòng lệnh, giữ độ dài của CẢ TẬP (nếu ở trên viết làm nhiều phần thì lần này cũng chia đúng bấy nhiêu phần, hết mỗi phần dừng lại chờ tôi nhắn "tiếp"), chỉ dùng nhân vật, bối cảnh, đồ vật có trong danh sách cũ. Kịch bản đặt trong một khối mã.
 
 ${CUON}`
 const soTap=()=>({6:10,10:6})[$('dai').value]||1
@@ -220,7 +220,7 @@ Linh (sốc)
 * Vy tát Linh
 
 TRẢ VỀ
-${ph>1?`- Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ, để không bị cắt giữa chừng. Viết xong một phần thì dừng, tôi nhắn "tiếp" thì viết phần sau. Dòng TÊN chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.
+${ph>1?`- Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ, để không bị cắt giữa chừng. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Dòng TÊN chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.
 `:''}- Chỉ trả về kịch bản trong một khối mã để tôi dễ chép. Không giải thích, không đánh số, không in đậm, không tả góc máy.
 - ${ph>1?'Ở phần cuối, sau':'Sau'} dòng KẾT, thêm dòng BÀI ĐĂNG: rồi viết một bài đăng ngắn 3 đến 4 câu gợi tò mò, kèm 5 hashtag.`}
 const lenhC=()=>`Từ kịch bản tập vừa viết ở trên, hãy làm 3 ĐOẠN NGẮN để đăng TikTok và Facebook, mỗi đoạn khoảng 60 đến 80 giây (khoảng 230 chữ).
@@ -286,8 +286,9 @@ KỂ: Em họ bước vào, trong tay áo giấu sẵn cái kéo. | Ngọc Anh (
 KỂ: Tôi không nói một lời, tát thẳng vào mặt nó. | Minh Châu tát Ngọc Anh
 KỂ: Rồi tôi bước ra, để lại chiếc điện thoại đang ghi âm. | HÌNH: điện thoại (ĐANG GHI ÂM)
 
-TRẢ VỀ: chỉ kịch bản, trong một khối mã, không giải thích.${ph>1?` Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ lời kể. Viết xong một phần thì dừng, tôi nhắn "tiếp" thì viết phần sau. Các dòng TÊN, KIỂU, KHUNG, NGƯỜI KỂ chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.`:''} Sau dòng KẾT thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag.`}
-let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}$('nhantap').hidden=n===1;$('sbo').textContent=n;$('l1').hidden=n===1;$('stap').textContent=o.value},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke'}
+TRẢ VỀ: chỉ kịch bản, trong một khối mã, không giải thích.${ph>1?` Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ lời kể. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Các dòng TÊN, KIỂU, KHUNG, NGƯỜI KỂ chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.`:''} Sau dòng KẾT thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag.`}
+const soPhan=()=>{const p=+$('dai').value;return p<5?1:kieu==='ke'?Math.ceil(Math.round(p*285)/700):Math.ceil(p/3.2)}
+let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}$('nhantap').hidden=n===1;$('sbo').textContent=n;$('l1').hidden=n===1;$('stap').textContent=o.value;const f=soPhan();$('sphan').textContent=f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:''},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke';nhanTap()}
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>{b.innerHTML=n;nhanTap()},2600)}
 $('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(lenhHoc(),$('l6'))}
 $('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');b.disabled=true;b.textContent='Đang lấy…';try{const d=await api('/api/chep-loi',{url:u});$('hotloi').value=d.text;noi('Đã lấy '+d.text.split(/\s+/).length+' chữ')}catch(e){noi(e.message)}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
@@ -295,7 +296,7 @@ $('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if
 DUONG=n=>'/kt/nen/'+n+'.jpg'
 let kbo=null,t=0,chayid=0,ng=0,hen=0
 const luu=()=>{try{localStorage.setItem('ktweb',JSON.stringify({kb:$('kb').value,dong:$('dong').value,y:$('ytuong').value,dai:$('dai').value,tap:$('tap').value,kieu,khung:$('khung').value,nhac:$('nhac').value}))}catch{}}
-async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren()
+async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('thieu').hidden=true
  if(!s.trim()){$('dem').textContent='Chưa có kịch bản';$('go').disabled=true;return}
  let k;try{k=doc(s)}catch(e){$('dem').textContent='Không đọc được kịch bản: '+e.message;return}
  const chu=k.loi.reduce((a,l)=>a+l.loi.split(/\s+/).length,0)
@@ -304,6 +305,7 @@ async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChi
  if(!k.loi.length)return
  try{dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/(k.kieu==='ke'?4.7:4.3))));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8)}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';$('go').disabled=true;return}const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
  $('dem').textContent=`${k.kieu==='ke'?'Một người kể · ':''}${chu} chữ · ${k.canh.length} cảnh · ${TL.cu.length} góc quay · khoảng ${p?p+' phút ':''}${g} giây`+(k.bao.length?` · ${k.bao.length} chỗ cần xem lại`:' · đúng dạng')
+ if(!/^\s*KẾT\s*:/im.test(s)){const c=+$('dai').value,m=TL.T/60;$('thieu').textContent=`Chưa hết tập: mới được khoảng ${m.toFixed(1).replace('.',',')} phút${m<c*.9?` trong ${c} phút bạn chọn`:''}. Quay lại AI, nhắn "tiếp", chép phần mới rồi bấm Dán thêm. Làm đến khi có dòng KẾT.`;$('thieu').hidden=false}
  $('go').disabled=dangdung;try{await nap(k);kbo=k;t=Math.min(t,TL.T-.1);hinh()}catch(e){noi('Không tải được hình nền, thử tải lại trang')}}
 function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t,ng);$('thanh').value=t/TL.T*1000;$('g1').textContent=ph(t);$('g2').textContent=ph(TL.T)}
 const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
@@ -329,7 +331,7 @@ const PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',el=(t,c,
 function viec(t,s){$('viec').hidden=!t;$('viect').textContent=t||'';$('viecs').textContent=s||''}
 async function theo(id){clearTimeout(hentt);dangdung=true;$('go').disabled=true;$('go').textContent='Đang dựng một phim';try{const s=await api('/api/kt/trangthai/'+id);if(s.state==='xong'||s.state==='loi'){localStorage.removeItem('ktjob');dangdung=false;$('go').disabled=!$('kb').value.trim();$('go').textContent='Dựng phim';viec();if(s.state==='xong'){noi('Phim đã xong');dsphim()}else{viec('Phim chưa dựng được',s.error);$('viec').querySelector('i').hidden=true}return}
  const p=s.since?Math.max(0,Math.round((Date.now()-Date.parse(s.since))/60000)):0;$('viec').querySelector('i').hidden=false;viec(s.state==='cho'?'Đang chờ máy dựng':`Đang dựng phim, đã ${p} phút`,'Bạn có thể tắt trang, lát mở lại vẫn thấy.')}catch(e){viec('Đang dựng phim','Mạng chập chờn, sẽ thử lại.')}hentt=setTimeout(()=>theo(id),9000)}
-$('go').onclick=async()=>{const k=doc($('kb').value);if(k.bao.length&&!confirm(`Còn ${k.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/kt/tao',{script:$('kb').value,khung:$('khung').value,nhac:$('nhac').value});localStorage.setItem('ktjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
+$('go').onclick=async()=>{const k=doc($('kb').value);if(!$('thieu').hidden&&!confirm('Kịch bản chưa có dòng KẾT, có thể còn thiếu phần sau. Vẫn dựng phim?'))return;if(k.bao.length&&!confirm(`Còn ${k.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/kt/tao',{script:$('kb').value,khung:$('khung').value,nhac:$('nhac').value});localStorage.setItem('ktjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
 async function dsphim(){try{const{items}=await api('/api/kt/ds'),D=$('ds');D.replaceChildren();if(!items.length)D.innerHTML='<p>Chưa có phim nào. Dựng phim ở bước 3, phim xong sẽ nằm ở đây.</p>'
  for(const i of items){const r=el('div','phim'),g='/kt/v/'+i.id,doc_=i.co_doc!==false,b=el('button','bia');b.setAttribute('aria-label','Xem '+i.title);const m=new Image();m.loading='lazy';m.alt='';m.src=g+(doc_?'/bia':'/bia_ngang');b.append(m);b.insertAdjacentHTML('beforeend',PLAY);b.onclick=()=>xemTo(g+(doc_?'':'/ngang'))
  const t=el('div');t.append(el('h4','',i.title),el('small','',ph(i.seconds)+(i.at?' · '+new Date(i.at).toLocaleDateString('vi-VN'):'')));const h=el('div','hang'),L=(n,u,c)=>{const a=el('a','nut '+(c||''),n);a.href=g+u;h.append(a)};if(doc_)L(i.file_ngang?'Lưu dọc':'Lưu vào máy','/tai','chinh');if(i.file_ngang)L(doc_?'Lưu ngang':'Lưu vào máy','/ngang_tai',doc_?'':'chinh');t.append(h)
