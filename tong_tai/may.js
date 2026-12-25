@@ -47,7 +47,7 @@ function dung(kb, dai) { // danh sách cú máy với giờ
   kb.canh.forEach((c, ci) => {
     const t0 = t, vao = c.muc.filter(o => o.k === 'vao').map(o => o.ai), P = {}, ten = [...new Set([...Object.keys(c.co), ...c.muc.flatMap(o => [o.ai, o.bi]).filter(Boolean)])];
     // chỗ đứng: người nằm ở giường, người khác cách đều quanh giữa cảnh
-    const nam = ten.filter(a => c.co[a]?.cu?.includes('nằm')), dung_ = ten.filter(a => !nam.includes(a)), x0 = nam.length ? 1130 : 1210 - (dung_.length - 1) * 195;
+    const nam = ten.filter(a => c.co[a]?.cu?.includes('nằm')), dung_ = ten.filter(a => !nam.includes(a)), x0 = nam.length ? 1330 : 1210 - (dung_.length - 1) * 195;
     dung_.forEach((a, i) => P[a] = { x: x0 + i * 390 }); nam.forEach(a => P[a] = { x: 430, nam: 1 });
     ten.forEach(a => { const d = AI[c.vai[a]].e; P[a] = { ...P[a], ma: c.vai[a], e: c.co[a]?.e || (['khoc', 'cuoi', 'soc', 'gian', 'yeu'].includes(d) ? 'n' : d), cu: c.co[a]?.cu || [], vao: vao.includes(a) ? 1e9 : -9, ra: 1e9, tg: 0 }; if (nam.includes(a)) P[a].e = c.co[a].e || 'thuong'; });
     let truoc = null, dem = 0, moi = 1;
@@ -59,15 +59,15 @@ function dung(kb, dai) { // danh sách cú máy với giờ
       if (o.k === 'noi') {
         if (o.e) p.e = o.e; p.cu = o.cu.length ? o.cu : p.nam ? [] : p.cu.includes('quỳ') ? ['quỳ'] : []; p.tg = t; const manh = ['soc', 'gian', 'khoc'].includes(p.e); dem++;
         const kieu = moi ? 'toan' : manh ? (dem % 2 ? 'can' : 'trung') : ['doi', 'trung', 'can', 'trung'][dem % 4]; if (p.e === 'soc') am(t, 'dau', .7); else if (o.cu.includes('chỉ tay')) am(t, 'vut_nhe', 1.2);
-        tl.noi.push({ i: o.i, t: t + .12 }); them(d + .3, { k: 'noi', ai: o.ai, voi: truoc !== o.ai ? truoc : null, i: o.i, kieu, dem }); truoc = o.ai;
+        tl.noi.push({ i: o.i, t: t + .12 }); them(d + .3, { k: 'noi', ai: o.ai, voi: truoc !== o.ai ? truoc || ten.find(a => a !== o.ai && P[a].vao < t) : ten.find(a => a !== o.ai && P[a].vao < t), i: o.i, kieu, dem }); truoc = o.ai;
       } else if (o.k === 'ke') { tl.noi.push({ i: o.i, t: t + .15 }); them(d + .35, { k: 'ke', ai: o.ai, i: o.i, kieu: moi ? 'toan' : 'can', dem: ++dem }); }
       else if (o.k === 'mat') { if (o.e) p.e = o.e; p.cu = o.cu; p.tg = t; am(t, 'dau', 1.1); them(1.0, { k: 'mat', ai: o.ai, kieu: 'can', dem: ++dem }); }
-      else if (o.k === 'vao') { p.vao = t; [0, .22, .44, .66].forEach(z => am(t + z, 'buoc', 1.4)); them(1.05, { k: 'vao', ai: o.ai, voi: truoc, kieu: 'doi', dem: ++dem }); }
+      else if (o.k === 'vao') { p.vao = t; [0, .22, .44, .66].forEach(z => am(t + z, 'buoc', 1.4)); them(1.05, { k: 'vao', ai: o.ai, voi: truoc && truoc !== o.ai ? truoc : ten.find(a => a !== o.ai && P[a].vao < t), kieu: 'doi', dem: ++dem }); }
       else if (o.k === 'ra') { am(t, 'buoc'); p.ra = t; them(1, { k: 'ra', ai: o.ai, kieu: 'doi', dem: ++dem }); }
       else if (o.k === 'tat') { p.e = 'gian'; p.cu = []; P[o.bi].cu = []; am(t + .1, 'vut', 1.2); am(t + .42, 'dau', 1.5); am(t + .42, 'chot', .8); P[o.bi].e = 'soc'; them(1.45, { k: 'tat', ai: o.ai, voi: o.bi, kieu: 'doi', dem: ++dem }); P[o.bi].e = 'khoc'; P[o.bi].do_ = 1; truoc = o.bi; }
       else if (o.k === 'chu') { tl.chuCho = o.s; }
       else if (o.k === 'xoay') { am(t, 'vut', 1.3); am(t + .6, 'vut', 1.2); am(t + 1.2, 'vut', 1.3); am(t + 2, 'tram', 1); them(2.3, { k: 'xoay', s: o.s, ma: ten.map(a => P[a]).find(z => z.nam)?.ma || P[truoc || ten[0]].ma }); }
-      else if (o.k === 'ket') { am(t, 'tram', 1.2); them(2.8, { k: 'ket', s: o.s, ai: truoc, kieu: 'can', dem: ++dem }); }
+      else if (o.k === 'ket') { am(t, 'tram', 1.2); them(2.8, { k: 'ket', s: o.s, ai: tl.cu[tl.cu.length - 1].ai, kieu: 'can', dem: ++dem }); }
       const cuoi = tl.cu[tl.cu.length - 1]; if (tl.chuCho && o.k !== 'chu') { cuoi.chu = tl.chuCho; am(cuoi.t0 + .25, 'dau', 1); tl.chuCho = null; }
     });
     tl.canh.push({ t0, t1: t, amb: TIENG[c.nen] || 'phong' });
@@ -77,26 +77,29 @@ function dung(kb, dai) { // danh sách cú máy với giờ
   return tl;
 }
 // ---- vẽ
+const cap = s => s.kieu === 'doi' && s.voi && !s.P[s.ai].nam && !s.P[s.voi].nam; // cú đôi: hai người đứng sát lại giữa cảnh
+const XX = (s, a) => { const P = s.P, x = P[a].x; if (!cap(s) || (a !== s.ai && a !== s.voi)) return x; const b = a === s.ai ? s.voi : s.ai, r = NG ? 235 : 188; return 1210 + (x < P[b].x ? -r : r); };
+const thay = (s, a) => ['can', 'trung'].includes(s.kieu) ? a === s.ai : cap(s) ? a === s.ai || a === s.voi : 1;
 const ANH = {}; const LOP = document.createElement('canvas');
 function quay(s, t) { // chọn khung máy quay theo cú máy
   const u = t - s.t0, k = u / (s.t1 - s.t0), P = s.P, co_ = a => P[a] && P[a].vao <= s.t1 && P[a].ra > s.t0, min = Math.max(W / BW, H / BH); let L = Object.keys(P).filter(co_), kieu = s.kieu;
   if (kieu === 'doi') L = [s.ai, s.voi || L.filter(a => a !== s.ai).sort((a, b) => Math.abs(P[a].x - P[s.ai].x) - Math.abs(P[b].x - P[s.ai].x))[0]].filter(Boolean); if (['trung', 'can'].includes(kieu)) L = [s.ai || L[0]].filter(Boolean);
-  const x = L.map(a => P[a].x), a = Math.min(...x), b = Math.max(...x), rong = b - a + 440, ph = P[s.ai || L[0]]; let cx = (a + b) / 2, z = Math.min(W / rong, NG ? 1.5 : 1.75), cy;
+  const x = L.map(a => XX(s, a)), a = Math.min(...x), b = Math.max(...x), rong = b - a + (NG ? 480 : 384), ph = P[s.ai || L[0]]; let cx = (a + b) / 2, z = Math.min(W / rong, NG ? 1.5 : 1.75), cy;
   if (kieu === 'toan') { z = Math.max(min, Math.min(z, NG ? 1.15 : 1.5)); if (rong * z > W * 1.1) cx = tron(a + W / 2 / z - 220, b - W / 2 / z + 220, mem(k)); z *= 1 + .05 * k; }
-  else if (kieu === 'doi') { if (rong * min > W * 1.05) { cx = P[s.ai].x + Math.sign((a + b) / 2 - P[s.ai].x) * 60; } z = Math.max(min, z) * (1 + .03 * k); }
+  else if (kieu === 'doi') { if (rong * min > W * 1.05) { cx = XX(s, s.ai); } z = Math.max(min, z) * (1 + .03 * k); }
   else if (kieu === 'trung') { z = (NG ? 1.5 : 1.85) * (1 + .04 * k); cx += (ph.lat ? -1 : 1) * (NG ? 130 : 20); } else { z = (NG ? 2.05 : 2.35) * (1 + .06 * k); cx += (ph.lat ? -1 : 1) * (NG ? 60 : 8); }
   if (s.k === 'mat' || s.e === 'soc' || ph?.e === 'soc' && kieu === 'can') z *= tron(1.12, 1, mem(u / .18));
-  const dau = ph?.nam ? 760 : SAN - 430; cy = kieu === 'can' ? dau + (NG ? 45 : 130) : kieu === 'trung' ? dau + (NG ? 140 : 150) : BH; let rung = 0; if (s.k === 'tat' && u > .42 && u < .8) rung = 16 * (1 - (u - .42) / .38); if (s.k === 'mat' && u < .3) rung = 10 * (1 - u / .3);
+  const dau = ph?.nam ? 760 : SAN - 430; cy = kieu === 'can' ? dau + (NG ? 45 : 60) : kieu === 'trung' ? dau + (NG ? 140 : 110) : BH; let rung = 0; if (s.k === 'tat' && u > .42 && u < .8) rung = 16 * (1 - (u - .42) / .38); if (s.k === 'mat' && u < .3) rung = 10 * (1 - u / .3);
   z = Math.max(z, min * 1.001); const hx = W / 2 / z, hy = H / 2 / z; return { z, cx: kep(cx, hx, BW - hx) + S_(t * 91) * rung / z, cy: kep(cy, hy, BH - hy) + S_(t * 113) * rung / z };
 }
 function ngvai(g, s, a, t) { // một người trong cú máy
-  const p = s.P[a], u = t - s.t0; if (p.vao > t + .001 || p.ra + 1 < t) return; const e = p.e, noi = s.k === 'noi' && s.ai === a, m = noi ? kep((ENV[Math.floor(t * 60)] || 0) * 1.05) : 0; let d = {}, x = p.x, y = SAN;
+  const p = s.P[a], u = t - s.t0; if (p.vao > t + .001 || p.ra + 1 < t || !thay(s, a)) return; const lang = s.i === undefined || s.k === 'ke' || s.ai !== a, e = !lang || s.k === 'mat' || s.k === 'tat' ? p.e : p.e === 'cuoi' ? 'n' : p.e === 'soc' ? (s.k === 'ke' ? 'thuong' : t - p.tg > 5 ? 'ngo' : 'soc') : p.e, noi = s.k === 'noi' && s.ai === a, m = noi ? kep((ENV[Math.floor(t * 60)] || 0) * 1.05) : 0; let d = {}, x = XX(s, a), y = SAN;
   if (noi && !p.cu.length) d = NOI_TAY[s.dem % 3](t); for (const q of p.cu) d = { ...d, ...CU[q](t - p.tg) }; let di = 0;
-  if (s.k === 'vao' && s.ai === a) { const v = mem(u / .85); x = p.x + (1 - v) * (p.lat ? 700 : -700); di = v < 1 ? 13 : 0; d = {}; } if (s.k === 'ra' && s.ai === a) { x = p.x + mem(u) * (p.x > 1210 ? 900 : -900); di = 13; }
+  if (s.k === 'vao' && s.ai === a) { const v = mem(u / .85); x = XX(s, a) + (1 - v) * (p.lat ? 700 : -700); di = v < 1 ? 13 : 0; d = {}; } if (s.k === 'ra' && s.ai === a) { x = XX(s, a) + mem(u) * (p.x > 1210 ? 900 : -900); di = 13; }
   if (s.k === 'tat') { if (a === s.ai) d = u < .3 ? { tayP: [tron(.3, 2.3, mem(u / .3)), .5], nghieng: -.08 } : { tayP: [tron(2.3, 1.1, mem((u - .3) / .12)), tron(.5, .2, mem((u - .3) / .12))], nghieng: tron(-.08, .16, mem((u - .3) / .12)) }; else if (a === s.voi && u > .42) { const v = mem((u - .42) / .12); d = { dau: -.42 * v + .2 * mem((u - .9) / .4), nghieng: -.16 * v, tayP: [.5, 2.3 * v] }; } }
   if (d.rung) x += S_(t * 50) * 3;
   const o = { x, y, s: CO, e, m, t: t + p.x * .013, lat: p.lat, di, ...d };
-  if (p.nam) { g.save(); g.translate(430, 742); g.rotate(-1.36); g.translate(0, 326 * .92); nguoi(g, p.ma, { ...o, x: 0, y: 0, s: .92, bay: 1, lat: 0, tayP: [.2, .1], tayT: [.2, .1] }); g.restore(); duong(g, 'M560 640C700 600 880 660 1020 716L1040 838C880 860 700 846 585 842C560 780 548 700 560 640Z', '#f4f7fb', 8); co(g, 640, 690, 760, 720, 900, 716, 6, '#b9c4d2'); co(g, 660, 780, 780, 800, 930, 786, 6, '#b9c4d2'); return; }
+  if (p.nam) { g.save(); g.translate(440, 700); g.rotate(-1.3); g.translate(0, 326 * .8); nguoi(g, p.ma, { ...o, x: 0, y: 0, s: .8, bay: 1, lat: 0, tayP: [.2, .1], tayT: [.2, .1] }); g.restore(); duong(g, 'M560 662C700 640 860 690 992 748L1010 862C860 884 690 866 580 838C556 780 548 720 560 662Z', '#f4f7fb', 8); co(g, 640, 700, 760, 726, 900, 744, 6, '#b9c4d2'); co(g, 650, 790, 780, 814, 910, 812, 6, '#b9c4d2'); return; }
   if (d.quy) { g.save(); g.beginPath(); g.rect(x - 400, 0, 800, SAN + 12); g.clip(); nguoi(g, p.ma, { ...o, y: SAN + 78 * d.quy }); g.restore(); } else nguoi(g, p.ma, o);
   if (p.do_) { g.save(); g.globalAlpha = .55; g.translate(x + (p.lat ? 70 : -70), SAN - 395); for (let i = 0; i < 4; i++) elip(g, -16 + i * 11, -14, 5, 17, '#e0485a'); elip(g, 0, 12, 21, 15, '#e0485a'); g.restore(); }
 }
@@ -110,7 +113,7 @@ function ve(t, ng) {
   NG = ng; W = ng ? 1920 : 1080; H = ng ? 1080 : 1920; t = Math.min(t, TL.T - .001); const s = TL.cu.find(s => t >= s.t0 && t < s.t1), u = t - s.t0; G.resetTransform(); G.globalAlpha = 1; if (s.k === 'xoay') { xoay(s, t); return; }
   const q = quay(s, t), T = g => g.setTransform(q.z, 0, 0, q.z, W / 2 - q.cx * q.z, H / 2 - q.cy * q.z); T(G); G.drawImage(ANH[s.nen], 0, 0, BW, BH);
   const A = Object.keys(s.P).sort((a, b) => (a === s.ai) - (b === s.ai)), toi = TOI[s.nen]; if (toi) { if (LOP.width !== W || LOP.height !== H) { LOP.width = W; LOP.height = H; } const g = LOP.getContext('2d'); g.globalCompositeOperation = 'source-over'; g.resetTransform(); g.clearRect(0, 0, W, H); T(g); A.forEach(a => ngvai(g, s, a, t)); g.resetTransform(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(16,20,48,${toi})`; g.fillRect(0, 0, W, H); G.resetTransform(); G.drawImage(LOP, 0, 0); } else A.forEach(a => ngvai(G, s, a, t));
-  if (s.k === 'tat' && u > .4 && u < .75) { const p = s.P[s.voi]; T(G); G.translate(p.x + (p.lat ? -110 : 110), SAN - 420); G.rotate(u * 3); const z = nay((u - .4) / .15); G.scale(z, z); G.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? 52 : 120, k = i / 16 * TAU; G.lineTo(Math.cos(k) * r, S_(k) * r); } G.closePath(); G.fillStyle = '#ffd93b'; G.fill(); G.lineWidth = 9; G.strokeStyle = DEN; G.stroke(); }
+  if (s.k === 'tat' && u > .4 && u < .75) { const p = s.P[s.voi]; T(G); G.translate(XX(s, s.voi) + (p.lat ? -110 : 110), SAN - 420); G.rotate(u * 3); const z = nay((u - .4) / .15); G.scale(z, z); G.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? 52 : 120, k = i / 16 * TAU; G.lineTo(Math.cos(k) * r, S_(k) * r); } G.closePath(); G.fillStyle = '#ffd93b'; G.fill(); G.lineWidth = 9; G.strokeStyle = DEN; G.stroke(); }
   G.resetTransform(); if (s.nen === 'cong_biet_thu_mua') mua(t); if (s.k === 'ke') viem(.62); if (s.k === 'mat' || (s.k === 'tat' && u > .42 && u < 1) || (s.k === 'noi' && s.kieu !== 'toan' && ['soc', 'gian'].includes(s.P[s.ai].e) && u < .55)) vach(t, .6);
   if (s.moi && u < .22) { G.fillStyle = `rgba(255,255,255,${1 - u / .22})`; G.fillRect(0, 0, W, H); } if (s.chu) dau(s.chu, W / 2, NG ? 150 : 430, u - .25, '#d3222f', NG ? 84 : 100);
   if (s.k === 'ket') { const c = kep((u - .25) / .35); G.fillStyle = `rgba(12,10,26,${c * .7})`; G.fillRect(0, 0, W, H); G.save(); G.globalAlpha = c; s.s.forEach((x, i) => { let z = i ? (NG ? 54 : 52) : (NG ? 92 : 82); G.font = CHU(z); const w = G.measureText(x).width; if (w > W * .9) z *= W * .9 / w; vien(G, x, W / 2, H * .45 + i * (NG ? 110 : 120), z, i ? '#fff' : '#ffd93b', z * .2); }); G.restore(); }
