@@ -1,0 +1,41 @@
+TÊN: Trọng Sinh Trước Ngày Cưới
+NHẠC: tram_lang
+VAI: Vy = nữ chính nghèo; Khang = thiếu gia; Linh = trà xanh; Bà Lan = mẹ chồng; Phong = tổng tài
+
+CẢNH: phòng bệnh
+CÓ: Vy (nằm)
+KỂ (Vy): Ba năm làm vợ, tôi dâng cho nhà chồng cả gia sản bố mẹ để lại.
+Khang (lạnh, chỉ tay): Ký giấy chuyển nhượng xong rồi. Cô hết giá trị rồi.
+Vy (sốc): Anh Khang! Anh nói gì vậy?
+Linh (vênh, che miệng): Chị ơi, em sắp làm vợ anh ấy rồi. Chị nhường chỗ cho em nhé!
+Vy (khóc): Linh! Chị nuôi em mười lăm năm!
+Linh (cười): Thế nên em mới biết, chị dễ lừa đến mức nào!
+KỂ (Vy): Nếu được làm lại, tôi sẽ bắt từng người phải trả giá!
+XOÁY: 3 NĂM TRƯỚC
+
+VAI: Vy = cô dâu
+CẢNH: phòng cô dâu
+Vy (sốc, nhìn tay): Mình... mình còn sống sao?
+CHỮ: NGÀY CƯỚI
+KỂ (Vy): Đây là ngày cưới. Ngày tôi bước chân vào địa ngục.
+VÀO: Linh
+Linh (cười, đưa tay): Chị đẹp quá! Uống cốc nước em pha đi, anh Khang đang chờ.
+KỂ (Vy): Kiếp trước, tôi uống cốc nước này, rồi ngất ngay giữa lễ đường.
+Vy (lạnh): Em pha à? Vậy em uống trước đi.
+Linh (sốc): Em... em không khát!
+* Vy tát Linh
+Vy (giận, chỉ tay): Cái tát này, chị nợ em ba năm rồi!
+
+CẢNH: lễ đường
+Khang (cười, đưa tay): Vy, em có đồng ý lấy anh không?
+Vy (lạnh): Không!
+Khang (sốc)
+Bà Lan (giận, chỉ tay): Láo! Cô dám làm nhục nhà tôi à?
+Vy (vênh, chỉ tay): Người tôi muốn lấy, là chú út của anh ta!
+VÀO: Phong
+Phong (lạnh, đút túi): Cô có biết mình đang nói gì không?
+Vy (vênh): Cưới tôi, tôi giúp anh giữ được cả tập đoàn.
+Phong (vênh): Được. Nhưng nhà tôi, không có chuyện ly hôn.
+Khang (sốc): Chú út!
+KỂ (Phong): Vy à, kiếp này, cuối cùng em cũng chọn tôi.
+KẾT: Tổng tài cũng trọng sinh? | Xem tiếp trọn bộ
