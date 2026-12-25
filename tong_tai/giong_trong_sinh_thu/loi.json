@@ -110,8 +110,8 @@
    "ai": "Vy",
    "ke": 0,
    "giong": "Ngọc Huyền",
-   "loi": "Không!",
-   "hien": "Không!"
+   "loi": "Tôi không đồng ý!",
+   "hien": "Tôi không đồng ý!"
   },
   {
    "ai": "Bà Lan",
@@ -152,8 +152,8 @@
    "ai": "Khang",
    "ke": 0,
    "giong": "Hải Đăng",
-   "loi": "Chú út!",
-   "hien": "Chú út!"
+   "loi": "Chú út? Sao lại là chú!",
+   "hien": "Chú út? Sao lại là chú!"
   },
   {
    "ai": "Phong",

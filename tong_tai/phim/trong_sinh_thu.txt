@@ -28,7 +28,7 @@ Vy (giận, chỉ tay): Cái tát này, chị nợ em ba năm rồi!
 
 CẢNH: lễ đường
 Khang (cười, đưa tay): Vy, em có đồng ý lấy anh không?
-Vy (lạnh): Không!
+Vy (lạnh): Tôi không đồng ý!
 Khang (sốc)
 Bà Lan (giận, chỉ tay): Láo! Cô dám làm nhục nhà tôi à?
 Vy (vênh, chỉ tay): Người tôi muốn lấy, là chú út của anh ta!
@@ -36,6 +36,6 @@ VÀO: Phong
 Phong (lạnh, đút túi): Cô có biết mình đang nói gì không?
 Vy (vênh): Cưới tôi, tôi giúp anh giữ được cả tập đoàn.
 Phong (vênh): Được. Nhưng nhà tôi, không có chuyện ly hôn.
-Khang (sốc): Chú út!
+Khang (sốc): Chú út? Sao lại là chú!
 KỂ (Phong): Vy à, kiếp này, cuối cùng em cũng chọn tôi.
 KẾT: Tổng tài cũng trọng sinh? | Xem tiếp trọn bộ

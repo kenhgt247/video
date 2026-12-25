@@ -86,7 +86,7 @@ function quay(s, t) { // chọn khung máy quay theo cú máy
   if (kieu === 'doi') L = [s.ai, s.voi || L.filter(a => a !== s.ai).sort((a, b) => Math.abs(P[a].x - P[s.ai].x) - Math.abs(P[b].x - P[s.ai].x))[0]].filter(Boolean); if (['trung', 'can'].includes(kieu)) L = [s.ai || L[0]].filter(Boolean);
   const x = L.map(a => XX(s, a)), a = Math.min(...x), b = Math.max(...x), rong = b - a + (NG ? 480 : 384), ph = P[s.ai || L[0]]; let cx = (a + b) / 2, z = Math.min(W / rong, NG ? 1.5 : 1.75), cy;
   if (kieu === 'toan') { z = Math.max(min, Math.min(z, NG ? 1.15 : 1.5)); if (rong * z > W * 1.1) cx = tron(a + W / 2 / z - 220, b - W / 2 / z + 220, mem(k)); z *= 1 + .05 * k; }
-  else if (kieu === 'doi') { if (rong * min > W * 1.05) { cx = XX(s, s.ai); } z = Math.max(min, z) * (1 + .03 * k); }
+  else if (kieu === 'doi') { if (rong * min > W * 1.05) { cx = XX(s, s.ai); } z = Math.max(min, Math.min(z, NG ? 1.27 : 9)) * (1 + .03 * k); }
   else if (kieu === 'trung') { z = (NG ? 1.5 : 1.85) * (1 + .04 * k); cx += (ph.lat ? -1 : 1) * (NG ? 130 : 20); } else { z = (NG ? 2.05 : 2.35) * (1 + .06 * k); cx += (ph.lat ? -1 : 1) * (NG ? 60 : 8); }
   if (s.k === 'mat' || s.e === 'soc' || ph?.e === 'soc' && kieu === 'can') z *= tron(1.12, 1, mem(u / .18));
   const dau = ph?.nam ? 760 : SAN - 430; cy = kieu === 'can' ? dau + (NG ? 45 : 60) : kieu === 'trung' ? dau + (NG ? 140 : 110) : BH; let rung = 0; if (s.k === 'tat' && u > .42 && u < .8) rung = 16 * (1 - (u - .42) / .38); if (s.k === 'mat' && u < .3) rung = 10 * (1 - u / .3);

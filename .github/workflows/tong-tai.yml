@@ -33,7 +33,7 @@ jobs:
           ~/venv/bin/pip install -r ke_chuyen/requirements.txt
           ~/venv/bin/pip install vieneu --extra-index-url https://download.pytorch.org/whl/cpu
       - run: |
-          for f in tong_tai/giong_*/loi.json; do d=$(dirname $f); [ -f $d/kiem_tra.json ] || ~/venv/bin/python tong_tai/doc_giong.py $f $d; done
+          for f in tong_tai/giong_*/loi.json; do d=$(dirname $f); ~/venv/bin/python tong_tai/doc_giong.py $f $d; done
       - run: |
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add tong_tai && git commit -m "Giong doc" && git pull --rebase && git push
