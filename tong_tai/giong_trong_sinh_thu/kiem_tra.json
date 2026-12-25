@@ -90,9 +90,9 @@
   "giong": "Hải Đăng"
  },
  {
-  "cau": "Không!",
-  "nghe": "Công",
-  "diem": 0.67,
+  "cau": "Tôi không đồng ý!",
+  "nghe": "Tôi không đồng ý.",
+  "diem": 1.0,
   "giong": "Ngọc Huyền"
  },
  {
@@ -126,9 +126,9 @@
   "giong": "Thiện Minh"
  },
  {
-  "cau": "Chú út!",
-  "nghe": "chú ụt",
-  "diem": 0.83,
+  "cau": "Chú út? Sao lại là chú!",
+  "nghe": "Chú út, sao lại là chú?",
+  "diem": 1.0,
   "giong": "Hải Đăng"
  },
  {
