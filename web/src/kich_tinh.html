@@ -178,7 +178,7 @@ async function doclai(){luu();$('stap').textContent=$('tap').value;const s=$('kb
  if(!k.loi.length){$('dem').textContent='Chưa thấy câu thoại nào đúng dạng';$('go').disabled=true}
  k.bao.slice(0,12).forEach(b=>{const li=document.createElement('li');li.textContent=b;$('bao').append(li)})
  if(!k.loi.length)return
- dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/4.3)));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8);const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
+ try{dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/4.3)));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8)}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';$('go').disabled=true;return}const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
  $('dem').textContent=`${chu} chữ · ${k.canh.length} cảnh · ${TL.cu.length} góc quay · khoảng ${p?p+' phút ':''}${g} giây`+(k.bao.length?` · ${k.bao.length} chỗ cần xem lại`:' · đúng dạng')
  $('go').disabled=dangdung;try{await nap(k);kbo=k;t=Math.min(t,TL.T-.1);hinh()}catch(e){noi('Không tải được hình nền, thử tải lại trang')}}
 function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t,ng);$('thanh').value=t/TL.T*1000}
