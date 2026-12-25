@@ -1,0 +1,44 @@
+<style>
+#dayApp{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+ #dayApp{position:fixed;inset:auto 0 0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #ddd3c2;padding:5px 4px calc(5px + env(safe-area-inset-bottom));font:600 12px/1.2 -apple-system,system-ui,sans-serif}
+ #dayApp a{display:grid;justify-items:center;gap:3px;padding:6px 2px 5px;color:#6a6158;text-decoration:none;border-radius:12px;-webkit-tap-highlight-color:transparent}
+ #dayApp a[aria-current]{color:#17130f;background:#f3ead9}#dayApp svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ body.dango #dayApp{display:none}body.dango{padding-bottom:0!important}
+}
+.tamluu{position:fixed;inset:0;z-index:9998;background:rgba(15,12,10,.55);display:flex;align-items:flex-end;justify-content:center;font-family:-apple-system,system-ui,sans-serif}
+.tamluu>div{background:#fff;color:#17130f;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
+.tamluu h3{margin:0 0 4px;font:800 20px/1.3 -apple-system,system-ui,sans-serif}.tamluu p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#5d554c}
+.tamluu i{display:block;height:10px;border-radius:9px;background:#eee4d3;overflow:hidden;margin:6px 0 18px}.tamluu i b{display:block;height:100%;width:0;background:#c8202c;transition:width .2s}
+.tamluu button{display:block;width:100%;min-height:54px;border-radius:14px;border:0;font:700 17px -apple-system,system-ui,sans-serif;margin-top:10px;background:#f1e8d8;color:#17130f}.tamluu .luu{background:#c8202c;color:#fff}.tamluu .luu[disabled]{opacity:.45}
+.xemto{position:fixed;inset:0;z-index:9999;background:#100d0c;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 0 calc(env(safe-area-inset-bottom) + 8px)}
+.xemto button{align-self:flex-end;margin:0 12px 8px;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#fff;color:#17130f;font:700 16px -apple-system,system-ui,sans-serif}.xemto video,.xemto img{flex:1;min-height:0;width:100%;max-width:100%;max-height:none;margin:0;object-fit:contain;background:none;border-radius:0}
+</style>
+<nav id="dayApp" aria-label="Các phần mềm">
+<a href="/kich-tinh"><svg viewBox="0 0 24 24"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 9l1-4 15-1 .5 3.5zM9 5l2 4M14 4.6l2 4"/></svg>Kịch tính</a>
+<a href="/ke-chuyen"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2.6"/><path d="M12 8.5v6M7 11.5h10M12 14.5l-4 6M12 14.5l4 6"/></svg>Kể chuyện</a>
+<a href="/"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.5L16 4.7a1.8 1.8 0 0 1 2.6 0l.7.7a1.8 1.8 0 0 1 0 2.6L8.5 18.8zM14 7l3 3"/></svg>Vẽ tay</a>
+<a href="/phim-hay"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg>Phim hay</a>
+</nav>
+<script>
+(()=>{
+const dt=()=>matchMedia('(max-width:760px)').matches,APP=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+for(const a of document.querySelectorAll('#dayApp a'))if(a.getAttribute('href').replace(/\/$/,'')===location.pathname.replace(/\/$/,''))a.setAttribute('aria-current','page')
+// bàn phím mở thì giấu thanh dưới cho rộng chỗ
+const go=e=>e&&/^(TEXTAREA|INPUT)$/.test(e.tagName)&&!/^(range|checkbox|radio|file)$/.test(e.type)
+addEventListener('focusin',e=>{if(go(e.target))document.body.classList.add('dango')});addEventListener('focusout',()=>setTimeout(()=>{if(!go(document.activeElement))document.body.classList.remove('dango')},120))
+// ---- lưu vào Ảnh: tải ngay trong trang, xong thì chạm một lần nữa để mở bảng "Lưu video" của máy. Không rời trang.
+const DA=new Map()
+async function lay(url,bao){if(DA.has(url))return DA.get(url);const r=await fetch(url);if(!r.ok)throw 0;const tong=+r.headers.get('content-length')||0,ten=((r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)||[])[1],anh=/image/.test(r.headers.get('content-type')||''),P=[];let co=0;if(r.body&&r.body.getReader){const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)break;P.push(value);co+=value.length;bao(tong?Math.min(99,Math.round(co/tong*100)):0,co)}}else P.push(await r.blob());const f=new File(P,ten||(anh?'anh_bia.jpg':'phim.mp4'),{type:anh?'image/jpeg':'video/mp4'});if(DA.size>1)DA.delete(DA.keys().next().value);DA.set(url,f);return f}
+window.luuVeMay=async url=>{const anh=/\/bia(_ngang)?$/.test(url),o=document.createElement('div');o.className='tamluu';o.setAttribute('role','dialog');o.innerHTML='<div><h3></h3><p></p><i><b></b></i><button class=luu disabled></button><button class=dong>Đóng</button></div>';const h=o.querySelector('h3'),p=o.querySelector('p'),b=o.querySelector('b'),l=o.querySelector('.luu');let bo=0;const dong=()=>{bo=1;o.remove()};o.querySelector('.dong').onclick=dong;o.onclick=e=>{if(e.target===o)dong()};document.body.append(o)
+ h.textContent=anh?'Đang lấy ảnh bìa':'Đang lấy phim';p.textContent='Giữ trang này mở, đừng tắt màn hình.';l.textContent='Lưu vào Ảnh'
+ let f;try{f=await lay(url,(k,c)=>{b.style.width=(k||30)+'%';h.textContent=(anh?'Đang lấy ảnh bìa ':'Đang lấy phim ')+(k?k+'%':Math.round(c/1e6)+' MB')})}catch{if(bo)return;h.textContent='Chưa lấy được';p.textContent='Mạng bị ngắt giữa chừng. Bấm thử lại.';l.disabled=false;l.textContent='Thử lại';l.onclick=()=>{dong();window.luuVeMay(url)};return}
+ if(bo)return;b.style.width='100%';l.disabled=false;const duoc=navigator.canShare&&navigator.canShare({files:[f]})
+ if(duoc&&(APP||/Android/i.test(navigator.userAgent))){h.textContent='Sẵn sàng lưu';p.textContent=APP?(anh?'Bấm nút dưới, rồi chọn "Lưu hình ảnh".':'Bấm nút dưới, rồi chọn "Lưu video". Phim sẽ vào ứng dụng Ảnh.'):'Bấm nút dưới, rồi chọn nơi lưu hoặc ứng dụng muốn gửi.';l.onclick=async()=>{try{await navigator.share({files:[f]});h.textContent='Xong';p.textContent=APP?'Mở ứng dụng Ảnh để xem.':'';l.textContent='Lưu lần nữa'}catch(e){if(e.name!=='AbortError'){h.textContent='Máy không mở được bảng lưu';p.textContent='Bấm lại một lần nữa. Nếu vẫn không được, hãy mở trang bằng Safari.'}}}}
+ else{h.textContent='Đã lấy xong';p.textContent='Bấm để lưu tệp vào máy.';l.textContent='Lưu tệp';l.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();dong()}}}
+window.xemTo=url=>{const o=document.createElement('div');o.className='xemto';const n=document.createElement('button');n.textContent='Đóng';const v=document.createElement(/\/bia/.test(url)?'img':'video');v.src=url;if(v.tagName==='VIDEO'){v.controls=v.playsInline=v.autoplay=true}n.onclick=()=>{if(v.pause){v.pause();v.removeAttribute('src')}o.remove()};o.append(n,v);document.body.append(o)}
+// chặn mọi link mở thẳng tệp: ứng dụng ở màn hình chính không có nút quay lại
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),m=h.match(/^\/(?:(?:kc|kt|ph)\/)?v\/[a-z0-9]+(?:\/(tai|bia|bia_ngang|ngang|ngang_tai|1))?$/);if(!m)return;if(/tai$|^1$/.test(m[1]||'')){if(!(APP||/Android/i.test(navigator.userAgent)))return;e.preventDefault();e.stopImmediatePropagation();window.luuVeMay(h)}else{e.preventDefault();e.stopImmediatePropagation();window.xemTo(h)}},true)
+})()
+</script>

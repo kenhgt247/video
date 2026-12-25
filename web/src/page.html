@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HD Vẽ Tay – Du Học Hải Dương</title>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/icon-180.png">
@@ -82,6 +82,14 @@
   .tabs3 { display:flex; gap:6px; margin:8px 0; } .tabs3 .chip { flex:1; text-align:center; }
   #login { max-width:380px; margin:12vh auto; }
   .spin { display:inline-block; width:16px; height:16px; border:3px solid #cfd8f3; border-top-color: var(--blue); border-radius:50%; animation: s 1s linear infinite; vertical-align: -3px; margin-right:6px; }
+  button { color: inherit; -webkit-tap-highlight-color: transparent; }
+  @media (max-width:760px) {
+    header { display:block; padding:calc(env(safe-area-inset-top) + 10px) 14px 10px; } header b { display:block; font-size:21px; margin-bottom:10px; }
+    header nav { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px; margin:0; background:#eef1fa; border-radius:12px; padding:4px; } header nav a { display:none; }
+    header nav button { padding:10px 2px; font-size:14px; font-weight:600; border-radius:9px; white-space:nowrap; min-height:42px; color:#4a5168; } nav button.on { background:#fff; color:var(--blue); box-shadow:0 1px 4px rgba(20,40,110,.18); }
+    main { padding:12px; } .card { padding:16px; border-radius:18px; } .btn { min-height:50px; font-size:16px; } .chip { min-height:44px; font-size:15px; } label { font-size:14px; } .muted { font-size:14px; line-height:1.5; } .btn:not(.ghost) { width:100%; }
+    .list .item { flex-wrap:wrap; } .list .item a, .list .item button { min-height:40px; font-size:14px; }
+  }
   @keyframes s { to { transform: rotate(360deg); } }
 </style>
 </head>
