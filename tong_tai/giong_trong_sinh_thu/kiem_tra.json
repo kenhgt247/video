@@ -1,0 +1,117 @@
+[
+ {
+  "cau": "Ba năm làm vợ, tôi dâng cho nhà chồng cả gia sản bố mẹ để lại.",
+  "nghe": "3 năm làm vợ, tui dâng cho nhà chung cả gia sản bố mẹ để lại.",
+  "diem": 0.96
+ },
+ {
+  "cau": "Ký giấy chuyển nhượng xong rồi. Cô hết giá trị rồi.",
+  "nghe": "Tiếp giấy chuyển nhượng xong rồi. Cô hết giá trị rồi.",
+  "diem": 0.94
+ },
+ {
+  "cau": "Anh Khang! Anh nói gì vậy?",
+  "nghe": "Anh Khang, anh nói gì vậy?",
+  "diem": 1.0
+ },
+ {
+  "cau": "Chị ơi, em sắp làm vợ anh ấy rồi. Chị nhường chỗ cho em nhé!",
+  "nghe": "Chị ơi, em sắp làm vợ anh ấy rồi. Chị nhường chỗ cho em nhé.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Linh! Chị nuôi em mười lăm năm!",
+  "nghe": "Linh, chị nuôi em 15 năm.",
+  "diem": 0.87
+ },
+ {
+  "cau": "Thế nên em mới biết, chị dễ lừa đến mức nào!",
+  "nghe": "Thế nên em mới biết chị dễ lừa đến mức nào.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Nếu được làm lại, tôi sẽ bắt từng người phải trả giá!",
+  "nghe": "Nếu được làm lại, tôi sẽ bắt từng người phải trả giá.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Mình, mình còn sống sao?",
+  "nghe": "Mình, mình còn sống sao?",
+  "diem": 1.0
+ },
+ {
+  "cau": "Đây là ngày cưới. Ngày tôi bước chân vào địa ngục.",
+  "nghe": "Đây là ngày cưới, ngày tôi bước chân vào địa ngục.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Chị đẹp quá! Uống cốc nước em pha đi, anh Khang đang chờ.",
+  "nghe": "Chị đẹp quá, uống góc nước em pha đi anh Khang đang chờ.",
+  "diem": 0.96
+ },
+ {
+  "cau": "Kiếp trước, tôi uống cốc nước này, rồi ngất ngay giữa lễ đường.",
+  "nghe": "Kiếp trước, tôi uống cốc nước này rồi ngất ngay giữa lễ đường.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Em pha à? Vậy em uống trước đi.",
+  "nghe": "Em phà, vậy em uống trước đi.",
+  "diem": 0.96
+ },
+ {
+  "cau": "Em, em không khát!",
+  "nghe": "Em, em không khát.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Cái tát này, chị nợ em ba năm rồi!",
+  "nghe": "Cái tắt này chỉ nợ em 3 năm rồi.",
+  "diem": 0.93
+ },
+ {
+  "cau": "Vy, em có đồng ý lấy anh không?",
+  "nghe": "Vì em có đồng ý lấy anh không?",
+  "diem": 0.97
+ },
+ {
+  "cau": "Không!",
+  "nghe": "Công",
+  "diem": 0.67
+ },
+ {
+  "cau": "Láo! Cô dám làm nhục nhà tôi à?",
+  "nghe": "Láo, cô dám làm nhục nhà tôi à?",
+  "diem": 1.0
+ },
+ {
+  "cau": "Người tôi muốn lấy, là chú út của anh ta!",
+  "nghe": "Người tôi muốn lấy là chủ út của anh ta.",
+  "diem": 0.97
+ },
+ {
+  "cau": "Cô có biết mình đang nói gì không?",
+  "nghe": "Cô có biết mình đang nói gì không?",
+  "diem": 1.0
+ },
+ {
+  "cau": "Cưới tôi, tôi giúp anh giữ được cả tập đoàn.",
+  "nghe": "Cứi tôi, tôi giúp anh giữ được cả tập đoàn.",
+  "diem": 0.96
+ },
+ {
+  "cau": "Được. Nhưng nhà tôi, không có chuyện ly hôn.",
+  "nghe": "Được, nhưng nhà tôi không có chuyện ly hôn.",
+  "diem": 1.0
+ },
+ {
+  "cau": "Chú út!",
+  "nghe": "chú ụt",
+  "diem": 0.83
+ },
+ {
+  "cau": "Vy à, kiếp này, cuối cùng em cũng chọn tôi.",
+  "nghe": "Vì à, kiếp này cuối cùng em cũng chọn tôi.",
+  "diem": 0.97
+ }
+]
