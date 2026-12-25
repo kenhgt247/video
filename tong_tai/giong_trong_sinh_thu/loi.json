@@ -1,0 +1,166 @@
+{
+ "ten": "Trọng Sinh Trước Ngày Cưới",
+ "loi": [
+  {
+   "ai": "Vy",
+   "ke": 1,
+   "giong": "Ngọc Huyền",
+   "loi": "Ba năm làm vợ, tôi dâng cho nhà chồng cả gia sản bố mẹ để lại.",
+   "hien": "Ba năm làm vợ, tôi dâng cho nhà chồng cả gia sản bố mẹ để lại."
+  },
+  {
+   "ai": "Khang",
+   "ke": 0,
+   "giong": "Hải Đăng",
+   "loi": "Ký giấy chuyển nhượng xong rồi. Cô hết giá trị rồi.",
+   "hien": "Ký giấy chuyển nhượng xong rồi. Cô hết giá trị rồi."
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Anh Khang! Anh nói gì vậy?",
+   "hien": "Anh Khang! Anh nói gì vậy?"
+  },
+  {
+   "ai": "Linh",
+   "ke": 0,
+   "giong": "Trúc Ly",
+   "loi": "Chị ơi, em sắp làm vợ anh ấy rồi. Chị nhường chỗ cho em nhé!",
+   "hien": "Chị ơi, em sắp làm vợ anh ấy rồi. Chị nhường chỗ cho em nhé!"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Linh! Chị nuôi em mười lăm năm!",
+   "hien": "Linh! Chị nuôi em mười lăm năm!"
+  },
+  {
+   "ai": "Linh",
+   "ke": 0,
+   "giong": "Trúc Ly",
+   "loi": "Thế nên em mới biết, chị dễ lừa đến mức nào!",
+   "hien": "Thế nên em mới biết, chị dễ lừa đến mức nào!"
+  },
+  {
+   "ai": "Vy",
+   "ke": 1,
+   "giong": "Ngọc Huyền",
+   "loi": "Nếu được làm lại, tôi sẽ bắt từng người phải trả giá!",
+   "hien": "Nếu được làm lại, tôi sẽ bắt từng người phải trả giá!"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Mình, mình còn sống sao?",
+   "hien": "Mình... mình còn sống sao?"
+  },
+  {
+   "ai": "Vy",
+   "ke": 1,
+   "giong": "Ngọc Huyền",
+   "loi": "Đây là ngày cưới. Ngày tôi bước chân vào địa ngục.",
+   "hien": "Đây là ngày cưới. Ngày tôi bước chân vào địa ngục."
+  },
+  {
+   "ai": "Linh",
+   "ke": 0,
+   "giong": "Trúc Ly",
+   "loi": "Chị đẹp quá! Uống cốc nước em pha đi, anh Khang đang chờ.",
+   "hien": "Chị đẹp quá! Uống cốc nước em pha đi, anh Khang đang chờ."
+  },
+  {
+   "ai": "Vy",
+   "ke": 1,
+   "giong": "Ngọc Huyền",
+   "loi": "Kiếp trước, tôi uống cốc nước này, rồi ngất ngay giữa lễ đường.",
+   "hien": "Kiếp trước, tôi uống cốc nước này, rồi ngất ngay giữa lễ đường."
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Em pha à? Vậy em uống trước đi.",
+   "hien": "Em pha à? Vậy em uống trước đi."
+  },
+  {
+   "ai": "Linh",
+   "ke": 0,
+   "giong": "Trúc Ly",
+   "loi": "Em, em không khát!",
+   "hien": "Em... em không khát!"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Cái tát này, chị nợ em ba năm rồi!",
+   "hien": "Cái tát này, chị nợ em ba năm rồi!"
+  },
+  {
+   "ai": "Khang",
+   "ke": 0,
+   "giong": "Hải Đăng",
+   "loi": "Vy, em có đồng ý lấy anh không?",
+   "hien": "Vy, em có đồng ý lấy anh không?"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Tôi không đồng ý!",
+   "hien": "Tôi không đồng ý!"
+  },
+  {
+   "ai": "Bà Lan",
+   "ke": 0,
+   "giong": "Đoan Trang",
+   "loi": "Láo! Cô dám làm nhục nhà tôi à?",
+   "hien": "Láo! Cô dám làm nhục nhà tôi à?"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Người tôi muốn lấy, là chú út của anh ta!",
+   "hien": "Người tôi muốn lấy, là chú út của anh ta!"
+  },
+  {
+   "ai": "Phong",
+   "ke": 0,
+   "giong": "Thiện Minh",
+   "loi": "Cô có biết mình đang nói gì không?",
+   "hien": "Cô có biết mình đang nói gì không?"
+  },
+  {
+   "ai": "Vy",
+   "ke": 0,
+   "giong": "Ngọc Huyền",
+   "loi": "Cưới tôi, tôi giúp anh giữ được cả tập đoàn.",
+   "hien": "Cưới tôi, tôi giúp anh giữ được cả tập đoàn."
+  },
+  {
+   "ai": "Phong",
+   "ke": 0,
+   "giong": "Thiện Minh",
+   "loi": "Được. Nhưng nhà tôi, không có chuyện ly hôn.",
+   "hien": "Được. Nhưng nhà tôi, không có chuyện ly hôn."
+  },
+  {
+   "ai": "Khang",
+   "ke": 0,
+   "giong": "Hải Đăng",
+   "loi": "Chú út? Sao lại là chú!",
+   "hien": "Chú út? Sao lại là chú!"
+  },
+  {
+   "ai": "Phong",
+   "ke": 1,
+   "giong": "Thiện Minh",
+   "loi": "Vy à, kiếp này, cuối cùng em cũng chọn tôi.",
+   "hien": "Vy à, kiếp này, cuối cùng em cũng chọn tôi."
+  }
+ ]
+}

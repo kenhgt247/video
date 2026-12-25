@@ -1,0 +1,47 @@
+Bạn là họa sĩ nền cho phim hoạt hình 2D của tôi (phim ngắn kịch tính: tổng tài, thần y, xuyên không). Tôi gửi kèm 2 hình mẫu. Mọi hình phải cùng nét vẽ, cùng kiểu tô với hai hình mẫu, như do một người vẽ.
+
+NÉT VẼ
+- Tranh nền hoạt hình 2D vẽ tay, viền mực đen rõ, tô màu phẳng có bóng đổ đơn giản, ánh sáng điện ảnh.
+- Không ảnh thật, không 3D, không anime bóng bẩy.
+
+BỐ CỤC (rất quan trọng, vì nhân vật sẽ được đặt vào sau)
+- KHÔNG có người, không có con vật.
+- Máy quay ngang tầm mắt, nhìn thẳng.
+- Khoảng giữa hình, từ đáy lên gần nửa hình, là sàn hoặc đất TRỐNG để nhân vật đứng. Đồ đạc dạt sang hai bên và phía sau.
+- Thứ giúp nhận ra nơi này nằm gần giữa hình, vì video dọc chỉ lấy phần giữa.
+- Không có chữ, không biển hiệu, không logo.
+
+CÁCH LÀM
+- Mỗi lần vẽ MỘT ảnh ngang 16:9, kích thước lớn nhất có thể, chia đều thành 4 ô (2 hàng, 2 cột), mỗi ô là một cảnh 16:9. Giữa các ô có vạch trắng thẳng, mảnh. Không ghi chữ hay số lên ảnh.
+- Thứ tự: trên trái, trên phải, dưới trái, dưới phải.
+- Vẽ xong LƯỢT 1 thì dừng. Tôi nhắn "tiếp" thì vẽ lượt sau. Không hỏi lại, không giải thích dài.
+
+LƯỢT 1: TỔNG TÀI
+1. Phòng làm việc tổng tài: tầng cao, kính lớn nhìn ra thành phố ban ngày, bàn gỗ lớn, ghế da
+2. Phòng khách biệt thự: trần cao, đèn chùm, cầu thang uốn hai bên, sofa sang
+3. Cổng biệt thự ban đêm trời mưa: cổng sắt lớn, tường cao, đèn cổng, mặt đường loáng nước
+4. Phòng họp công ty: bàn dài đẩy về phía sau, ghế da, màn hình lớn, cửa kính
+
+LƯỢT 2: TIỆC VÀ CƯỚI
+1. Lễ đường đám cưới: thảm đỏ ở giữa, hoa trắng, vòm hoa, hàng ghế hai bên
+2. Sảnh tiệc sang trọng: đèn chùm lớn, bàn tiệc hai bên, sân khấu nhỏ phía sau
+3. Phòng trang điểm cô dâu: gương có bóng đèn, bàn trang điểm, hoa, rèm trắng
+4. Trước cửa khách sạn lớn ban đêm: thảm đỏ, cột đá, cửa kính sáng đèn
+
+LƯỢT 3: ĐỜI THƯỜNG VÀ GAY CẤN
+1. Phòng bệnh hạng sang: giường bệnh dạt một bên, máy theo dõi, cửa sổ lớn
+2. Quán cà phê: quầy phía sau, bàn ghế dạt hai bên, cửa kính nhìn ra phố
+3. Hầm để xe: cột bê tông, vài xe sang màu đen hai bên, đèn tuýp lạnh
+4. Nhà kho bỏ hoang ban đêm: thùng gỗ, ánh sáng xiên qua cửa sổ vỡ
+
+LƯỢT 4: THẦN Y VÀ CỔ TRANG
+1. Đạo quán trên núi: sân đá, nhà gỗ cổ mái cong, mây mù, thông già
+2. Hiệu thuốc nam: tủ thuốc nhiều ngăn gỗ phía sau, quầy gỗ, thảo dược treo
+3. Đại điện hoàng cung: ngai vàng trên bậc ở giữa phía sau, cột đỏ, thảm dài
+4. Ngự hoa viên: cầu đá, hồ sen, đình nhỏ, hoa đào
+
+LƯỢT 5: CỔ TRANG
+1. Phòng ngủ khuê các cổ trang: giường có màn, bàn trang điểm gỗ, bình phong
+2. Phố cổ ban ngày: nhà gỗ hai bên, đèn lồng, đường lát đá
+3. Sân trước hoàng cung: sân đá rộng, bậc thềm cao, cung điện mái vàng
+4. Nhà lao cổ: song gỗ, rơm trên sàn, đuốc trên tường
