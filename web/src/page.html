@@ -763,6 +763,8 @@ function watch(id) {
 
 // ---------------- lưu video vào máy (Ảnh trên iPhone, Thư viện trên Android) ----------------
 async function saveVideo(id, btn, bia) {
+  // điện thoại: tải xong mới cho chạm nút lưu, vì iPhone không cho mở bảng lưu khi đã chờ tải quá lâu (video dài)
+  if (window.luuVeMay && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return window.luuVeMay('/v/' + id + (bia ? '/bia' : '/tai'));
   const label = btn.textContent; btn.textContent = 'Đang tải...'; btn.disabled = true;
   try {
     const r = await fetch('/v/' + id + (bia ? '/bia' : ''));
