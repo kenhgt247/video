@@ -35,7 +35,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/venv
-          key: venv-${{ runner.os }}-py312-${{ hashFiles('requirements.txt') }}-v1
+          key: venv-${{ runner.os }}-py312-${{ hashFiles('requirements.txt') }}-thu1
 
       - name: Nho mo hinh giong doc
         uses: actions/cache@v4
