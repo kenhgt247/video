@@ -377,7 +377,7 @@ document.querySelectorAll('#kinds .chip').forEach(b => b.onclick = () => {
 });
 function schoolId() { return $('school').value === '_new' ? $('schoolNew').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_') : $('school').value; }
 function fillSchools() {
-  const ids = Object.keys((KHO && KHO.truong) || {}).sort();
+  const ids = Object.keys((KHO && KHO.truong) || {}).filter(x => x !== 'anh_cua_toi').sort();
   const cur = $('school').value;
   $('school').innerHTML = ids.map(i => `<option value="${i}">${i}</option>`).join('') + '<option value="_new">+ Trường mới...</option>';
   if (cur) $('school').value = cur;
@@ -686,7 +686,7 @@ function preview() {
       return `<div class="cell"><div style="width:92px;height:70px;flex:none;border-radius:8px;background:#e8eeff;color:var(--blue);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px">${KIND_TEN[b.kind]}</div>
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1} · ${KIND_TEN[b.kind]}</div><div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div>
       <div class="say" style="color:var(--ink)">${b.items.map((t, j) => (b.kind === 'sosanh' && j === 0 ? '<b>' + escH(t) + '</b>' : (b.kind === 'cacbuoc' ? (b.kind === 'sosanh' ? j : j + 1) + '. ' : b.kind === 'danhsach' ? '☑ ' : '• ') + escH(t))).join('<br>')}</div>
-      <div class="say">🔊 ${escH(b.say)}</div></div></div>`;
+      <div class="say">🔊 ${escH(b.say)}</div><button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button></div></div>`;
     }
     const img = b.cta ? null : pick(b, used, d.school); used.push(img);
     const thieu = img && !img.startsWith('truong/') && (b.img ? img !== b.img : pick.score < MISS_MIN);
@@ -694,11 +694,32 @@ function preview() {
     return `<div class="cell">${img ? `<img src="${src}" loading="lazy">` : '<img src="data:," alt="logo" style="background:#e8eeff">'}
       <div style="flex:1;min-width:0"><div class="n">Ô ${i + 1}${b.num ? ' · ý ' + b.num : ''}${b.cta ? ' · Ô kết (logo)' : ''}${img ? ' · hình: ' + img : ''}</div>
       <div class="big">${escH(b.big)}</div><div class="small">${escH(b.small)}</div><div class="say">🔊 ${escH(b.say)}</div>
+      <button class="btn ghost" style="margin:8px 0 2px" onclick="moCanh(${i})">Sửa Ô này</button>
       ${thieu ? `<div class="thieu">Chưa có hình hợp · <a href="#" onclick="missFromCell(${i});return false">chép câu lệnh vẽ hình này</a></div>` : ''}
       ${img ? `<select onchange="setImg(${i}, this.value)"><option value="">Đổi hình...</option>${KHO.names.map(n => `<option>${n}</option>`).join('')}</select>` : ''}</div></div>`;
   }).join('');
+  window.capCanh && capCanh();
 }
 const escH = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// ---- sửa từng Ô: cắt kịch bản đúng như parse() ở trên
+function tachO(s) {
+  const dau = [], canh = [], L = s.replace(/\r/g, '').split('\n'); let cur = [], meta = false, i = 0;
+  const xong = () => { if (cur.length) canh.push(cur.join('\n')); cur = []; };
+  for (; i < L.length; i++) { const l = L[i].trim(); if (!l.includes('|') && /^(KIỂM TRA|KIEM TRA)\b/.test(l)) break; const m = l.match(/^([^:|@]{2,12}):\s*(.*)$/);
+    if (m && META[khongDau(m[1]).trim()]) { meta = true; dau.push(l); continue; } if (l && meta && !cur.length && !l.includes('|')) { dau.push(l); continue; } meta = false;
+    if (!l || /^-{3,}$/.test(l)) { xong(); continue; } if (l.includes('|') && cur.length && !ITEM_RX.test(l)) xong(); cur.push(l); }
+  xong(); return { dau: dau.join('\n'), canh, duoi: L.slice(i).join('\n').trim() };
+}
+const ANH_RIENG = 'anh_cua_toi', LOAI_O = /@(?:sosanh|so_sanh|cacbuoc|cac_buoc|timeline|danhsach|danh_sach|checklist|logo)\b/i;
+window.CANH = { o: 'script', don: 'Ô', tach: tachO, doi: () => preview(), ten: c => c.split('\n')[0].replace(/\s*@\S+/g, ''), trich: c => c.split('\n').slice(1).join(' '), choDoi: c => !LOAI_O.test(c.split('\n')[0]),
+  anh: (c, i) => { const h = document.querySelectorAll('#cells .cell')[i], m = h && h.querySelector('img'); return m && !m.src.startsWith('data:') ? m.src : ''; },
+  kho: () => [...((KHO.truong || {})[ANH_RIENG] || []).map(f => ({ ten: f.replace(/\.[^.]+$/, '').replace(/_/g, ' '), v: `truong/${ANH_RIENG}/${f}`, src: `/img/a/truong/${ANH_RIENG}/${f}` })), ...KHO.names.map(n => ({ ten: (KHO.meta[n] && KHO.meta[n].ten) || n.replace(/_/g, ' '), k: ((KHO.meta[n] || {}).tu_khoa || []).join(' '), v: n, src: `/img/kho/${n}.png` }))],
+  datHinh: (c, v) => { const L = c.split('\n'), m = L[0].match(/^(.*?)\s*@[A-Za-z0-9_.\/-]+\s+([^@|].*)$/); if (m) L.splice(0, 1, m[1], m[2]); L[0] = L[0].replace(/\s*@[A-Za-z0-9_.\/-]+/g, '') + ' @' + v; return L.join('\n'); },
+  tai: async (d, ten) => { const nm = khongDau(ten).replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40); await api('/api/truong-anh', { method: 'POST', body: JSON.stringify({ school: ANH_RIENG, name: nm, b64: d.split(',')[1] }) }); const A = (KHO.truong = KHO.truong || {})[ANH_RIENG] = (KHO.truong[ANH_RIENG] || []); if (!A.includes(nm + '.jpg')) A.push(nm + '.jpg'); return `truong/${ANH_RIENG}/${nm}.jpg`; },
+  ghiHinh: () => 'Hình tải lên hiện như ảnh chụp dán lên bảng.', moi: () => 'Chữ to mới | chữ nhỏ\nViết lời đọc mới ở đây.', viDu: 'Muốn sửa gì? Ví dụ: câu hỏi mở đầu gây tò mò hơn', goiY: ['Dễ hiểu hơn', 'Ngắn gọn hơn', 'Gây tò mò hơn', 'Thân thiện hơn'],
+  luat: () => `- Dạng của một Ô: dòng đầu "CHỮ TO | chữ nhỏ" (chữ to dưới 20 ký tự, chữ nhỏ dưới 30 ký tự), các dòng sau là lời đọc 1 đến 2 câu.
+- Giữ nguyên phần @tên_hình ở cuối dòng đầu nếu có. Không để dòng trống bên trong Ô.
+- Không bịa số liệu, ngày tháng, điều kiện. Chỉ dùng thông tin đã có trong bài hoặc nguồn chính thức, và nói rõ nếu bạn thêm số mới.` };
 function setImg(i, name) {
   if (!name) return;
   const lines = $('script').value.replace(/\r/g, '').split('\n');

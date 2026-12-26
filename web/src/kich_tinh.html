@@ -65,6 +65,7 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <div class=chon id=chonk role=group aria-label="Khung xem"><button data-n=0 aria-pressed=true>Khung dọc</button><button data-n=1 aria-pressed=false>Khung ngang</button></div>
 <div id=khungxem><canvas id=c width=720 height=1280></canvas><button id=play aria-label="Chạy thử" tabindex=-1><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button></div>
 <input type=range id=thanh min=0 max=1000 value=0 aria-label="Tua phim"><div class=gio><span id=g1>0:00</span><span id=g2>0:00</span></div>
+<div id=chocanh></div>
 <div class=hai><label>Xuất khung<select id=khung><option value=ca>Dọc và ngang</option><option value=ngang>Ngang (YouTube)</option><option value=doc>Dọc (TikTok)</option></select></label><label>Nhạc nền<select id=nhac><option value=tram_lang>Trầm lắng</option><option value=nhe_nhang>Nhẹ nhàng</option><option value=tuoi_sang>Tươi sáng</option><option value=tat>Không nhạc</option></select></label></div>
 <button class="chinh rong to" id=go disabled>Dựng phim</button></section>
 <section data-b=4><h2>Phim của bạn</h2><p class=maytinh>Phim dựng trên máy chủ, tắt trang vẫn chạy tiếp.</p><div id=viec hidden><b id=viect></b><span id=viecs></span><i></i></div><div id=ds><p>Đang tải…</p></div></section>
@@ -306,7 +307,7 @@ async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChi
  try{dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/(k.kieu==='ke'?4.7:4.3))));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8)}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';$('go').disabled=true;return}const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
  $('dem').textContent=`${k.kieu==='ke'?'Một người kể · ':''}${chu} chữ · ${k.canh.length} cảnh · ${TL.cu.length} góc quay · khoảng ${p?p+' phút ':''}${g} giây`+(k.bao.length?` · ${k.bao.length} chỗ cần xem lại`:' · đúng dạng')
  if(!/^\s*KẾT\s*:/im.test(s)){const c=+$('dai').value,m=TL.T/60;$('thieu').textContent=`Chưa hết tập: mới được khoảng ${m.toFixed(1).replace('.',',')} phút${m<c*.9?` trong ${c} phút bạn chọn`:''}. Quay lại AI, nhắn "tiếp", chép phần mới rồi bấm Dán thêm. Làm đến khi có dòng KẾT.`;$('thieu').hidden=false}
- $('go').disabled=dangdung;try{await nap(k);kbo=k;t=Math.min(t,TL.T-.1);hinh()}catch(e){noi('Không tải được hình nền, thử tải lại trang')}}
+ $('go').disabled=dangdung;try{await nap(k);kbo=k;t=Math.min(t,TL.T-.1);hinh();window.capCanh&&capCanh()}catch(e){noi('Không tải được hình nền, thử tải lại trang')}}
 function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t,ng);$('thanh').value=t/TL.T*1000;$('g1').textContent=ph(t);$('g2').textContent=ph(TL.T)}
 const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
 function dungchay(){cancelAnimationFrame(chayid);chayid=0;$('play').hidden=false}
@@ -325,6 +326,24 @@ $('kho').ontoggle=()=>{if(!$('kho').open||$('khoc').children.length)return;const
  tieu('BỐI CẢNH');const d=document.createElement('div');d.className='canh';for(const[k,v]of Object.entries(NOI)){const b=document.createElement('button'),i=new Image();i.loading='lazy';i.src=DUONG(k);i.alt='';b.append(i,v[0]);b.onclick=()=>chen('CẢNH: '+v[0]+'\n');d.append(b)}K.append(d)
  tieu('ĐỒ VẬT');const dv=document.createElement('div');dv.className='vai';TEN_DO.forEach(n=>{g.save();g.clearRect(0,0,220,220);g.translate(110,112);g.scale(.4,.4);DO[n](g,'',1);g.restore();const b=document.createElement('button'),i=new Image();i.src=cv.toDataURL();i.alt='';b.append(i,n);b.onclick=()=>chen('HÌNH: '+n);dv.append(b)});K.append(dv)
  for(const[n,L]of[['NÉT MẶT',MAT.map(x=>x[1][0])],['CỬ CHỈ',Object.keys(CU)]]){tieu(n);const d=document.createElement('div');d.className='the';L.forEach(x=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>chen(x);d.append(b)});K.append(d)}}
+// ---- sửa từng cảnh
+const daiCanh=()=>{const e=kbo&&TL.cu.find(x=>x.k==='ket');return e?e.t0:TL.T}
+window.CANH={o:'kb',cho:'#chocanh',doi:()=>{dungchay();return doclai()},kieuXem:()=>'|'+ng,xong:()=>hinh(),hinh:x=>{const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w){C.width=w;C.height=h}ve(x,ng);return C},
+ tg:(i,p)=>{if(!kbo||kbo.canh.length!==p.canh.length||!TL.canh[i])return null;const a=TL.canh[i].t0,b=i===p.canh.length-1?daiCanh():TL.canh[i].t1;return b-a>.2?[a,b]:null},
+ loi:(i,p)=>{const V=[p.dau,...p.canh.slice(0,i)].join('\n').split('\n').filter(l=>/^\s*(VAI|KIỂU|NGƯỜI KỂ)\s*:/i.test(l)).join('\n');try{return doc(V+'\n'+p.canh[i]).bao.map(x=>x.replace(/^Dòng \d+:\s*/,'')).slice(0,5)}catch{return[]}},
+ kho:()=>Object.entries(NOI).map(([k,v])=>({ten:v[0],k:v.join(' '),v:v[0],src:DUONG(k)})),datHinh:(c,v)=>c.replace(/^(\s*\**CẢNH\**\s*:\s*).*$/im,(_,a)=>a+v),co:[2420,1351],ghiHinh:()=>'Hình ngang là đẹp nhất. Nhân vật sẽ đứng ở giữa hình.',
+ tai:async(d,ten)=>{const id='tu_'+ten.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,34);await api('/api/kc/nen',{id,b64:d,moi:{ten,k:'',amb:'phong'}});themNoi([{id,ten}]);const im=new Image();im.src=d;await im.decode();ANH['cu/'+id]=im;return ten.toLowerCase()},
+ moi:c=>(c.match(/^\s*CẢNH\s*:.*$/im)||['CẢNH: biệt thự'])[0].trim()+(kieu2()?'\nKỂ: Viết câu kể mới ở đây.':'\nKỂ: Viết lời kể mới ở đây.'),
+ luat:()=>(kieu2()?`- Mỗi dòng là một câu kể kèm hình: "KỂ: câu kể | Tên (nét mặt, cử chỉ); Tên (nét mặt, cử chỉ)", tối đa 18 chữ mỗi câu.
+- Thay phần hình sau dấu | bằng một trong: "HÌNH: đồ vật (CHỮ)", "NỔI BẬT: Tên (nét mặt)", "VÀO: Tên (nét mặt)", "Tên tát Tên", "XOÁY: CHỮ".
+- ĐỒ VẬT có sẵn: ${TEN_DO.join(', ')}.`:`- Dạng dòng: "CÓ: Tên (nét mặt, cử chỉ)" cho người có mặt từ đầu, "Tên (nét mặt, cử chỉ): lời thoại", "Tên (nét mặt)" khi chỉ quay mặt, "KỂ (Tên): lời kể", "VÀO: Tên", "RA: Tên", "CHỮ: chữ hiện trên hình", "* A tát B".
+- Mỗi câu thoại tối đa 20 chữ.`)+`
+- Chỉ dùng nhân vật đã khai ở dòng VAI. Cần thêm người thì thêm dòng "VAI: Tên = kiểu nhân vật" ngay trước dòng CẢNH, chọn kiểu trong: ${KHO.flatMap(x=>x[1].map(y=>y[1])).join(', ')}.
+- BỐI CẢNH có sẵn: ${canhDs()}.
+- NÉT MẶT có sẵn: ${matDs()}.
+- CỬ CHỈ có sẵn: ${cuDs()}.`}
+const kieu2=()=>kbo&&kbo.kieu==='ke'
+;(async()=>{try{const d=await api('/api/kc/nen');if(d.them&&d.them.length&&typeof themNoi==='function'){themNoi(d.them);if($('kb').value.trim())doclai()}}catch{}})()
 // ---- dựng phim
 let dangdung=false,hentt=0
 const PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
