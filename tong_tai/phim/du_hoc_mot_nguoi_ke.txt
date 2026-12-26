@@ -1,0 +1,40 @@
+TÊN: Tháng Lương Đầu Tiên Ở Đài
+KIỂU: một người kể
+NHẠC: nhe_nhang
+KHUNG: THÁNG LƯƠNG ĐẦU TIÊN | TÔI NÓI DỐI MẸ
+VAI: Tôi = du học sinh nam ở phòng; Hùng = bạn cùng phòng; Mẹ = mẹ quê; Ông chủ = chủ quán Đài Loan; Bố = bố quê
+NGƯỜI KỂ: Tôi
+CẢNH: phòng trọ, đêm
+KỂ: Đêm ấy trong túi còn đúng hai trăm tệ, tôi vẫn bảo mẹ là con giàu lắm. | NỔI BẬT: Tôi (cười, giơ tay)
+KỂ: Chuyện bắt đầu từ hôm tôi sang Đài Loan du học. | XOÁY: BA THÁNG TRƯỚC
+VAI: Tôi = du học sinh nam
+CẢNH: sân bay
+KỂ: Ra sân bay, tôi vỗ ngực hứa với mẹ. | Tôi (vênh, chỉ tay, nói); Mẹ (cười)
+KỂ: Tháng lương đầu tiên, con gửi hết về cho mẹ. | Tôi (cười, giơ tay, nói); Mẹ (khóc)
+VAI: Tôi = du học sinh nam ở phòng
+CẢNH: bếp quán
+KỂ: Sang đến nơi, sáng tôi đi học, tối tôi rửa bát thuê. | Tôi (ái ngại, đưa tay)
+KỂ: Ông chủ nói gì, tôi cũng gật. | Ông chủ (giận, chỉ tay, nói); Tôi (ngơ)
+KỂ: Hóa ra ông ấy hỏi, đứa nào làm vỡ cái bát? | Ông chủ (giận, chống nạnh); Tôi (sốc, ôm đầu)
+CẢNH: phòng trọ, đêm
+KỂ: Cuối tháng, tôi cầm phong bì lương, tay run run. | HÌNH: tiền (LƯƠNG ĐẦU TIÊN)
+KỂ: Trừ tiền phòng, trừ tiền ăn, trừ bảo hiểm. | HÌNH: giấy tờ (HÓA ĐƠN)
+KỂ: Còn lại đúng hai trăm tệ, bằng hai bát mì bò. | Tôi (sốc, nhìn tay)
+KỂ: Đúng lúc đó, mẹ gọi. | HÌNH: điện thoại (MẸ GỌI)
+CẢNH: bếp
+KỂ: Mẹ hỏi, lương có đủ ăn không con? | Mẹ (ái ngại, nói)
+CẢNH: phòng trọ, đêm
+KỂ: Tôi bảo đủ, con còn thừa, hôm nay con ăn bò. | Tôi (cười, nói, giơ tay)
+KỂ: Thằng Hùng ngồi cạnh, nhìn gói mì tôm trên tay tôi, không nói gì. | Hùng (ái ngại); Tôi (ngơ)
+CẢNH: bếp
+KỂ: Mẹ im một lúc, rồi mẹ cười. | Mẹ (cười)
+KỂ: Mẹ bảo, mẹ mới bán được con lợn, thừa tiền lắm. | Mẹ (cười, giơ tay, nói)
+CẢNH: phòng trọ, đêm
+KỂ: Sáng hôm sau, tài khoản tôi có thêm hai triệu. | HÌNH: điện thoại (+2.000.000Đ)
+KỂ: Tôi gọi về khoe với bố. | Tôi (cười, nói)
+CẢNH: bếp
+KỂ: Bố bảo, nhà mình có nuôi con lợn nào đâu con. | Bố (ngơ, nói)
+CẢNH: phòng trọ, đêm
+KỂ: Hóa ra hai mẹ con tôi, nói dối giỏi như nhau. | Tôi (khóc, nhìn tay)
+KẾT: Bạn từng nói dối mẹ | câu nào nhiều nhất?
+BÀI ĐĂNG: Tháng lương đầu tiên ở Đài Loan, trong túi còn đúng hai trăm tệ mà vẫn bảo mẹ là con giàu lắm. Ai đi xa chắc cũng từng có một câu nói dối như thế. Bạn thì sao? (Câu chuyện hư cấu.) #duhocdailoan #chuyenduhoc #duhocsinh #xanha #buivanbac
