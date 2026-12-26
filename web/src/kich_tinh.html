@@ -48,7 +48,7 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <label id=nhantap>Đang viết tập<select id=tap></select></label>
 <details id=hoc><summary>Học từ phim đang hot</summary><p>Dán link YouTube, TikTok, Facebook rồi bấm Lấy lời, hoặc tự dán lời vào ô. AI chỉ học cách dẫn dắt, rồi nghĩ truyện mới hoàn toàn.</p>
 <input id=hotlink type=url inputmode=url placeholder="https://..." aria-label="Link phim hot"><textarea id=hotloi rows=4 placeholder="Lời của phim (có thể để trống nếu dùng Gemini và link YouTube)" aria-label="Lời của phim hot"></textarea>
-<div class=hang style="margin:10px 0 14px"><button id=layloi>Lấy lời</button><button id=l6 class=toi>Chép lệnh học phim</button></div></details>
+<p id=loibao role=status hidden style="margin:10px 0 0;font-weight:600"></p><div class=hang style="margin:10px 0 14px"><button id=layloi>Lấy lời</button><button id=l6 class=toi>Chép lệnh học phim</button></div></details>
 <div class=ds>
 <button id=l1>Chép lệnh A: dàn ý cả bộ <span id=sbo>10</span> tập<small>Làm đầu tiên. AI nghĩ cả bộ phim, chưa viết chi tiết.</small></button>
 <button id=l2 class=chinh>Chép lệnh B: viết tập <span id=stap>1</span><small>Dán tiếp vào cùng cuộc trò chuyện đó, mỗi tập một lần.<span id=sphan></span></small></button>
@@ -113,7 +113,7 @@ const CUON=`LÀM CHO CUỐN (quan trọng nhất, phải làm đủ)
 11. Câu cuối dừng TRƯỚC khi có câu trả lời: người lạ xuất hiện, lựa chọn không thể vẹn cả hai, bí mật lật ngược điều vừa tin, hoặc nguy hiểm ập tới.`
 const lenhHoc=()=>{const g=$('hotloi').value.trim(),u=$('hotlink').value.trim();return `Bạn là biên kịch phim ngắn. Hãy học CÁCH LÀM CHO CUỐN của video dưới đây để tôi làm một phim KHÁC HẲN.
 
-${g?'LỜI CỦA VIDEO:\n\"\"\"\n'+g.slice(0,14000)+'\n\"\"\"':'VIDEO: '+(u||'(dán link hoặc lời video vào đây)')+'\nHãy xem video ở link này. Nếu không xem được thì nói thẳng, đừng đoán nội dung.'}
+${g?'LỜI CỦA VIDEO:\n\"\"\"\n'+(g.length>24000?g.slice(0,15000)+'\n[... lược bớt đoạn giữa ...]\n'+g.slice(-9000):g)+'\n\"\"\"':'VIDEO: '+(u||'(dán link hoặc lời video vào đây)')+'\nHãy xem video ở link này. Nếu không xem được thì nói thẳng, đừng đoán nội dung.'}
 
 BƯỚC 1. MỔ XẺ, trình bày thành bảng: đoạn thứ mấy, chuyện gì xảy ra, người xem cảm thấy gì, vì sao họ phải xem tiếp. Chỉ ra 3 giây đầu dùng mồi gì, có mấy lần dồn ép trước khi lật, người xem biết trước điều gì, câu cuối bỏ lửng ra sao.
 
@@ -288,10 +288,10 @@ KỂ: Rồi tôi bước ra, để lại chiếc điện thoại đang ghi âm. 
 
 TRẢ VỀ: chỉ kịch bản, trong một khối mã, không giải thích.${ph>1?` Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ lời kể. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Các dòng TÊN, KIỂU, KHUNG, NGƯỜI KỂ chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.`:''} Sau dòng KẾT thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag.`}
 const soPhan=()=>{const p=+$('dai').value;return p<5?1:kieu==='ke'?Math.ceil(Math.round(p*285)/700):Math.ceil(p/3.2)}
-let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}$('nhantap').hidden=n===1;$('sbo').textContent=n;$('l1').hidden=n===1;$('stap').textContent=o.value;const f=soPhan();$('sphan').textContent=f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:''},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke';nhanTap()}
+let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}const dat=(i,s)=>{const e=$(i);if(e)e.textContent=s};$('nhantap').hidden=n===1;dat('sbo',n);$('l1').hidden=n===1;dat('stap',o.value);const f=soPhan();dat('sphan',f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:'')},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke';nhanTap()}
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>{b.innerHTML=n;nhanTap()},2600)}
 $('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(lenhHoc(),$('l6'))}
-$('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');b.disabled=true;b.textContent='Đang lấy…';try{const d=await api('/api/chep-loi',{url:u});$('hotloi').value=d.text;noi('Đã lấy '+d.text.split(/\s+/).length+' chữ')}catch(e){noi(e.message)}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
+$('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');const o=$('loibao'),ghi=s=>{o.hidden=!s;o.textContent=s};b.disabled=true;b.textContent='Đang lấy…';ghi('Đang lấy lời. Phim dài có thể mất vài phút, hãy giữ trang này mở.');try{const x=await window.layLoiVideo(u,s=>{b.textContent='Đang chép '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});$('hotloi').value=x;ghi('Đã lấy '+x.split(/\s+/).length+' chữ. Bấm Chép lệnh học phim.')}catch(e){ghi(e.message+' Có thể tự dán lời vào ô trên, hoặc dùng link YouTube với Gemini.')}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
 // ---- kịch bản + xem trước
 DUONG=n=>'/kt/nen/'+n+'.jpg'
 let kbo=null,t=0,chayid=0,ng=0,hen=0
@@ -310,7 +310,7 @@ async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChi
 function hinh(){if(!kbo)return;const w=ng?1920:1080,h=ng?1080:1920;if(C.width!==w||C.height!==h){C.width=w;C.height=h}ve(t,ng);$('thanh').value=t/TL.T*1000;$('g1').textContent=ph(t);$('g2').textContent=ph(TL.T)}
 const ph=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')
 function dungchay(){cancelAnimationFrame(chayid);chayid=0;$('play').hidden=false}
-$('khungxem').onclick=()=>{if(chayid)return dungchay();if(!kbo)return noi('Chưa có kịch bản để xem');if(t>TL.T-.3)t=0;$('play').hidden=true;let c=performance.now();const f=n=>{t+=Math.min(.2,(n-c)/1000);c=n;if(t>=TL.T-.05){t=TL.T-.05;hinh();return dungchay()}hinh();chayid=requestAnimationFrame(f)};chayid=requestAnimationFrame(f)}
+$('khungxem').onclick=()=>{if(chayid)return dungchay();if(!kbo)return noi('Chưa có kịch bản để xem');if(t>TL.T-.3)t=0;$('play').hidden=true;let c=performance.now();const f=n=>{t+=Math.max(0,Math.min(.2,(n-c)/1000));c=n;if(t>=TL.T-.05){t=TL.T-.05;hinh();return dungchay()}hinh();chayid=requestAnimationFrame(f)};chayid=requestAnimationFrame(f)}
 $('thanh').oninput=()=>{if(!kbo)return;dungchay();t=$('thanh').value/1000*(TL.T-.05);hinh()}
 for(const x of $('chonk').children)x.onclick=()=>{ng=+x.dataset.n;for(const y of $('chonk').children)y.setAttribute('aria-pressed',String(y===x));hinh()}
 $('sang3').onclick=()=>sang(3)
