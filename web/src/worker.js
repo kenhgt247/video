@@ -115,31 +115,37 @@ async function claudeWrite(env, system, user) {
 }
 
 // ---------- chép lời video (TikTok / Facebook / YouTube) qua Supadata (cần SUPADATA_KEY) ----------
-async function getTranscript(env, link) {
-  const H = { 'x-api-key': env.SUPADATA_KEY };
-  let r = await fetch('https://api.supadata.ai/v1/transcript?text=true&mode=auto&lang=vi&url=' + encodeURIComponent(link), { headers: H });
-  let d = await r.json().catch(() => ({}));
-  if (r.status === 202 && d.jobId) {
-    for (let k = 0; k < 40; k++) {
-      await new Promise(ok => setTimeout(ok, 1500));
-      r = await fetch('https://api.supadata.ai/v1/transcript/' + encodeURIComponent(d.jobId), { headers: H });
-      const j = await r.json().catch(() => ({}));
-      if (j.status === 'completed') { d = j; break; }
-      if (j.status === 'failed') throw new Error('Không lấy được lời video này.');
-      if (k === 39) throw new Error('Video dài, lấy lời quá lâu. Thử lại sau hoặc tự dán lời vào ô.');
-    }
-  } else if (!r.ok || r.status === 206) {
-    if (r.status === 404) throw new Error('Không tìm thấy video (riêng tư hoặc đã xoá).');
-    if (r.status === 403) throw new Error('Video bị giới hạn, cần đăng nhập mới xem được.');
-    if (r.status === 206) throw new Error('Video này không có lời nói để lấy.');
-    if (r.status === 401) throw new Error('Khoá Supadata sai.');
-    if (r.status === 429) throw new Error('Hết lượt lấy lời miễn phí tháng này (Supadata).');
-    throw new Error((d && (d.message || d.error)) || ('Lấy lời lỗi ' + r.status));
-  }
-  const c = d.content;
+// Video dài: Supadata trả mã việc, trang web tự hỏi lại vài giây một lần nên không bị giới hạn thời gian chờ của máy chủ.
+const supadata = (env, path) => fetch('https://api.supadata.ai/v1/transcript' + path, { headers: { 'x-api-key': env.SUPADATA_KEY } });
+function loiSupadata(ma, d) {
+  if (ma === 404) return 'Không tìm thấy video (riêng tư hoặc đã xoá).';
+  if (ma === 403) return 'Video bị giới hạn, cần đăng nhập mới xem được.';
+  if (ma === 206) return 'Video này không có lời nói để lấy.';
+  if (ma === 401) return 'Khoá Supadata sai.';
+  if (ma === 402 || ma === 429) return 'Hết lượt lấy lời miễn phí tháng này, hoặc bấm quá nhanh (Supadata).';
+  const m = d && (d.message || d.details || (d.error && d.error.message) || d.error);
+  return 'Không lấy được lời video này' + (m ? ': ' + (typeof m === 'string' ? m : JSON.stringify(m)).slice(0, 200) : ' (lỗi ' + ma + ').');
+}
+function gonLoi(c) {
   const text = (Array.isArray(c) ? c.map(x => x.text).join(' ') : String(c || '')).replace(/\s+/g, ' ').trim();
   if (text.length < 20) throw new Error('Video này gần như không có lời nói.');
-  return { text: text.slice(0, 12000) };
+  return { text: text.slice(0, 60000) };
+}
+async function getTranscript(env, link) {
+  const r = await supadata(env, '?text=true&mode=auto&lang=vi&url=' + encodeURIComponent(link));
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 202 && d.jobId) return { job: String(d.jobId) };
+  if (!r.ok || r.status === 206) throw new Error(loiSupadata(r.status, d));
+  return gonLoi(d.content);
+}
+async function hoiTranscript(env, job) {
+  const r = await supadata(env, '/' + encodeURIComponent(job));
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 429 || r.status >= 500) return { job };          // bận tạm thời: lát hỏi lại
+  if (!r.ok) throw new Error(loiSupadata(r.status, d));
+  if (d.status === 'failed') throw new Error(loiSupadata(500, d));
+  if (d.status && d.status !== 'completed') return { job };
+  return gonLoi(d.content);
 }
 
 // ---------- dữ liệu cho trang: danh sách hình + từ khoá + từ điển phát âm ----------
@@ -225,6 +231,10 @@ async function status(env, id, loai = 'job', wf = WF) {
   const run = (runs && runs.workflow_runs || []).find(r => (r.display_title || '') === `${loai} ${id}`);
   if (!run) return { state: 'cho' };
   if (run.status === 'completed' && run.conclusion !== 'success') {
+    // máy chưa chạy bước nào = GitHub chặn tài khoản (thường do thanh toán), không phải lỗi phần mềm
+    const js = await ghJson(env, `/actions/runs/${run.id}/jobs`);
+    if (js && js.jobs && js.jobs.length && js.jobs.every(j => j.conclusion === 'failure' && !(j.steps || []).length))
+      return { state: 'loi', error: 'GitHub chưa cho máy dựng chạy, thường do thẻ thanh toán bị từ chối. Kịch bản của anh không sai. Mở mục Billing trên GitHub để xử lý rồi dựng lại.', url: 'https://github.com/settings/billing' };
     return { state: 'loi', error: run.conclusion === 'startup_failure' || run.conclusion === 'failure' && !run.run_started_at
       ? 'GitHub Actions không chạy được (kho riêng tư cần thanh toán, hãy đặt kho ở chế độ Public).'
       : 'Máy dựng gặp lỗi. Mở mục Actions trên GitHub để xem chi tiết.', url: run.html_url };
@@ -340,7 +350,7 @@ export default {
       if (ph) return videoProxy(req, env, ph[1], ph[2] === 'tai' ? '1' : ph[2] || '', 'ph');
       if (p === '/api/ph/ds') {
         const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=60') || []) {
+        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
           if (!r.tag_name.startsWith('ph-')) continue;
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
           if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, ngang: !!info.file_ngang, khung: info.khung, script: info.script || '' });
@@ -419,7 +429,7 @@ export default {
       if (kt) return videoProxy(req, env, kt[1], kt[2] === 'tai' ? '1' : kt[2] || '', 'kt');
       if (p === '/api/kt/ds') {
         const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=60') || []) {
+        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
           if (!r.tag_name.startsWith('kt-')) continue;
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
           if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, file_ngang: info.file_ngang, co_doc: info.co_doc, bai: info.bai || '', script: info.script || '', doc_chua_ro: info.doc_chua_ro || [] });
@@ -491,7 +501,7 @@ export default {
       if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : k[2] || '', 'kc');
       if (p === '/api/kc/ds') {
         const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=60') || []) {
+        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
           if (!r.tag_name.startsWith('kc-')) continue;
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
           if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '', ngang: !!info.file_ngang, khung: info.khung || (info.file_ngang ? 'ca_hai' : 'doc'), che: info.che || 'duhoc', chuong: info.chuong || [] });
@@ -611,7 +621,7 @@ export default {
         return new Response(r.body, { headers: { 'content-type': 'image/png', 'cache-control': 'private, max-age=604800' } });
       }
       if (p === '/api/giong' && req.method === 'GET') {
-        const [rels, dir] = await Promise.all([ghJson(env, '/releases?per_page=30'), ghJson(env, '/contents/engine/assets/giong')]);
+        const [rels, dir] = await Promise.all([ghJson(env, '/releases?per_page=100'), ghJson(env, '/contents/engine/assets/giong')]);
         let voices = [];
         for (const r of rels || []) {
           let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
@@ -685,6 +695,11 @@ export default {
         if (!env.SUPADATA_KEY) return err('Chưa gắn khoá lấy lời video (SUPADATA_KEY). Tạm thời anh tự dán lời video vào ô bên dưới (hoặc nhờ Claude trong chat chép lời từ file video).');
         try { return json(await getTranscript(env, link)); } catch (e) { return err(String(e.message || e), 502); }
       }
+      m = p.match(/^\/api\/chep-loi\/([A-Za-z0-9_-]{4,80})$/);
+      if (m) {
+        if (!env.SUPADATA_KEY) return err('Chưa gắn khoá lấy lời video.');
+        try { return json(await hoiTranscript(env, m[1])); } catch (e) { return err(String(e.message || e), 422); }
+      }
       if (p === '/api/mau-truong') {
         const r = await rawFile(env, 'KICH_BAN_TRUONG_MAU.txt');
         return new Response(r.ok ? await r.text() : '', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
@@ -724,7 +739,7 @@ export default {
       m = p.match(/^\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
       if (m) return videoProxy(req, env, m[1], m[2] === 'tai' ? '1' : (m[2] === 'bia' ? 'bia' : ''));
       if (p === '/api/ds') {
-        const rels = await ghJson(env, '/releases?per_page=30') || [];
+        const rels = await ghJson(env, '/releases?per_page=100') || [];
         const items = [];
         for (const r of rels) {
           if (!r.tag_name.startsWith('job-')) continue;

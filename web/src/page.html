@@ -84,6 +84,7 @@
   .spin { display:inline-block; width:16px; height:16px; border:3px solid #cfd8f3; border-top-color: var(--blue); border-radius:50%; animation: s 1s linear infinite; vertical-align: -3px; margin-right:6px; }
   button { color: inherit; -webkit-tap-highlight-color: transparent; }
   @media (max-width:760px) {
+    #script, .posts textarea { font-size:16px; }   /* dưới 16px thì iPhone tự phóng to trang khi chạm vào ô */
     header { display:block; padding:calc(env(safe-area-inset-top) + 10px) 14px 10px; } header b { display:block; font-size:21px; margin-bottom:10px; }
     header nav { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:4px; margin:0; background:#eef1fa; border-radius:12px; padding:4px; } header nav a { display:none; }
     header nav button { padding:10px 2px; font-size:14px; font-weight:600; border-radius:9px; white-space:nowrap; min-height:42px; color:#4a5168; } nav button.on { background:#fff; color:var(--blue); box-shadow:0 1px 4px rgba(20,40,110,.18); }
@@ -1069,9 +1070,10 @@ async function hotFetch() {
   if (KHO && !KHO.link) { $('hotMsg').innerHTML = '<div class="warn">Chưa gắn khoá lấy lời video (Supadata, có gói miễn phí). Tạm thời: tự dán lời vào ô, hoặc gửi file video cho Claude trong chat để chép lời.</div>'; return; }
   const b = $('hotGet'); b.disabled = true; b.textContent = 'Đang lấy...';
   try {
-    const d = await api('/api/chep-loi', { method: 'POST', body: JSON.stringify({ url }) });
-    $('hotText').value = d.text; localStorage.setItem('hdvt_hot', d.text);
-    $('hotMsg').textContent = `Đã lấy ${d.text.split(/\s+/).length} chữ. Bấm "Chép câu lệnh viết lại".`;
+    $('hotMsg').textContent = 'Đang lấy lời. Video dài có thể mất vài phút, hãy giữ trang này mở.';
+    const loi = await window.layLoiVideo(url, s => { b.textContent = `Đang chép ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; });
+    $('hotText').value = loi; localStorage.setItem('hdvt_hot', loi);
+    $('hotMsg').textContent = `Đã lấy ${loi.split(/\s+/).length} chữ. Bấm "Chép câu lệnh viết lại".`;
   } catch (e) { $('hotMsg').innerHTML = `<div class="warn">${escH(e.message)}</div>`; }
   b.disabled = false; b.textContent = 'Lấy lời';
 }

@@ -28,6 +28,14 @@ for(const a of document.querySelectorAll('#dayApp a'))if(a.getAttribute('href').
 // bàn phím mở thì giấu thanh dưới cho rộng chỗ
 const go=e=>e&&/^(TEXTAREA|INPUT)$/.test(e.tagName)&&!/^(range|checkbox|radio|file)$/.test(e.type)
 addEventListener('focusin',e=>{if(go(e.target))document.body.classList.add('dango')});addEventListener('focusout',()=>setTimeout(()=>{if(!go(document.activeElement))document.body.classList.remove('dango')},120))
+// ---- lấy lời video hot: video dài thì hỏi lại đến khi xong (tối đa 15 phút). Nhớ mã việc theo link để bấm lại không tốn thêm lượt.
+window.layLoiVideo=async(url,bao)=>{const K='loi_viec',cu=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},nho=o=>{try{localStorage.setItem(K,JSON.stringify(o))}catch{}}
+ const goi=async(p,b)=>{const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));if(!r.ok){const e=Error(d.error||'Lỗi '+r.status);e.ma=r.status;throw e}return d}
+ const c=cu(),t0=Date.now();let job=c.url===url&&Date.now()-c.t<36e5?c.job:'',d
+ if(!job){d=await goi('/api/chep-loi',{url});if(d.text)return d.text;job=d.job;nho({url,job,t:Date.now()})}
+ for(;;){const s=Math.round((Date.now()-t0)/1000);if(s>900)throw Error('Video quá dài, chưa chép xong. Lát nữa bấm Lấy lời lại, máy sẽ lấy tiếp.');bao&&bao(s);await new Promise(k=>setTimeout(k,4000))
+  try{d=await goi('/api/chep-loi/'+job)}catch(e){if(e.ma===422||e.ma===400||e.ma===401){nho({});throw e}continue}
+  if(d.text){nho({});return d.text}}}
 // ---- lưu vào Ảnh: tải ngay trong trang, xong thì chạm một lần nữa để mở bảng "Lưu video" của máy. Không rời trang.
 const DA=new Map()
 async function lay(url,bao){if(DA.has(url))return DA.get(url);const r=await fetch(url);if(!r.ok)throw 0;const tong=+r.headers.get('content-length')||0,ten=((r.headers.get('content-disposition')||'').match(/filename="([^"]+)"/)||[])[1],anh=/image/.test(r.headers.get('content-type')||''),P=[];let co=0;if(r.body&&r.body.getReader){const d=r.body.getReader();for(;;){const{done,value}=await d.read();if(done)break;P.push(value);co+=value.length;bao(tong?Math.min(99,Math.round(co/tong*100)):0,co)}}else P.push(await r.blob());const f=new File(P,ten||(anh?'anh_bia.jpg':'phim.mp4'),{type:anh?'image/jpeg':'video/mp4'});if(DA.size>1)DA.delete(DA.keys().next().value);DA.set(url,f);return f}

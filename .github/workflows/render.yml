@@ -50,7 +50,8 @@ jobs:
         run: |
           python -m venv ~/venv
           ~/venv/bin/pip install -r requirements.txt
-          ~/venv/bin/pip install vieneu --extra-index-url https://download.pytorch.org/whl/cpu
+          # Ghim đúng bản đã chạy được (tokenizers 1.0 làm VieNeu báo lỗi)
+          ~/venv/bin/pip install vieneu==3.8.7 tokenizers==0.22.2 huggingface-hub==1.33.0 --extra-index-url https://download.pytorch.org/whl/cpu
 
       - name: Dung video
         env:
