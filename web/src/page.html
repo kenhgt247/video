@@ -214,6 +214,7 @@
       <details style="margin-top:8px">
         <summary>Thêm giọng của anh (nhân bản từ file ghi âm)</summary>
         <p class="muted">Ghi âm 10–15 giây đọc rõ ràng, phòng yên tĩnh (dùng app Ghi âm của iPhone), rồi chọn file ở đây.</p>
+        <p class="warn">Kho GitHub đang để công khai nên ai cũng tải được file ghi âm này. Chỉ tải lên nếu chấp nhận điều đó, và chỉ dùng giọng của người đã đồng ý.</p>
         <div class="row" style="align-items:center">
           <input type="text" id="gName" placeholder="Tên giọng (VD: anh Bắc)" style="flex:1">
           <input type="file" id="gFile" accept="audio/*,.m4a,.mp3,.wav">
@@ -840,11 +841,12 @@ function togglePosts(id) { $('pp-' + id).classList.toggle('hide'); }
 async function loadList() {
   $('list').innerHTML = '<p class="muted"><span class="spin"></span>Đang tải...</p>';
   try {
-    const { items } = await api('/api/ds');
+    const { items, an } = await api(window.dsUrl('/api/ds'));
     $('list').innerHTML = items.length ? items.map(it => `<div class="item"><img src="/v/${it.id}/bia" loading="lazy">
       <div class="t"><b>${escH(it.title || it.id)}</b><br><span class="muted">${new Date(it.at).toLocaleString('vi-VN')} · ${Math.round(it.seconds || 0)} giây</span><br>
       <a href="/v/${it.id}" target="_blank">Xem</a> · <a href="#" onclick="saveVideo('${it.id}', this);return false">Lưu video</a> · <a href="#" onclick="saveVideo('${it.id}', this, 1);return false">Lưu bìa</a> · <a href="#" onclick="togglePosts('${it.id}');return false">Bài đăng</a> · <button class="linkish" onclick="del('${it.id}')" style="border:0;background:none;color:#ce282c">Xoá</button>
-      <div id="pp-${it.id}" class="hide">${postsBox(it.script || '', it.id)}</div></div></div>`).join('') : '<p class="muted">Chưa có video nào.</p>';
+      <div id="pp-${it.id}" class="hide">${postsBox(it.script || '', it.id)}</div></div></div>`).join('') : '<p class="muted">Chưa có video nào trong 2 ngày gần đây.</p>';
+    window.nutCu($('list'), an, loadList);
   } catch (e) { $('list').innerHTML = `<div class="warn">${e.message}</div>`; }
 }
 async function del(id) { if (!confirm('Xoá video này?')) return; await api('/api/xoa', { method: 'POST', body: JSON.stringify({ id }) }); loadList(); }
@@ -1150,6 +1152,7 @@ async function makeNt(btn) {
 async function upVoice() {
   const f = $('gFile').files[0], name = $('gName').value.trim();
   if (!f || !name) return alert('Nhập tên giọng và chọn file ghi âm.');
+  if (!confirm('File ghi âm này sẽ nằm trong kho GitHub công khai: ai cũng có thể tải về và dùng để giả giọng. Vẫn lưu giọng?')) return;
   if (f.size > 4_000_000) return alert('File quá lớn, hãy ghi âm 10–15 giây thôi.');
   $('gMsg').textContent = 'Đang lưu...';
   const buf = new Uint8Array(await f.arrayBuffer()); let bin = '';
