@@ -293,6 +293,9 @@ export default {
     if (p === '/kich-tinh' || p === '/kich-tinh/') {
       return trang(KT_PAGE);
     }
+    if (p === '/ke-chuyen/mot-nguoi' || p === '/ke-chuyen/mot-nguoi/') {   // chuyện du học, một người kể: dùng máy của Kịch tính, câu lệnh riêng
+      return trang(KT_PAGE.replace('<style>', '<script>window.DH=1</script><style>'));
+    }
     if (p === '/ke-chuyen' || p === '/ke-chuyen/') {
       return trang(KC_PAGE);
     }
@@ -431,7 +434,7 @@ export default {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 45000) return err('Kịch bản quá dài (tối đa khoảng 20 phút). Hãy chia thành nhiều tập.');
-        const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        const id = (d.che === 'duhoc' ? 'dh' : '') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const job = JSON.stringify({ id, script, khung: ['doc', 'ngang'].includes(d.khung) ? d.khung : 'ca', nhac: String(d.nhac || 'tram_lang').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50 });
         const r = await gh(env, `/actions/workflows/${KT_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
