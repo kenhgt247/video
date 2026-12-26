@@ -58,7 +58,7 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <div class="hang mo3"><a class="nut nho" href="https://gemini.google.com/app" target=_blank rel=noopener>Mở Gemini</a><a class="nut nho" href="https://chatgpt.com/" target=_blank rel=noopener>ChatGPT</a><a class="nut nho" href="https://claude.ai/new" target=_blank rel=noopener>Claude</a></div></section>
 <section data-b=2><h2>Dán kịch bản</h2><p>AI viết làm nhiều phần thì bấm Dán thêm cho từng phần.</p>
 <div class=hang style="margin-bottom:8px"><button id=dan class=chinh>Dán thêm</button><button id=xoa>Xóa hết</button><button id=mau>Kịch bản mẫu</button></div>
-<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><div id=thieu hidden></div><ul id=bao></ul><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
+<textarea id=kb spellcheck=false aria-label="Kịch bản" placeholder="TÊN: ...&#10;VAI: ...&#10;CẢNH: ..."></textarea><div id=dem></div><div id=thieu hidden></div><ul id=bao></ul><button id=suabao class="rong" hidden style="margin-top:10px">Chép các lỗi này cho AI sửa</button><button class="toi rong to chidt" id=sang3 style="margin-top:14px">Xem thử hình</button></section>
 <section data-b=2><details id=kho><summary>Kho nhân vật và bối cảnh</summary><p>Bấm để chèn tên vào chỗ con trỏ trong kịch bản.</p><div id=khoc></div></details></section>
 </div><div class=cot>
 <section data-b=3><h2>Xem thử rồi dựng phim</h2><p>Chạm vào hình để chạy. Bản xem thử chưa có tiếng.</p>
@@ -88,6 +88,8 @@ const DONG={
  'Xuyên không về cổ đại':'Cô gái hiện đại tỉnh lại trong thân xác tiểu thư bị ghét bỏ ở triều đại hư cấu, dùng kiến thức hiện đại để sống sót trong hoàng cung.',
  'Bảo mẫu và em bé thiên tài':'Cô gái nghèo mất trí nhớ vào làm bảo mẫu nhà tổng tài, đứa bé thông minh nhận ra cô là mẹ và tìm cách ghép đôi bố mẹ.',
  'Nữ tổng tài và người chồng hợp đồng':'Nữ tổng tài cần chồng gấp để giữ công ty, ký hợp đồng cưới một người tưởng như bình thường, không ngờ anh ta mới là ông chủ lớn.',
+ 'Chuyện gia đình':'Mẹ chồng nàng dâu, anh em chia đất, con cái đùn đẩy nuôi bố mẹ, họ hàng khinh nghèo. Ai cũng có lý của mình. Người hiền nhịn đến lúc không nhịn được nữa, rồi một sự thật cũ lộ ra khiến cả nhà phải nhìn lại nhau.',
+ 'Hài hiểu lầm':'Một hiểu lầm nhỏ, vì sĩ diện mà không ai chịu nói thật, nên phình to ra thành chuyện dở khóc dở cười. Người thường, việc thường: ra mắt nhà bạn gái, mừng cưới, vay tiền, khoe con với hàng xóm. Không có kẻ ác.',
  'Tự nghĩ theo ý tưởng của tôi':''}
 if(DH){for(const k in DONG)delete DONG[k];Object.assign(DONG,{
  'ChatGPT tự chọn':'','Ngày đầu sang Đài':'lạc đường, không biết tiếng, bữa ăn đầu tiên, nhận phòng','Làm thêm, tan ca':'ca đêm, đồng nghiệp, ông chủ, lần đầu nhận lương','Gọi điện về nhà':'nói dối là ổn, mẹ đoán ra, bố cầm máy rồi im lặng','Tiền nong, tiết kiệm':'cuối tháng hết tiền, bẻ từng khoản chi, gửi tiền về','Bạn cùng phòng':'giận nhau vì chuyện nhỏ, chăm nhau lúc ốm, chia nhau bát mì','Tình yêu xa':'lệch giờ, cuộc gọi hụt, món quà gửi về','Tết xa nhà':'giao thừa trong ca làm, nồi bánh chưng ở ký túc xá','Học hành, thi cử':'nghe giảng không hiểu, thi tiếng Trung, thuyết trình','Hiểu lầm hài hước':'nói sai tiếng Trung, gọi nhầm món, đi nhầm tàu','Đồ ăn và nỗi nhớ':'nấu món mẹ hay nấu, chợ đêm, gói gia vị giấu trong vali','Về thăm quê':'về không báo trước, làng thay đổi, bố mẹ già đi','Bão, động đất, ốm đau':'ngày bão nghỉ học, một mình đi viện, người lạ giúp đỡ','Trước ngày đi':'xếp vali, bữa cơm cuối, bố chở ra sân bay','Ra trường, chọn đường':'ở lại hay về, đi xin việc, buổi phỏng vấn'})
@@ -122,6 +124,61 @@ const CUON=`LÀM CHO CUỐN (quan trọng nhất, phải làm đủ)
 9. Câu dài ngắn xen kẽ. Sau hai, ba câu dài phải có một câu rất ngắn, 3 đến 7 chữ, để giáng đòn.
 10. Trước khi viết, tự ghi ra luật của truyện và các con số, rồi kiểm tra không câu nào mâu thuẫn.
 11. Câu cuối dừng TRƯỚC khi có câu trả lời: người lạ xuất hiện, lựa chọn không thể vẹn cả hai, bí mật lật ngược điều vừa tin, hoặc nguy hiểm ập tới.`
+// ---- công thức riêng từng dòng phim. Có tham khảo cách chia nhóm của kho 0xsline/short-drama (giấy phép MIT), viết lại cho phim 6 đến 10 tập.
+const MO={nhuc:'NHỤC TRƯỚC ĐÁM ĐÔNG: nhân vật chính bị coi thường giữa nhiều người, nhưng có một phản ứng nhỏ cho thấy họ giấu điều gì đó',nham:'NHẬN NHẦM NGƯỜI: một người bị đối xử như kẻ thấp kém, vài giây sau có người cúi chào họ',cung:'ĐƯỜNG CÙNG: nhân vật chính đang ở lúc tệ nhất đời, rồi một chuyện không thể tin xảy ra',ketqua:'KẾT QUẢ TRƯỚC: mở bằng một cảnh cuối thật khó hiểu, rồi quay về lúc mọi chuyện bắt đầu',tim:'TIM ĐẬP: hai người lạ bị đẩy vào một tình huống gần gũi hoặc khó xử, một câu nói làm người xem muốn họ gặp lại',lamlai:'LÀM LẠI: nhân vật vừa có cơ hội thứ hai và hành động ngay, khiến người xung quanh không hiểu gì'}
+const LUNG={hoi:'CÂU HỎI: gần có câu trả lời thì cắt',lat:'LẬT: điều vừa tin hóa ra sai',xuc:'CẢM XÚC: cắt đúng lúc sắp nói ra, sắp nhận nhau, sắp bỏ đi',manh:'MỘT NỬA SỰ THẬT: lộ tờ giấy, tấm ảnh, cuộc gọi nhưng chỉ thấy một phần',nguy:'NGUY HIỂM: tưởng yên thì rắc rối ập đến'}
+const TAPAC=`1. Mở đầu 10 giây: nhân vật chính bị sỉ nhục, phản bội hoặc gặp nguy hiểm.
+2. Kẻ ác lấn tới, người xem ức thay.
+3. Lật ngược: lộ thân phận, lộ bằng chứng hoặc nhân vật chính đã tính trước.
+4. Vả mặt: kẻ ác mất mặt trước đông người.
+5. Vừa hả dạ thì lộ một bí mật mới, dừng ngay lúc gay cấn nhất.`
+const R=(cx,giu,mo,lung,cham,o={})=>({cx,giu,mo,lung,cham,ac:1,tap:TAPAC,...o})
+const RIENG={
+ 'Trọng sinh trả thù, gả cho tổng tài':R('hả dạ vì biết trước','nhân vật chính biết trước tương lai, nhưng mỗi lần sửa một việc thì tương lai lệch đi một chút, nên vẫn có biến cố không ngờ',['lamlai','cung'],['manh','lat'],'biết trước mà vẫn có lúc trở tay không kịp'),
+ 'Chàng rể bị khinh, thân phận ẩn giấu':R('nén ức chờ lộ thân phận','người xem biết anh là ai, nhà vợ thì không. Mỗi tập chỉ hé một phần, cho thêm một người biết',['nhuc','nham'],['hoi','nguy'],'thân phận hé dần, không lộ hết một lần'),
+ 'Thần y xuống núi':R('nể phục','bị coi thường, chẩn ra điều người khác bỏ sót, cứu được người thì vướng vào chuyện lớn hơn',['nham','nhuc'],['manh','nguy'],'mỗi ca cứu người mở ra một manh mối mới. Bệnh và cách chữa là hư cấu, không nêu tên thuốc thật hay liều dùng'),
+ 'Chiến thần trở về':R('hồi hộp chờ ra tay','sức mạnh bị giấu vì một lý do chính đáng. Mỗi lần phải lộ một chút là mất đi một thứ',['nhuc','lamlai'],['nguy','hoi'],'có lý do đủ mạnh để chưa ra tay ngay'),
+ 'Xuyên không về cổ đại':R('tò mò','dùng hiểu biết hiện đại gỡ rắc rối thời xưa, nhưng chính vì thế mà bị nghi ngờ',['cung','lamlai'],['lat','nguy'],'cách hiện đại hợp lý, đơn giản, và luôn có cái giá'),
+ 'Bảo mẫu và em bé thiên tài':R('bất ngờ và ấm lòng','trẻ con nhìn ra điều người lớn giấu nhau, giải quyết chuyện người lớn bằng cách của trẻ con',['nham','tim'],['xuc','manh'],'đứa bé thông minh nhưng vẫn là trẻ con, có lúc hỏng việc'),
+ 'Nữ tổng tài và người chồng hợp đồng':R('rung động lẫn hồi hộp','càng gần nhau càng dễ lộ điều đang giấu. Mỗi điều khoản hợp đồng bị phá là một bước tình cảm',['tim','nham'],['xuc','hoi'],'tình cảm tiến từng bước bằng việc làm, không bằng lời khen'),
+ 'Chuyện gia đình':R('ấm ức rồi thương','mâu thuẫn tiền bạc và công chăm sóc giữa người một nhà. Người xem phải thấy ai cũng có một phần đúng',['nhuc','ketqua'],['xuc','manh'],'người gây chuyện có lý do hiểu được, kết là hiểu nhau hoặc dứt khoát, không ai quỳ lạy vô lý',{tap:`1. Mở đầu 10 giây: một câu nói hoặc việc làm trong nhà khiến người ta nghẹn họng.
+2. Người hiền nhịn, người kia được đà lấn thêm một bước.
+3. Một việc cũ, một tờ giấy hoặc một người trong nhà lên tiếng làm đổi thế.
+4. Có người phải nhận sai hoặc phải chọn, và cái giá là tình thân.
+5. Vừa yên thì lộ thêm một điều cả nhà giấu nhau.`}),
+ 'Hài hiểu lầm':R('buồn cười','người xem biết sự thật ngay từ đầu, nhân vật thì không. Mỗi lần chữa cháy lại làm hiểu lầm to thêm một nấc',['nham','ketqua'],['nguy','lat'],'mỗi phút có ít nhất một chỗ cười, và cười vì tình huống',{ac:0,tap:`1. Mở đầu 10 giây: một hiểu lầm vừa xảy ra, người xem thấy ngay là hỏng rồi.
+2. Vì sĩ diện, nhân vật chính nói dối một câu nhỏ để chữa.
+3. Câu nói dối kéo thêm người vào, phải nói dối câu to hơn.
+4. Mọi người gặp nhau cùng một chỗ, chuyện vỡ ra theo cách không ai ngờ.
+5. Vừa gỡ xong thì chính cách gỡ đó đẻ ra một hiểu lầm mới.`})}
+const rg=()=>RIENG[$('dong').value]||{ac:1,tap:TAPAC,cham:'đúng cảm xúc mà ý tưởng hướng tới'}
+const CUON_HAI=`LÀM CHO BUỒN CƯỜI (quan trọng nhất, phải làm đủ)
+1. Giây thứ 3 đã có chuyện hỏng đang xảy ra. Không mở bằng giới thiệu.
+2. Người xem biết sự thật trước nhân vật. Họ cười vì chờ lúc vỡ lở.
+3. Hiểu lầm phình ba nấc, nấc sau to và xấu hổ hơn nấc trước. Mỗi nấc do chính nhân vật tự gây ra.
+4. Nhân vật diễn rất nghiêm túc, không tự biết mình buồn cười, không pha trò, không giải thích chỗ cười.
+5. Một chi tiết nhỏ nhắc lại ba lần, lần thứ ba thì đổi nghĩa.
+6. Cười vì sĩ diện, vì nói dối, vì nghe nhầm. Không cười ngoại hình, bệnh tật, giọng quê, người nghèo.
+7. Tả bằng việc làm cụ thể. Câu dài rồi một câu rất ngắn để chốt cười.
+8. Trước khi viết, ghi ra ai đang tưởng điều gì, kiểm tra không câu nào mâu thuẫn.
+9. Không có kẻ ác, không trả thù. Kết nhẹ nhõm, có thể ấm.`
+const cuon=()=>{const g=rg(),mo=g.mo?g.mo.map(x=>MO[x]):Object.values(MO),L=Object.entries(LUNG).map(([k,v])=>v+((g.lung||[]).includes(k)?' (rất hợp dòng này)':''))
+return `${g.ac?CUON:CUON_HAI}
+${g.cx?`
+CÔNG THỨC RIÊNG CỦA DÒNG PHIM NÀY
+- Cảm xúc chủ đạo: ${g.cx}. Cảnh nào không phục vụ cảm xúc này thì bỏ.
+- Thứ giữ người xem: ${g.giu}.
+`:''}
+KIỂU MỞ ĐẦU, chọn một kiểu hợp truyện${g.mo?'':' trong các kiểu sau'}:
+${mo.map(x=>'- '+x).join('\n')}
+
+KIỂU BỎ LỬNG CUỐI TẬP, không dùng một kiểu quá hai tập liền, tập sau phải trả lời chỗ bỏ lửng của tập trước:
+${L.map(x=>'- '+x).join('\n')}`}
+const NHOBANG=()=>soTap()>1?' Trước khi viết, đối chiếu BẢNG BÍ MẬT và BẢNG ĐỒ VẬT: không cho ai nói ra điều họ chưa biết ở tập này, không đổi con số, không quên chi tiết đã gieo.':''
+const DUNGDUOC=`KIỂM TRA DỰNG ĐƯỢC HÌNH, làm trước khi trả lời
+- Mọi kiểu nhân vật, bối cảnh, nét mặt, cử chỉ, đồ vật phải có trong danh sách. Không tự thêm, không viết gần giống.
+- Hình phải khớp với câu đang nói. Nếu câu tả một việc không có cử chỉ hay đồ vật tương ứng (bóc bánh, lái xe, rửa bát) thì đổi sang việc dựng được, hoặc cho xem nét mặt người đang nghe, đang nhìn.
+- Mỗi hình tối đa 3 người. Ai xuất hiện cũng phải khai ở dòng VAI.`
 const lenhHoc=()=>{const g=$('hotloi').value.trim(),u=$('hotlink').value.trim();return `Bạn là biên kịch phim ngắn. Hãy học CÁCH LÀM CHO CUỐN của video dưới đây để tôi làm một phim KHÁC HẲN.
 
 ${g?'LỜI CỦA VIDEO:\n\"\"\"\n'+(g.length>24000?g.slice(0,15000)+'\n[... lược bớt đoạn giữa ...]\n'+g.slice(-9000):g)+'\n\"\"\"':'VIDEO: '+(u||'(dán link hoặc lời video vào đây)')+'\nHãy xem video ở link này. Nếu không xem được thì nói thẳng, đừng đoán nội dung.'}
@@ -138,13 +195,13 @@ BƯỚC 3. NGHĨ 5 TRUYỆN MỚI cho người Việt Nam trên khung sườn đ
 Rồi dừng lại cho tôi chọn. Tôi chọn xong sẽ gửi lệnh viết dàn ý hoặc viết tập.`}
 const lenhCham=()=>`Hãy đóng vai người xem TikTok khó tính, tay luôn chực lướt qua. Đọc lại kịch bản vừa viết ở trên và làm đúng 3 bước.
 
-BƯỚC 1. CHẤM ĐIỂM từng mục theo thang 10, mỗi mục trích một câu làm bằng chứng: câu mở đầu, dồn ép trước khi lật, người xem biết trước điều kẻ ác không biết, nhân vật chính có lúc thua thật, kẻ ác có lý do, cú lật bất ngờ mà hợp lý, nhịp câu dài ngắn, câu kết bỏ lửng.
+BƯỚC 1. CHẤM ĐIỂM từng mục theo thang 10, mỗi mục trích một câu làm bằng chứng: câu mở đầu, ${rg().ac?'dồn ép trước khi lật, người xem biết trước điều kẻ ác không biết, nhân vật chính có lúc thua thật, kẻ ác có lý do':'hiểu lầm phình đủ ba nấc, người xem biết trước nhân vật, có chỗ cười thật, nhân vật diễn nghiêm túc'}, cú lật bất ngờ mà hợp lý, nhịp câu dài ngắn, câu kết bỏ lửng. Mục riêng của dòng phim này: ${rg().cham}. Chấm thật tay, không nể, mục nào không trích được câu thì dưới 5 điểm.
 
-BƯỚC 2. TÌM LỖI: những chỗ người xem sẽ lướt qua, câu thừa, tính từ sáo, chi tiết tự mâu thuẫn, con số tính sai, chỗ nhân vật chính thắng quá dễ.
+BƯỚC 2. TÌM LỖI: những chỗ người xem sẽ lướt qua, câu thừa, tính từ sáo, chi tiết tự mâu thuẫn, con số tính sai, chỗ nhân vật chính thắng quá dễ, ai đó biết điều họ chưa thể biết, hình không khớp lời, thứ không có trong danh sách.
 
 BƯỚC 3. VIẾT LẠI TOÀN BỘ kịch bản để mục nào cũng từ 8 điểm trở lên. Giữ nguyên định dạng các dòng lệnh, giữ độ dài của CẢ TẬP (nếu ở trên viết làm nhiều phần thì lần này cũng chia đúng bấy nhiêu phần, hết mỗi phần dừng lại chờ tôi nhắn "tiếp"), chỉ dùng nhân vật, bối cảnh, đồ vật có trong danh sách cũ. Kịch bản đặt trong một khối mã.
 
-${CUON}`
+${cuon()}`
 const soTap=()=>({6:10,10:6})[$('dai').value]||1
 const lenhA=()=>`Bạn là biên kịch phim ngắn kịch tính. Hãy lập DÀN Ý một bộ phim hoạt hình gồm ${soTap()} tập, mỗi tập khoảng ${$('dai').value} phút, cả bộ khoảng ${soTap()*+$('dai').value} phút. CHƯA viết ${kieu==='ke'?'lời kể':'lời thoại'}.${kieu==='ke'?`
 Phim có MỘT NGƯỜI KỂ xưng "tôi" từ đầu đến cuối, là nhân vật chính.`:''}
@@ -153,14 +210,12 @@ ${ytuong()}
 
 ${LUAT}
 
-${CUON}
+${cuon()}
 
 CÔNG THỨC MỖI TẬP
-1. Mở đầu 10 giây: nhân vật chính bị sỉ nhục, phản bội hoặc gặp nguy hiểm.
-2. Kẻ ác lấn tới, người xem ức thay.
-3. Lật ngược: lộ thân phận, lộ bằng chứng hoặc nhân vật chính đã tính trước.
-4. Vả mặt: kẻ ác mất mặt trước đông người.
-5. Vừa hả dạ thì lộ một bí mật mới, dừng ngay lúc gay cấn nhất.
+${rg().tap}
+- Mỗi tập giải quyết trọn một rắc rối và mở ra một rắc rối mới. Tập cuối trả lời hết.${rg().ac?`
+- Người gây khó lên cấp dần, chia đều cho ${soTap()} tập: đầu bộ là người ở gần, giữa bộ là người mạnh hơn và phải thắng nhân vật chính ít nhất một lần, cuối bộ mới lộ người đứng sau. Hạ được người này thì lộ ra người kế tiếp. Ai cũng có lý do riêng.`:''}
 
 CHỈ DÙNG CÁC KIỂU NHÂN VẬT SAU (mỗi vai trong phim gắn với một kiểu, hai vai không chung một kiểu):
 ${vaiDs()}
@@ -171,14 +226,15 @@ ${canhDs()}
 HÃY TRẢ VỀ
 - Tên phim (dưới 6 chữ) và một câu tóm tắt.
 - Bảng nhân vật: tên, kiểu nhân vật, muốn gì, giấu điều gì. Tối đa 8 vai.
-- Bí mật lớn của cả bộ và tập nào lộ.
-- Dàn ý từng tập từ 1 đến ${soTap()}: ${+$('dai').value>=10?'6 đến 9':'4 đến 6'} cảnh, mỗi cảnh một dòng gồm bối cảnh, ai làm gì, bất ngờ gì. Ghi rõ câu kết gay cấn. Tập ${soTap()} có hậu, trả lời hết các bí mật.
+- BẢNG BÍ MẬT, 3 đến 5 bí mật, mỗi dòng gồm: bí mật là gì | người xem biết từ tập mấy | từng nhân vật quan trọng biết từ tập mấy, qua việc gì | chi tiết gieo trước ở tập mấy | giải đáp ở tập mấy.
+- BẢNG ĐỒ VẬT VÀ CON SỐ phải nhớ: đồ vật, số tiền, ngày tháng, tuổi, quan hệ.
+- Dàn ý từng tập từ 1 đến ${soTap()}: ${+$('dai').value>=10?'6 đến 9':'4 đến 6'} cảnh, mỗi cảnh một dòng gồm bối cảnh, ai làm gì, bất ngờ gì. Ghi rõ rắc rối nào được giải quyết, rắc rối nào mở ra, câu kết và kiểu bỏ lửng. Tập ${soTap()} có hậu, trả lời hết các bí mật.
 - Cứ 2 tập phải lộ một bí mật vừa, không để tập nào chỉ kéo dài câu giờ.
 - 3 điểm yếu của dàn ý này và cách sửa.
 
 Sau đó hỏi tôi muốn sửa gì. Khi tôi nói "ổn", chờ tôi gửi lệnh viết kịch bản.`
 const lenhB=()=>{const p=+$('dai').value,t=$('tap').value,chu=p*235,ph=p>=5?Math.ceil(p/3.2):1,m=p<=1?'1 đến 3':p<=3?'3 đến 4':p<=5?'4 đến 6':'6 đến 9'
-return `Bạn là biên kịch phim ngắn kịch tính. Viết KỊCH BẢN TẬP ${t}, dài khoảng ${p} phút, tức khoảng ${chu} chữ lời thoại và lời kể, ${m} cảnh. Nếu ở trên đã có dàn ý thì bám sát dàn ý đó.
+return `Bạn là biên kịch phim ngắn kịch tính. Viết KỊCH BẢN TẬP ${t}, dài khoảng ${p} phút, tức khoảng ${chu} chữ lời thoại và lời kể, ${m} cảnh. Nếu ở trên đã có dàn ý thì bám sát dàn ý đó.${NHOBANG()}
 
 ${ytuong()}
 
@@ -208,7 +264,7 @@ BỐI CẢNH (viết đúng từng chữ): ${canhDs()}
 NÉT MẶT (chọn một): ${matDs()}
 CỬ CHỈ (chọn một, có thể bỏ): ${cuDs()}
 
-${CUON}
+${cuon()}
 
 CÁCH VIẾT
 - Mỗi câu thoại dưới 20 chữ. Dài hơn thì tách thành hai dòng. Tránh câu chỉ có một chữ.
@@ -230,6 +286,8 @@ Vy (lạnh): Vậy em uống trước đi.
 Linh (sốc)
 * Vy tát Linh
 
+${DUNGDUOC}
+
 TRẢ VỀ
 ${ph>1?`- Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ, để không bị cắt giữa chừng. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Dòng TÊN chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.
 `:''}- Chỉ trả về kịch bản trong một khối mã để tôi dễ chép. Không giải thích, không đánh số, không in đậm, không tả góc máy.
@@ -237,7 +295,7 @@ ${ph>1?`- Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} ch
 const lenhC=()=>`Từ kịch bản tập vừa viết ở trên, hãy làm 3 ĐOẠN NGẮN để đăng TikTok và Facebook, mỗi đoạn khoảng 60 đến 80 giây (khoảng 230 chữ).
 
 - Mỗi đoạn là một kịch bản riêng, đúng định dạng cũ, có đủ dòng TÊN, VAI và CẢNH để dựng được ngay.
-- Đoạn 1: cảnh bị phản bội hoặc sỉ nhục. Đoạn 2: cảnh vả mặt hả dạ nhất. Đoạn 3: bí mật gây tò mò nhất.
+- ${rg().ac?'Đoạn 1: cảnh ấm ức nhất. Đoạn 2: cảnh lật ngược hả dạ nhất. Đoạn 3: bí mật gây tò mò nhất.':'Đoạn 1: lúc hiểu lầm bắt đầu. Đoạn 2: lúc nói dối chồng nói dối, buồn cười nhất. Đoạn 3: lúc sắp vỡ lở.'}
 - Câu đầu tiên phải gây sốc. Thêm một dòng KỂ ngắn để người chưa xem phim vẫn hiểu.
 - Dừng ngay TRƯỚC khi lộ kết quả. Không tóm tắt hết truyện.
 - Dòng cuối: KẾT: câu hỏi gay cấn | Xem trọn bộ ở kênh
@@ -245,13 +303,13 @@ const lenhC=()=>`Từ kịch bản tập vừa viết ở trên, hãy làm 3 ĐO
 - Mỗi đoạn để trong một khối mã riêng.`
 const doDs=()=>TEN_DO.join(', ')
 const lenhK=tom=>{const p=tom?1:+$('dai').value,t=$('tap').value,dai_=p>=5,chu=Math.round(p*285),cau=Math.round(chu/13),ph=dai_?Math.ceil(chu/700):1
-return `${tom?'Hãy tóm tắt tập phim vừa viết ở trên thành một KỊCH BẢN MỘT NGƯỜI KỂ':`Bạn là người kể chuyện phim bộ. Hãy viết ${dai_?'TẬP '+t:''} theo dạng KỊCH BẢN MỘT NGƯỜI KỂ`} dài khoảng ${p} phút, tức khoảng ${chu} chữ lời kể, khoảng ${cau} câu.${dai_?' Nếu ở trên đã có dàn ý thì bám sát dàn ý của tập này. Viết ĐỦ số chữ, không tóm lược.':''}
+return `${tom?'Hãy tóm tắt tập phim vừa viết ở trên thành một KỊCH BẢN MỘT NGƯỜI KỂ':`Bạn là người kể chuyện phim bộ. Hãy viết ${dai_?'TẬP '+t:''} theo dạng KỊCH BẢN MỘT NGƯỜI KỂ`} dài khoảng ${p} phút, tức khoảng ${chu} chữ lời kể, khoảng ${cau} câu.${dai_?' Nếu ở trên đã có dàn ý thì bám sát dàn ý của tập này. Viết ĐỦ số chữ, không tóm lược.'+NHOBANG():''}
 
 ${tom?'Giữ đúng tên nhân vật và diễn biến của tập phim. Kể đến đoạn gay cấn nhất thì dừng, KHÔNG kể kết cục, để người xem tìm xem bản trọn bộ.':ytuong()}
 
 ${LUAT}
 
-${CUON}
+${cuon()}
 
 CÁCH KỂ
 - Cả video chỉ có MỘT giọng kể, xưng "tôi", là nhân vật chính. Không có lời thoại của người khác, ai nói gì thì người kể thuật lại.
@@ -297,6 +355,8 @@ KỂ: Em họ bước vào, trong tay áo giấu sẵn cái kéo. | Ngọc Anh (
 KỂ: Tôi không nói một lời, tát thẳng vào mặt nó. | Minh Châu tát Ngọc Anh
 KỂ: Rồi tôi bước ra, để lại chiếc điện thoại đang ghi âm. | HÌNH: điện thoại (ĐANG GHI ÂM)
 
+${DUNGDUOC}
+
 TRẢ VỀ: chỉ kịch bản, trong một khối mã, không giải thích.${ph>1?` Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ lời kể. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Các dòng TÊN, KIỂU, KHUNG, NGƯỜI KỂ chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.`:''} Sau dòng KẾT thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag.`}
 // ---- câu lệnh riêng cho chuyện du học
 let MAU_DH='',DS_DH=[];if(DH)fetch('/kt/mau_du_hoc.txt').then(r=>r.ok?r.text():'').then(t=>MAU_DH=t.trim()).catch(()=>{})
@@ -304,12 +364,14 @@ const NHOM_DH=()=>KHO.filter(x=>x[0]==='DU HỌC').flatMap(x=>x[1].map(y=>y[1]))
 const NOI_DH=()=>Object.entries(NOI).filter(([k])=>k.startsWith('cu/')||['phong_benh_vip','quan_ca_phe','van_phong'].includes(k)).map(x=>x[1][0]).join(', ')
 const deDH=()=>{const d=$('dong').value,y=$('ytuong').value.trim(),cu=[...new Set(DS_DH)].slice(0,20);return (d&&DONG[d]?`CHỦ ĐỀ: ${d} (ví dụ: ${DONG[d]})`:'CHỦ ĐỀ: bạn tự chọn một chuyện nhỏ, đời thường, ít người kể.')+(y?`\nCHUYỆN TÔI MUỐN KỂ: ${y}`:'')+(cu.length?`\nĐÃ LÀM RỒI, đừng lặp lại: ${cu.join('; ')}.`:'')}
 const HON_DH=`CHUYỆN PHẢI NHƯ THẾ NÀO
-- Người thật, việc nhỏ: hết tiền, nghe nhầm tiếng, ca làm đêm, bát mì, cuộc gọi về nhà. Không có người giàu giấu mặt, không trả thù, không ai là kẻ ác.
-- Cả phim chỉ xoay quanh MỘT chuyện: một lời nói dối, một hiểu lầm hoặc một câu hỏi. Câu đầu nêu chuyện đó, câu cuối trả lời nó.
-- Hài ở đầu, ấm ở cuối. Hài vì "tôi" hay phán sớm và hiểu sai, không cười trên nỗi khổ của người khác.
-- Cú lật ở gần cuối làm người xem hiểu lại những câu trước. Nó phải được cài sẵn bằng một chi tiết nhỏ ở nửa đầu.
-- "Tôi" chỉ kể điều mình thấy, mình làm hoặc được người khác nói lại. Không kể việc mình không thể biết.
-- Kết bằng một việc làm hoặc một câu nói cụ thể. Không giảng đạo lý, không khuyên nhủ, không tổng kết bài học.
+- Chuyện mà ai từng đi du học nghe xong cũng nói "đúng rồi, tao cũng bị". Bắt đầu từ một tình huống nhiều người gặp thật: nghe nhầm tiếng, gọi nhầm món, chia tiền điện, đổ rác, mẹ gọi video, bị bắt quả tang nói xấu bằng tiếng Việt.
+- Buồn cười là chính, vì "tôi" sĩ diện, giấu dốt hoặc phán sớm. Có thể ấm một chút ở cuối, KHÔNG bắt buộc, không cố làm người ta khóc.
+- KHÔNG viết kiểu cảm động dàn dựng: người âm thầm hy sinh rồi cuối phim mới lộ, kỷ vật của người đã mất, bệnh tật, quyển sổ bí mật, người lạ tốt bụng theo dõi giúp đỡ. Nghe là biết bịa.
+- Cả phim chỉ một tình huống, để nó rắc rối dần lên hai ba nấc. Không nhảy sang chuyện khác.
+- Gần cuối có một bất ngờ vừa phải, đã gài sẵn bằng một chi tiết nhỏ ở nửa đầu. Kết bằng một câu nói hoặc việc làm buồn cười, tốt nhất là "tôi" lại dính đúng lỗi cũ.
+- Lời người này đáp người kia phải như ngoài đời: ngắn, tỉnh bơ, không triết lý. Không giảng đạo lý, không rút bài học.
+- "Tôi" chỉ kể điều mình thấy, mình làm hoặc được người khác nói lại.
+- Không có người giàu giấu mặt, không trả thù, không kẻ ác. Không chê ngoại hình, vùng miền hay dân tộc nào.
 - Không bịa luật, học phí, mức lương, tên trường. Không quảng cáo, không hứa thu nhập, không mời đi du học.`
 const lenhDH=()=>{const p=+$('dai').value,chu=Math.round(p*280/10)*10,cau=Math.round(chu/12),canh=p<=1?'4 đến 6':p<=1.5?'5 đến 8':p<=2?'7 đến 10':p<=3?'9 đến 13':'14 đến 20',lat=p<=1.5?'một cú lật ở gần cuối':p<=3?'một bất ngờ nhỏ ở giữa và một cú lật ở gần cuối':'khoảng mỗi phút một bất ngờ nhỏ và một cú lật lớn ở gần cuối',phut=String(p).replace('.',',')
 return `Bạn viết phim ngắn hoạt hình cho kênh "Chuyện du học" trên TikTok và Facebook: chuyện đời thường của du học sinh Việt Nam ở Đài Loan, do MỘT NGƯỜI kể, xưng "tôi". Hãy viết một kịch bản dài khoảng ${phut} phút, tức khoảng ${chu} chữ lời kể, khoảng ${cau} câu KỂ, ${canh} cảnh, có ${lat}. Viết ĐỦ số chữ.
@@ -325,7 +387,7 @@ CÁCH KỂ
 - Mỗi câu KỂ một ý, tối đa 18 chữ. Phần lớn 8 đến 14 chữ, xen câu 3 đến 6 chữ.
 - Người khác nói gì thì "tôi" thuật lại: Mẹ bảo, ... Phải nghe là biết ngay ai nói với ai.
 - Số viết bằng chữ. Từ nước ngoài thì phiên cách đọc hoặc nói nghĩa tiếng Việt.
-- Hình phải đúng việc câu đó đang kể. Hai câu liền nhau không dùng hình giống hệt nhau. Cứ 4 đến 6 câu có một hình đồ vật.
+- Hai câu liền nhau không dùng hình giống hệt nhau. Có đồ vật hợp thì cứ 5 đến 8 câu cho hiện một lần, không hợp thì thôi.
 
 ĐỊNH DẠNG, mỗi lệnh một dòng, phần mềm đọc để tự dựng hình nên phải đúng từng chữ:
 TÊN: tên phim
@@ -354,7 +416,9 @@ ${MAU_DH?`
 KỊCH BẢN MẪU, chỉ học cách viết và định dạng, KHÔNG dùng lại chuyện hay câu nào:
 ${MAU_DH}
 `:''}
-TRƯỚC KHI TRẢ LỜI, tự kiểm tra: người lạ nghe một lần có hiểu không, cú lật đã được cài trước chưa, có câu nào thừa không, tên nơi và đồ vật có đúng danh sách không. Sửa xong mới đưa ra.
+TRƯỚC KHI TRẢ LỜI, tự kiểm tra: người lạ nghe một lần có hiểu không, chuyện này có xảy ra ngoài đời thật không, chỗ nào buồn cười, có câu nào thừa không. Sửa xong mới đưa ra.
+
+${DUNGDUOC}
 
 TRẢ VỀ: chỉ kịch bản trong MỘT khối mã, không giải thích. Ngay sau dòng KẾT, vẫn trong khối mã, thêm:
 BÀI ĐĂNG:
@@ -366,10 +430,13 @@ ${deDH()}
 
 ${HON_DH}
 
-Hãy gợi ý 10 chuyện khác hẳn nhau. Mỗi chuyện 3 dòng: tên phim; câu mở đầu của "tôi"; cú lật ở cuối. Nói thêm chuyện nào mạnh nhất và vì sao. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
+Hãy gợi ý 10 chuyện khác hẳn nhau. Mỗi chuyện 3 dòng: tên phim; chuyện gì xảy ra; câu chốt buồn cười ở cuối. Viết như kể cho bạn nghe, không viết như quảng cáo phim.
+VÍ DỤ ĐÚNG KIỂU (đã làm rồi, đừng dùng lại): hai thằng đứng ga chê anh bên cạnh bằng tiếng Việt, điện thoại anh ấy kêu: "Alo, mẹ ạ?"
+VÍ DỤ SAI KIỂU: đêm nào bà chủ cũng cho cơm thừa, hóa ra bà nấu riêng cho tôi.
+Tự bỏ ngay chuyện nào nghe sướt mướt hoặc khó tin. Nói thêm chuyện nào nhiều người gặp nhất. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
 const lenhSuaDH=()=>`Hãy đóng vai người đang lướt TikTok, chưa biết gì về câu chuyện. Đọc lại kịch bản vừa viết ở trên.
 
-BƯỚC 1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: hai câu đầu có làm dừng tay không, nghe một lần có hiểu ai với ai không, chỗ hài có buồn cười thật không, cú lật có được cài trước không, cái kết có ấm mà không giảng đạo lý không, hình có đúng việc đang kể không.
+BƯỚC 1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: hai câu đầu có làm dừng tay không, nghe một lần có hiểu ai với ai không, chỗ hài có buồn cười thật không, chuyện có thật như ngoài đời không, có chỗ nào sướt mướt hoặc dàn dựng không, câu chốt có buồn cười không, hình có đúng việc đang kể không.
 
 BƯỚC 2. Chỉ ra câu thừa, câu sáo, chỗ khó hiểu, chỗ "tôi" kể điều mình không thể biết, con số tính sai.
 
@@ -377,18 +444,19 @@ BƯỚC 3. Viết lại TOÀN BỘ kịch bản cho mục nào cũng từ 8 đi�
 const soPhan=()=>{if(DH)return 1;const p=+$('dai').value;return p<5?1:kieu==='ke'?Math.ceil(Math.round(p*285)/700):Math.ceil(p/3.2)}
 let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}const dat=(i,s)=>{const e=$(i);if(e)e.textContent=s};$('nhantap').hidden=n===1;dat('sbo',n);$('l1').hidden=n===1;dat('stap',o.value);const f=soPhan();dat('sphan',f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:'')},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke'&&!DH;nhanTap()}
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>{b.innerHTML=n;nhanTap()},2600)}
-$('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(DH?lenhDH():kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(DH?lenhSuaDH():lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(DH?lenhHoc().replace('NGHĨ 5 TRUYỆN MỚI cho người Việt Nam','NGHĨ 5 TRUYỆN MỚI về du học sinh Việt Nam ở Đài Loan, đời thường, hài mà ấm, không có kẻ ác,').replace(/tiền nhà, họ hàng[^.]*\./,'đi làm thêm, bạn cùng phòng, lớp học, gọi điện về nhà.').replace('độ hả dạ','độ ấm lòng'):lenhHoc(),$('l6'))}
+$('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(DH?lenhDH():kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(DH?lenhSuaDH():lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(DH?lenhHoc().replace('NGHĨ 5 TRUYỆN MỚI cho người Việt Nam','NGHĨ 5 TRUYỆN MỚI về du học sinh Việt Nam ở Đài Loan, đời thường, buồn cười, không có kẻ ác, không sướt mướt,').replace(/tiền nhà, họ hàng[^.]*\./,'đi làm thêm, bạn cùng phòng, lớp học, gọi điện về nhà.').replace('độ hả dạ','độ đời thường'):lenhHoc(),$('l6'))}
 $('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');const o=$('loibao'),ghi=s=>{o.hidden=!s;o.textContent=s};b.disabled=true;b.textContent='Đang lấy…';ghi('Đang lấy lời. Phim dài có thể mất vài phút, hãy giữ trang này mở.');try{const x=await window.layLoiVideo(u,s=>{b.textContent='Đang chép '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});$('hotloi').value=x;ghi('Đã lấy '+x.split(/\s+/).length+' chữ. Bấm Chép lệnh học phim.')}catch(e){ghi(e.message+' Có thể tự dán lời vào ô trên, hoặc dùng link YouTube với Gemini.')}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(DH?lenhYDH():lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
 // ---- kịch bản + xem trước
 DUONG=n=>'/kt/nen/'+n+'.jpg'
 let kbo=null,t=0,chayid=0,ng=0,hen=0
 const luu=()=>{try{localStorage.setItem(DH+'ktweb',JSON.stringify({kb:$('kb').value,dong:$('dong').value,y:$('ytuong').value,dai:$('dai').value,tap:$('tap').value,kieu,khung:$('khung').value,nhac:$('nhac').value}))}catch{}}
-async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('thieu').hidden=true
+async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('suabao').hidden=true;$('thieu').hidden=true
  if(!s.trim()){$('dem').textContent='Chưa có kịch bản';$('go').disabled=true;return}
  let k;try{k=doc(s)}catch(e){$('dem').textContent='Không đọc được kịch bản: '+e.message;return}
  const chu=k.loi.reduce((a,l)=>a+l.loi.split(/\s+/).length,0)
  if(!k.loi.length){$('dem').textContent='Chưa thấy câu thoại nào đúng dạng';$('go').disabled=true}
  k.bao.slice(0,12).forEach(b=>{const li=document.createElement('li'),n=document.createElement('button');n.textContent=b;const d=b.match(/^Dòng (\d+)/);n.onclick=()=>{if(!d)return;const o=$('kb'),L=o.value.split('\n'),i=+d[1]-1,p=L.slice(0,i).join('\n').length+(i?1:0);o.focus();o.setSelectionRange(p,p+(L[i]||'').length);o.scrollTop=o.scrollHeight*i/L.length-60};li.append(n);$('bao').append(li)})
+ $('suabao').hidden=!k.bao.length;$('suabao').onclick=()=>{const L=s.split('\n');chep(`Kịch bản bạn vừa viết có ${k.bao.length} chỗ phần mềm không dựng được:\n${k.bao.map(b=>{const d=b.match(/^Dòng (\d+)/);return '- '+b.replace(/^Dòng \d+:\s*/,'')+(d?`. Ở dòng: ${(L[d[1]-1]||'').trim()}`:'')}).join('\n')}\n\nSửa đúng những chỗ đó, giữ nguyên phần còn lại. Nếu thứ cần dùng không có trong danh sách thì đổi việc nhân vật làm cho dựng được, đừng viết từ gần giống.\n\nKIỂU NHÂN VẬT: ${KHO.flatMap(x=>x[1].map(y=>y[1])).join(', ')}.\nBỐI CẢNH: ${canhDs()}.\nNÉT MẶT: ${matDs()}.\nCỬ CHỈ: ${cuDs()}.\nĐỒ VẬT: ${doDs()}.\n\nKỊCH BẢN:\n${s.trim()}\n\nTrả về toàn bộ kịch bản đã sửa trong một khối mã, không giải thích.`,$('suabao'))}
  if(!k.loi.length)return
  try{dung(k,k.loi.map(l=>Math.max(.7,l.loi.split(/\s+/).length/(k.kieu==='ke'?4.7:4.3))));ENV=Array.from({length:Math.ceil(TL.T*60)},(_,i)=>Math.abs(Math.sin(i*.21))*.8)}catch(e){$('dem').textContent='Máy bị kẹt ở kịch bản này. Hãy gửi kịch bản cho Claude để sửa.';$('go').disabled=true;return}const p=Math.floor(TL.T/60),g=Math.round(TL.T%60)
  $('dem').textContent=`${k.kieu==='ke'?'Một người kể · ':''}${chu} chữ · ${k.canh.length} cảnh · ${TL.cu.length} góc quay · khoảng ${p?p+' phút ':''}${g} giây`+(k.bao.length?` · ${k.bao.length} chỗ cần xem lại`:' · đúng dạng')

@@ -1,42 +1,45 @@
-TÊN: Tháng Lương Đầu Tiên Ở Đài
+TÊN: Nói Xấu Bằng Tiếng Việt
 KIỂU: một người kể
-NHẠC: nhe_nhang
-KHUNG: THÁNG LƯƠNG ĐẦU TIÊN | TÔI NÓI DỐI MẸ
-VAI: Tôi = du học sinh nam ở phòng; Hùng = bạn cùng phòng; Mẹ = mẹ quê; Ông chủ = chủ quán Đài Loan; Bố = bố quê
+NHẠC: tuoi_sang
+KHUNG: NÓI XẤU NGƯỜI TA | TƯỞNG KHÔNG AI HIỂU
+VAI: Tôi = du học sinh nam; Hùng = bạn cùng phòng; Anh lạ = thiếu gia ăn chơi; Bác già = bố quê
 NGƯỜI KỂ: Tôi
-CẢNH: phòng trọ, đêm
-KỂ: Đêm ấy trong túi còn đúng hai trăm tệ, tôi vẫn bảo mẹ là con giàu lắm. | NỔI BẬT: Tôi (cười, giơ tay)
-KỂ: Chuyện bắt đầu từ hôm tôi sang Đài Loan du học. | XOÁY: BA THÁNG TRƯỚC
-VAI: Tôi = du học sinh nam
-CẢNH: sân bay
-KỂ: Ra sân bay, tôi vỗ ngực hứa với mẹ. | Tôi (vênh, chỉ tay, nói); Mẹ (cười)
-KỂ: Tháng lương đầu tiên, con gửi hết về cho mẹ. | Tôi (cười, giơ tay, nói); Mẹ (khóc)
-VAI: Tôi = du học sinh nam ở phòng
-CẢNH: bếp quán
-KỂ: Sang đến nơi, sáng tôi đi học, tối tôi rửa bát thuê. | Tôi (ái ngại, đưa tay)
-KỂ: Ông chủ nói gì, tôi cũng gật. | Ông chủ (giận, chỉ tay, nói); Tôi (ngơ)
-KỂ: Hóa ra ông ấy hỏi, đứa nào làm vỡ cái bát? | Ông chủ (giận, chống nạnh); Tôi (sốc, ôm đầu)
-CẢNH: phòng trọ, đêm
-KỂ: Cuối tháng, tôi cầm phong bì lương, tay run run. | HÌNH: tiền (LƯƠNG ĐẦU TIÊN)
-KỂ: Trừ tiền phòng, trừ tiền ăn, trừ bảo hiểm. | HÌNH: giấy tờ (HÓA ĐƠN)
-KỂ: Còn lại đúng hai trăm tệ, bằng hai bát mì bò. | Tôi (sốc, nhìn tay)
-KỂ: Đúng lúc đó, mẹ gọi. | HÌNH: điện thoại (MẸ GỌI)
-CẢNH: bếp
-KỂ: Mẹ hỏi, lương có đủ ăn không con? | Mẹ (ái ngại, nói)
-CẢNH: phòng trọ, đêm
-KỂ: Tôi bảo đủ, con còn thừa, hôm nay con ăn bò. | Tôi (cười, nói, giơ tay)
-KỂ: Thằng Hùng ngồi cạnh, nhìn gói mì tôm trên tay tôi, không nói gì. | Hùng (ái ngại); Tôi (ngơ)
-CẢNH: bếp
-KỂ: Mẹ im một lúc, rồi mẹ cười. | Mẹ (cười)
-KỂ: Mẹ bảo, mẹ mới bán được con lợn, thừa tiền lắm. | Mẹ (cười, giơ tay, nói)
-CẢNH: phòng trọ, đêm
-KỂ: Sáng hôm sau, tài khoản tôi có thêm hai triệu. | HÌNH: điện thoại (+2.000.000Đ)
-KỂ: Tôi gọi về khoe với bố. | Tôi (cười, nói)
-CẢNH: bếp
-KỂ: Bố bảo, nhà mình có nuôi con lợn nào đâu con. | Bố (ngơ, nói)
-CẢNH: phòng trọ, đêm
-KỂ: Hóa ra hai mẹ con tôi, nói dối giỏi như nhau. | Tôi (khóc, nhìn tay)
-KẾT: Bạn từng nói dối mẹ | câu nào nhiều nhất?
+CẢNH: sân ga
+KỂ: Tôi từng chê một người suốt mười phút, ngay trước mặt người ta. | NỔI BẬT: Tôi (sốc, che miệng)
+KỂ: Hồi ấy tôi mới sang Đài, tiếng Trung biết đúng ba câu. | Tôi (ngơ, giơ tay)
+KỂ: Nhưng tôi phát hiện ra một thứ rất sướng. | Tôi (cười, chỉ tay)
+KỂ: Ra đường nói tiếng Việt, chẳng ai hiểu gì. | Tôi (vênh, nói); Hùng (cười, nói)
+KỂ: Thế là tôi với thằng Hùng, đi đâu cũng bình luận như xem bóng đá. | Tôi (cười, chỉ tay, nói); Hùng (cười, ôm đầu)
+KỂ: Hôm ấy hai thằng đứng chờ tàu. | Tôi (bình thường, đút túi); Hùng (bình thường)
+KỂ: Có một anh đến đứng ngay bên cạnh. | VÀO: Anh lạ (bình thường, đút túi)
+KỂ: Tóc xoăn tít, vàng khè, áo trắng, quần trắng. | Anh lạ (vênh, đút túi)
+KỂ: Thằng Hùng huých tôi. Ê, nhìn quả tóc kìa. | Hùng (cười, chỉ tay, nói); Tôi (ngơ)
+KỂ: Tôi bảo, giống gói mì tôm úp ngược. | Tôi (cười, chỉ tay, nói); Hùng (cười, ôm đầu)
+KỂ: Hùng bảo, mặc thế kia chắc đi ăn cưới về. | Hùng (cười, nói); Anh lạ (bình thường, đút túi)
+KỂ: Tôi bảo không, chắc chú rể đi lạc. | Tôi (vênh, chỉ tay, nói); Hùng (cười, che miệng)
+KỂ: Hai thằng cười sặc cả nước bọt. | Tôi (cười, ôm đầu); Hùng (cười, che miệng)
+KỂ: Lạ một cái, cứ bọn tôi nói một câu, anh ấy lại ho một tiếng. | Anh lạ (lạnh, che miệng); Tôi (ngơ)
+KỂ: Tôi còn thương. Khổ thân, chắc ông này bị cảm. | Tôi (ái ngại, nói); Anh lạ (lạnh)
+KỂ: Đúng lúc đó, điện thoại anh ấy kêu. | HÌNH: điện thoại (MẸ GỌI)
+KỂ: Anh ấy nhấc máy, nói rõ từng chữ. | Anh lạ (cười, đưa tay, nói)
+KỂ: Alo, mẹ ạ? Con đang chờ tàu. | Anh lạ (cười, đưa tay, nói); Tôi (sốc); Hùng (sốc)
+KỂ: Vâng, tóc con vẫn thế. Có hai em đang khen, giống gói mì tôm. | Anh lạ (vênh, chỉ tay, nói); Tôi (sốc, ôm đầu)
+KỂ: Tôi quay sang tìm thằng Hùng. | Tôi (sốc, run)
+KỂ: Nó đang đọc bảng giờ tàu, rất chăm chú. | Hùng (ngơ, khoanh tay)
+KỂ: Bảng ấy toàn chữ Trung. Nó có biết chữ nào đâu. | Hùng (ái ngại, khoanh tay); Tôi (giận, chỉ tay)
+KỂ: Tôi cúi gập người. Em xin lỗi anh ạ. | Tôi (khóc, cúi chào); Anh lạ (lạnh, khoanh tay)
+KỂ: Anh ấy nhìn hai thằng một lúc, rồi phì cười. | Anh lạ (cười, ôm đầu); Tôi (ngơ)
+KỂ: Anh bảo, hồi mới sang anh cũng thế, bị bắt quả tang hai lần rồi. | Anh lạ (cười, giơ tay, nói); Hùng (cười)
+KỂ: Rồi anh dặn, lần sau nói xấu ai, nhớ nói tiếng Trung. | Anh lạ (vênh, chỉ tay, nói); Tôi (ngơ)
+KỂ: Tôi bảo, nhưng bọn em đã biết tiếng Trung đâu. | Tôi (ái ngại, nói); Anh lạ (cười)
+KỂ: Từ hôm đó, hai thằng rút kinh nghiệm. | Tôi (lạnh, khoanh tay); Hùng (lạnh, khoanh tay)
+KỂ: Ra đường, chỉ được khen. | Tôi (cười, giơ tay); Hùng (cười, giơ tay)
+CẢNH: chợ đêm
+KỂ: Tối ấy đi chợ đêm, gặp một bác lớn tuổi. | VÀO: Bác già (bình thường)
+KỂ: Tôi nói to luôn. Ôi, bác này nhìn phong độ thế nhỉ! | Tôi (cười, chỉ tay, nói); Bác già (bình thường)
+KỂ: Bác quay lại, cười. | Bác già (cười)
+KỂ: Cảm ơn cháu. Cháu quê ở đâu đấy? | Bác già (cười, đưa tay, nói); Tôi (sốc, ôm đầu); Hùng (sốc, che miệng)
+KẾT: Bạn đã bị bắt quả tang | bao giờ chưa?
 BÀI ĐĂNG:
-FACEBOOK: Tháng lương đầu tiên ở Đài Loan, trong túi còn đúng hai trăm tệ mà vẫn bảo mẹ là con giàu lắm. Mẹ nghe xong, im một lúc rồi cười. Đi xa rồi, bạn từng giấu bố mẹ chuyện gì? (Câu chuyện hư cấu)
-TIKTOK: Còn hai trăm tệ mà vẫn bảo mẹ là con giàu lắm. #duhocdailoan #chuyenduhoc #duhocsinh #xanha #buivanbac
+FACEBOOK: Mới sang Đài, tôi phát hiện ra một thứ rất sướng: ra đường nói tiếng Việt chẳng ai hiểu gì. Thế là tôi với thằng bạn cùng phòng bình luận cả thiên hạ. Cho đến hôm đứng chờ tàu, cạnh một anh tóc xoăn. Ai đi nước ngoài rồi, kể thật đi, bị bắt quả tang lần nào chưa? (Câu chuyện hư cấu)
+TIKTOK: Tưởng cả ga không ai hiểu tiếng Việt. #duhocdailoan #chuyenduhoc #duhocsinh #nguoivietodailoan #buivanbac
