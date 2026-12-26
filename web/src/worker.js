@@ -4,6 +4,7 @@ import PAGE from './page.html';
 import KC_PAGE from './ke_chuyen.html';
 import PH_PAGE from './phim_hay.html';
 import KT_PAGE from './kich_tinh.html';
+import SUA_CANH from './sua_canh.html';     // bảng sửa từng cảnh
 import CHUNG from './chung.html';           // thanh chuyển phần mềm, lưu vào Ảnh, xem phim trong trang: dùng chung cho mọi trang
 
 const WF = 'render.yml';
@@ -278,7 +279,7 @@ async function videoProxy(req, env, id, dl, loai = 'job') {
   return new Response(src.body, { status: src.status === 206 ? 206 : 200, headers: h });
 }
 
-const trang = h => new Response(h.replace(/(<\/body>\s*)?<\/html>\s*$/, () => CHUNG + '</body></html>'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+const trang = h => new Response(h.replace(/(<\/body>\s*)?<\/html>\s*$/, () => CHUNG + SUA_CANH + '</body></html>'), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);

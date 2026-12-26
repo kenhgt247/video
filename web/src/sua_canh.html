@@ -1,0 +1,104 @@
+<style>
+.sc-ds{margin:16px 0}.sc-ds>summary{cursor:pointer;font-weight:800;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;list-style:none}.sc-ds>summary::-webkit-details-marker{display:none}.sc-ds>summary::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 4px}.sc-ds[open]>summary::before{transform:rotate(45deg)}
+.sc-the{display:grid!important;grid-template-columns:62px 1fr;gap:12px;align-items:center;width:100%;text-align:left!important;background:#fff!important;color:#17130f!important;border:1px solid #ddd3c2!important;border-radius:14px;padding:8px!important;margin:8px 0 0!important;min-height:78px;font:500 14px/1.4 -apple-system,system-ui,sans-serif;cursor:pointer}
+.sc-the.sc-kh{grid-template-columns:1fr;min-height:52px;padding:10px 14px!important}.sc-the b{display:block;font-size:15px;font-weight:700}.sc-the span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#5d554c}.sc-the canvas,.sc-the img{width:62px;height:78px;object-fit:cover;border-radius:9px;background:#e9dfce;display:block}.sc-the .sc-do{color:#b3131f;font-weight:600}
+.sc-bang{position:fixed;inset:0;z-index:70;background:#fbf7ef;color:#17130f;overflow:auto;-webkit-overflow-scrolling:touch;font:500 16px/1.5 -apple-system,system-ui,sans-serif;overscroll-behavior:contain}
+.sc-dau{position:sticky;top:0;z-index:2;background:#17130f;color:#fff;display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px}.sc-dau b{font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.sc-bang button,.sc-bang a.sc-n{min-height:48px;border-radius:12px;border:1.5px solid #17130f;background:#fff;color:#17130f;font:700 15px/1.25 -apple-system,system-ui,sans-serif;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;margin:0;width:auto}
+.sc-bang button:disabled{opacity:.4}.sc-bang button.sc-chinh{background:#c8202c;border-color:#c8202c;color:#fff}.sc-dau button{background:#3a332b;border-color:#3a332b;color:#fff;min-width:46px;min-height:44px;padding:6px 12px}
+.sc-than{max-width:680px;margin:0 auto;padding:14px 16px calc(32px + env(safe-area-inset-bottom))}.sc-than h3{font:800 17px/1.3 -apple-system,system-ui,sans-serif;margin:24px 0 8px;color:#17130f}.sc-than p{margin:6px 0;font-size:15px;color:#5d554c}
+.sc-xem{position:relative;background:#17130f;border-radius:14px;overflow:hidden;display:grid;place-items:center}.sc-xem canvas,.sc-xem img{display:block;max-width:100%;max-height:42vh;width:auto;height:auto;margin:0}.sc-xem img{background:#fff}.sc-xem:has(img){background:#fff;border:1px solid #ddd3c2}
+.sc-h{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.sc-than textarea,.sc-than input[type=text]{width:100%;box-sizing:border-box;font:500 16px/1.5 -apple-system,system-ui,sans-serif;border:1.5px solid #cbbfa9;border-radius:12px;padding:12px;background:#fff;color:#17130f;margin:0;min-height:48px}.sc-than textarea.sc-v{min-height:220px}
+.sc-chip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.sc-chip button{min-height:44px;border-color:#cbbfa9;font-weight:600;font-size:14px;border-radius:22px}.sc-loi{background:#ffeccd;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.sc-kho{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}.sc-kho button{display:block;padding:0 0 6px;overflow:hidden;font-size:13px;font-weight:600;border-color:#cbbfa9}.sc-kho img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#e9dfce;margin:0 0 5px}.sc-kho .sc-chu{padding:12px 6px}
+.sc-hop{background:#fff;border:1px solid #ddd3c2;border-radius:14px;padding:12px;margin-top:10px}.sc-tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:#17130f;color:#fff;border-radius:22px;padding:11px 20px;font:600 15px/1.35 -apple-system,system-ui,sans-serif;z-index:90;max-width:88vw;text-align:center}
+</style>
+<script>
+// SỬA TỪNG CẢNH: dùng chung cho 4 trang. Mỗi trang khai báo window.CANH = { o: ô kịch bản, cho: chỗ đặt danh sách, doi: đọc lại kịch bản, tg/hinh: hình xem thử, kho/datHinh/tai: đổi và tải hình, luat: quy định cho AI }.
+(()=>{const T=window.CANH;if(!T)return
+const O=()=>document.getElementById(T.o),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},nut=(x,f,c)=>{const b=el('button',c||'',x);b.type='button';b.onclick=f;return b}
+const DON=T.don||'Cảnh',don=T.don||'cảnh'
+const MO=/^[\s>#*]*CẢNH(?:\s+TRÁI)?\s*\**\s*:/i,KET=/^[\s>#*]*(?:KẾT\s*\**\s*:|BÀI\s+(?:ĐĂNG|FACEBOOK|FB|TIKTOK|YOUTUBE|YT)|CHỮ BÌA|BÌNH LUẬN GHIM|HÌNH\s+[^\s:][^:]{0,40}:|KIỂM TRA)/i
+const gon=L=>L.join('\n').replace(/^(?:[ \t]*\n)+/,'').trimEnd()
+const tachC=s=>{const L=s.replace(/\r/g,'').split('\n'),st=[];L.forEach((l,i)=>MO.test(l)&&st.push(i));if(!st.length)return{dau:s.trim(),canh:[],duoi:''}
+ const kc=st.map((k,n)=>{const r=n?/^\s*$|^\s*(?:VAI|THỜI GIAN)\s*:|^\s*PHẦN\s/i:/^\s*$|^\s*THỜI GIAN\s*:|^\s*PHẦN\s/i,min=n?st[n-1]+1:0;while(k>min&&r.test(L[k-1]))k--;return k})
+ let het=L.length;for(let i=st[st.length-1]+1;i<L.length;i++)if(KET.test(L[i])){het=i;break}
+ return{dau:gon(L.slice(0,kc[0])),canh:kc.map((k,n)=>gon(L.slice(k,n+1<kc.length?kc[n+1]:het))),duoi:gon(L.slice(het))}}
+const tach=T.tach||tachC,ghep=p=>[p.dau,...p.canh,p.duoi].filter(x=>x&&x.trim()).join('\n\n')
+window.TACH_CANH={tach,ghep}
+const noi=s=>{document.querySelectorAll('.sc-tb').forEach(x=>x.remove());const o=el('div','sc-tb',s);o.setAttribute('role','status');document.body.append(o);setTimeout(()=>o.remove(),3200)}
+const ten=c=>T.ten?T.ten(c):((c.split('\n').find(l=>MO.test(l))||'').replace(MO,'').split('|')[0].trim()||'chưa ghi nơi')
+const BO=/^[\s*]*(?:CẢNH|VAI|CÓ|NHÃN|THỜI GIAN|TÀI CHÍNH|TIỀN|NỢ|HỌC|CHI PHÍ|PHẦN|TÊN|NHẠC|KIỂU)(?=[\s:*])/i,trich=c=>T.trich?T.trich(c):(c.split('\n').filter(l=>l.trim()&&!BO.test(l)&&!/^\s*[\[+*]/.test(l))[0]||c.split('\n').slice(1).join(' ')).replace(/\*/g,'').trim()
+const LUI=[];const lui=()=>{const v=O().value;if(LUI[LUI.length-1]!==v)LUI.push(v);if(LUI.length>30)LUI.shift()}
+const ghi=s=>{O().value=s;return Promise.resolve(T.doi()).catch(()=>{})}
+// ---- danh sách
+let P=tach(''),ds=null,lan=0;const NHO=new Map()
+if(T.cho){const c=document.querySelector(T.cho);ds=el('details','sc-ds');ds.append(el('summary','','Sửa từng cảnh'),el('div'));c.before(ds);ds.ontoggle=()=>ds.open&&veDs()}
+function chup(i,cv){const k=T.tg&&T.tg(i,P);if(!k)return 0;const c=T.hinh(k[0]+(k[1]-k[0])*.45);cv.width=c.width/6|0;cv.height=c.height/6|0;cv.getContext('2d').drawImage(c,0,0,cv.width,cv.height);T.xong();return 1}
+function veDs(){if(!ds)return;ds.firstChild.textContent=P.canh.length?`Sửa từng cảnh (${P.canh.length})`:'Sửa từng cảnh';if(!ds.open)return;const h=ds.lastChild,l=++lan;h.replaceChildren()
+ if(!P.canh.length){h.append(el('p','','Kịch bản chưa có dòng CẢNH: nào để tách.'));return}
+ if(LUI.length)h.append(nut('Hoàn tác lần sửa vừa rồi',()=>{const v=LUI.pop();ghi(v).then(()=>noi('Đã quay lại bản trước'))},T.nut||''))
+ const kh=(t,s,k)=>{if(!s)return;const b=nut('',()=>mo(k),'sc-the sc-kh');b.append(el('b','',t),el('span','',s.replace(/\s+/g,' ').slice(0,120)));h.append(b)};kh('Mở đầu: tên phim, nhân vật',P.dau,-1)
+ const cho=[];P.canh.forEach((c,i)=>{const b=nut('',()=>mo(i),'sc-the'),x=el('div');let a;if(T.anh){a=el('img');a.alt='';a.loading='lazy';const s=T.anh(c,i);if(s)a.src=s}else{const k=P.dau+c+(T.kieuXem?T.kieuXem():'');a=NHO.get(k);if(!a||a.isConnected){a=el('canvas');cho.push([i,a,k])}}
+  const L=T.loi?T.loi(i,P):[];x.append(el('b','',`${i+1}. ${ten(c)}`),el('span','',trich(c)));if(L.length)x.append(el('span','sc-do',L.length+' chỗ cần xem'));b.append(a,x);h.append(b)});kh('Kết phim và bài đăng',P.duoi,-2)
+ const tiep=()=>{if(l!==lan||!cho.length)return;const[i,a,k]=cho.shift();try{if(chup(i,a)){NHO.set(k,a);if(NHO.size>120)NHO.delete(NHO.keys().next().value)}}catch{}setTimeout(tiep,30)};setTimeout(tiep,60)}
+window.capCanh=()=>{if(BANG){BANG.ve();return}P=tach(O().value);veDs()}
+// ---- bảng sửa một cảnh
+let BANG=null
+const sach=s=>{s=s.normalize('NFC').replace(/\r/g,'');const m=s.match(/```[^\n]*\n([\s\S]*?)```/);return(m?m[1]:s.replace(/^\s*```.*$/gm,'')).trim()}
+const chep=async t=>{try{await navigator.clipboard.writeText(t);return 1}catch{const a=el('textarea');a.value=t;document.body.append(a);a.select();const k=document.execCommand('copy');a.remove();return k}}
+const dai=(s,n,cuoi)=>s.length<=n?s:cuoi?'[...]\n'+s.slice(-n):s.slice(0,n)+'\n[...]'
+function lenh(i,yeu){const c=P.canh[i],vai=P.canh.slice(0,i).flatMap(x=>x.split('\n').filter(l=>/^\s*VAI\s*:/i.test(l))),L=T.loi?T.loi(i,P):[];return `Tôi có một kịch bản video. Hãy sửa ĐÚNG MỘT ${don} trong đó, các ${don} khác giữ nguyên.
+
+THÔNG TIN CHUNG CỦA CẢ BÀI:
+${P.dau}${vai.length?'\n(đổi vai trước đó)\n'+vai.join('\n'):''}
+
+${i?`${DON.toUpperCase()} TRƯỚC (chỉ để hiểu mạch, KHÔNG viết lại):\n${dai(P.canh[i-1],1800,1)}\n\n`:''}===== ${DON.toUpperCase()} CẦN SỬA (${don} ${i+1} trên ${P.canh.length}) =====
+${c}
+===== HẾT ${DON.toUpperCase()} CẦN SỬA =====
+
+${P.canh[i+1]?`${DON.toUpperCase()} SAU (chỉ để hiểu mạch, KHÔNG viết lại):\n${dai(P.canh[i+1],1200)}\n\n`:P.duoi?`PHẦN KẾT (KHÔNG viết lại):\n${dai(P.duoi,500)}\n\n`:''}TÔI MUỐN SỬA: ${yeu||'Tự đọc lại, chỗ nào nhạt, thừa hoặc hình chưa khớp lời thì sửa cho hay hơn.'}
+${L.length?'MÁY BÁO CẦN SỬA:\n'+L.map(x=>'- '+x).join('\n')+'\n':''}
+QUY ĐỊNH
+- Vẫn nối mạch với ${don} trước và ${don} sau. Giữ tên nhân vật, sự việc đã xảy ra.
+- Độ dài gần bằng cũ, trừ khi tôi yêu cầu khác.
+${T.luat()}
+
+TRẢ VỀ: chỉ ${don} đã sửa, trong MỘT khối mã, đúng dạng như bản cũ${T.tach?'':', đủ cả dòng CẢNH: và các dòng đứng trước nó nếu có'}. Không viết lại phần khác, không giải thích.`}
+function nhan(i,s){ // chữ AI trả về -> thay vào đúng cảnh
+ s=sach(s);if(s.length<8)return'Chưa có gì để dán. Hãy chép câu trả lời của AI trước.';if(/^Tôi có một kịch bản video\. Hãy sửa ĐÚNG MỘT/.test(s))return'Đây là câu lệnh gửi cho AI, chưa phải câu trả lời. Hãy dán vào AI, rồi chép phần nó trả về.'
+ let q=tach(s);if(/^\s*T(?:ÊN|IÊU ĐỀ)\s*:/im.test(s)&&q.canh.length>1&&q.canh.length>=P.canh.length*.6){if(!confirm('AI trả về cả kịch bản chứ không phải một '+don+'. Thay toàn bộ kịch bản?'))return'Đã bỏ qua, chưa thay gì.';lui();P=q;return''}
+ if(!q.canh.length){const d=P.canh[i].split('\n').find(l=>MO.test(l));if(!d||T.tach)return'Không thấy '+don+' nào trong phần vừa dán.';q=tach(d+'\n'+s)}
+ { // AI hay bỏ sót các dòng đứng trước CẢNH (đổi trang phục, mốc thời gian): giữ lại
+  const L=P.canh[i].split('\n'),k=T.tach?0:L.findIndex(l=>MO.test(l)),khoa=l=>(l.match(/^\s*([^:]+?)\s*:/)||[0,l])[1].toUpperCase(),m=q.dau+'\n'+q.canh[0].split('\n').slice(0,q.canh[0].split('\n').findIndex(l=>MO.test(l))).join('\n'),giu=L.slice(0,Math.max(0,k)).filter(l=>l.trim()&&!m.split('\n').some(x=>x.trim()&&khoa(x)===khoa(l)));if(giu.length)q.canh[0]=giu.join('\n')+'\n'+q.canh[0]}
+ const co=ghep(P),vai=q.dau.split('\n').filter(l=>/^\s*VAI\s*:/i.test(l)&&!co.includes(l.trim()));lui();P.canh.splice(i,1,...(vai.length?[vai.join('\n')+'\n'+q.canh[0],...q.canh.slice(1)]:q.canh));return''}
+function mo(i){if(!BANG)P=tach(O().value);else BANG.dung();document.querySelectorAll('.sc-bang').forEach(x=>x.remove());const cu=document.activeElement,rieng=i<0,B=el('div','sc-bang'),D=el('div','sc-dau'),N=el('div','sc-than');B.setAttribute('role','dialog');B.setAttribute('aria-modal','true');let chay=0,hen=0,go=0
+ const dong=()=>{clearTimeout(hen);BANG.dung();BANG=null;B.remove();document.body.style.overflow='';ghi(ghep(P)).then(()=>window.capCanh());if(cu&&cu.isConnected)cu.focus({preventScroll:true})},chuyen=k=>{clearTimeout(hen);ghi(ghep(P)).then(()=>{});mo(k)}
+ const tua=rieng?(i===-1?'Mở đầu':'Kết phim'):`${DON} ${i+1}/${P.canh.length}`,truoc=nut('‹',()=>chuyen(i-1)),sau=nut('›',()=>chuyen(i+1));truoc.setAttribute('aria-label',DON+' trước');sau.setAttribute('aria-label',DON+' sau');truoc.disabled=rieng||i<1;sau.disabled=rieng||i>=P.canh.length-1;D.append(nut('Xong',dong),el('b','',tua),truoc,sau);B.append(D,N);B.setAttribute('aria-label',tua)
+ const ta=el('textarea','sc-v');ta.spellcheck=false;ta.setAttribute('aria-label','Nội dung '+tua);ta.value=rieng?(i===-1?P.dau:P.duoi):P.canh[i];const bao=el('div'),cao=()=>{ta.style.height='auto';ta.style.height=Math.max(220,ta.scrollHeight+4)+'px'}
+ let xem=null,cv=null,nx=null;const khung=t=>{const c=T.hinh(t);if(cv.width!==(c.width>>1)||cv.height!==(c.height>>1)){cv.width=c.width>>1;cv.height=c.height>>1}cv.getContext('2d').drawImage(c,0,0,cv.width,cv.height)}
+ const dung=()=>{if(chay)cancelAnimationFrame(chay);chay=0;if(nx)nx.textContent='▶ Chạy cảnh này';if(T.xong)T.xong()}
+ const ve=()=>{if(rieng)return;bao.replaceChildren();for(const x of T.loi?T.loi(i,P):[])bao.append(el('div','sc-loi',x));if(T.anh){const s=T.anh(P.canh[i],i);xem.hidden=!s;if(s)cv.src=s}else if(!chay){const k=T.tg(i,P);xem.hidden=nx.hidden=!k;if(k){khung(k[0]+(k[1]-k[0])*.45);T.xong()}}}
+ if(!rieng){xem=el('div','sc-xem');cv=el(T.anh?'img':'canvas');if(T.anh)cv.alt='Hình đang dùng';xem.append(cv);if(!T.anh){nx=nut('▶ Chạy cảnh này',()=>{if(chay)return dung();const k=T.tg(i,P);if(!k)return;let t=k[0],c=performance.now();nx.textContent='❚❚ Dừng';const f=n=>{t+=Math.max(0,Math.min(.2,(n-c)/1000));c=n;if(t>=k[1]-.05){khung(k[1]-.06);return dung()}khung(t);chay=requestAnimationFrame(f)};chay=requestAnimationFrame(f)});nx.style.cssText='width:100%;margin-top:8px'}N.append(xem);if(nx)N.append(nx)
+  // hình
+  const hop=el('div');if(!T.choDoi||T.choDoi(P.canh[i])){const h=el('div','sc-h');h.append(nut('Đổi hình',()=>moKho()));const tep=el('input');tep.type='file';tep.accept='image/*';tep.hidden=true;if(T.tai&&(!T.coTai||T.coTai()))h.append(nut('Tải hình lên',()=>tep.click()),tep);tep.onchange=()=>{const f=tep.files[0];tep.value='';if(f)moTai(f)};N.append(h,hop);if(T.ghiHinh&&T.ghiHinh())N.append(el('p','',T.ghiHinh()))}
+  const dat=v=>{lui();P.canh[i]=T.datHinh(P.canh[i],v);ta.value=P.canh[i];hop.replaceChildren();cao();ghi(ghep(P)).then(ve);noi('Đã đổi hình')}
+  const moKho=()=>{if(hop.dataset.mo==='kho'){hop.replaceChildren();hop.dataset.mo='';return}hop.dataset.mo='kho';const o=el('div','sc-hop'),tim=el('input'),g=el('div','sc-kho');tim.type='text';tim.placeholder='Tìm hình, ví dụ: sân bay';tim.setAttribute('aria-label','Tìm hình');const K=T.kho(),bd=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),loc=()=>{const q=bd(tim.value.trim()),R=K.filter(x=>!q||bd(x.ten+' '+(x.k||'')).includes(q));g.replaceChildren(...R.slice(0,80).map(x=>{const b=nut('',()=>dat(x.v));if(x.src){const m=el('img');m.loading='lazy';m.alt='';m.src=x.src;b.append(m)}else b.className='sc-chu';b.append(x.ten);return b}));if(R.length>80)g.append(el('p','','Còn '+(R.length-80)+' hình, gõ tên để tìm.'));if(!R.length)g.append(el('p','','Không có hình nào khớp.'))};tim.oninput=loc;loc();o.append(tim,g);hop.replaceChildren(o)}
+  const moTai=async f=>{hop.dataset.mo='tai';const o=el('div','sc-hop'),m=el('img'),t=el('input'),l=nut('Lưu và dùng hình này',null,'sc-chinh'),tt=el('p');m.alt='Hình vừa chọn';m.style.cssText='display:block;max-width:100%;max-height:200px;border-radius:10px;margin:0 0 10px';t.type='text';t.maxLength=36;t.placeholder='Đặt tên hình, ví dụ: tiệm bánh bao';t.setAttribute('aria-label','Tên hình');l.style.width='100%';l.style.marginTop='8px';hop.replaceChildren(o);o.append(el('p','','Đang mở hình…'));let d;try{d=await thu(f,T.co)}catch{o.replaceChildren(el('p','','Không mở được hình này. Hãy thử ảnh JPG hoặc PNG.'));return}m.src=d;tt.textContent='Hình được lưu vào kho GitHub công khai, người khác xem được. Chỉ dùng hình của mình hoặc hình được phép dùng.';o.replaceChildren(m,t,l,tt)
+   l.onclick=async()=>{const n=t.value.replace(/[,|+:;=@()\[\]\n]/g,' ').replace(/\s+/g,' ').trim();if(n.length<3)return noi('Đặt tên hình ít nhất 3 chữ cái');if(T.kho().some(x=>x.ten.toLowerCase()===n.toLowerCase()))return noi('Tên này đã có, hãy đặt tên khác');l.disabled=true;l.textContent='Đang lưu…';try{const v=await T.tai(d,n);NHO.clear();if(B.isConnected)dat(v)}catch(e){l.disabled=false;l.textContent='Thử lưu lại';tt.textContent='Chưa lưu được: '+e.message}}}}
+ N.append(el('h3','','Nội dung'),ta,bao);ta.oninput=()=>{if(!go){go=1;lui()}if(rieng)P[i===-1?'dau':'duoi']=ta.value;else P.canh[i]=ta.value;cao();clearTimeout(hen);hen=setTimeout(()=>{dung();ghi(ghep(P)).then(ve)},700)}
+ if(!rieng){N.append(el('h3','','Nhờ AI sửa '+don+' này'));const y=el('textarea');y.rows=2;y.placeholder=T.viDu||'Muốn sửa gì? Ví dụ: cho mẹ khóc, câu cuối bất ngờ hơn';y.setAttribute('aria-label','Yêu cầu sửa');const ch=el('div','sc-chip');for(const x of T.goiY||['Kịch tính hơn','Hài hơn','Ngắn gọn hơn','Cảm động hơn','Hình khớp lời hơn'])ch.append(nut(x,()=>{y.value=(y.value.trim()?y.value.trim()+', ':'')+x.toLowerCase()}))
+  const cp=nut('Chép '+don+' này cho AI',async()=>{const k=await chep(lenh(i,y.value.trim()));noi(k?'Đã chép. Mở AI rồi dán vào':'Máy không cho chép, hãy thử lại')},'sc-chinh');cp.style.width='100%';const h=el('div','sc-h');for(const[a,b]of[['Mở ChatGPT','https://chatgpt.com/'],['Mở Gemini','https://gemini.google.com/']]){const z=el('a','sc-n',a);z.href=b;z.target='_blank';z.rel='noopener';h.append(z)}
+  const oDan=el('textarea');oDan.rows=3;oDan.hidden=true;oDan.placeholder='Bấm giữ ở đây rồi chọn Dán';oDan.setAttribute('aria-label','Dán câu trả lời của AI');const nhanVe=s=>{const e=nhan(i,s);if(e)return noi(e);ghi(ghep(P)).then(()=>{});mo(Math.min(i,P.canh.length-1));noi('Đã thay bằng bản AI sửa')};oDan.oninput=()=>{const s=oDan.value;if(s.trim().length>7){oDan.value='';nhanVe(s)}}
+  const da=nut('Dán bản AI vừa sửa',async()=>{let s='';try{s=await navigator.clipboard.readText()}catch{oDan.hidden=false;oDan.focus();return noi('Bấm giữ trong ô rồi chọn Dán')}nhanVe(s)});da.style.cssText='width:100%;margin-top:8px';oDan.style.marginTop='8px';N.append(y,ch,cp,h,da,oDan)
+  N.append(el('h3','','Sắp xếp'));const s=el('div','sc-h'),lam=(f,k,t)=>()=>{lui();f();ghi(ghep(P)).then(()=>{});noi(t);P.canh.length?mo(Math.max(0,Math.min(k,P.canh.length-1))):dong()},len=nut('Đưa lên trước',lam(()=>{P.canh.splice(i-1,0,P.canh.splice(i,1)[0])},i-1,'Đã đưa lên')),xg=nut('Đưa xuống sau',lam(()=>{P.canh.splice(i+1,0,P.canh.splice(i,1)[0])},i+1,'Đã đưa xuống'));len.disabled=!i;xg.disabled=i>=P.canh.length-1
+  s.append(nut('Thêm '+don+' mới',lam(()=>P.canh.splice(i+1,0,T.moi(P.canh[i])),i+1,'Đã thêm, hãy sửa nội dung')),nut('Nhân đôi',lam(()=>P.canh.splice(i+1,0,P.canh[i]),i+1,'Đã nhân đôi')),len,xg);N.append(s);const xo=nut('Xóa '+don+' này',lam(()=>P.canh.splice(i,1),i,'Đã xóa. Bấm Hoàn tác nếu nhầm'));xo.style.cssText='width:100%;margin-top:8px;color:#b3131f;border-color:#b3131f';xo.disabled=P.canh.length<2;N.append(xo)}
+ if(LUI.length){const h=nut('Hoàn tác lần sửa vừa rồi',()=>{const v=LUI.pop();P=tach(v);ghi(v).then(()=>{});P.canh.length?mo(rieng?i:Math.min(i,P.canh.length-1)):dong();noi('Đã quay lại bản trước')});h.style.cssText='width:100%;margin-top:8px';N.append(h)}
+ B.onkeydown=e=>{if(e.key==='Escape')dong()};document.body.append(B);document.body.style.overflow='hidden';BANG={ve,dung};cao();try{ve()}catch{}D.firstChild.focus({preventScroll:true})}
+window.moCanh=mo
+async function thu(f,co){const im=await createImageBitmap(f),c=el('canvas'),x=c.getContext('2d');if(!co){const k=Math.min(1,1400/Math.max(im.width,im.height));c.width=im.width*k|0;c.height=im.height*k|0;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86)}
+ const[w,h]=co;c.width=w;c.height=h;x.imageSmoothingQuality='high';const ve=(m,z,y)=>x.drawImage(m,(w-m.width*z)/2,(h-m.height*z)*y,m.width*z,m.height*z),phu=Math.max(w/im.width,h/im.height)
+ if(im.width/im.height<1.15){const n=el('canvas');n.width=32;n.height=Math.max(1,Math.round(32*im.height/im.width));n.getContext('2d').drawImage(im,0,0,n.width,n.height);ve(n,Math.max(w/n.width,h/n.height),.5);ve(im,h/im.height,.5)}else ve(im,phu,.6) // ảnh dọc: đặt giữa, hai bên là chính ảnh đó làm mờ
+ return c.toDataURL('image/jpeg',.87)}
+window.capCanh()})()
+</script>

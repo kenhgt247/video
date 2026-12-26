@@ -41,7 +41,7 @@ canvas{width:100%;border-radius:12px;background:repeating-conic-gradient(#eee 0 
 <textarea id=script placeholder="Dán kịch bản từ ChatGPT vào đây…" spellcheck=false></textarea>
 <div class=row><small id=count></small><small>Tự lưu trên thiết bị</small></div>
 <nav><label>Khung phim<select id=khung><option value=doc>Dọc · 9:16</option><option value=ngang>Ngang · 16:9</option><option value=ca_hai>Cả hai</option></select></label><label>Độ phân giải<select id=quality><option>1080p</option><option>720p</option></select></label></nav>
-<p>Mỗi câu thoại một dòng, ví dụ “Mẹ (cười): Con ăn cơm chưa?”. “CẢNH: Sân bay” để chuyển cảnh. Nam đọc phần “KỂ:”. Phần mềm tự chọn góc máy; muốn ép thì viết “Mẹ (cận cảnh, lo lắng): …”.</p></article>
+<p>Mỗi câu thoại một dòng, ví dụ “Mẹ (cười): Con ăn cơm chưa?”. “CẢNH: Sân bay” để chuyển cảnh. Nam đọc phần “KỂ:”. Phần mềm tự chọn góc máy; muốn ép thì viết “Mẹ (cận cảnh, lo lắng): …”.</p><div id=choCanh></div></article>
 <article><div class=row><h2>Nhân vật</h2><small>Chọn ảnh để soạn lời</small></div><div class=cast id=cast></div>
 <nav><label>Biểu cảm<select id=pose></select></label><label>Chuyển động<select id=motion></select></label><label>Góc máy<select id=shot><option value="">Tự động</option><option value="toàn cảnh">Toàn cảnh</option><option value="trung cảnh">Trung cảnh</option><option value="cận cảnh">Cận cảnh</option></select></label></nav>
 <div class=row><button id=add class=green>Chèn lời thoại</button><button id=walk>Kéo vali</button></div></article>
@@ -86,7 +86,17 @@ function refresh(){
  $('person').style.backgroundImage='url(/ph/nv/'+actor+'.png)'
  $('person').style.backgroundPosition=(i%3*50)+'% '+(Math.floor(i/3)*50)+'%'
  $('tag').textContent=$('scene').value
+ if(started){clearTimeout(window.henCanh);window.henCanh=setTimeout(()=>window.capCanh&&capCanh(),400)}
 }
+const soCanh=c=>{const m=(c.match(/^\s*CẢNH\s*:\s*(.+)$/im)||[])[1];return m&&catalog?catalog.scene.findIndex(s=>s.toLowerCase()===m.trim().toLowerCase()):-1}
+window.CANH={o:'script',cho:'#choCanh',doi:()=>refresh(),anh:c=>{const n=soCanh(c);return n<0?'':'/ph/canh/'+n+'.jpg'},loi:(i,p)=>catalog&&soCanh(p.canh[i])<0?['Chưa có bối cảnh này. Bấm Đổi hình để chọn.']:[],
+ kho:()=>catalog.scene.map((s,i)=>({ten:s,v:s,src:'/ph/canh/'+i+'.jpg'})),datHinh:(c,v)=>c.replace(/^(\s*CẢNH\s*:\s*).*$/im,(_,a)=>a+v),ghiHinh:()=>'Phim hay chỉ dùng bối cảnh có sẵn, chưa tải hình riêng lên được.',
+ moi:c=>(c.match(/^\s*CẢNH\s*:.*$/im)||['CẢNH: Phòng khách'])[0].trim()+'\nKỂ: Viết lời kể mới ở đây.',
+ luat:()=>`- Dạng dòng: "CẢNH: bối cảnh", "Tên (biểu cảm, chuyển động): lời thoại", "KỂ: lời kể". Mỗi câu một dòng, tối đa 20 chữ.
+- NHÂN VẬT có sẵn: ${catalog.actor.join(', ')}.
+- BỐI CẢNH có sẵn: ${catalog.scene.join(', ')}.
+- BIỂU CẢM có sẵn: ${catalog.pose.join(', ')}.
+- CHUYỂN ĐỘNG có sẵn: ${catalog.motion.join(', ')}.`}
 const castNames=()=>Object.fromEntries((catalog?.actor||[]).map((a,i)=>[a,catalog.voices[cast[i]]]))
 function selectRole(i){
  actor=i
