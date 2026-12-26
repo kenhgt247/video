@@ -73,8 +73,9 @@ h2{font-size:22px;line-height:1.25}p{font-size:15px}.chidt{display:flex}#kb{heig
 <script src=/kt/nhan_vat.js></script><script src=/kt/kho.js></script><script src=/kt/do_vat.js></script><script src=/kt/may.js></script>
 <script>
 (()=>{
+const DH=window.DH?'dh_':''   // trang Chuyện du học, một người kể (/ke-chuyen/mot-nguoi) dùng chung máy này
 const $=i=>document.getElementById(i),noi=s=>{const n=$('nhac_');n.textContent=s;n.classList.add('hien');clearTimeout(n.h);n.h=setTimeout(()=>n.classList.remove('hien'),3200)}
-const sang=b=>{document.body.dataset.b=b;for(const x of $('buoc').children)x.toggleAttribute('aria-current',x.dataset.b===String(b));scrollTo(0,0);try{sessionStorage.setItem('ktb',b)}catch{}};for(const x of $('buoc').children)x.onclick=()=>sang(x.dataset.b);let bd=1;try{bd=sessionStorage.getItem('ktb')||(localStorage.getItem('ktjob')?4:1)}catch{};sang(bd)
+const sang=b=>{document.body.dataset.b=b;for(const x of $('buoc').children)x.toggleAttribute('aria-current',x.dataset.b===String(b));scrollTo(0,0);try{sessionStorage.setItem(DH+'ktb',b)}catch{}};for(const x of $('buoc').children)x.onclick=()=>sang(x.dataset.b);let bd=1;try{bd=sessionStorage.getItem(DH+'ktb')||(localStorage.getItem(DH+'ktjob')?4:1)}catch{};sang(bd)
 if(typeof doc!=='function'){$('login').hidden=false}
 async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}:{}),d=await r.json().catch(()=>({}));if(r.status===401&&p!=='/api/login'){$('login').hidden=false;throw Error('Cần đăng nhập')}if(!r.ok)throw Error(d.error||'Lỗi '+r.status);return d}
 $('lf').onsubmit=async e=>{e.preventDefault();try{await api('/api/login',{pw:$('pw').value});location.reload()}catch(x){$('pwE').textContent=x.message}}
@@ -87,18 +88,20 @@ const DONG={
  'Xuyên không về cổ đại':'Cô gái hiện đại tỉnh lại trong thân xác tiểu thư bị ghét bỏ ở triều đại hư cấu, dùng kiến thức hiện đại để sống sót trong hoàng cung.',
  'Bảo mẫu và em bé thiên tài':'Cô gái nghèo mất trí nhớ vào làm bảo mẫu nhà tổng tài, đứa bé thông minh nhận ra cô là mẹ và tìm cách ghép đôi bố mẹ.',
  'Nữ tổng tài và người chồng hợp đồng':'Nữ tổng tài cần chồng gấp để giữ công ty, ký hợp đồng cưới một người tưởng như bình thường, không ngờ anh ta mới là ông chủ lớn.',
- 'Chuyện du học (hài, ấm, có người kể)':`Chuyện đời thường của du học sinh, lao động Việt Nam ở Đài Loan, Nhật, Hàn: hết tiền, đi làm thêm, nhớ nhà, bạn cùng phòng, cuộc gọi về cho mẹ. KHÔNG có tổng tài, không đánh ghen, không trả thù.
-- Người kể là "tôi": hơi lắm mồm, hay phán sớm, cuối phim nhận ra mình sai. Chỉ kể điều mình thấy hoặc được nghe lại.
-- Cả phim chỉ xoay quanh MỘT câu hỏi hoặc một lời nói dối. Đầu phim hài, cuối phim ấm, cú lật là tình cảm chứ không phải thân phận.
-- Dùng nhóm nhân vật DU HỌC và các nơi như sân bay, ký túc xá, phòng trọ, bếp quán, lớp học, chợ đêm, bếp.
-- Không bịa luật, học phí, mức lương. Không hứa thu nhập.
-- Các quy tắc và ví dụ bên dưới viết chung cho phim trả thù. Chỗ nào nói kẻ ác, sỉ nhục, vả mặt, tát, thân phận thì BỎ, thay bằng tình huống dở khóc dở cười và lời giấu nhau vì thương. Kết ấm, không cần gay cấn.`,
  'Tự nghĩ theo ý tưởng của tôi':''}
+if(DH){for(const k in DONG)delete DONG[k];Object.assign(DONG,{
+ 'ChatGPT tự chọn':'','Ngày đầu sang Đài':'lạc đường, không biết tiếng, bữa ăn đầu tiên, nhận phòng','Làm thêm, tan ca':'ca đêm, đồng nghiệp, ông chủ, lần đầu nhận lương','Gọi điện về nhà':'nói dối là ổn, mẹ đoán ra, bố cầm máy rồi im lặng','Tiền nong, tiết kiệm':'cuối tháng hết tiền, bẻ từng khoản chi, gửi tiền về','Bạn cùng phòng':'giận nhau vì chuyện nhỏ, chăm nhau lúc ốm, chia nhau bát mì','Tình yêu xa':'lệch giờ, cuộc gọi hụt, món quà gửi về','Tết xa nhà':'giao thừa trong ca làm, nồi bánh chưng ở ký túc xá','Học hành, thi cử':'nghe giảng không hiểu, thi tiếng Trung, thuyết trình','Hiểu lầm hài hước':'nói sai tiếng Trung, gọi nhầm món, đi nhầm tàu','Đồ ăn và nỗi nhớ':'nấu món mẹ hay nấu, chợ đêm, gói gia vị giấu trong vali','Về thăm quê':'về không báo trước, làng thay đổi, bố mẹ già đi','Bão, động đất, ốm đau':'ngày bão nghỉ học, một mình đi viện, người lạ giúp đỡ','Trước ngày đi':'xếp vali, bữa cơm cuối, bố chở ra sân bay','Ra trường, chọn đường':'ở lại hay về, đi xin việc, buổi phỏng vấn'})
+ const chu=(e,t)=>{e.firstChild.textContent=t},an=(...a)=>a.forEach(x=>x.hidden=true)
+ document.title='Chuyện du học, một người kể';document.querySelector('#dau span').textContent='CHUYỆN DU HỌC';document.querySelector('#dau a').textContent='‹ Kể chuyện'
+ const h=document.querySelector('section[data-b="1"] h2'),a=document.createElement('a');a.href='/ke-chuyen';a.textContent='‹ Các kiểu kể chuyện khác';a.style.cssText='display:inline-block;padding:4px 0 12px;font-weight:700;color:var(--do);text-decoration:none';h.before(a);h.textContent='Chuyện du học, một người kể';h.nextElementSibling.textContent='Phim ngắn khung dọc cho TikTok và Facebook. Chép câu lệnh, dán vào ChatGPT, rồi chép kịch bản nó viết sang bước 2.'
+ an($('chonkieu'),$('chonkieu').previousElementSibling,$('l1'),$('l4'),$('chonk'),$('khung').parentNode);$('khung').parentNode.parentNode.style.gridTemplateColumns='1fr'
+ chu($('dong').parentNode,'Chủ đề');chu($('dai').parentNode,'Phim dài');$('ytuong').placeholder='Ví dụ: lần đầu đi làm thêm, nghe nhầm lời ông chủ'
+ $('dai').replaceChildren(...[[1,'Khoảng 1 phút'],[1.5,'Khoảng 1 phút rưỡi'],[2,'Khoảng 2 phút'],[3,'Khoảng 3 phút'],[5,'Khoảng 5 phút']].map(([v,t])=>new Option(t,v)));$('dai').value=1.5;$('khung').value='doc';$('nhac').value='nhe_nhang'
+ $('l2').innerHTML='Chép câu lệnh viết phim<small>Dán vào ChatGPT, nó viết luôn một kịch bản hoàn chỉnh.</small>';$('l5').innerHTML='Chép lệnh sửa cho hay hơn<small>Dán ngay sau khi nó viết xong, nếu bạn thấy còn nhạt.</small>';$('l3').innerHTML='Chép lệnh gợi ý 10 chuyện<small>Chưa biết kể gì thì dùng nút này, rồi nhắn số chuyện bạn thích.</small>';$('hoc').querySelector('summary').textContent='Học cách kể từ video đang hot'}
 Object.keys(DONG).forEach(k=>$('dong').add(new Option(k,k)))
 const vaiDs=()=>KHO.map(([n,L])=>n+': '+L.map(x=>x[1]).join(', ')).join('\n')
 const canhDs=()=>{const a=[],b=[];for(const[k,v]of Object.entries(NOI))(k.startsWith('cu/')?b:a).push(v[0]);return a.concat(b).join(', ')}
 const matDs=()=>MAT.map(x=>x[1][0]).join(', '),cuDs=()=>Object.keys(CU).join(', ')
-const duHoc=()=>$('dong').value.startsWith('Chuyện du học')
 const ytuong=()=>{const d=$('dong').value,y=$('ytuong').value.trim();return 'DÒNG PHIM: '+d+(DONG[d]?'\n'+DONG[d]:'')+(y?'\nÝ TƯỞNG CỦA TÔI: '+y:'')}
 const LUAT=`NẾU Ở TRÊN tôi đã chọn một truyện trong danh sách bạn đưa ra, thì dùng đúng truyện đó, bỏ qua phần DÒNG PHIM.
 
@@ -295,15 +298,91 @@ KỂ: Tôi không nói một lời, tát thẳng vào mặt nó. | Minh Châu t�
 KỂ: Rồi tôi bước ra, để lại chiếc điện thoại đang ghi âm. | HÌNH: điện thoại (ĐANG GHI ÂM)
 
 TRẢ VỀ: chỉ kịch bản, trong một khối mã, không giải thích.${ph>1?` Chia làm ${ph} phần, mỗi phần khoảng ${Math.round(chu/ph)} chữ lời kể. Viết xong một phần thì dừng, cuối phần đó ghi dòng "# HẾT PHẦN 1/${ph}, NHẮN TIẾP" (đổi số theo phần), tôi nhắn "tiếp" thì viết phần sau. Các dòng TÊN, KIỂU, KHUNG, NGƯỜI KỂ chỉ ghi ở phần 1. Dòng KẾT chỉ ghi ở phần cuối.`:''} Sau dòng KẾT thêm dòng BÀI ĐĂNG: gồm 2 câu gợi tò mò và 5 hashtag.`}
-const soPhan=()=>{const p=+$('dai').value;return p<5?1:kieu==='ke'?Math.ceil(Math.round(p*285)/700):Math.ceil(p/3.2)}
-let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}const dat=(i,s)=>{const e=$(i);if(e)e.textContent=s};$('nhantap').hidden=n===1;dat('sbo',n);$('l1').hidden=n===1;dat('stap',o.value);const f=soPhan();dat('sphan',f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:'')},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke';nhanTap()}
+// ---- câu lệnh riêng cho chuyện du học
+let MAU_DH='',DS_DH=[];if(DH)fetch('/kt/mau_du_hoc.txt').then(r=>r.ok?r.text():'').then(t=>MAU_DH=t.trim()).catch(()=>{})
+const NHOM_DH=()=>KHO.filter(x=>x[0]==='DU HỌC').flatMap(x=>x[1].map(y=>y[1])).concat('Mẹ quê','Bác sĩ','Y tá','Bé gái').join(', ')
+const NOI_DH=()=>Object.entries(NOI).filter(([k])=>k.startsWith('cu/')||['phong_benh_vip','quan_ca_phe','van_phong'].includes(k)).map(x=>x[1][0]).join(', ')
+const deDH=()=>{const d=$('dong').value,y=$('ytuong').value.trim(),cu=[...new Set(DS_DH)].slice(0,20);return (d&&DONG[d]?`CHỦ ĐỀ: ${d} (ví dụ: ${DONG[d]})`:'CHỦ ĐỀ: bạn tự chọn một chuyện nhỏ, đời thường, ít người kể.')+(y?`\nCHUYỆN TÔI MUỐN KỂ: ${y}`:'')+(cu.length?`\nĐÃ LÀM RỒI, đừng lặp lại: ${cu.join('; ')}.`:'')}
+const HON_DH=`CHUYỆN PHẢI NHƯ THẾ NÀO
+- Người thật, việc nhỏ: hết tiền, nghe nhầm tiếng, ca làm đêm, bát mì, cuộc gọi về nhà. Không có người giàu giấu mặt, không trả thù, không ai là kẻ ác.
+- Cả phim chỉ xoay quanh MỘT chuyện: một lời nói dối, một hiểu lầm hoặc một câu hỏi. Câu đầu nêu chuyện đó, câu cuối trả lời nó.
+- Hài ở đầu, ấm ở cuối. Hài vì "tôi" hay phán sớm và hiểu sai, không cười trên nỗi khổ của người khác.
+- Cú lật ở gần cuối làm người xem hiểu lại những câu trước. Nó phải được cài sẵn bằng một chi tiết nhỏ ở nửa đầu.
+- "Tôi" chỉ kể điều mình thấy, mình làm hoặc được người khác nói lại. Không kể việc mình không thể biết.
+- Kết bằng một việc làm hoặc một câu nói cụ thể. Không giảng đạo lý, không khuyên nhủ, không tổng kết bài học.
+- Không bịa luật, học phí, mức lương, tên trường. Không quảng cáo, không hứa thu nhập, không mời đi du học.`
+const lenhDH=()=>{const p=+$('dai').value,chu=Math.round(p*280/10)*10,cau=Math.round(chu/12),canh=p<=1?'4 đến 6':p<=1.5?'5 đến 8':p<=2?'7 đến 10':p<=3?'9 đến 13':'14 đến 20',lat=p<=1.5?'một cú lật ở gần cuối':p<=3?'một bất ngờ nhỏ ở giữa và một cú lật ở gần cuối':'khoảng mỗi phút một bất ngờ nhỏ và một cú lật lớn ở gần cuối',phut=String(p).replace('.',',')
+return `Bạn viết phim ngắn hoạt hình cho kênh "Chuyện du học" trên TikTok và Facebook: chuyện đời thường của du học sinh Việt Nam ở Đài Loan, do MỘT NGƯỜI kể, xưng "tôi". Hãy viết một kịch bản dài khoảng ${phut} phút, tức khoảng ${chu} chữ lời kể, khoảng ${cau} câu KỂ, ${canh} cảnh, có ${lat}. Viết ĐỦ số chữ.
+
+NẾU Ở TRÊN tôi đã chọn một chuyện trong danh sách bạn gợi ý, hoặc bạn vừa phân tích một video và tôi đã chọn truyện, thì viết đúng chuyện đó.
+${deDH()}
+
+${HON_DH}
+
+CÁCH KỂ
+- Hai câu đầu phải làm người ta dừng lại: một việc lạ hoặc buồn cười đang xảy ra với "tôi", có chi tiết cụ thể. Không chào, không giới thiệu, không hỏi chung chung.
+- Nói như ngồi kể cho bạn nghe, giọng miền Bắc: hóa ra, thế mà, đúng lúc đó. Câu sau nối liền câu trước.
+- Mỗi câu KỂ một ý, tối đa 18 chữ. Phần lớn 8 đến 14 chữ, xen câu 3 đến 6 chữ.
+- Người khác nói gì thì "tôi" thuật lại: Mẹ bảo, ... Phải nghe là biết ngay ai nói với ai.
+- Số viết bằng chữ. Từ nước ngoài thì phiên cách đọc hoặc nói nghĩa tiếng Việt.
+- Hình phải đúng việc câu đó đang kể. Hai câu liền nhau không dùng hình giống hệt nhau. Cứ 4 đến 6 câu có một hình đồ vật.
+
+ĐỊNH DẠNG, mỗi lệnh một dòng, phần mềm đọc để tự dựng hình nên phải đúng từng chữ:
+TÊN: tên phim
+KIỂU: một người kể
+KHUNG: DÒNG CHỮ TRÊN | DÒNG CHỮ DƯỚI      (mỗi dòng dưới 6 chữ, đọc là tò mò)
+VAI: Tôi = kiểu nhân vật; Tên = kiểu nhân vật
+NGƯỜI KỂ: Tôi
+CẢNH: tên nơi
+KỂ: câu kể | hình
+KẾT: câu hỏi mời kể chuyện của mình | dòng nhỏ
+
+HÌNH là một trong các dạng:
+- Tên (nét mặt, cử chỉ); Tên (nét mặt, cử chỉ)      tối đa 3 người, thêm chữ "nói" nếu người đó đang nói
+- VAO_: Tên (nét mặt, cử chỉ)      người đó bước vào
+- NỔI BẬT: Tên (nét mặt, cử chỉ)      một mình trên nền rực rỡ, hợp với câu mở đầu
+- HÌNH: đồ vật (CHỮ NGẮN)
+- XOÁY: BA THÁNG TRƯỚC      quay về quá khứ
+
+KIỂU NHÂN VẬT: ${NHOM_DH()}.
+Hai vai không chung một kiểu. "Ở phòng" là không đeo balo, dùng khi ở trong nhà hoặc đi làm. Đổi trang phục thì viết lại dòng VAI trước cảnh mới.
+NƠI: ${NOI_DH()}.
+NÉT MẶT: ${matDs()}.
+CỬ CHỈ: ${cuDs()}. Riêng "nằm" chỉ dùng trong phòng bệnh.
+ĐỒ VẬT: ${doDs()}.
+${MAU_DH?`
+KỊCH BẢN MẪU, chỉ học cách viết và định dạng, KHÔNG dùng lại chuyện hay câu nào:
+${MAU_DH}
+`:''}
+TRƯỚC KHI TRẢ LỜI, tự kiểm tra: người lạ nghe một lần có hiểu không, cú lật đã được cài trước chưa, có câu nào thừa không, tên nơi và đồ vật có đúng danh sách không. Sửa xong mới đưa ra.
+
+TRẢ VỀ: chỉ kịch bản trong MỘT khối mã, không giải thích. Ngay sau dòng KẾT, vẫn trong khối mã, thêm:
+BÀI ĐĂNG:
+FACEBOOK: 3 đến 5 câu kể như tâm sự, không lộ cú lật, câu cuối hỏi người đọc, ghi "(Câu chuyện hư cấu)".
+TIKTOK: 1 câu ngắn gợi tò mò, kèm 5 hashtag.`.replace('VAO_','VÀO')}
+const lenhYDH=()=>`Bạn viết phim ngắn hoạt hình cho kênh "Chuyện du học" trên TikTok và Facebook: chuyện đời thường của du học sinh Việt Nam ở Đài Loan, một người kể, xưng "tôi", mỗi phim khoảng ${String($('dai').value).replace('.',',')} phút.
+
+${deDH()}
+
+${HON_DH}
+
+Hãy gợi ý 10 chuyện khác hẳn nhau. Mỗi chuyện 3 dòng: tên phim; câu mở đầu của "tôi"; cú lật ở cuối. Nói thêm chuyện nào mạnh nhất và vì sao. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
+const lenhSuaDH=()=>`Hãy đóng vai người đang lướt TikTok, chưa biết gì về câu chuyện. Đọc lại kịch bản vừa viết ở trên.
+
+BƯỚC 1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: hai câu đầu có làm dừng tay không, nghe một lần có hiểu ai với ai không, chỗ hài có buồn cười thật không, cú lật có được cài trước không, cái kết có ấm mà không giảng đạo lý không, hình có đúng việc đang kể không.
+
+BƯỚC 2. Chỉ ra câu thừa, câu sáo, chỗ khó hiểu, chỗ "tôi" kể điều mình không thể biết, con số tính sai.
+
+BƯỚC 3. Viết lại TOÀN BỘ kịch bản cho mục nào cũng từ 8 điểm. Giữ đúng định dạng, giữ độ dài, mỗi câu KỂ tối đa 18 chữ, chỉ dùng nhân vật, nơi và đồ vật trong danh sách cũ, có đủ BÀI ĐĂNG. Kịch bản đặt trong một khối mã.`
+const soPhan=()=>{if(DH)return 1;const p=+$('dai').value;return p<5?1:kieu==='ke'?Math.ceil(Math.round(p*285)/700):Math.ceil(p/3.2)}
+let kieu='thoai';const nhanTap=()=>{const n=soTap(),o=$('tap'),c=o.value;if(o.length!==n){o.replaceChildren();for(let i=1;i<=n;i++)o.add(new Option('Tập '+i+(i===n&&n>1?' (tập cuối)':''),i));o.value=+c&&+c<=n?c:1}const dat=(i,s)=>{const e=$(i);if(e)e.textContent=s};$('nhantap').hidden=n===1;dat('sbo',n);$('l1').hidden=n===1;dat('stap',o.value);const f=soPhan();dat('sphan',f>1?` AI viết làm ${f} phần: xong mỗi phần thì nhắn "tiếp", rồi dán đủ ${f} phần vào bước 2.`:'')},datKieu=k=>{kieu=k;for(const x of $('chonkieu').children)x.setAttribute('aria-pressed',String(x.dataset.k===k));$('l3').hidden=k==='ke'&&!DH;nhanTap()}
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>{b.innerHTML=n;nhanTap()},2600)}
-$('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(lenhHoc(),$('l6'))}
-$('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');const o=$('loibao'),ghi=s=>{o.hidden=!s;o.textContent=s};b.disabled=true;b.textContent='Đang lấy…';ghi('Đang lấy lời. Phim dài có thể mất vài phút, hãy giữ trang này mở.');try{const x=await window.layLoiVideo(u,s=>{b.textContent='Đang chép '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});$('hotloi').value=x;ghi('Đã lấy '+x.split(/\s+/).length+' chữ. Bấm Chép lệnh học phim.')}catch(e){ghi(e.message+' Có thể tự dán lời vào ô trên, hoặc dùng link YouTube với Gemini.')}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
+$('l1').onclick=()=>chep(lenhA(),$('l1'));$('l2').onclick=()=>chep(DH?lenhDH():kieu==='ke'?lenhK(0):lenhB(),$('l2'));$('l4').onclick=()=>chep(lenhK(1),$('l4'));$('l5').onclick=()=>chep(DH?lenhSuaDH():lenhCham(),$('l5'));$('l6').onclick=()=>{if(!$('hotloi').value.trim()&&!$('hotlink').value.trim())return noi('Dán link hoặc lời phim trước');chep(DH?lenhHoc().replace('NGHĨ 5 TRUYỆN MỚI cho người Việt Nam','NGHĨ 5 TRUYỆN MỚI về du học sinh Việt Nam ở Đài Loan, đời thường, hài mà ấm, không có kẻ ác,').replace(/tiền nhà, họ hàng[^.]*\./,'đi làm thêm, bạn cùng phòng, lớp học, gọi điện về nhà.').replace('độ hả dạ','độ ấm lòng'):lenhHoc(),$('l6'))}
+$('layloi').onclick=async()=>{const u=$('hotlink').value.trim(),b=$('layloi');if(!/^https?:/.test(u))return noi('Dán link phim trước');const o=$('loibao'),ghi=s=>{o.hidden=!s;o.textContent=s};b.disabled=true;b.textContent='Đang lấy…';ghi('Đang lấy lời. Phim dài có thể mất vài phút, hãy giữ trang này mở.');try{const x=await window.layLoiVideo(u,s=>{b.textContent='Đang chép '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')});$('hotloi').value=x;ghi('Đã lấy '+x.split(/\s+/).length+' chữ. Bấm Chép lệnh học phim.')}catch(e){ghi(e.message+' Có thể tự dán lời vào ô trên, hoặc dùng link YouTube với Gemini.')}b.disabled=false;b.textContent='Lấy lời'};$('l3').onclick=()=>chep(DH?lenhYDH():lenhC(),$('l3'));for(const x of $('chonkieu').children)x.onclick=()=>{datKieu(x.dataset.k);luu()};window.LENH={lenhA,lenhB,lenhC,lenhK,lenhHoc,lenhCham}
 // ---- kịch bản + xem trước
 DUONG=n=>'/kt/nen/'+n+'.jpg'
 let kbo=null,t=0,chayid=0,ng=0,hen=0
-const luu=()=>{try{localStorage.setItem('ktweb',JSON.stringify({kb:$('kb').value,dong:$('dong').value,y:$('ytuong').value,dai:$('dai').value,tap:$('tap').value,kieu,khung:$('khung').value,nhac:$('nhac').value}))}catch{}}
+const luu=()=>{try{localStorage.setItem(DH+'ktweb',JSON.stringify({kb:$('kb').value,dong:$('dong').value,y:$('ytuong').value,dai:$('dai').value,tap:$('tap').value,kieu,khung:$('khung').value,nhac:$('nhac').value}))}catch{}}
 async function doclai(){luu();const s=$('kb').value;kbo=null;$('bao').replaceChildren();$('thieu').hidden=true
  if(!s.trim()){$('dem').textContent='Chưa có kịch bản';$('go').disabled=true;return}
  let k;try{k=doc(s)}catch(e){$('dem').textContent='Không đọc được kịch bản: '+e.message;return}
@@ -322,8 +401,8 @@ $('khungxem').onclick=()=>{if(chayid)return dungchay();if(!kbo)return noi('Chưa
 $('thanh').oninput=()=>{if(!kbo)return;dungchay();t=$('thanh').value/1000*(TL.T-.05);hinh()}
 for(const x of $('chonk').children)x.onclick=()=>{ng=+x.dataset.n;for(const y of $('chonk').children)y.setAttribute('aria-pressed',String(y===x));hinh()}
 $('sang3').onclick=()=>sang(3)
-$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['dong','ytuong','dai','tap','khung','nhac'])$(i).oninput=()=>{if(i==='dong'&&duHoc()){$('dai').value=1;datKieu('ke')}nhanTap();luu()}
-$('mau').onclick=async()=>{if($('kb').value.trim()&&!confirm('Thay kịch bản đang có bằng kịch bản mẫu?'))return;$('kb').value=await(await fetch(kieu==='ke'?duHoc()?'/kt/mau_du_hoc.txt':'/kt/mau_ke.txt':'/kt/mau.txt')).text();t=0;doclai()}
+$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['dong','ytuong','dai','tap','khung','nhac'])$(i).oninput=()=>{nhanTap();luu()}
+$('mau').onclick=async()=>{if($('kb').value.trim()&&!confirm('Thay kịch bản đang có bằng kịch bản mẫu?'))return;$('kb').value=await(await fetch(DH?'/kt/mau_du_hoc.txt':kieu==='ke'?'/kt/mau_ke.txt':'/kt/mau.txt')).text();t=0;doclai()}
 $('dan').onclick=async()=>{try{const s=await navigator.clipboard.readText();$('kb').value=($('kb').value.trimEnd()+'\n\n'+s).trimStart();doclai()}catch{noi('Máy không cho dán tự động. Bấm giữ trong ô rồi chọn Dán')}}
 $('xoa').onclick=()=>{if(confirm('Xóa hết kịch bản trong ô?')){$('kb').value='';doclai()}}
 const chen=s=>{const o=$('kb'),p=o.selectionStart;o.setRangeText(s,p,o.selectionEnd,'end');noi('Đã chèn: '+s.trim());doclai()}
@@ -355,14 +434,14 @@ const kieu2=()=>kbo&&kbo.kieu==='ke'
 let dangdung=false,hentt=0
 const PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>',el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function viec(t,s){$('viec').hidden=!t;$('viect').textContent=t||'';$('viecs').textContent=s||''}
-async function theo(id){clearTimeout(hentt);dangdung=true;$('go').disabled=true;$('go').textContent='Đang dựng một phim';try{const s=await api('/api/kt/trangthai/'+id);if(s.state==='xong'||s.state==='loi'){localStorage.removeItem('ktjob');dangdung=false;$('go').disabled=!$('kb').value.trim();$('go').textContent='Dựng phim';viec();if(s.state==='xong'){noi('Phim đã xong');dsphim()}else{viec('Phim chưa dựng được',s.error);$('viec').querySelector('i').hidden=true}return}
+async function theo(id){clearTimeout(hentt);dangdung=true;$('go').disabled=true;$('go').textContent='Đang dựng một phim';try{const s=await api('/api/kt/trangthai/'+id);if(s.state==='xong'||s.state==='loi'){localStorage.removeItem(DH+'ktjob');dangdung=false;$('go').disabled=!$('kb').value.trim();$('go').textContent='Dựng phim';viec();if(s.state==='xong'){noi('Phim đã xong');dsphim()}else{viec('Phim chưa dựng được',s.error);$('viec').querySelector('i').hidden=true}return}
  const p=s.since?Math.max(0,Math.round((Date.now()-Date.parse(s.since))/60000)):0;$('viec').querySelector('i').hidden=false;viec(s.state==='cho'?'Đang chờ máy dựng':`Đang dựng phim, đã ${p} phút`,'Bạn có thể tắt trang, lát mở lại vẫn thấy.')}catch(e){viec('Đang dựng phim','Mạng chập chờn, sẽ thử lại.')}hentt=setTimeout(()=>theo(id),9000)}
-$('go').onclick=async()=>{const k=doc($('kb').value);if(!$('thieu').hidden&&!confirm('Kịch bản chưa có dòng KẾT, có thể còn thiếu phần sau. Vẫn dựng phim?'))return;if(k.bao.length&&!confirm(`Còn ${k.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/kt/tao',{script:$('kb').value,khung:$('khung').value,nhac:$('nhac').value});localStorage.setItem('ktjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
-async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));const{items,an}=await api(window.dsUrl('/api/kt/ds')),D=$('ds');window.nutCu(D,an,dsphim);D.replaceChildren();if(!items.length)D.innerHTML='<p>Chưa có phim nào trong 2 ngày gần đây. Dựng phim ở bước 3, phim xong sẽ nằm ở đây.</p>'
+$('go').onclick=async()=>{const k=doc($('kb').value);if(!$('thieu').hidden&&!confirm('Kịch bản chưa có dòng KẾT, có thể còn thiếu phần sau. Vẫn dựng phim?'))return;if(k.bao.length&&!confirm(`Còn ${k.bao.length} chỗ cần xem lại. Vẫn dựng phim?`))return;$('go').disabled=true;try{const d=await api('/api/kt/tao',{script:$('kb').value,khung:$('khung').value,nhac:$('nhac').value,che:DH?'duhoc':''});localStorage.setItem(DH+'ktjob',d.id);viec('Đang gửi cho máy dựng','');sang(4);theo(d.id)}catch(e){noi(e.message);$('go').disabled=false}}
+async function dsphim(){try{if(!window.dsUrl)await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));const{items:tat,an}=await api(window.dsUrl('/api/kt/ds')),D=$('ds'),items=tat.filter(i=>/^(dh|duhoc)/.test(i.id)===!!DH);if(DH)DS_DH=items.map(i=>i.title);window.nutCu(D,an,dsphim);D.replaceChildren();if(!items.length)D.innerHTML='<p>Chưa có phim nào trong 2 ngày gần đây. Dựng phim ở bước 3, phim xong sẽ nằm ở đây.</p>'
  for(const i of items){const r=el('div','phim'),g='/kt/v/'+i.id,doc_=i.co_doc!==false,b=el('button','bia');b.setAttribute('aria-label','Xem '+i.title);const m=new Image();m.loading='lazy';m.alt='';m.src=g+(doc_?'/bia':'/bia_ngang');b.append(m);b.insertAdjacentHTML('beforeend',PLAY);b.onclick=()=>xemTo(g+(doc_?'':'/ngang'))
  const t=el('div');t.append(el('h4','',i.title),el('small','',ph(i.seconds)+(i.at?' · '+new Date(i.at).toLocaleDateString('vi-VN'):'')));const h=el('div','hang'),L=(n,u,c)=>{const a=el('a','nut '+(c||''),n);a.href=g+u;h.append(a)};if(doc_)L(i.file_ngang?'Lưu dọc':'Lưu vào máy','/tai','chinh');if(i.file_ngang)L(doc_?'Lưu ngang':'Lưu vào máy','/ngang_tai',doc_?'':'chinh');t.append(h);const mt=i.cau_mat_tieng||[],bao=x=>{const q=el('p','',x);q.style.cssText='color:#b3131f;font-weight:600;margin:8px 0 0';t.append(q)};if(mt.length)bao('Câu bị mất tiếng, cần dựng lại: '+mt.join(' / '));if(i.chua_kiem_giong)bao('Máy chưa kiểm tra được giọng đọc. Hãy nghe lại cả phim trước khi đăng.')
  const d=el('details');d.append(el('summary','','Thêm'));if(i.bai){const q=el('div','baichu',i.bai),c=el('button','nho','Chép bài đăng');c.onclick=()=>chep(i.bai,c);d.append(q,c)}const cr=(i.doc_chua_ro||[]).filter(x=>!mt.includes(x));if(cr.length)d.append(el('p','','Nên nghe lại: '+cr.join(' / ')));const h2=el('div','hang');const N=(n,f)=>{const x=el('button','',n);x.onclick=f;h2.append(x)}
  if(doc_&&i.file_ngang)N('Xem bản ngang',()=>xemTo(g+'/ngang'));N('Lưu ảnh bìa',()=>luuVeMay(g+(doc_?'/bia':'/bia_ngang')));N('Mở kịch bản',()=>{if(!$('kb').value.trim()||confirm('Thay kịch bản đang có?')){$('kb').value=i.script;doclai();sang(2)}});N('Xóa phim',async()=>{if(confirm('Xóa phim '+i.title+'? Không lấy lại được.')){await api('/api/kt/xoa',{id:i.id});dsphim()}});d.append(h2);t.append(d);r.append(b,t);D.append(r)}}catch(e){$('ds').textContent=e.message}}
-;(async()=>{let s={};try{s=JSON.parse(localStorage.getItem('ktweb')||'{}')}catch{}for(const[i,k]of[['dong','dong'],['ytuong','y'],['dai','dai'],['tap','tap'],['khung','khung'],['nhac','nhac']])if(s[k]){$(i).value=s[k];if(i==='dai'){if(!$(i).value)$(i).value=6;nhanTap()}}nhanTap();if(s.kieu)datKieu(s.kieu);$('kb').value=s.kb||await(await fetch('/kt/mau.txt')).text();await doclai();dsphim();const j=localStorage.getItem('ktjob');if(j)theo(j)})().catch(e=>noi(e.message))
+;(async()=>{let s={};try{s=JSON.parse(localStorage.getItem(DH+'ktweb')||'{}')}catch{}for(const[i,k]of[['dong','dong'],['ytuong','y'],['dai','dai'],['tap','tap'],['khung','khung'],['nhac','nhac']])if(s[k]){$(i).value=s[k];if(i==='dai'){if(!$(i).value)$(i).value=DH?1.5:6;nhanTap()}}if(!$('dong').value)$('dong').selectedIndex=0;nhanTap();if(DH)datKieu('ke');else if(s.kieu)datKieu(s.kieu);$('kb').value=s.kb||await(await fetch(DH?'/kt/mau_du_hoc.txt':'/kt/mau.txt')).text();await doclai();dsphim();const j=localStorage.getItem(DH+'ktjob');if(j)theo(j)})().catch(e=>noi(e.message))
 })()
 </script></html>

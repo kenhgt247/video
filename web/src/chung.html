@@ -24,7 +24,7 @@
 <script>
 (()=>{
 const dt=()=>matchMedia('(max-width:760px)').matches,APP=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
-for(const a of document.querySelectorAll('#dayApp a'))if(a.getAttribute('href').replace(/\/$/,'')===location.pathname.replace(/\/$/,''))a.setAttribute('aria-current','page')
+for(const a of document.querySelectorAll('#dayApp a'))if(a.getAttribute('href').replace(/\/$/,'')===location.pathname.replace(/\/mot-nguoi|\/$/g,''))a.setAttribute('aria-current','page')
 // bàn phím mở thì giấu thanh dưới cho rộng chỗ
 const go=e=>e&&/^(TEXTAREA|INPUT)$/.test(e.tagName)&&!/^(range|checkbox|radio|file)$/.test(e.type)
 addEventListener('focusin',e=>{if(go(e.target))document.body.classList.add('dango')});addEventListener('focusout',()=>setTimeout(()=>{if(!go(document.activeElement))document.body.classList.remove('dango')},120))
