@@ -91,12 +91,14 @@ const DONG={
 - Người kể là "tôi": hơi lắm mồm, hay phán sớm, cuối phim nhận ra mình sai. Chỉ kể điều mình thấy hoặc được nghe lại.
 - Cả phim chỉ xoay quanh MỘT câu hỏi hoặc một lời nói dối. Đầu phim hài, cuối phim ấm, cú lật là tình cảm chứ không phải thân phận.
 - Dùng nhóm nhân vật DU HỌC và các nơi như sân bay, ký túc xá, phòng trọ, bếp quán, lớp học, chợ đêm, bếp.
-- Không bịa luật, học phí, mức lương. Không hứa thu nhập.`,
+- Không bịa luật, học phí, mức lương. Không hứa thu nhập.
+- Các quy tắc và ví dụ bên dưới viết chung cho phim trả thù. Chỗ nào nói kẻ ác, sỉ nhục, vả mặt, tát, thân phận thì BỎ, thay bằng tình huống dở khóc dở cười và lời giấu nhau vì thương. Kết ấm, không cần gay cấn.`,
  'Tự nghĩ theo ý tưởng của tôi':''}
 Object.keys(DONG).forEach(k=>$('dong').add(new Option(k,k)))
 const vaiDs=()=>KHO.map(([n,L])=>n+': '+L.map(x=>x[1]).join(', ')).join('\n')
 const canhDs=()=>{const a=[],b=[];for(const[k,v]of Object.entries(NOI))(k.startsWith('cu/')?b:a).push(v[0]);return a.concat(b).join(', ')}
 const matDs=()=>MAT.map(x=>x[1][0]).join(', '),cuDs=()=>Object.keys(CU).join(', ')
+const duHoc=()=>$('dong').value.startsWith('Chuyện du học')
 const ytuong=()=>{const d=$('dong').value,y=$('ytuong').value.trim();return 'DÒNG PHIM: '+d+(DONG[d]?'\n'+DONG[d]:'')+(y?'\nÝ TƯỞNG CỦA TÔI: '+y:'')}
 const LUAT=`NẾU Ở TRÊN tôi đã chọn một truyện trong danh sách bạn đưa ra, thì dùng đúng truyện đó, bỏ qua phần DÒNG PHIM.
 
@@ -320,8 +322,8 @@ $('khungxem').onclick=()=>{if(chayid)return dungchay();if(!kbo)return noi('Chưa
 $('thanh').oninput=()=>{if(!kbo)return;dungchay();t=$('thanh').value/1000*(TL.T-.05);hinh()}
 for(const x of $('chonk').children)x.onclick=()=>{ng=+x.dataset.n;for(const y of $('chonk').children)y.setAttribute('aria-pressed',String(y===x));hinh()}
 $('sang3').onclick=()=>sang(3)
-$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['dong','ytuong','dai','tap','khung','nhac'])$(i).oninput=()=>{nhanTap();luu()}
-$('mau').onclick=async()=>{if($('kb').value.trim()&&!confirm('Thay kịch bản đang có bằng kịch bản mẫu?'))return;$('kb').value=await(await fetch(kieu==='ke'?'/kt/mau_ke.txt':'/kt/mau.txt')).text();t=0;doclai()}
+$('kb').oninput=()=>{clearTimeout(hen);hen=setTimeout(doclai,600)};for(const i of['dong','ytuong','dai','tap','khung','nhac'])$(i).oninput=()=>{if(i==='dong'&&duHoc()){$('dai').value=1;datKieu('ke')}nhanTap();luu()}
+$('mau').onclick=async()=>{if($('kb').value.trim()&&!confirm('Thay kịch bản đang có bằng kịch bản mẫu?'))return;$('kb').value=await(await fetch(kieu==='ke'?duHoc()?'/kt/mau_du_hoc.txt':'/kt/mau_ke.txt':'/kt/mau.txt')).text();t=0;doclai()}
 $('dan').onclick=async()=>{try{const s=await navigator.clipboard.readText();$('kb').value=($('kb').value.trimEnd()+'\n\n'+s).trimStart();doclai()}catch{noi('Máy không cho dán tự động. Bấm giữ trong ô rồi chọn Dán')}}
 $('xoa').onclick=()=>{if(confirm('Xóa hết kịch bản trong ô?')){$('kb').value='';doclai()}}
 const chen=s=>{const o=$('kb'),p=o.selectionStart;o.setRangeText(s,p,o.selectionEnd,'end');noi('Đã chèn: '+s.trim());doclai()}
