@@ -114,6 +114,27 @@ async function claudeWrite(env, system, user) {
   return { script, sources };
 }
 
+// ---------- danh sách video: chỉ hiện video làm trong 2 ngày gần đây, video cũ tự ẩn (không xoá). Thêm ?het=1 để xem hết. ----------
+// Dùng published_at (lúc dựng xong). created_at của GitHub là ngày của bản mã nguồn, không phải ngày làm video.
+const GIU_NGAY = 2;
+async function dsPhim(env, url, dau, mon) {
+  const het = url.searchParams.get('het') === '1', han = Date.now() - GIU_NGAY * 864e5, items = []; let an = 0;
+  for (let trang = 1; trang <= (het ? 5 : 1); trang++) {
+    const rels = await ghJson(env, `/releases?per_page=100&page=${trang}`) || [];
+    for (const r of rels) {
+      if (!r.tag_name.startsWith(dau)) continue;
+      let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
+      if (!info.ok) continue;
+      const at = r.published_at || r.created_at;
+      if (!het && Date.parse(at) < han) { an++; continue; }
+      items.push({ id: r.tag_name.slice(dau.length), title: info.title, seconds: info.seconds, at, script: info.script || '', ...mon(info) });
+    }
+    if (rels.length < 100) break;
+  }
+  items.sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  return { items, an };
+}
+
 // ---------- chép lời video (TikTok / Facebook / YouTube) qua Supadata (cần SUPADATA_KEY) ----------
 // Video dài: Supadata trả mã việc, trang web tự hỏi lại vài giây một lần nên không bị giới hạn thời gian chờ của máy chủ.
 const supadata = (env, path) => fetch('https://api.supadata.ai/v1/transcript' + path, { headers: { 'x-api-key': env.SUPADATA_KEY } });
@@ -348,15 +369,7 @@ export default {
       if (ph) return json(await status(env, ph[1], 'ph', PH_WF));
       ph = p.match(/^\/ph\/v\/([a-z0-9]+)(?:\/(tai|ngang|ngang_tai))?$/);
       if (ph) return videoProxy(req, env, ph[1], ph[2] === 'tai' ? '1' : ph[2] || '', 'ph');
-      if (p === '/api/ph/ds') {
-        const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
-          if (!r.tag_name.startsWith('ph-')) continue;
-          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
-          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, ngang: !!info.file_ngang, khung: info.khung, script: info.script || '' });
-        }
-        return json({ items });
-      }
+      if (p === '/api/ph/ds') return json(await dsPhim(env, new URL(req.url), 'ph-', i => ({ ngang: !!i.file_ngang, khung: i.khung })));
       if (p === '/api/ph/xoa' && req.method === 'POST') {
         const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
         const rel = id && await ghJson(env, `/releases/tags/ph-${id}`);
@@ -427,15 +440,7 @@ export default {
       if (kt) return json(await status(env, kt[1], 'kt', KT_WF));
       kt = p.match(/^\/kt\/v\/([a-z0-9]+)(?:\/(tai|bia|bia_ngang|ngang|ngang_tai))?$/);
       if (kt) return videoProxy(req, env, kt[1], kt[2] === 'tai' ? '1' : kt[2] || '', 'kt');
-      if (p === '/api/kt/ds') {
-        const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
-          if (!r.tag_name.startsWith('kt-')) continue;
-          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
-          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, file_ngang: info.file_ngang, co_doc: info.co_doc, bai: info.bai || '', script: info.script || '', doc_chua_ro: info.doc_chua_ro || [] });
-        }
-        return json({ items });
-      }
+      if (p === '/api/kt/ds') return json(await dsPhim(env, new URL(req.url), 'kt-', i => ({ file_ngang: i.file_ngang, co_doc: i.co_doc, bai: i.bai || '', doc_chua_ro: i.doc_chua_ro || [], cau_mat_tieng: i.cau_mat_tieng || [], chua_kiem_giong: !!i.chua_kiem_giong })));
       if (p === '/api/kt/xoa' && req.method === 'POST') {
         const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
         const rel = id && await ghJson(env, `/releases/tags/kt-${id}`);
@@ -499,15 +504,7 @@ export default {
       if (k) return json(await status(env, k[1], 'kc', KC_WF));
       k = p.match(/^\/kc\/v\/([a-z0-9]+)(?:\/(tai|bia|ngang|ngang_tai))?$/);
       if (k) return videoProxy(req, env, k[1], k[2] === 'tai' ? '1' : k[2] || '', 'kc');
-      if (p === '/api/kc/ds') {
-        const items = [];
-        for (const r of await ghJson(env, '/releases?per_page=100') || []) {
-          if (!r.tag_name.startsWith('kc-')) continue;
-          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
-          if (info.ok) items.push({ id: r.tag_name.slice(3), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '', ngang: !!info.file_ngang, khung: info.khung || (info.file_ngang ? 'ca_hai' : 'doc'), che: info.che || 'duhoc', chuong: info.chuong || [] });
-        }
-        return json({ items });
-      }
+      if (p === '/api/kc/ds') return json(await dsPhim(env, new URL(req.url), 'kc-', i => ({ ngang: !!i.file_ngang, khung: i.khung || (i.file_ngang ? 'ca_hai' : 'doc'), che: i.che || 'duhoc', chuong: i.chuong || [] })));
       if (p === '/api/kc/xoa' && req.method === 'POST') {
         const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
         const rel = id && await ghJson(env, `/releases/tags/kc-${id}`);
@@ -738,17 +735,7 @@ export default {
       if (m) return json(await status(env, m[1]));
       m = p.match(/^\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
       if (m) return videoProxy(req, env, m[1], m[2] === 'tai' ? '1' : (m[2] === 'bia' ? 'bia' : ''));
-      if (p === '/api/ds') {
-        const rels = await ghJson(env, '/releases?per_page=100') || [];
-        const items = [];
-        for (const r of rels) {
-          if (!r.tag_name.startsWith('job-')) continue;
-          let info = {}; try { info = JSON.parse(r.body || '{}'); } catch (e) { /* bỏ qua */ }
-          if (!info.ok) continue;
-          items.push({ id: r.tag_name.slice(4), title: info.title, seconds: info.seconds, at: r.created_at, script: info.script || '' });
-        }
-        return json({ items });
-      }
+      if (p === '/api/ds') return json(await dsPhim(env, new URL(req.url), 'job-', i => ({})));
       if (p === '/api/xoa' && req.method === 'POST') {
         const { id } = await req.json();
         const rel = await ghJson(env, `/releases/tags/job-${id}`);

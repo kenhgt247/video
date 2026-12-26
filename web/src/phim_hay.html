@@ -144,8 +144,9 @@ async function render(){
 }
 async function films(){
  try{
-  const {items}=await api('/api/ph/ds');$('films').replaceChildren()
-  if(!items.length)$('films').innerHTML='<small>Chưa có phim nào.</small>'
+  if(!window.dsUrl)await new Promise(r=>addEventListener('DOMContentLoaded',r,{once:true}));
+  const {items,an}=await api(window.dsUrl('/api/ph/ds'));$('films').replaceChildren();window.nutCu($('films'),an,films)
+  if(!items.length)$('films').innerHTML='<small>Chưa có phim nào trong 2 ngày gần đây.</small>'
   for(const it of items){
    const row=document.createElement('div'),a=document.createElement('button'),x=document.createElement('button')
    row.append((it.title||it.id)+' · '+Math.round(it.seconds||0)+'s');a.textContent='Xem';x.textContent='Xóa'

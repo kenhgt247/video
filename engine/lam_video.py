@@ -1235,7 +1235,7 @@ def make(job, outdir):
     info = {'ok': True, 'file': f'{slug}.mp4', 'title': title, 'source': d.get('source', ''),
             'seconds': round(total, 1), 'cells': len(blocks), 'images': [b['image'] for b in blocks],
             'warnings': d['warnings'], 'voice': USED_VOICE[0] or job.get('voice') or 'auto:nam', 'voices': VOICES,
-            'script': job.get('script', '')[:20000], 'kiem_tra': kiem_tra, 'nhac': job.get('nhac', 'nhe_nhang')}
+            'script': job.get('script', '')[:60000], 'kiem_tra': kiem_tra, 'nhac': job.get('nhac', 'nhe_nhang')}
     json.dump(info, open(os.path.join(outdir, 'info.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('Xong', info)
     return info
