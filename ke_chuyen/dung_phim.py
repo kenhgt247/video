@@ -43,6 +43,12 @@ def giong_bac(g):
         if k.lower() == g.lower(): return v
     return g if any(b.lower() in g.lower() for b in GIONG_BAC) else 'Thiện Minh'
 
+# Giọng Boong nhân bản từ Boong-Studio (ke_chuyen/giong_boong/voices.json): tên giọng là "boong_…"
+BOONG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'giong_boong')
+def giong_boong():
+    try: return {x['name']: x for x in json.load(open(os.path.join(BOONG_DIR, 'voices.json'), encoding='utf-8'))}
+    except Exception: return {}
+
 def doc_giong(loi, work):
     """Đọc mỗi câu vài lượt, cho Whisper nghe lại, giữ lượt rõ chữ nhất."""
     rx, mp = phat_am(); ra = []
@@ -55,13 +61,20 @@ def doc_giong(loi, work):
     try: tts = Vieneu(precision='fp32')
     except TypeError: tts = Vieneu()
     ds = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in tts.list_preset_voices()]
+    BG = giong_boong(); can = {(l.get('giong') or '').strip() for l in loi} & set(BG); thong = {}
+    for ten in sorted(can):                                              # chỉ nạp giọng Boong nào kịch bản thật sự dùng
+        try:
+            x = BG[ten]; tts.add_voice(ten, os.path.join(BOONG_DIR, x['file']), description=x.get('description', ''), gender=x.get('gender', ''))
+            thong[ten] = {k: x[k] for k in ('temperature', 'top_k', 'top_p', 'silence_p') if x.get(k) is not None}; log('  nạp giọng', ten)
+        except Exception as e: log('  không nạp được giọng', ten, e)
+    noi = lambda chu, g: tts.infer(chu, voice=g, **thong.get(g, {}))
     LUOT = int(os.environ.get('SO_LUOT', '3')); tep = []; giong_cua = []; cam = []
     for i, l in enumerate(loi):
-        chu = sach(l['loi'], rx, mp); gb = giong_bac(l['giong']); g = gb if gb in ds else next((d for d in ds if gb.lower() in d.lower()), next((d for d in ds if 'Thiện Minh' in d), ds[0])); f = []
+        chu = sach(l['loi'], rx, mp); gb = (l['giong'] or '').strip() if (l['giong'] or '').strip() in thong else giong_bac(l['giong']); g = gb if gb in thong or gb in ds else next((d for d in ds if gb.lower() in d.lower()), next((d for d in ds if 'Thiện Minh' in d), ds[0])); f = []
         for k in range(LUOT):
             p = os.path.join(work, f'g{i:03d}_{k}.wav')
             try:
-                tts.save(tts.infer(chu, voice=g), p)
+                tts.save(noi(chu, g), p)
                 if co_tieng(p): f.append(p)
                 else: log('  câu không ra tiếng, đọc lại', i, k)
             except Exception as e: log('  lỗi giọng', i, k, e)
@@ -89,7 +102,7 @@ def doc_giong(loi, work):
                 if q == len(f) and tot < .92 and len(f) < LUOT + 3:          # chưa rõ chữ: đọc thêm lượt
                     p2 = os.path.join(work, f'g{i:03d}_{len(f)}.wav')
                     try:
-                        tts.save(tts.infer(chu, voice=giong_cua[i]), p2)
+                        tts.save(noi(chu, giong_cua[i]), p2)
                         if co_tieng(p2): f.append(p2)
                         else: break
                     except Exception: break
@@ -138,6 +151,8 @@ def ghep(*q):
 def tieng(ten):
     t = t_(.35)
     return {
+        'scratch': lambda: (lambda u: (np.sin(2 * np.pi * np.cumsum(260 + 1500 * np.abs(np.sin(u * 11))) / SR) * .55 + on(len(u) / SR, 900, 5000) * .45) * np.exp(-3.2 * u) * np.minimum(1, u / .004))(t_(.5)) * .5,
+        'tua': lambda: ghep((0, hinh(on(1.9, 2200, 7500), 1), .07), *[(k * .1, np.sin(2 * np.pi * (1500 + (k % 4) * 260) * t_(.07)) * np.exp(-28 * t_(.07)), .22) for k in range(19)]),
         'vut': lambda: hinh(on(.5, 400, 4500), 2) * .35, 'vut_nhe': lambda: hinh(on(.35, 600, 3500), 2) * .16, 'bup': lambda: np.sin(2 * np.pi * (420 * t_(.12) + 2600 * t_(.12) ** 2)) * np.exp(-32 * t_(.12)) * .22,
         'vo': lambda: ghep((0, hinh(on(.09, 1500, 9000), .4), .5), (0, np.sin(2 * np.pi * 120 * t) * np.exp(-26 * t), .4), *[(.02 + .045 * k, np.sin(2 * np.pi * (2300 + (k * 937) % 2900) * t_(.3)) * np.exp(-(17 + k) * t_(.3)), .13 - .009 * k) for k in range(9)]),
         'chuongxe': lambda: ghep(*[(k, sum(np.sin(2 * np.pi * f * t_(.7)) * a for f, a in ((2093, .6), (4210, .22))) * np.exp(-6 * t_(.7)), .16) for k in (0, .13, .4, .53)]),
@@ -178,9 +193,12 @@ def tron_tieng(tl, giong, nhac, vol, work):
     for c in tl['canh']:
         a, b = c['t0'], min(c['t1'], tl['T']); x = nen_tieng(c['amb'], b - a + .25); i = int(a * SR); am[i:i + len(x)] += x[:len(am) - i]
     v = np.convolve((np.abs(vo) > .01)[::441].astype(float), np.ones(45) / 45, 'same'); T = np.arange(len(vo)) / SR; noi = np.clip(np.interp(T, np.arange(len(v)) * .01, v) * 1.6, 0, 1)
-    mu = np.zeros_like(vo); f = next((os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e) for e in ('.m4a', '.mp3', '.wav') if os.path.exists(os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e))), None)
-    if f and nhac != 'tat':
-        raw = subprocess.run([FF, '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; m = np.frombuffer(raw, np.int16).astype(np.float64) / 32768
+    mu = np.zeros_like(vo); f = next((os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e) for e in ('.m4a', '.mp3', '.wav', '.ogg', '.aac') if os.path.exists(os.path.join(GOC, 'engine', 'assets', 'nhac', nhac + e))), None)
+    if not f and nhac.startswith('tl_'): raise RuntimeError('Không tìm thấy nhạc đã chọn: ' + nhac)
+    if f and nhac != 'tat' and vol > 0:
+        decoded = subprocess.run([FF, '-v', 'error', '-i', f, '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True)
+        if decoded.returncode or not decoded.stdout: raise RuntimeError('Không đọc được tệp nhạc nền: ' + os.path.basename(f))
+        m = np.frombuffer(decoded.stdout, np.int16).astype(np.float64) / 32768
         m = m / (np.sqrt((m ** 2).mean()) + 1e-9) * .17 * 10 ** ((-13.5 + (vol - 50) * .24) / 20); mu = np.tile(m, len(mu) // len(m) + 1)[:len(mu)] * (1 - .5 * noi)
         k = SR; mu[:k] *= np.linspace(0, 1, k)
     for s in tl['shots']:                                        # màn chữ và chỗ "lặng": nhạc lùi xuống

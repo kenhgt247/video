@@ -518,7 +518,7 @@ export default {
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
         if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: 50, giong_ke: String(d.giong_ke || '').slice(0, 30) });
+        const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich', 'khoi'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: Math.max(0, Math.min(100, Number(d.nhac_vol ?? 50) || 0)), giong_ke: String(d.giong_ke || '').slice(0, 30), khung: d.khung === 'ngang' ? 'ngang' : 'doc' });
         const r = await gh(env, `/actions/workflows/${AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh dựng (' + r.status + '): ' + (await r.text()).slice(0, 200), 502);
         return json({ ok: true, id });
@@ -528,7 +528,7 @@ export default {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20 || script.length > 40000) return err('Kịch bản quá ngắn hoặc quá dài.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        const job = JSON.stringify({ script, che: ['ke', 'duhoc', 'cotich'].includes(d.che) ? d.che : 'ke' });
+        const job = JSON.stringify({ script, che: ['ke', 'duhoc', 'cotich', 'khoi'].includes(d.che) ? d.che : 'ke', khung: d.khung === 'ngang' ? 'ngang' : 'doc' });
         const r = await gh(env, '/actions/workflows/xem-thu.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
         if (!r.ok) return err('GitHub không nhận lệnh vẽ thử (' + r.status + ').', 502);
         return json({ ok: true, id });
@@ -555,7 +555,7 @@ export default {
       if (am) return json(await status(env, am[1], 'am', AM_WF));
       am = p.match(/^\/am\/v\/([a-z0-9]+)(?:\/(tai|bia))?$/);
       if (am) return videoProxy(req, env, am[1], am[2] === 'tai' ? '1' : am[2] || '', 'am');
-      if (p === '/api/am/ds') return json(await dsPhim(env, new URL(req.url), 'am-', i => ({ che: i.che, bai: i.bai || '', doc_chua_ro: i.doc_chua_ro || [], cau_mat_tieng: i.cau_mat_tieng || [], chua_kiem_giong: !!i.chua_kiem_giong })));
+      if (p === '/api/am/ds') return json(await dsPhim(env, new URL(req.url), 'am-', i => ({ che: i.che, khung: i.khung || 'doc', bai: i.bai || '', doc_chua_ro: i.doc_chua_ro || [], cau_mat_tieng: i.cau_mat_tieng || [], chua_kiem_giong: !!i.chua_kiem_giong })));
       if (p === '/api/am/xoa' && req.method === 'POST') {
         const id = String((await req.json()).id || '').replace(/[^a-z0-9]/g, '');
         const rel = id && await ghJson(env, `/releases/tags/am-${id}`);
@@ -773,8 +773,9 @@ export default {
         const ext = String(b.ext || '').toLowerCase().replace(/[^a-z0-9]/g, '');
         if (!['m4a', 'mp3', 'aac', 'wav', 'ogg'].includes(ext)) return err('Chỉ nhận file nhạc mp3, m4a, aac, wav, ogg.');
         const ten = String(b.ten || '').trim().slice(0, 50);
-        const key = 'tl_' + ten.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
-        if (key === 'tl_') return err('Đặt tên cho bài nhạc.');
+        const slug = ten.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 32);
+        if (!slug) return err('Đặt tên cho bài nhạc.');
+        const key = 'tl_' + slug + '_' + crypto.randomUUID().replace(/-/g, '').slice(0, 8);
         if (!b.b64 || b.b64.length > 20e6) return err('File trống hoặc quá lớn (tối đa khoảng 14 MB).');
         let r = await gh(env, `/contents/engine/assets/nhac/${key}.${ext}`, { method: 'PUT', body: JSON.stringify({ message: `Nhạc nền: thêm ${ten}`, content: b.b64 }) });
         if (!r.ok) return err('Không lưu được nhạc: ' + r.status, 500);

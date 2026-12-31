@@ -7,7 +7,7 @@ on:
         description: "Mã phim"
         required: true
       job:
-        description: "Nội dung (JSON: script, che, nhac, giong_ke)"
+        description: "Nội dung (JSON: script, che, nhac, giong_ke, khung)"
         required: true
 permissions:
   contents: write

@@ -1,0 +1,13 @@
+TÊN: Boong thử trọng lực thấp
+KIỂU: một người kể
+NHẠC: tat
+VAI: Boong = Boong; An = Nhà khoa học Boong
+
+CẢNH: phòng thí nghiệm boong | Boong
+KỂ: Boong thả quả bóng để quan sát vật rơi chậm. | Boong (thả bóng boong)
+
+CẢNH: bề mặt mặt trăng boong | Boong
+KỂ: Trọng lực yếu hơn, Boong có thể bật lên cao hơn. | Boong (nhảy chậm boong)
+
+CẢNH: phòng thí nghiệm boong | An
+KỂ: An sử dụng máy đo để quan sát các chỉ số. | An (cầm máy đo boong)

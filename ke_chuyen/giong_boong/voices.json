@@ -1,0 +1,42 @@
+[
+  {
+    "name": "boong_dramatic",
+    "file": "boong_dramatic.wav",
+    "description": "Boong — Kể chuyện trầm ấm (Local)",
+    "gender": "male",
+    "temperature": 0.88,
+    "top_k": 40,
+    "top_p": 0.95,
+    "silence_p": 0.08
+  },
+  {
+    "name": "boong_intense",
+    "file": "boong_intense.wav",
+    "description": "Boong — Kịch tính cao trào (Local)",
+    "gender": "male",
+    "temperature": 1.02,
+    "top_k": 40,
+    "top_p": 0.95,
+    "silence_p": 0.08
+  },
+  {
+    "name": "boong_sad",
+    "file": "boong_sad.wav",
+    "description": "Boong — Trầm lắng sâu sắc (Local)",
+    "gender": "male",
+    "temperature": 0.97,
+    "top_k": 40,
+    "top_p": 0.95,
+    "silence_p": 0.08
+  },
+  {
+    "name": "boong_witty",
+    "file": "boong_witty.wav",
+    "description": "Boong — Hoạt bát hài hước (Local)",
+    "gender": "male",
+    "temperature": 1.02,
+    "top_k": 40,
+    "top_p": 0.95,
+    "silence_p": 0.08
+  }
+]

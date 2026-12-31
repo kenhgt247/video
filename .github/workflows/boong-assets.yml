@@ -1,0 +1,39 @@
+name: Verify Boong assets
+on:
+  push:
+    branches: [boong/asset-foundation, boong/character-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Static catalogue and script validation
+        run: node tests/boong_assets_static.cjs
+      - name: Check generated bundle
+        run: |
+          python anime/gop_hinh.py
+          git diff --exit-code -- anime/hinh_chung.js
+      - name: Install browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Render sample frames
+        env:
+          BOONG_PREVIEW_DIR: previews/boong
+        run: python tests/boong_assets_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: boong-preview-frames
+          path: previews/boong/
+          if-no-files-found: ignore

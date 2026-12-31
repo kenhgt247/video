@@ -75,3 +75,45 @@ const KHUON={
  'thùng':{cam:'xach',ve(L,A,c,s){const[a,b]=hai_(c,['#4f8fd0']);L.tien(0,-.42,0,[[.13,0],[.17,.26],[.16,.26],[0,.22]],[a,a,b,b],0,{n:26});for(const k of[-1,1])L.ong([k*.165,-.17,0],[0,0,0],.007,.007,'#8a94a4',0,6);nhanDo(L,A,s,-.08,-.34,.08,-.24,-.158,a);}}};
 const CAM_=y=>/đặt|đất|sàn/.test(y)?'dat':/hai tay/.test(y)?'hai':/dài|chống/.test(y)?'dai':/xách/.test(y)?'xach':/một tay/.test(y)?'mot':null;
 const timKhuon=y=>{const m=y.match(/khuôn\s*[:：]?\s*([^|#"]+)/);const s=(m?m[1]:y).trim();return Object.keys(KHUON).sort((a,b)=>b.length-a.length).find(k=>coTu(s,k))||null;};
+// ---- Đồ vật to cho Thế giới khối: tảng đá, tủ lạnh bị xích, chồng thùng vác trên tay, tường thủng, biển chữ tự ghi ----
+vat('tang_da','tảng đá',['tảng đá to','hòn đá to','đá tảng','tảng đá khổng lồ','hòn đá'],'dat',L=>{L.mem(0,.62,0,.82,.62,.72,'#8f9099',0,.75);L.mem(.28,1.02,-.08,.46,.34,.42,'#9c9da6',0,.7);L.mem(-.34,.38,-.34,.36,.28,.3,'#84858e',0,.7);for(const[x,y,z,r]of[[-.25,.95,-.55,.09],[.35,.6,-.68,.07],[.05,.35,-.7,.06]])L.mem(x,y,z,r,r*.8,r*.5,'#6f7079',0,.8);});
+vat('tu_xich','tủ lạnh bị xích',['tủ lạnh xích','tủ xích','tủ lạnh bị khóa','tủ lạnh khóa xích'],'dat',(L,A)=>{VAT.tu_lanh.ve(L,A);const ch=(a,b)=>{const n=9;for(let i=0;i<n;i++){const p=a.map((v,k)=>v+(b[k]-v)*i/n),q=a.map((v,k)=>v+(b[k]-v)*(i+.8)/n);L.ong(p,q,.03,.03,i%2?'#9aa2ab':'#7d858f',0,8);}};ch([-.4,1.45,-.4],[.4,.35,-.4]);ch([.4,1.45,-.4],[-.4,.35,-.4]);ch([-.42,.9,-.41],[.42,.9,-.41]);L.hop(-.1,.72,-.47,.1,.92,-.4,'#e3b43a',1);L.ong([-.06,.92,-.44],[-.06,1.02,-.44],.02,.02,'#c4ccd4',0,8);L.ong([.06,.92,-.44],[.06,1.02,-.44],.02,.02,'#c4ccd4',0,8);L.ong([-.06,1.02,-.44],[.06,1.02,-.44],.02,.02,'#c4ccd4',0,8);});
+vat('chong_thung','chồng thùng',['chồng hộp','chồng thùng hàng','đống hộp','thùng hàng'],'hai',L=>{const C=['#c99c64','#d4a86f','#bf9058','#d9b27a'];[[-.2,-.16,.22,.08],[-.24,.08,.2,.3],[-.18,.3,.24,.5]].forEach(([a,y0,b,y1],i)=>{L.hop(a,y0,-.02,b,y1,.38,C[i],1);L.hop(a,(y0+y1)/2-.02,-.025,b,(y0+y1)/2+.02,.385,'#a8794a');});});
+vat('tuong_thung','tường thủng',['bức tường thủng','tường bị thủng','tường vỡ','lỗ thủng trên tường'],'dat',L=>{const g='#b9573f',m='#d8c2a2';for(const[a,y0,b,y1]of[[-1.3,0,-.55,2.3],[.55,0,1.3,2.3],[-.55,1.55,.55,2.3],[-.55,0,.55,.12]])L.hop(a,y0,-.1,b,y1,.1,g);for(let y=.25;y<2.3;y+=.25)for(const[a,b]of[[-1.3,-.55],[.55,1.3]])L.hop(a,y-.015,-.105,b,y+.015,.105,m);for(const[x,y,w,h]of[[-.55,1.2,.22,.3],[.38,1.3,.2,.24],[-.5,.3,.18,.28],[.4,.25,.16,.3],[-.1,1.45,.3,.12]])L.hop(x,y,-.1,x+w,y+h,.1,g);for(let i=0;i<9;i++){const x=-.9+i*.22+((i*37)%7)*.02,z=-.25-((i*53)%5)*.09;L.hop(x,0,z,x+.16,.08+((i*13)%3)*.03,z+.09,i%3?g:'#a14a35');}});
+vat('bien_dung','biển đứng',['biển báo','cột biển','biển cắm'],'dat',(L,A,o)=>{const s=(o&&o.chu)||'CẤM VÀO';L.ong([0,0,0],[0,1.15,0],.035,.035,'#6e5a44',0,10);L.hop(-.48,1.02,-.03,.48,1.6,.03,'#f6f1e4',1);L.hop(-.5,1.0,-.025,.5,1.62,.025,'#b3261e');mpA(L,-.45,1.05,-.035,.45,1.57,A(chuO(s,'#c0261e','#fff8e6',1.55)));});
+// biển có chữ riêng: mỗi câu chữ là một đồ riêng (lưới được nhớ theo id)
+function bienChu(goc,chu){chu=String(chu).trim().toUpperCase().slice(0,26);const id=goc+'#'+chu;if(!VAT[id]&&VAT[goc])VAT[id]={...VAT[goc],id,ten:VAT[goc].ten+' "'+chu+'"',goi:[],tu:1,ve:(L,A)=>VAT[goc].ve(L,A,{chu})};return id;}
+
+// ---- Đồ vật đập vỡ được (Thế giới khối): mỗi món có bản nguyên và bản vỡ (_vo); mặt trước quay về -z ----
+const tuongG=(L,lo)=>{const g='#b9573f',m='#d8c2a2',d='#a14a35',H=[-.36,.36,.38,1.5];
+ for(const[a,y0,b,y1]of lo?[[-.7,0,H[0],2],[H[1],0,.7,2],[H[0],H[3],H[1],2],[H[0],0,H[1],H[2]]]:[[-.7,0,.7,2]])L.hop(a,y0,-.1,b,y1,.1,g);
+ for(let r=0;r<8;r++){const y=r*.25;if(r)L.hop(-.7,y-.014,-.104,.7,y+.014,.104,m);for(let x=-.7+(r%2?.18:.36);x<.69;x+=.36){if(lo&&x>H[0]-.02&&x<H[1]+.02&&y+.25>H[2]&&y<H[3])continue;L.hop(x-.012,y,-.104,x+.012,y+.25,.104,m);}}
+ if(lo)L.hop(H[0],H[2],-.105,H[1],H[3],.105,'#2a2026');
+ L.hop(-.74,2,-.13,.74,2.08,.13,'#8a8f98');
+ if(lo){for(const[x,y,w,h]of[[-.36,1.2,.14,.3],[.24,1.28,.12,.22],[-.36,.38,.12,.26],[.26,.38,.1,.3],[-.1,1.38,.22,.12]])L.hop(x,y,-.11,x+w,y+h,.11,d);
+  for(let i=0;i<10;i++){const x=-.55+i*.12+((i*37)%7)*.015,z=-.24-((i*53)%5)*.08;L.hop(x,0,z,x+.12,.07+((i*13)%3)*.03,z+.08,i%3?g:d);}}};
+const cuaG=(L,vo)=>{const f='#6b4a2e',w='#a8713f',k='#e3b43a',tw='#e9e1d2';
+ L.hop(-.56,0,-.08,-.48,2.1,.08,f);L.hop(.48,0,-.08,.56,2.1,.08,f);L.hop(-.56,2.02,-.08,.56,2.12,.08,f);
+ L.hop(-1,0,-.06,-.56,2.3,.06,tw);L.hop(.56,0,-.06,1,2.3,.06,tw);L.hop(-.56,2.12,-.06,.56,2.3,.06,tw);
+ if(!vo){L.hop(-.47,.02,-.04,.47,2.01,.04,w,1);for(const[y0,y1]of[[.25,.95],[1.15,1.85]])L.hop(-.36,y0,-.05,.36,y1,-.04,'#97633a');L.hop(.32,.98,-.09,.4,1.06,-.04,k);}
+ else{L.hop(-.47,0,.05,.47,2.02,.07,'#2a2026');L.hop(-.52,0,-1.2,.48,.07,-.18,w,1);L.hop(-.4,.07,-1.05,.32,.08,-.62,'#97633a');L.hop(-.4,.07,-.55,.32,.08,-.3,'#97633a');L.hop(.22,.07,-.9,.3,.11,-.82,k);
+  for(const[x,y,w_,h]of[[-.47,1.45,.09,.55],[-.47,.25,.07,.5],[.4,1.65,.07,.35],[-.38,1.92,.2,.09],[.42,.1,.05,.4]])L.hop(x,y,-.04,x+w_,y+h,.04,w);}};
+const kinhG=(L,vo)=>{const tw='#e9e1d2',fr='#f4f4f6',gl='#a9dcf5';
+ L.hop(-.8,0,-.08,.8,.85,.08,tw);L.hop(-.8,1.75,-.08,.8,2.2,.08,tw);L.hop(-.8,.85,-.08,-.5,1.75,.08,tw);L.hop(.5,.85,-.08,.8,1.75,.08,tw);
+ L.hop(-.52,.82,-.1,.52,.88,.1,fr);L.hop(-.52,1.72,-.1,.52,1.78,.1,fr);L.hop(-.53,.82,-.1,-.47,1.78,.1,fr);L.hop(.47,.82,-.1,.53,1.78,.1,fr);
+ if(!vo){L.hop(-.47,.88,-.015,.47,1.72,.015,gl);L.hop(-.32,1.28,-.025,-.26,1.6,-.015,'#ffffff');L.hop(-.22,1.44,-.025,-.18,1.62,-.015,'#ffffff');L.hop(.18,.98,-.025,.22,1.12,-.015,'#ffffff');}
+ else{L.hop(-.47,.88,.03,.47,1.72,.05,'#3a3440');for(const[x,y,w,h]of[[-.47,.88,.16,.2],[-.47,1.08,.07,.3],[.3,.88,.17,.13],[.39,1.01,.08,.3],[-.47,1.52,.11,.2],[.33,1.52,.14,.2],[-.08,1.63,.2,.09],[-.47,1.38,.04,.14]])L.hop(x,y,-.015,x+w,y+h,.015,gl);
+  for(let i=0;i<14;i++){const x=-.65+i*.1+((i*29)%5)*.02,z=-.2-((i*41)%6)*.09;L.hop(x,0,z,x+.07,.016,z+.05,gl);}}};
+const banG=(L,vo)=>{const w='#b07a48',d='#8a5a32';
+ if(!vo){L.hop(-.62,.7,-.4,.62,.78,.4,w,1);L.hop(-.62,.66,-.4,.62,.7,-.36,d);for(const x of[-.56,.5])for(const z of[-.34,.28])L.hop(x,0,z,x+.06,.7,z+.06,d);}
+ else{for(let i=0;i<4;i++){const a=-.62+i*.14,y=.6-i*.13;L.hop(a,y,-.4,a+.15,y+.08,.4,w);L.hop(-a-.15,y,-.4,-a,y+.08,.4,w);}
+  for(const x of[-.56,.5])for(const z of[-.34,.28])L.hop(x,0,z,x+.06,.64,z+.06,d);
+  for(let i=0;i<7;i++){const x=-.14+i*.045,y=.1+((i*7)%3)*.05;L.hop(x,y,-.12,x+.03,y+.16,.12,'#d9a46a');}}};
+vat('tuong_gach','tường gạch đập',[],'dat',L=>tuongG(L,0));vat('tuong_gach_vo','tường gạch vỡ',[],'dat',L=>tuongG(L,1));
+vat('cua_pha','cửa gỗ đập',[],'dat',L=>cuaG(L,0));vat('cua_pha_vo','cửa gỗ vỡ',[],'dat',L=>cuaG(L,1));
+vat('kinh_pha','cửa kính đập',[],'dat',L=>kinhG(L,0));vat('kinh_pha_vo','cửa kính vỡ',[],'dat',L=>kinhG(L,1));
+vat('ban_pha','bàn gỗ đập',[],'dat',L=>banG(L,0));vat('ban_pha_vo','bàn gỗ gãy',[],'dat',L=>banG(L,1));
+
+// cây khối đặt sát máy quay làm tiền cảnh mờ
+vat('tien_cay','cây tiền cảnh',[],'dat',L=>{L.hop(-.24,0,-.24,.24,.42,.24,'#c9734a',1);L.hop(-.27,.38,-.27,.27,.46,.27,'#b5603c');L.hop(-.2,.42,-.2,.2,.45,.2,'#5a3a2a');L.hop(-.04,.45,-.04,.04,.95,.04,'#6b4a2e');
+ const G=['#3f9a4a','#4fb058','#357f3e','#5cc066'];[[0,1.2,0,.26],[-.22,1.0,.05,.2],[.2,1.05,-.04,.2],[.05,1.42,.02,.18],[-.12,1.3,-.14,.16],[.15,1.28,.14,.16],[-.2,.82,-.1,.14],[.22,.85,.1,.14]].forEach(([x,y,z,r],i)=>L.hop(x-r,y-r,z-r,x+r,y+r,z+r,G[i%4],1));});

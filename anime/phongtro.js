@@ -47,7 +47,7 @@ function phoDem(){const w=1700,h=1700,c=cvs(w,h),g=c.getContext('2d'),R=sr(12);c
  bien(210,900,120,390,'#ff4f8f','牛肉麵小吃'.slice(0,4));bien(520,1040,100,250,'#5ff0ff','藥局');bien(860,960,110,340,'#ffb13d','珍珠奶');bien(1450,900,120,370,'#ff5a4a','自助洗衣');
  for(let i=0;i<70;i++){const x=R()*w,y=h-520+R()*460,r=8+R()*30;g.globalAlpha=.16+.3*R();g.fillStyle=['#ffcf6a','#ff6f9a','#7fe0ff','#ffa04a'][(R()*4)|0];g.beginPath();g.arc(x,y,r,0,7);g.fill();}g.globalAlpha=1;return c;}
 let P_;function chuanBiPhong(){const N=new Nguoi3D(W,H);N.anh(N.tS,aoNguoi(0));const pho=phoDem(),mo=(b)=>{const r=cvs(1700,1700),g=r.getContext('2d');g.filter=`blur(${b}px)`;g.drawImage(pho,0,0);return r;};P_={N,P:new Phong(N,luoiPhong(),ATL(),DEN_),pho:mo(2.5),phoM:mo(14),a:cvs(W,H),giot:[...Array(110)].map((_,i)=>{const R=sr(i+500);return[R(),R(),R(),R()];})};}
-const pj=(cam,p)=>{const s=cam.f/(p[2]-cam.z);return[W/2+(p[0]-cam.x)*s,cam.hor-(p[1]-cam.y)*s,s];};
+const pj=(cam,p)=>{const q=camQ(cam,p),s=cam.f/q[2];return[W/2+q[0]*s,cam.hor-q[1]*s,s];};
 function canhPhong(g,cam,d,mat,t,o={}){const neo=Math.sin(t*2.1)>-.2?0:1;const q=P_.a.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.filter='none';q.fillStyle='#14163f';q.fillRect(0,0,W,H);
  const c=pj(cam,[0,1.72,9]),sz=6.4*c[2];q.drawImage(o.mo?P_.phoM:P_.pho,c[0]-sz/2,c[1]-sz*.62,sz,sz);
  const w0=pj(cam,[-.72,2.52,4.05]),w1=pj(cam,[.72,1.12,4.05]);q.save();q.beginPath();q.rect(w0[0],w0[1],w1[0]-w0[0],w1[1]-w0[1]);q.clip();const ww=w1[0]-w0[0],wh=w1[1]-w0[1];
