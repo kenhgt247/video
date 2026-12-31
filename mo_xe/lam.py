@@ -33,7 +33,11 @@ def them_tieng():
         t = D.t_(.28); ph = 2 * np.pi * np.cumsum(2600 * np.exp(-14 * t) + 180) / D.SR; return (np.sign(np.sin(ph)) * .10 + np.sin(ph) * .16 + D.on(.28, 2500, 11000) * .16) * np.exp(-13 * t)
     def bum():   # giọt thiếc nổ
         t = D.t_(1.1); return np.sin(2 * np.pi * (44 * t + 5 * (1 - np.exp(-16 * t)))) * np.exp(-4.6 * t) * .75 + D.on(1.1, 90, 900) * np.exp(-7 * t) * .4
-    RIENG = {'zap': zap, 'bum': bum, 'lach': lach, 'ru': ru, 'quet': quet, 'so': so}
+    def phut():  # lửa phụt
+        t = D.t_(2.2); v = np.minimum(1, t / .05) * np.exp(-1.3 * t); return (D.on(2.2, 60, 700) * .6 + D.on(2.2, 700, 5000) * .16 * (.6 + .4 * np.sin(2 * np.pi * 13 * t))) * v
+    def xi():    # khí xì ra
+        t = D.t_(1.3); return D.on(1.3, 3000, 11000) * .22 * np.minimum(1, t / .08) * np.exp(-1.8 * t)
+    RIENG = {'phut': phut, 'xi': xi, 'zap': zap, 'bum': bum, 'lach': lach, 'ru': ru, 'quet': quet, 'so': so}
     D.tieng = lambda ten: RIENG[ten]() if ten in RIENG else t0(ten)
     D.nen_tieng = lambda loai, d: quat(d) if loai == 'quat' else u_u(d) if loai == 'u_u' else n0(loai, d)
 def ghep(tam, out): return {**L.ghep(tam, out), 'loai': 'mo_xe'}

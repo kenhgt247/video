@@ -10,8 +10,8 @@ function dungPhim(kb,dai){const d=lay(kb.mon);d.k=d.k||d.dung();const L={kb,d,ph
 let nho_=[];
 function vePhim(t){const L=TL_,d=L.d;let i=0;while(i+1<L.cau.length&&t>=L.cau[i+1].dau)i++;const c=L.cau[i],items=[],s={t,l:t-c.dau,dai:c.het-c.dau,u:cl((t-c.dau)/(c.het-c.dau)),k:c.k,K:d.k,chu:[],them:(q,m,o={})=>{for(const x of Array.isArray(q)?q:[q])items.push({q:x,m,dim:o.dim||0,al:o.al??x.mat.al,emi:(o.emi??0)*(x.mat.emi>0&&!x.dan?.52:1),sau:x.mat.kinh?1:0,cat:o.cat})}};
  const v=d.canh[c.id](s),mo=c.cat?1-em(0,.22,s.l):0,vao=c.cat?1+.10*Math.pow(1-cl(s.l/.5),3):1;if(mo>0)for(const x of items)x.dim=Math.max(x.dim,mo*.9);
- const D=v.d*vao,g=v.g||0,p=v.p||0,tgt=[v.x||0,v.y||0,v.z||0],rung=v.rung?v.rung*S(t*91):0,eye=[tgt[0]+D*CO(p)*S(g)+rung,tgt[1]+D*S(p)+rung*.7,tgt[2]+D*CO(p)*CO(g)],VP=mul(persp(28*PI/180,MW/MH,.2,80),look(eye,tgt,[0,1,0]));
- veHinh(items,VP,eye,1,null);cx.setTransform(TI_LE,0,0,TI_LE,0,0);cx.globalAlpha=1;cx.drawImage(G3,0,0,MW,MH);quang((v.quang??.75)*.55);bui(t);
+ const D=v.d*vao,g=v.g||0,p=v.p||0,tgt=[v.x||0,(v.y||0)+(d.nang?.[c.id]||0),v.z||0],rung=v.rung?v.rung*S(t*91):0,eye=[tgt[0]+D*CO(p)*S(g)+rung,tgt[1]+D*S(p)+rung*.7,tgt[2]+D*CO(p)*CO(g)],VP=mul(persp(28*PI/180,MW/MH,.2,80),look(eye,tgt,[0,1,0]));
+ veHinh(items,VP,eye,1,null);cx.setTransform(TI_LE,0,0,TI_LE,0,0);cx.globalAlpha=1;cx.drawImage(G3,0,0,MW,MH);quang((v.quang??.75)*.55);bui(t);if(v.ve)v.ve(cx,p3=>{const q=app(VP,p3);return[(q[0]/q[3]*.5+.5)*MW,(.5-q[1]/q[3]*.5)*MH,MH/2/Math.tan(14*PI/180)/q[3]]});
  if(v.loe>0){cx.globalAlpha=v.loe;cx.fillStyle=v.mauLoe||'#fff';cx.fillRect(0,0,MW,MH);cx.globalAlpha=1}
  for(const n of s.chu){const q=app(VP,n.p);cx.font=chu(n.co||40,800);cx.textAlign=n.can||'center';cx.lineJoin='round';cx.lineWidth=12;cx.strokeStyle='rgba(2,8,22,.8)';cx.globalAlpha=n.al??1;cx.strokeText(n.t,(q[0]/q[3]*.5+.5)*MW,(.5-q[1]/q[3]*.5)*MH);viet(n.t,(q[0]/q[3]*.5+.5)*MW,(.5-q[1]/q[3]*.5)*MH,n.co||40,800,n.mau||NGA,n.al??1,n.can||'center')}
  if(!L.bia)chuPhim(t,c,s);return C}
