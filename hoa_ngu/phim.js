@@ -29,7 +29,7 @@ const hB=s=>({e:[s*215,-380],h:[s*150,-270],g:180-s*10,k:'nam',dx:0,dy:0}),dua=(
 let D_,L_,K_,TT=0;
 function batDau(d){D_=d;L_={};K_={};let x=.15;const nghi={mo:.3,b1:.15,n1:.4,b2:.12,n2:.4,b3:.12,n3:.35,b4:.15,n4:1.5,on:.3,o1:1.9,o2:1.9,o3:1.7,ket:1.9};
  for(const l of d.loi){if(l.id==='b1')x+=.45;if(l.id==='b4'){K_.soi=x;x+=1.25}if(l.id==='n4'){K_.do=x;x+=1.25}if(l.id==='on'){K_.hoc=x;x+=.35}if(l.id==='o1')x+=.15;if(l.id==='ket'){K_.cuoi=x;x+=.25}l.a=x;l.b=x+l.dai;L_[l.id]=l;x=l.b+nghi[l.id]}
- TT=x;const q=L_;
+ TT=x;const q=L_,th=['b1','n1','b2','n2','b3','n3','b4','n4'];th.forEach((i,k)=>q[i].tat=Math.min(q[i].b+.42,i==='n3'?K_.soi:i==='b4'?K_.do:th[k+1]?q[th[k+1]].a-.09:1e9));
  K_.N=[[0,gN({mi:'cuoi',nhin:[0,0],may:[.5,0],trai:xua})],[q.mo.b-.2,gN({mi:'mim'})],[q.b1.a+.3,gN({mi:'cuoi',may:[.5,0]})],[q.b1.b-.5,gN({mat:'to',mi:'mim',may:[.7,0],nhin:[-.6,.6]})],
   [q.n1.a-.1,gN({mi:'ngai',trai:xua,may:[.3,-1],nghieng:3})],[q.n1.a+.35,gN({mi:'ngai',trai:xua,may:[.3,-1],nghieng:3,phai:keo(1),tui:.45})],
   [q.n2.a-.1,gN({mi:'ngai',trai:xua,may:[.4,-1],nghieng:5,phai:keo(1,1),tui:1.0,mohoi:1,nhin:[-.9,.3]})],
@@ -46,7 +46,7 @@ const env=(l,T)=>{if(!l||T<l.a||T>l.b)return 0;const i=(T-l.a)*50;return cl(l.en
 const DO_={};const doChu=(s,z,w,f)=>{const k=s+z+w+f;if(DO_[k])return DO_[k];const c=doChu.c||(doChu.c=document.createElement('canvas').getContext('2d'));c.font=`${w} ${z}px ${f}`;return DO_[k]=c.measureText(s).width};
 function bong(l,T,x){ // bong bóng lời: chữ Hán sáng dần theo tiếng đọc
  let ph=[{zh:l.zh,py:l.py,vi:l.vi,a:l.a,b:l.b}];if(l.giua){const c=s=>s.match(/[^!！]+[!！]+/g).map(v=>v.trim());const[z,p,v]=[c(l.zh),c(l.py),c(l.vi)],g=l.a+l.giua;ph=[{zh:z[0],py:p[0],vi:v[0],a:l.a,b:g},{zh:z[1],py:p[1],vi:v[1],a:g,b:l.b}]}
- const p=ph[1]&&T>=ph[1].a-.05?ph[1]:ph[0],mau=l.ai==='ba'?'#c9202c':'#1f7f66',k=nay((T-p.a+.08)/.28)*(1-em(l.b+.28,l.b+.4,T)),zh=[...p.zh],w=Math.max(zh.length*100,doChu(p.py,46,600,'T'),doChu(p.vi,46,800,'T'))+90,h=300,cx=cl(x,w/2+30,1050-w/2),y=262;if(k<=.01)return'';
+ const p=ph[1]&&T>=ph[1].a-.05?ph[1]:ph[0],mau=l.ai==='ba'?'#c9202c':'#1f7f66',k=nay((T-p.a+.08)/.28)*(1-em(l.tat-.1,l.tat,T)),zh=[...p.zh],w=Math.max(zh.length*100,doChu(p.py,46,600,'T'),doChu(p.vi,46,800,'T'))+90,h=300,cx=cl(x,w/2+30,1050-w/2),y=262;if(k<=.01)return'';
  const tl=cl((T-p.a)/(p.b-p.a-.12))*zh.length;let s=R(cx-w/2+0,y+8,w,h,'#00000022',48)+R(cx-w/2,y,w,h,'#fff',48)+P(`M${x-34} ${y+h-4}L${x+(l.ai==='ba'?8:-8)} ${y+h+66}L${x+34} ${y+h-4}Z`,'#fff');
  zh.forEach((c,i)=>s+=t(cx-(zh.length-1)*50+i*100,y+122,c,98,i<tl+.3?mau:'#c9c5cc',900,H));s+=t(cx,y+190,p.py,46,'#6b6475',600)+t(cx,y+256,p.vi,46,TOI,800);return G(s,`translate(${x} ${y+h}) scale(${k}) translate(${-x} ${-y-h})`)}
 const phude=(s,T,a,b,y=1600)=>{const k=em(a-.1,a+.15,T)*(1-em(b,b+.2,T));if(k<=0)return'';const W=s.split(' ');let d=[],q='';const tong=doChu(s,54,800,'T'),rong=tong>880?tong/Math.ceil(tong/880)+150:900;for(const w of W){if(q&&doChu(q+' '+w,54,800,'T')>rong){d.push(q);q=w}else q=q?q+' '+w:w}d.push(q);const w=Math.max(...d.map(v=>doChu(v,54,800,'T')))+90,h=d.length*70+52;return`<g opacity="${k}">`+R(540-w/2,y-h/2,w,h,'#2b2233ee',34)+d.map((v,i)=>t(540,y-h/2+80+i*70-7,v,54,'#fff',800)).join('')+'</g>'};
@@ -66,7 +66,7 @@ function veCanh(T){const q=L_,K=K_,noiN=Math.max(...['n1','n2','n3','n4'].map(i=
  // dấu chấm than, vạch giật mình
  if(dung){const k=nay((T-K.do)/.2);o+=G(t(0,0,'!',230,'#ffd23e',900).replace('<text','<text stroke="#2b2233" stroke-width="16" paint-order="stroke"'),`translate(${man(800,620)[0]+230} 560) scale(${k}) rotate(12)`);for(let i=0;i<14;i++){const a=i/14*6.283+.2;o+=P(`M${540+Math.cos(a)*1300} ${900+S(a)*1300}L${540+Math.cos(a+.05)*1300} ${900+S(a+.05)*1300}L${540+Math.cos(a+.025)*(560+30*S(T*40+i))} ${900+S(a+.025)*(760+30*S(T*37+i*2))}Z`,'#2b2233aa')}}
  if(T>K.soi+.3&&T<q.b4.a-.06){const k=nay((T-K.soi-.35)/.25);o+=k>0?G(t(0,0,'Ơ… cái gì đây?',76,'#fff',900).replace('<text','<text stroke="#2b2233" stroke-width="20" stroke-linejoin="round" paint-order="stroke"'),`translate(540 1600) rotate(-3) scale(${k})`)+G(N('M0 120q50 -50 10 -110M-22 36L8 6L30 44','#ffd23e',18),`translate(540 ${1390+14*S(T*9)})`):''}
- for(const i of['b1','n1','b2','n2','b3','n3','b4','n4']){const l=q[i];if(T>l.a-.1&&T<l.b+.42){const nx=man(l.ai==='ba'?285:800,0)[0];o+=bong(l,T,cl(nx,150,930))}}
+ for(const i of['b1','n1','b2','n2','b3','n3','b4','n4']){const l=q[i];if(T>l.a-.1&&T<l.tat){const nx=man(l.ai==='ba'?285:800,0)[0];o+=bong(l,T,cl(nx,150,930))}}
  // tên tập và thước đo túi áo
  const mo=T<q.b1.a-.3;if(mo){const k=nay(T/.4+.55)*(1-em(q.b1.a-.5,q.b1.a-.3,T));o+=G(R(-470,-150,940,300,'#c9202c',50)+R(-454,-134,908,268,'#d9303a',40)+t(0,-22,'MIỆNG TỪ CHỐI',88,'#fff',900)+t(0,84,'TAY MỞ TÚI',88,'#ffe08a',900),`translate(540 380) scale(${k}) rotate(-2)`)}
  else if(T<K.soi||T>q.b4.a-.06){const k=em(q.b1.a-.2,q.b1.a+.1,T);o+=`<g opacity="${k}">`+R(215,118,650,86,'#2b2233',43)+t(540,176,'Miệng từ chối, tay mở túi',40,'#ffe08a',900)+'</g>'}
