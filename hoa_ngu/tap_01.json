@@ -1,0 +1,17 @@
+{"ten":"Miệng từ chối, tay mở túi",
+"loi":[
+ {"id":"mo","ai":"ke","vi":"Ở Đài Loan, được lì xì mà muốn từ chối, thì nói thế nào?"},
+ {"id":"b1","ai":"ba","zh":"新年快樂！紅包給你！","doc":"新年快乐！红包给你！","py":"Xīnnián kuàilè! Hóngbāo gěi nǐ!","vi":"Chúc mừng năm mới! Lì xì cho con này!"},
+ {"id":"n1","ai":"nam","zh":"不用不用！","doc":"不用，不用！","py":"Búyòng búyòng!","vi":"Thôi ạ, không cần đâu!"},
+ {"id":"b2","ai":"ba","zh":"拿著拿著！","doc":"拿着，拿着！","py":"Názhe názhe!","vi":"Cầm đi, cầm đi!"},
+ {"id":"n2","ai":"nam","zh":"真的不用啦！","doc":"真的不用啦！","py":"Zhēn de búyòng la!","vi":"Thật sự không cần mà!"},
+ {"id":"b3","ai":"ba","zh":"不要客氣！","doc":"不要客气！","py":"Búyào kèqì!","vi":"Đừng khách sáo!"},
+ {"id":"n3","ai":"nam","zh":"不好意思啦！","doc":"不好意思啦！","py":"Bù hǎoyìsi la!","vi":"Ngại quá đi mất!"},
+ {"id":"b4","ai":"ba","zh":"那這個口袋呢？","doc":"那，这个口袋呢？","py":"Nà, zhège kǒudài ne?","vi":"Thế còn cái túi này?"},
+ {"id":"n4","ai":"nam","zh":"謝謝阿姨！","doc":"谢谢阿姨！","py":"Xièxie āyí!","vi":"Con cảm ơn cô ạ!"},
+ {"id":"on","ai":"ke","vi":"Đọc theo Nam nhé!"},
+ {"id":"o1","ai":"nam","zh":"不用不用","doc":"不用，不用。","py":"búyòng búyòng","vi":"Thôi, không cần đâu"},
+ {"id":"o2","ai":"nam","zh":"不好意思","doc":"不好意思。","py":"bù hǎoyìsi","vi":"Ngại quá, xin lỗi nhé"},
+ {"id":"o3","ai":"nam","zh":"謝謝","doc":"谢谢。","py":"xièxie","vi":"Cảm ơn"},
+ {"id":"ket","ai":"ke","vi":"Còn bạn, từ chối được mấy lần?"}
+]}

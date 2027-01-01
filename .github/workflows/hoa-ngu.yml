@@ -1,0 +1,46 @@
+name: Giong hoat hinh day tieng Trung
+on:
+  push:
+    branches: [hoa-ngu]
+    paths: ["hoa_ngu/*.json", "hoa_ngu/doc.py", ".github/workflows/hoa-ngu.yml"]
+permissions:
+  contents: write
+jobs:
+  giong:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - id: venv
+        uses: actions/cache@v4
+        with:
+          path: ~/venv
+          key: kc-venv-${{ runner.os }}-py312-${{ hashFiles('ke_chuyen/requirements.txt') }}-v1
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/vieneu
+            ~/.cache/ms-playwright
+          key: kc-models-v1
+      - if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv ~/venv
+          ~/venv/bin/pip install -r ke_chuyen/requirements.txt
+          ~/venv/bin/pip install vieneu==3.8.7 tokenizers==0.22.2 huggingface-hub==1.33.0 --extra-index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1_0
+      - run: |
+          ~/venv/bin/pip install -q sherpa-onnx
+          [ -d ~/kokoro/kokoro-multi-lang-v1_0 ] || { mkdir -p ~/kokoro; curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C ~/kokoro; }
+          KOKORO=~/kokoro/kokoro-multi-lang-v1_0 SO_LUOT=2 ~/venv/bin/python -u hoa_ngu/doc.py hoa_ngu/tap_01.json out
+          rm -f out/g0*.wav; tar czf giong.tgz -C out .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete hn-giong-01 -y --cleanup-tag || true
+          gh release create hn-giong-01 giong.tgz --target hoa-ngu --prerelease -t "Giọng tập 1" -n "xong"
