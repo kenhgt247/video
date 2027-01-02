@@ -10,7 +10,7 @@ const S1=Math.sin,CUCHI={
  'đút túi':u=>({P:[.215,-.02,.06,1,-.2,-.45],T:[-.215,-.02,.06,-1,-.2,-.45],than:[-.03,0,.02]}),
  'khoanh tay':u=>({T:[.09,.30,.255,-.9,-.5,.25],P:[-.09,.25,.285,.9,-.5,.25],than:[-.04,0,.02],dau:[-.03,0,.05]}),
  'chống nạnh':u=>({T:[-.215,.05,.05,-1,0,-.35],P:[.215,.05,.05,1,0,-.35],than:[-.02,0,0]}),
- 'giơ tay':u=>({T:[-.36+.03*S1(u*9),.84,.10,-1,-.2,0],P:[.36+.03*S1(u*9+1),.84,.10,1,-.2,0],than:[-.05,0,0],dau:[-.08,0,0]}),
+ 'giơ tay':u=>({T:[-.39+.03*S1(u*9),.86,.11,-1,-.2,0],P:[.39+.03*S1(u*9+1),.86,.11,1,-.2,0],than:[-.05,0,0],dau:[-.08,0,0]}),
  'giơ cao':u=>({P:[.33,.74+.015*S1(u*5),.24,1,-.4,0],than:[-.03,0,0],dau:[-.06,-.05,0]}),
  'vẫy tay':u=>({P:[.40+.065*S1(u*10),.79,.14,1,-.5,0],than:[0,-.05,.03]}),
  'ôm đầu':u=>({T:[-.315,.78,.08,-1,.1,.1],P:[.315,.78,.08,1,.1,.1],than:[.10,0,0],dau:[.16,.05*S1(u*11),0]}),
@@ -110,8 +110,9 @@ function dienKhoi(P,t,d,hc,V){d.vx=.278;d.cx=.1;/* broad Boong toy-block shoulde
   else if(e==='cuoi'||e==='het'){const k=Math.abs(Math.sin(u*16))*Math.exp(-u*1.4);d.than[0]+=.07*k;d.hong-=.02*k;d.dau[0]-=.05*k;}
   else if(e==='gian'||e==='dien'){const f=xung(u,.1,3);d.than[0]+=.12*f;d.hong-=.045*f;}}
  if(e==='buon'||e==='khoc'||e==='uam'){const k=kep(u/.5);d.than[0]+=.08*k;d.dau[0]+=.1*k;}else if(e==='vua')d.xo[0]-=.05*kep(u/.4);
- // anticipation: crouch and wind up just before a big action
- for(const ev of P.ev){const x=ev.t-t;if(x<=0)continue;if(x<.24&&ev.cu&&ev.cu.some(k=>CU_LON.has(k))){const a=Math.sin(1.5708*(1-x/.24));d.hong-=.07*a;d.than[0]+=.1*a;}break;}
+ // anticipation before a big action + elastic bounce follow-through right as it lands
+ for(const ev of P.ev){const x=ev.t-t;if(x>0&&x<.24&&ev.cu&&ev.cu.some(k=>CU_LON.has(k))){const a=Math.sin(1.5708*(1-x/.24));d.hong-=.07*a;d.than[0]+=.1*a;break;}
+  const post=t-ev.t;if(post>=0&&post<.38&&ev.cu&&ev.cu.some(k=>CU_LON.has(k)||k==='chỉ tay'||k==='đưa tay')){const pop=Math.sin(post*22)*Math.exp(-post*8);d.hong-=.026*pop;d.y+=.03*Math.max(0,pop);d.dau[0]-=.04*pop;break;}}
  return d;}
 
 // Xoay cả người sau khi giải tư thế: xo=[ngả trước(+)/sau(-), nghiêng, độ cao tâm xoay, nhấc lên, dời tới]
