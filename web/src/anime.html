@@ -95,7 +95,7 @@ $('nhacUp').onclick=async()=>{const f=$('nhacFile').files[0],ten=$('nhacTen').va
 $('lf').onsubmit=async e=>{e.preventDefault();try{await api('/api/login',{pw:$('pw').value});location.reload()}catch(x){$('pwE').textContent=x.message}}
 if(typeof docKB!=='function'){$('login').hidden=false;return}
 let che='ke',DS=[]
-const GOI={ke:'Ví dụ: lần đầu đi làm thêm, nghe nhầm lời ông chủ',duhoc:'Ví dụ: mẹ gọi điện đúng lúc đang ăn mì gói',cotich:'Ví dụ: Cây khế, hoặc một chuyện mới về cậu bé tốt bụng',khoi:'Ví dụ: tôi đọc được suy nghĩ của mọi người, trừ mẹ tôi'}
+const GOI={ke:'Ví dụ: lần đầu đi làm thêm, nghe nhầm lời ông chủ',duhoc:'Ví dụ: mẹ gọi điện đúng lúc đang ăn mì gói',cotich:'Ví dụ: Cây khế, hoặc một chuyện mới về cậu bé tốt bụng',khoi:'Ví dụ: ở xóm tôi ai nói dối là trái trên cây tự rơi trúng đầu'}
 const canhDs=k=>Object.values(KHO).filter(c=>!c.tu).filter(c=>k==='cotich'?c.kenh==='cotich':c.kenh!=='cotich'||/làng cổ/i.test(c.ten)).map(c=>c.ten).join('; ')
 const COT=/^(trai_ngheo|co_tam|co_cam|di_ghe|but|vua|hoang_hau|hoang_tu|cong_chua|linh|phu_ong|me_ngheo|yeu_quai)$/
 const vaiDs=k=>Object.values(VAI).filter(v=>v.ten&&!v.tu&&(k==='cotich'?COT.test(v.id)||/^(ong|ba|be_trai|be_gai)$/.test(v.id):!COT.test(v.id))).map(v=>v.ten).join(', ')
@@ -148,28 +148,27 @@ const CT=`CHUYỆN PHẢI NHƯ THẾ NÀO
 - Trẻ em nghe hiểu ngay, câu ngắn, có hình ảnh, giọng miền Bắc. Có thử thách, có phép màu, người tốt phải tự mình làm điều đúng.
 - Không cảnh máu me, không tả cách làm hại người. Kẻ xấu chịu hậu quả nhẹ nhàng, dễ hiểu.
 - Lời dẫn KỂ và lời thoại xen kẽ, không để quá ba câu KỂ liền nhau.`
-const KHOI=`CHUYỆN PHẢI NHƯ THẾ NÀO
-- Kể ngôi thứ nhất, "tôi" là nhân vật chính. Câu mở: tôi có một siêu năng lực hoặc gặp một chuyện lạ, NHƯNG có một cái giá hay một giới hạn buồn cười.
-- Phần lớn phim là lời KỂ của "tôi", kể liền một mạch, nhanh, câu ngắn nối câu. Lời thoại chỉ là câu rất ngắn chen vào (dưới 8 chữ), không để hai nhân vật nói qua lại quá 3 câu.
-- Leo thang bằng HÀNH ĐỘNG và ĐỒ VẬT ngày càng phi lý, mỗi cảnh sau to hơn cảnh trước.
-- Kể thành MỘT mạch liền từ đầu đến cuối, không chia phần, không viết dòng PHẦN, không có thẻ tiêu đề giữa phim. Muốn đổi nơi thì chỉ viết dòng CẢNH mới, và câu KỂ đầu cảnh đó nói luôn thời gian hoặc lý do đổi chỗ (ví dụ "Chiều đó…", "Về đến nhà…", "Mất việc, tôi…").
-- ĐỔI NƠI LIÊN TỤC như video ngắn: cứ khoảng 10–15 giây (4–6 câu) lại sang một dòng CẢNH mới ở một nơi khác hẳn nơi trước, tức 4–6 nơi mỗi phút (phim 2 phút có 8–12 dòng CẢNH). Không ở một nơi quá 15 giây; chỉ quay lại nơi cũ khi câu chuyện cần.
-- PHIM PHẢI XEM HIỂU KHI TẮT TIẾNG. Câu KỂ nào cũng phải có một việc NHÌN THẤY ĐƯỢC, và ghi rõ ai làm sau dấu |, ví dụ "| Tôi (ngạc nhiên, hắt hơi)", "| Tuấn (sợ, chạy)", "| Mẹ (giận, cầm nồi cơm)". Máy chỉ vẽ được những việc sau:
-  + cử chỉ: hắt hơi, ngã, chạy, đi, nhảy mừng, quỳ, ôm đầu, giơ tay, chỉ tay, run, khóc, vỗ tay...
-  + máy quay tự đổi góc theo cảm xúc (toàn cảnh mở đầu, qua vai khi đối đáp, góc thấp khi vênh/giận, góc cao khi buồn). Muốn chỉ định thì ghi trong ngoặc: góc thấp, góc cao, qua vai, góc xiên, toàn cảnh, đẩy máy, máy lượn, cận mặt. Ví dụ: Kẻ xấu (cười, góc thấp): Ở đây tao là sếp! Chỉ ghi ở vài câu quan trọng.
-  + đập vỡ (đồ vật hiện cạnh nhân vật, vỡ tung, mảnh bay, máy rung): đấm vỡ tường, đạp tung cửa, đập vỡ cửa kính, đập gãy bàn. Ghi rõ ai đập sau dấu |, ví dụ "KỂ: Tức quá, tôi đấm vỡ tường. | Tôi (điên tiết)". Mỗi cảnh tối đa 2 lần đập.
-  + động tác hài (máy rung, có chữ tượng thanh): té ngửa, lăn lộn, bay lên, nhảy lên, run cầm cập. Ví dụ: "KỂ: Vừa thấy hóa đơn, tôi té ngửa ra sàn. | Tôi (chóng mặt, té ngửa)". Mỗi cảnh 1–2 động tác hài là đủ.
-  + biểu cảm thêm cho nhân vật khối: chóng mặt (mắt xoáy), mê mẩn (mắt trái tim), xấu hổ (đỏ má), buồn ngủ (zzz), điên tiết (mặt đỏ), tuyệt vọng (vệt u ám). Đổi biểu cảm liên tục theo từng câu.
-  + cầm một đồ vật có trong kho: "cầm con gà", "cầm làn trứng", "cầm cái ô"...
-  + đồ vật BIẾN HÌNH: viết đúng chữ "biến thành" + tên đồ vật có trong kho, ví dụ "cái gối biến thành con gà". Máy tự vẽ khói BỤP và con vật bật ra.
-  + đồ vật ĐÔNG LÊN: nói rõ số lượng, ví dụ "ba mươi con gà", "cả lớp toàn gà". Máy tự vẽ cả đàn trên sân, và đàn đó đuổi theo người đang chạy.
-  + chữ tượng thanh tự hiện khi câu có: hắt xì, biến thành, ngã, chạy, đuổi theo, nổ tung, đấm, hét lên, mẹ ơi.
-- Không viết những việc máy không vẽ được (bay lên trời, xe đâm, nhà sập, đổi màu...), vì người xem sẽ chỉ thấy người đứng nói.
-- Gần cuối có một cú lật đã gài sẵn từ đầu. Câu KẾT là câu hỏi khiến người xem muốn bình luận.
-- Phim nên dài 2 đến 3 phút.
-- BẮT BUỘC mỗi phim có: đúng 1 dòng SIÊU NĂNG LỰC ở đầu; 2 đến 4 cảnh nối liền nhau; ít nhất 2 dòng DỪNG HÌNH (một lần "tôi" tự giới thiệu, một lần chỉ người gây rắc rối); 2 đến 3 câu có (zoom) ở chỗ bất ngờ nhất; 1 dòng TUA NHANH nếu chuyện nhảy thời gian.
-- Thế giới đồ chơi khối nên được phép phi lý, nhưng không máu me, không tả cách làm hại người, không chê ngoại hình, vùng miền.
-- Không nhắc tên trò chơi, thương hiệu hay kênh có thật.`
+const KHOI=`CHUYỆN PHẢI NHƯ THẾ NÀO (CÔNG THỨC 5 NHỊP GIỮ CHÂN SHORTS 1,5–2,5 PHÚT)
+- TÊN phim cực ngắn 3–5 chữ gây tò mò trực diện (ví dụ: "Giẫm trúng dấu chân", "Cây xoài biết nói thật", "Lời nói đóng băng").
+- Kể ngôi thứ nhất ("Tôi"), vào thẳng vấn đề trong 1 câu đầu (dưới 18 chữ), KHÔNG chào hỏi hay rào đón.
+- Xây dựng trọn vẹn theo 5 NHỊP liền mạch:
+  1) NHỊP 1 — Luật lạ + Điều kiện giới hạn (0–6 giây): Nêu ngay 1 quy luật kỳ lạ của thị trấn/xóm/gia đình hoặc siêu năng lực có giới hạn hài hước (ví dụ: "Ở xóm tôi, ai nói dối là trái trên cây tự rơi trúng đầu — trừ khi...").
+  2) NHỊP 2 — 2–3 ví dụ đời thường Việt Nam (6–22 giây): Cho thấy luật đó ảnh hưởng buồn cười tới bố mẹ, hàng xóm, học sinh, chú bảo vệ, quán vỉa hè... để khán giả thấy gần gũi ngay.
+  3) NHỊP 3 — Mục tiêu cá nhân của "Tôi" + Mưu lách luật + Cài cắm chi tiết (22–50 giây): "Tôi" có việc dễ thương cần giải quyết và nghĩ mưu lách luật. BẮT BUỘC cài sẵn 1–2 chi tiết nhỏ ở đây để trả ở cú lật cuối.
+  4) NHỊP 4 — Hiệu ứng Domino leo thang (50–105 giây): Kế hoạch phản tác dụng và kéo theo chuỗi 3–5 nhân vật liên tiếp tăng dần độ vô lý (ví dụ: bạn thân → chú bảo vệ → thầy giáo → cả lớp → cả xóm). Cứ 10–15 giây (4–6 câu) đổi sang CẢNH mới khác hẳn nơi trước.
+  5) NHỊP 5 — Cú lật đúng logic luật + Kết ấm áp + 1 câu chốt "Từ đó..." (105–150 giây): Twist phải giải thích bằng chính luật ở Nhịp 1, có khoảnh khắc ấm lòng/nhận lỗi, và kết bằng 1 câu đùa dư âm. KHÔNG viết lời kêu gọi "nhớ like, đăng ký" trong lời đọc; dòng KẾT chỉ là câu chốt hài hoặc câu hỏi ngắn gợi bình luận.
+- TỈ LỆ 85% LỜI KỂ NHANH – 15% LỜI THOẠI SIÊU NGẮN: Phần lớn là câu KỂ ngắn, giàu động từ hình ảnh, nối liền mạch. Lời thoại chỉ là câu rất ngắn (3–8 chữ) thả đúng đỉnh hài hoặc cao trào cảm xúc; không để hai người nói qua lại quá 3 câu.
+- Kể thành MỘT mạch liền, không chia phần, không viết dòng PHẦN. Khi đổi nơi chỉ viết dòng CẢNH mới, câu KỂ đầu cảnh nói luôn thời gian/lý do ("Chiều đó...", "Sáng ra...", "Tối đó...").
+- PHIM PHẢI XEM HIỂU KHI TẮT TIẾNG. Mọi câu KỂ đều phải có hành động/đạo cụ NHÌN THẤY ĐƯỢC, ghi rõ ai làm sau dấu |, ví dụ "| Tôi (ngạc nhiên, giơ tay)", "| Tèo (sợ, chạy)". Tận dụng tối đa các thứ phần mềm dựng cực đẹp:
+  + Cảnh gợi ý: Sân nhà, Vườn cây ăn trái, Ngõ xóm, Sân bóng, Lớp học, Sân trường, Quán vỉa hè, Siêu thị, Bãi biển, Hành lang bệnh viện...
+  + Cử chỉ mạnh & tương tác thật: trèo (trèo cây), đạp (đạp gốc cây), ném lên, ngủ gật, chỉ tay, vỗ tay, ôm đầu, quỳ, giơ tay, lau nước mắt; "đưa/tặng/trao [đồ] cho [người]" (đồ chuyển thật sang tay); "đuổi theo / rượt theo / bỏ chạy" (chạy nối đuôi băng khung hình); "cả lớp / cả làng chạy ra" (đám đông thật).
+  + Cây trái & vật bay/rơi: nhắc "cây sầu riêng/xoài/dừa/mít/cam/táo" để dựng cây; "quả [tên] rơi xuống, trúng bốp đầu [tên]" hoặc "[vật] bay vút tới, trúng bốp mặt [tên]" để máy tự quay cận va chạm.
+  + Thời tiết & thẻ minh họa rõ chữ: nhắc "nắng vàng ấm áp", "cơn gió mạnh thổi", "trời đổ mưa to" để bật thời tiết + tiếng nền; nhắc "bài kiểm tra 0 điểm / 10 điểm", "tin nhắn \"...\"", "tờ thông báo \"...\"", "ví rỗng tuếch" để máy bật thẻ cận cảnh rõ chữ Việt.
+  + Đập vỡ & động tác hài: đấm vỡ tường, đạp tung cửa, đập vỡ cửa kính, té ngửa, lăn lộn, nhảy lên, run cầm cập, biến thành [đồ vật].
+  + Biểu cảm: cười, mừng rỡ, giận, điên tiết, ngạc nhiên, chóng mặt, buồn, khóc, xấu hổ, mê mẩn, lạnh, vênh.
+- Không viết những việc máy không vẽ được (xe đâm, nhà sập, đổi màu cơ thể...), vì người xem sẽ chỉ thấy người đứng nói.
+- Nên có: 1–2 dòng DỪNG HÌNH đúng đỉnh hài (chỉ "Tôi" hoặc người gây rắc rối), 2–3 câu có (zoom) ở chỗ bất ngờ, 1 dòng TUA NHANH nếu nhảy thời gian; dòng SIÊU NĂNG LỰC chỉ dùng khi truyện về siêu năng lực.
+- Hài hước, gần gũi đời sống Việt Nam, không máu me, không chê ngoại hình/vùng miền, không nhắc tên trò chơi hay kênh có thật.`
 const de=()=>{const y=$('ytuong').value.trim();return (y?`CHUYỆN TÔI MUỐN KỂ: ${y}`:'CHỦ ĐỀ: bạn tự chọn một chuyện nhỏ, ít người kể.')+(DS.length?`\nĐÃ LÀM RỒI, đừng lặp lại: ${[...new Set(DS)].slice(0,20).join('; ')}.`:'')}
 const MAUK={ke:'mot_nguoi_ke',duhoc:'nhieu_vai',cotich:'co_tich',khoi:'the_gioi_khoi'},MAUT={};const layMau=async k=>MAUT[k]||(MAUT[k]=(await(await fetch('/am/mau/'+MAUK[k]+'.txt')).text()).trim())
 const lenh=async()=>`Bạn viết kịch bản phim hoạt hình ngắn ${NGANG?'khung ngang cho YouTube':'khung dọc cho TikTok và Facebook'}. ${che==='khoi'?'Phim hài "Thế giới khối": nhân vật là đồ chơi khối vuông, "tôi" vừa kể vừa nói, các nhân vật khác tự nói.':che==='ke'?'Phim do MỘT NGƯỜI kể, xưng "tôi", người khác nói gì thì "tôi" thuật lại.':che==='duhoc'?'Phim về du học sinh Việt Nam ở Đài Loan, nhân vật tự nói với nhau, xen vài câu lời dẫn xưng "tôi".':'Phim truyện cổ tích cho cả nhà, có người dẫn chuyện và nhân vật tự nói.'}
@@ -197,8 +196,8 @@ TRẢ VỀ: chỉ kịch bản trong MỘT khối mã, không giải thích. Sau
 BÀI ĐĂNG:
 FACEBOOK: 3 đến 5 câu kể như tâm sự, không lộ cú lật, câu cuối hỏi người đọc${che==='cotich'?'':', ghi "(Câu chuyện hư cấu)"'}.
 TIKTOK: 1 câu ngắn gợi tò mò, kèm 5 hashtag.`
-const lenhY=()=>`Bạn viết phim hoạt hình ngắn cho kênh ${che==='khoi'?'"Thế giới khối", phim hài nhân vật đồ chơi khối, mở bằng "tôi có siêu năng lực nhưng…"':che==='cotich'?'truyện cổ tích Việt Nam':'"Chuyện du học", đời thường của du học sinh Việt Nam ở Đài Loan'}, mỗi phim khoảng ${$('dai').value.replace('.',',')} phút.\n${de()}\n\n${che==='cotich'?CT:che==='khoi'?KHOI:HOC}\n\nHãy gợi ý 10 chuyện khác hẳn nhau, mỗi chuyện 3 dòng: tên phim; chuyện gì xảy ra; câu chốt. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
-const lenhSua=()=>`Hãy đóng vai người đang lướt TikTok, chưa biết gì về câu chuyện. Đọc lại kịch bản vừa viết ở trên.\n1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: hai câu đầu có làm dừng tay không, nghe một lần có hiểu không, có cảm xúc thật không, có chỗ nào dàn dựng hoặc giảng đạo lý không, câu chốt có hay không.\n2. Chỉ ra câu thừa, câu sáo, chỗ khó hiểu.\n3. Viết lại TOÀN BỘ kịch bản cho mục nào cũng từ 8 điểm. Giữ đúng định dạng và độ dài, chỉ dùng nơi, nhân vật, cử chỉ trong danh sách cũ, có đủ BÀI ĐĂNG. Kịch bản đặt trong một khối mã.`
+const lenhY=()=>`Bạn viết phim hoạt hình ngắn cho kênh ${che==='khoi'?'"Thế giới khối" — truyện hài 5 nhịp về 1 quy luật kỳ lạ ở xóm/thị trấn (hoặc siêu năng lực có giới hạn hài hước) leo thang theo hiệu ứng Domino':che==='cotich'?'truyện cổ tích Việt Nam':'"Chuyện du học", đời thường của du học sinh Việt Nam ở Đài Loan'}, mỗi phim khoảng ${$('dai').value.replace('.',',')} phút.\n${de()}\n\n${che==='cotich'?CT:che==='khoi'?KHOI:HOC}\n\nHãy gợi ý 10 chuyện khác hẳn nhau, mỗi chuyện 3 dòng: tên phim (3–5 chữ); luật lạ & chuỗi Domino leo thang; cú lật cuối & câu chốt "Từ đó...". CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
+const lenhSua=()=>`Hãy đóng vai người đang lướt YouTube Shorts/TikTok, chưa biết gì về câu chuyện. Đọc lại kịch bản vừa viết ở trên.\n1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: câu mở đầu (0–5 giây) có nêu rõ luật lạ/tình huống gây dừng tay không, có đủ 5 nhịp leo thang Domino + cài cắm/cú lật hợp lý không, tỉ lệ lời kể nhanh & thoại ngắn có gọn không, tắt tiếng có nhìn rõ hành động/đạo cụ từng câu không, câu chốt cuối có dư âm và không sáo rỗng không.\n2. Chỉ ra câu thừa, câu chỉ đứng nói không có hình ảnh minh họa, chỗ lê thê hoặc khó hiểu.\n3. Viết lại TOÀN BỘ kịch bản cho mục nào cũng từ 8 điểm, thay các câu trừu tượng bằng hành động/đạo cụ/tương tác máy vẽ được. Giữ đúng định dạng và độ dài, chỉ dùng nơi, nhân vật, cử chỉ trong danh sách cũ, có đủ BÀI ĐĂNG. Kịch bản đặt trong một khối mã.`
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>b.innerHTML=n,2600)}
 $('l2').onclick=async()=>chep(await lenh(),$('l2'));$('l3').onclick=()=>chep(lenhY(),$('l3'));$('l5').onclick=()=>chep(lenhSua(),$('l5'))
 const datChe=k=>{che=GOI[k]?k:'ke';document.body.classList.toggle('khoi',che==='khoi');for(const x of $('loai').children)x.setAttribute('aria-pressed',String(x.dataset.k===che));$('ytuong').placeholder=GOI[che];layMau(che).catch(()=>{});doclai()};for(const x of $('loai').children)x.onclick=()=>datChe(x.dataset.k)
