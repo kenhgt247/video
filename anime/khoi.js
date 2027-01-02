@@ -13,7 +13,7 @@ function matKhoi(g,e,o){
  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),bl=cl(1-(o.nham||0),.06,1),INK='#1d1a24',MIENG='#5a1424',RANG='#fffaf2',LUOI='#e8606a';
  const cheer=e==='het',shock=e==='ngac',sad=e==='buon'||e==='khoc',angry=e==='gian',happy=e==='cuoi'||cheer,   /* cheering is joy (^^ eyes, big grin), never surprise */
  smug=e==='vua',cold=e==='lanh';
- const nx=cl(o.nx||0,-1,1)*20,ny=cl(o.ny||0,-1,1)*16,Y=556,DX=182,RX=60,RY=90,m=cl(o.m||0,0,1),nh=o.nhan&&m>.15?o.nhan:0;
+ const nx=cl(o.nx||0,-1,1)*20,ny=cl(o.ny||0,-1,1)*16,Y=525,DX=134,RX=78,RY=88,m=cl(o.m||0,0,1),nh=o.nhan&&m>.15?o.nhan:0;
  const rau=o.mauRau||(o.gia?'#a8a6b4':'#3a2a2a');
  g.lineCap='round';g.lineJoin='round';
  // painted beard sits under everything else (toy-figure style)
@@ -72,10 +72,10 @@ function matKhoi(g,e,o){
  if(o.kinhDen){
   for(const s of[-1,1]){const x=512+s*DX;g.fillStyle='#15131c';g.beginPath();g.roundRect(x-116,Y-76,232,152,36);g.fill();g.save();g.globalAlpha=.42;g.fillStyle='#ffffff';g.beginPath();g.moveTo(x-70,Y-76);g.lineTo(x-30,Y-76);g.lineTo(x-88,Y+76);g.lineTo(x-116,Y+76);g.lineTo(x-116,Y+12);g.fill();g.restore();}
   g.strokeStyle='#15131c';g.lineWidth=20;g.beginPath();g.moveTo(512-55,Y-20);g.lineTo(512+55,Y-20);g.stroke();
- }else if(o.kinh){g.strokeStyle=INK;g.lineWidth=13;for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,100,0,7);g.stroke();}g.beginPath();g.moveTo(512-82,Y-12);g.lineTo(512+82,Y-12);g.stroke();}
+ }else if(o.kinh){g.strokeStyle=INK;g.lineWidth=18;for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,108,0,7);g.stroke();}g.beginPath();g.moveTo(512-26,Y-6);g.lineTo(512+26,Y-6);g.stroke();}
  if(o.seo){g.strokeStyle='#8a3a3a';g.lineWidth=10;g.beginPath();g.moveTo(700,600);g.lineTo(800,730);g.stroke();for(const k of[0,1,2]){g.beginPath();g.moveTo(710+k*32,680-k*8);g.lineTo(755+k*32,648-k*8);g.stroke();}}
- // mouth: one filled shape (top edge, corners, bottom curve) with teeth and tongue clipped inside
- const my=818;g.strokeStyle=INK;
+ // mouth: compact cute D-smile or clean expression right under the eyes (Roblox decal proportions)
+ const my=748;g.strokeStyle=INK;
  const mo=(W,y0,top,H,tr,br,lu)=>{const p=new Path2D();p.moveTo(512-W,my+y0);p.quadraticCurveTo(512,my+y0+top,512+W,my+y0);p.bezierCurveTo(512+W*.82,my+y0+H,512-W*.82,my+y0+H,512-W,my+y0);
   g.fillStyle=MIENG;g.fill(p);g.save();g.clip(p);g.fillStyle=RANG;if(tr){const tm=my+y0+top/2;g.fillRect(512-W,tm-80,2*W,80+tr);}if(br){g.fillRect(512-W,my+y0+H*.75-br,2*W,200);}
   if(lu){g.fillStyle=LUOI;g.beginPath();g.ellipse(512,my+y0+H*.78,W*.56,Math.max(16,H*.32),0,0,7);g.fill();}g.restore();g.lineWidth=14;g.stroke(p);};
@@ -97,7 +97,6 @@ function matKhoi(g,e,o){
  if(shock||sad){const x=846,y=360;g.fillStyle='rgba(140,205,255,.95)';g.strokeStyle=INK;g.lineWidth=10;g.beginPath();g.moveTo(x,y-90);g.bezierCurveTo(x+60,y-10,x+56,y+60,x,y+62);g.bezierCurveTo(x-56,y+60,x-60,y-10,x,y-90);g.fill();g.stroke();g.fillStyle='#fff';g.beginPath();g.ellipse(x-14,y+18,10,18,-.3,0,7);g.fill();}
  if(angry){g.strokeStyle='#e0303a';g.lineWidth=18;const x=840,y=330;for(const[a,b]of[[[-1,-1],[-.3,-.3]],[[1,-1],[.3,-.3]],[[-1,1],[-.3,.3]],[[1,1],[.3,.3]]]){g.beginPath();g.moveTo(x+a[0]*56,y+a[1]*56);g.quadraticCurveTo(x,y,x+b[0]*56,y+b[1]*56);g.stroke();}}
  if(e==='het'){g.fillStyle='#fff7b0';g.strokeStyle=INK;g.lineWidth=6;for(const[x,y,r]of[[512-DX-110,Y-130,30],[512+DX+110,Y-120,26],[512+DX+70,Y+100,18]]){g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.38:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}g.closePath();g.fill();g.stroke();}}
- if(happy||e==='het'){g.strokeStyle='rgba(230,90,100,.75)';g.lineWidth=9;for(const s of[-1,1])for(let k=0;k<3;k++){g.beginPath();g.moveTo(512+s*(250+k*30)-14,676);g.lineTo(512+s*(250+k*30)+6,736);g.stroke();}}
  if(e==='khoc'){g.fillStyle='rgba(110,190,240,.9)';for(const s of[-1,1]){g.beginPath();g.roundRect(512+s*DX-18,Y+60,36,400,18);g.fill();}}
  return FC;
 }
@@ -140,7 +139,7 @@ function khoiHoa(id,mo){
  const RAU=gia?[{ria:1},{rau:2},{ria:2},{rau:3,ria:1},{}]:[{},{},{},{rau:1},{ria:2},{rau:3}],mt=nu||(v.sc||1)<.9?{}:/râu dê/.test(mo_)?{rau:3,ria:1}:/lún phún|lởm chởm/.test(mo_)?{rau:1}:/râu/.test(mo_)&&!/không râu/.test(mo_)?{rau:2,ria:2}:/ria/.test(mo_)?{ria:2}:m.ria?{}:RAU[(h>>>11)%RAU.length],tc=v.toc_||['#2a2230'];
  // plain tops get one of our prints and a pattern; special outfits (suit, apron, uniform) keep theirs
  const tron=!v.aoK||/^(tron|nam|nam_balo|nu)$/.test(v.aoK),IN=['khoi_sao','khoi_boong','khoi_nui','khoi_tui','khoi_meo','khoi_set',''],vk=tron?[0,1,2,3,5,0,4][(h>>>14)%7]|((h>>>17)%3===0?16:0):0;
- VAI[k]={...v,id:k,ten:(v.ten||id)+' (khối)',goi:[],tu:1,khoi:1,toc:9,tocK:tk,khan,pk,pkA:pk&512?['#eadba0','#a8925a']:MAU[(h>>>6)%MAU.length],pkB:['#2a2630','#0e0c12'],vanK:vk,...(tron&&IN[(h>>>20)%IN.length]?{aoK:IN[(h>>>20)%IN.length]}:{}),mat:{...m,...mt,mauRau:gia?'#d8d6e2':tc[0],kinh:0,kinhDen:0,khoi:1,nu:nu?1:0}};return k;}
+ VAI[k]={...v,id:k,ten:(v.ten||id)+' (khối)',goi:[],tu:1,khoi:1,toc:9,tocK:tk,khan,pk,pkA:pk&512?['#eadba0','#a8925a']:MAU[(h>>>6)%MAU.length],pkB:['#2a2630','#0e0c12'],vanK:vk,...(tron&&IN[(h>>>20)%IN.length]?{aoK:IN[(h>>>20)%IN.length]}:{}),mat:{...m,...mt,mauRau:gia?'#d8d6e2':tc[0],kinh:(pk&1)?1:0,kinhDen:(pk&2)?1:0,khoi:1,nu:nu?1:0}};return k;}
 function khoiVai(kb){
  kb.thieu=kb.thieu.filter(x=>x.loai!=='nguoi'); // vai nào cũng đổi sang khối được, không cần vẽ thêm người
  const da=new Set(Object.values(kb.vai).filter(id=>VAI[id]&&VAI[id].khoi));
