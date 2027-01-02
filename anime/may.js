@@ -418,7 +418,52 @@ function suKB(tl,x,v,d,ci,P,cu,am,ai){const s=(x.hien||'').normalize('NFC'),lo=s
    else if(/tin nhắn|nhắn tin|màn hình điện thoại|thông báo trên điện thoại/.test(lo)){card={k:'dt',tieu:'TIN NHẮN MỚI',chu:(qm&&qm[1])||s.replace(/^[^:]+:\s*/,'').slice(0,32)};}
    else if(/tờ thông báo|giấy báo|hóa đơn|bảng giá|biển báo/.test(lo)){card={k:'giay',tieu:/hóa đơn|bảng giá/.test(lo)?'HÓA ĐƠN':'THÔNG BÁO',chu:(qm&&qm[1])||s.slice(0,32)};}
    else if(/ví rỗng|hết tiền|trống rỗng|túi tiền|cọc tiền|tiền thưởng/.test(lo)){const rong=/rỗng|hết tiền/.test(lo);card={k:'vi',tieu:rong?'VÍ RỖNG TUẾCH':'TIỀN THƯỞNG',chu:rong?'0 ĐỒNG':'+++',rong};}
-   if(card){const t0=v+.08,t1=v+Math.max(Math.min(d,2.2),1.45);if(!tl.the.some(q=>q.ci===ci&&t0<q.t1+.3)){tl.the.push({ci,t0,t1,...card});am(t0,'giay',.55);}}}}}
+   if(card){const t0=v+.08,t1=v+Math.max(Math.min(d,2.2),1.45);if(!tl.the.some(q=>q.ci===ci&&t0<q.t1+.3)){tl.the.push({ci,t0,t1,...card});am(t0,'giay',.55);}}}
+  // Step 8C: two-character interactions — prop handoff ("đưa/tặng/trao/chia ... cho ...") and chase/run-off ("đuổi theo / chạy mất / bỏ chạy")
+  if(!/(?:không|chưa|chẳng)\s+(?:đưa|trao|tặng|chia|đuổi|rượt|chạy)/.test(lo)){
+   const hm=lo.match(/(đưa|trao|tặng|chia|gửi)\s+([^,.!?]{1,38}?)\s+(?:cho|tới|sang)\s+([^,.!?]{1,28})/u);
+   if(hm){
+    const giver=ai&&P[ai]&&P[ai].cho?ai:Object.keys(P).find(n=>P[n].cho);
+    const others=Object.keys(P).filter(n=>n!==giver&&P[n].cho&&!P[n].phu);
+    const rec=tenDau(hm[3],others)||others.find(n=>goiTen(hm[3],n,P))||others[0];
+    if(giver&&rec&&P[giver]&&P[rec]){
+     const gP=P[giver],rP=P[rec];
+     const held=[...gP.vat].reverse().find(q=>q[0]<=v+.15&&q[1]);
+     const pid=(held&&held[1])||doanDo('cầm '+hm[2])||timDo(hm[2]);
+     const tMid=v+Math.min(Math.max(d*.5,.45),1.1);
+     const dir=rP.cho.x>=gP.cho.x?1:-1,stepX=rP.cho.x-dir*.68;
+     if(Math.abs(stepX-gP.cho.x)>.12)gP.di.push({t:v+.04,d:.45,x0:gP.cho.x,x1:stepX,mai:1,buoc:1,het:v+d+.2});
+     gP.huong=-dir*.32;rP.huong=dir*.32;
+     cu(giver,v+.05,{cu:['đưa tay']});cu(rec,tMid-.08,{cu:['đưa tay'],e:'cuoi'});
+     gP.ev.push({t:v+d+.15,cu:[]});rP.ev.push({t:v+d+.15,cu:[]});
+     if(pid&&VAT[pid]){if(!held)insT(gP.vat,[Math.max(0,v-.05),pid]);insT(gP.vat,[tMid,null]);insT(rP.vat,[tMid,pid]);}
+     am(tMid,'ting',.45);
+     const ls=tl.shots[tl.shots.length-1];if(ls&&ls.ci===ci&&!ls.mayTu)ls.k='rong';
+    }
+   }
+   const cm=lo.match(/(đuổi theo|rượt theo|chạy đuổi|chạy trốn|chạy mất|bỏ chạy|vọt chạy|chạy biến)/u);
+   if(cm){
+    const act=ai&&P[ai]&&P[ai].cho?ai:Object.keys(P).find(n=>P[n].cho);
+    const others=Object.keys(P).filter(n=>n!==act&&P[n].cho&&!P[n].phu);
+    const isChase=/đuổi|rượt/.test(cm[1]);
+    if(isChase&&act&&others.length){
+     const runner=tenDau(lo.slice(cm.index),others)||others[0],chP=P[act],rnP=P[runner];
+     const dir=rnP.cho.x>=chP.cho.x?1:-1,dist=NGOAI_KB?3.4:1.9,dur=Math.max(1.0,d);
+     rnP.di=rnP.di.filter(q=>!(q.chay&&q.t>=v-.3&&q.t<=v+dur));
+     chP.di=chP.di.filter(q=>!(q.chay&&q.t>=v-.3&&q.t<=v+dur));
+     rnP.di.push({t:v+.04,d:dur,x0:rnP.cho.x,x1:rnP.cho.x+dir*dist,mai:1,chay:1,het:v+dur+.2});
+     chP.di.push({t:v+.16,d:dur,x0:chP.cho.x,x1:chP.cho.x+dir*(dist-.35),mai:1,chay:1,het:v+dur+.2});
+     cu(runner,v+.04,{cu:['chạy'],e:'ngac'});cu(act,v+.16,{cu:['chạy'],e:'gian'});
+     am(v+.08,'vut',.65);for(let k=0;k*.28<dur;k++)am(v+.1+k*.28,'buoc',.55);
+     const ls=tl.shots[tl.shots.length-1];if(ls&&ls.ci===ci&&!ls.mayTu)ls.k='rong';
+    }else if(act&&P[act]&&!P[act].di.some(q=>q.chay&&Math.abs(q.t-v)<.6)){
+     const dur=Math.max(1.0,d);
+     diChuyen(P[act],v+.05,dur,1,am,v+dur+.2,others.map(n=>P[n].cho.x));
+     cu(act,v+.05,{cu:['chạy'],e:'ngac'});
+     const ls=tl.shots[tl.shots.length-1];if(ls&&ls.ci===ci&&!ls.mayTu)ls.k='rong';
+    }
+   }
+  }}}
 // Step 8B: draw crisp comic emotion/thought icons next to character heads
 function veIconKB(g,s,t){const L=(TL_.ic||[]).filter(q=>q.ci===s.ci&&t>=q.t0&&t<=q.t1);if(!L.length)return;
  g.save();g.setTransform(1,0,0,1,0,0);
