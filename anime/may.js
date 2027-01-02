@@ -8,7 +8,7 @@ const NOI_={ // tên gọi trong kịch bản
  lang_da:['làng cổ','cây đa','giếng nước','đầu làng','cổng làng','làng quê','trong làng','ngôi làng','giếng'],nha_tranh:['nhà tranh','túp lều','căn nhà tranh','sân nhà tranh','lều tranh'],trong_nha_tranh:['trong nhà tranh','bếp lửa','trong lều','trong túp lều','bếp xưa'],rung_than:['rừng thần','rừng','khu rừng','rừng sâu','trong rừng'],ao_sen:['ao sen','đầm sen','bờ ao','ao'],ben_song:['bến sông','bờ sông','dòng sông','sông'],cho_que:['chợ quê','phiên chợ','chợ'],cung_vua:['cung vua','ngai vàng','trong cung','đại điện','hoàng cung'],san_rong:['sân rồng','trước cung điện','cung điện','sân đình','kinh thành','lễ hội'],hang_kho_bau:['hang kho báu','hang đá','hang động','hang','kho báu'],thuy_cung:['thủy cung','long cung','dưới biển','dưới nước','đáy biển'],nui_tien:['núi tiên','trên núi','cõi tiên','thiên đình','trên mây','đỉnh núi','tiên giới']};
 for(const[id,D]of Object.entries(KHO))if(D.goi&&!NOI_[id]){const x=new Set([bo(D.ten),'ký túc xá','quán trà sữa','phòng phỏng vấn']);for(const k in NOI_)NOI_[k]=NOI_[k].filter(n=>!x.has(n)||!D.goi.includes(n)&&n!==bo(D.ten));NOI_[id]=D.goi;}
 const NOI_GAN={'bệnh viện':'van_phong','phòng bệnh':'van_phong','ngân hàng':'van_phong','khách sạn':'van_phong','biệt thự':'nha_ba_chu','công trường':'xuong','xóm trọ':'phong_tro','sân thượng':'pho_dem','công viên':'cong_truong','hầm xe':'xuong','xe khách':'may_bay','taxi':'pho_dem','ô tô':'pho_dem','nhà vệ sinh':'phong_tro','vườn':'san_nha_que','suối':'ben_song','đền':'lang_da','chùa':'lang_da','miếu':'lang_da'};
-const AMB={san_nha_que:'que',canh_dong:'que',lang_da:'que',nha_tranh:'que',ao_sen:'que',ben_song:'que',rung_than:'dem',nui_tien:'que',san_bay:'san_bay',may_bay:'may_bay',pho_dem:'pho',cho_que:'pho',ga_tau:'pho',cong_truong:'que',xuong:'xuong',quan_mi:'bep',phong_tro:'mua',phong_giat:'xuong',trong_nha_tranh:'dem',bai_bien:'bien'};
+const AMB={san_nha_que:'que',canh_dong:'que',lang_da:'que',nha_tranh:'que',ao_sen:'que',ben_song:'que',rung_than:'dem',nui_tien:'que',san_bay:'san_bay',may_bay:'may_bay',pho_dem:'pho',cho_que:'pho',ga_tau:'pho',cong_truong:'que',xuong:'xuong',quan_mi:'bep',phong_tro:'mua',phong_giat:'xuong',trong_nha_tranh:'dem',bai_bien:'bien',vuon_cay:'que',ngo_xom:'que',san_bong:'san_bong'};
 function timNoi(s){s=bo(s);if(KHO[s])return{id:s};let b=null,d=0;for(const[id,L]of Object.entries(NOI_))for(const n of[bo(KHO[id].ten),...L]){const k=n.length+(KHO[id].tu?.5:0);if(k>d&&coTu(s,n)){d=k;b=id;}}if(b)return{id:b};for(const[n,id]of Object.entries(NOI_GAN))if(coTu(s,n))return{id,gan:n};return null;}
 const timBuoi=(s,id)=>{s=bo(s);const w=/đêm|tối|khuya/.test(s)?'dem':/chiều|hoàng hôn/.test(s)?'chieu':/sáng|trưa|ban ngày|bình minh/.test(s)?'sang':null,B=KHO[id].buoi;const v=w==='dem'?'nha':'nhaSang';return w&&B.includes(w)?w:w&&B.includes(v)?v:B[0];};
 // đoán nét mặt, cử chỉ từ lời khi kịch bản không ghi
@@ -176,7 +176,7 @@ function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],n
    if(x.k==='dung'){let L=tl.shots[tl.shots.length-1];if(!L||L.k==='phan')return;const a=x.ten||kb.ke;const e=kb.khoi?1.25:1.5;
     // blocky: freeze the latest scene shot that shows the named person (the one just before may be a title card of someone else)
     if(kb.khoi&&a){const B=[...tl.shots].reverse().find(q=>q.ci===ci&&['rong','trung','can','nhom'].includes(q.k)&&(q.ai||[]).includes(a));if(B)L=B;}
-    shot(t,t+e,{k:'dung',tf:Math.max(L.t0,Math.min(t,L.t1)-.06),ai:a?[a]:[],txt:x.s});am(t,'scratch',1);t+=e;return;}
+    shot(t,t+e,{k:'dung',tf:Math.max(L.t0,Math.min(t,L.t1)-.06),ai:a?[a]:[],txt:x.s});am(t,'scratch',1);if(kb.khoi)am(t+.04,'dau',.75);t+=e;return;}
    if(x.k==='tua'){if(t-t0<.5)return;const e=kb.khoi?1.4:1.7;shot(t,t+e,{k:'tua',a:t0+.1,b:t-.05,txt:x.s});am(t,'tua',1);t+=e;return;}
    if(x.k==='ket'){const d=x.i!==undefined?dai[x.i]||0:0,e=kb.khoi?(d?Math.max(1.3,d+.5):1.6):3.4;shot(t,t+e,{k:'ket',s:x.s});am(t,'ting',.8);if(d)tl.noi.push({t:t+.28,i:x.i});if(kb.khoi)for(const p of Object.values(P))if(p.cho)p.ev.push({t:t+.15+.12*(p.s%3),cu:['vẫy tay']});t+=e;return;}
    // câu có tiếng
@@ -187,7 +187,7 @@ function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],n
      const giu=['gọi điện','quỳ','ngồi','bê bát','ăn','xem điện thoại','làm việc','khoanh tay'];const hienTai=[...p.ev].reverse().find(q=>q.cu.length);if(!hienTai||!giu.includes(hienTai.cu[0]))p.ev.push({t:v+d+.15,cu:[]});
      const sl=co_().length;let k=sl>1?(dem===0?'rong':['nhom','can','trung','can'][dem%4]):['trung','can'][dem%2];if(['khoc','ngac','gian'].includes(e)&&dem>0)k='can';if(k==='can'&&truoc==='can'+x.ai)k='trung';truoc=k+x.ai;
      if(d>4.6&&k!=='can'){const m=v+d*.52;shot(y0,m,{k,ai:[x.ai]});shot(m,het,{k:'can',ai:[x.ai]});truoc='can'+x.ai;}else shot(y0,het,{k,ai:[x.ai]});dem++;t=het;
-     if(e==='ngac')am(y0,'dau',.6);if(kb.khoi)suKB(tl,x,v,d,ci,P,cu,am,x.ai);return;}
+     if(e==='ngac')am(y0,'dau',.6);else if(kb.khoi){if(e==='gian')am(y0,'dau',.55);else if(e==='cuoi'&&/[!]/.test(x.hien))am(y0,'ting',.45);else if(/[?]/.test(x.hien))am(y0,'bup',.45);}if(kb.khoi)suKB(tl,x,v,d,ci,P,cu,am,x.ai);return;}
    // lời kể
    if(bang&&!x.nguoi&&!x.hinh){shot(y0,het,{k:'bang',b:bang});t=het;return;}bang=null;
    if(x.xoay){shot(y0,Math.min(het,y0+1.5),{k:'xoay',chu:x.xoay});am(y0,'vut',1);if(het>y0+1.6)shot(y0+1.5,het,{k:'rong'});t=het;return;}
@@ -211,7 +211,8 @@ function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],n
   for(const p of Object.values(P)){p.ev.sort((a,b)=>a.t-b.t);p.vat.sort((a,b)=>a[0]-b[0]);if(ke){const h=p.hien[p.hien.length-1],L=tl.shots[tl.shots.length-1];if(h&&h[1]>=L.t0+.05)h[1]=1e9;const h0=p.hien[0];if(h0&&h0[0]<t0+.2)h0[0]=t0;}p.ev.sort((a,b)=>a.t-b.t);p.mat.sort((a,b)=>a[0]-b[0]);if(!p.ev.length)p.ev.push({t:t0-1,cu:[]});}
   for(const s of tl.shots)if(s.ci===ci&&haiNoi){const a=(s.ai||[]).find(a=>P[a]);s.ben=a&&benB(a)?1:0;if(s.ai)s.ai=s.ai.filter(a=>!P[a]||benB(a)===!!s.ben);}if(haiNoi)for(const p of Object.values(P))if(!p.ev.some(e=>e.cu.includes('gọi điện')))p.ev=[{t:t0-1,cu:['gọi điện']}];else p.ev=p.ev.filter(e=>e.cu.length&&!e.cu.includes('nói'));
   if(kb.khoi)dienCanhKB(kb,c,P,tl,dai,haiNoi,ke);
-  tl.canh.push({bien:c.bien,noi:c.noi,noiSau:(kb.canh[ci+1]||{}).noi,t0,t1:t,id:c.id,b:c.b,hai:haiNoi&&{id:haiNoi.id,b:KHO[haiNoi.id].buoi[0]},P,amb:c.b==='dem'&&AMB[gocCanh(c.id)]==='que'?'dem':AMB[gocCanh(c.id)]||(D.ngoaiTroi?c.b==='dem'?'dem':'que':'phong')});});
+  const coMua=(tl.tt||[]).some(w=>w.ci===ci&&w.k==='mua_troi');
+  tl.canh.push({bien:c.bien,noi:c.noi,noiSau:(kb.canh[ci+1]||{}).noi,t0,t1:t,id:c.id,b:c.b,hai:haiNoi&&{id:haiNoi.id,b:KHO[haiNoi.id].buoi[0]},P,amb:coMua?'mua':c.b==='dem'&&AMB[gocCanh(c.id)]==='que'?'dem':AMB[gocCanh(c.id)]||(D.ngoaiTroi?c.b==='dem'?'dem':'que':'phong')});});
  // blocky: short-form pacing, a new shot about every second (only the first piece keeps the zoom punch and the script's camera word);
  // a dialogue shot with others around gets a reaction cut of a listener near its end (never over a big action)
  if(kb.khoi){const R=[],CAT=new Set(['rong','trung','can','nhom']);let j=0,pr=0,lr=-9;const nghe_=(s,t)=>{const c=tl.canh[s.ci];if(!c||c.hai||!s.ai||s.ai.length!==1)return null;const me=c.P[s.ai[0]];if(!me||!me.noi.some(([a,b])=>a<t+.4&&b>t+.2)||me.ev.some(e=>e.t>t-.5&&e.t<t+1.2&&e.cu.some(k=>!BUOC_OK.has(k))))return null;const O=Object.values(c.P).filter(p=>p!==me&&!p.phu&&p.cho&&p.hien.some(([a,b])=>a<=t&&b>t+.3));if(!O.length)return null;const n_=me.noi.find(([a,b])=>a<t+.4&&b>t+.2),nm=n_&&tenDau(n_[2],O.map(p=>p.ten));if(nm)return nm;const x=me&&me.cho?me.cho.x:0;return O.sort((a,b)=>Math.abs(a.cho.x-x)-Math.abs(b.cho.x-x))[(pr>>1)%O.length].ten;};
@@ -390,9 +391,9 @@ function suKB(tl,x,v,d,ci,P,cu,am,ai){const s=(x.hien||'').normalize('NFC'),lo=s
  if(mm&&!M.some(m=>m.k==='bien')){const id=timDo(mm[3]);if(id&&VAT[id]&&VAT[id].cam!=='dat'){const co=tl.dan.filter(o=>o.ci===ci&&o.id===id).length,n=Math.min(30,demSo(mm[0])||1);if(n>co+1)sinh(id,n-co,v+.1,0);}}vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo);
  // text-triggered weather overlays for blocky world (wind+leaves, rain, warm sunbeams)
  if(KB_.khoi){if(!tl.tt)tl.tt=[];const addTT=k=>{const t0=Math.max(0,v-.15),t1=v+Math.max(d,1.4)+1.4,prev=tl.tt.find(w=>w.ci===ci&&w.k===k&&t0<=w.t1+.35);if(prev)prev.t1=Math.max(prev.t1,t1);else tl.tt.push({k,ci,t0,t1});};
-  if(/gió\s*(thổi|lùa|cuốn|mạnh|lớn|to|lạnh|rít|giật|nhẹ|mát|ùa)|cơn gió|lốc xoáy|bão tố/.test(lo))addTT('gio');
+  if(/gió\s*(thổi|lùa|cuốn|mạnh|lớn|to|lạnh|rít|giật|nhẹ|mát|ùa)|cơn gió|lốc xoáy|bão tố/.test(lo)){addTT('gio');am(v,'vut_nhe',.55);}
   if((/trời mưa|đổ mưa|mưa to|mưa rào|mưa phùn|mưa rơi|mưa tầm tã|mưa xối xả|cơn mưa|dầm mưa|ướt mưa|mưa gió/.test(lo))&&!/mưa\s+(cá|dép|gối|quả|trái|sầu riêng|xoài|dừa|mít|cam|táo|tiền|hoa)/.test(lo))addTT('mua_troi');
-  if(/nắng\s*(gắt|chói|vàng|ấm|sáng|rực|đẹp|nhẹ|lên|chiếu|xuyên)|ánh nắng|nắng mai|bình minh|hoàng hôn/.test(lo))addTT('nang');}}
+  if(/nắng\s*(gắt|chói|vàng|ấm|sáng|rực|đẹp|nhẹ|lên|chiếu|xuyên)|ánh nắng|nắng mai|bình minh|hoàng hôn/.test(lo)){addTT('nang');am(v,'ting_ting',.45);}}}
 // Blocky weather overlays: wind+leaves (gio), angled rain (mua_troi), warm sunbeams (nang)
 function veThoiTietKB(g,s,t){const L=(TL_.tt||[]).filter(w=>w.ci===s.ci&&t>=w.t0&&t<=w.t1);if(!L.length)return;
  const h0=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};

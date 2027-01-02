@@ -260,6 +260,13 @@ def nen_tieng(loai, d):
             i = int(rg.uniform(0, max(.1, d - 1)) * SR); z = t_(.32); f = rg.uniform(1500, 1900)
             s = np.sin(2 * np.pi * np.cumsum(f * (1 - .35 * z / .32)) / SR) * np.sin(np.pi * z / .32) * .02; e = min(n, i + len(s)); y[i:e] += s[:e - i]
     elif loai == 'bep': y += on(d, 1500, 7000) * .035 + on(d, 100, 600) * .04
+    elif loai == 'san_bong':
+        # open-field ambience: soft crowd murmur + light breeze + occasional distant whistle chirp
+        y += on(d, 220, 1400) * (.045 + .02 * np.sin(2 * np.pi * .28 * t)) + on(d, 1400, 4200) * .012
+        for _ in range(max(1, int(d / 6))):
+            i = int(rg.uniform(.4, max(.5, d - .5)) * SR); z = t_(.16)
+            s = np.sin(2 * np.pi * (2850 * z + 140 * np.sin(2 * np.pi * 24 * z))) * np.sin(np.pi * z / .16) * .018
+            e = min(n, i + len(s)); y[i:e] += s[:max(0, e - i)]
     k = min(int(.3 * SR), n // 3); y[:k] *= np.linspace(0, 1, k); y[-k:] *= np.linspace(1, 0, k); return y
 
 def tron_tieng(tl, giong, nhac, vol, work):
