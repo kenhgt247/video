@@ -170,11 +170,12 @@ vec2 map(vec3 p){
  }
  return r;}
 // KHỐI ĐỒ CHƠI: đầu, thân, tay chân là hộp bo góc. TK: kiểu tóc khối.
+float segT(vec3 p,vec3 a,vec3 b){vec3 e=b-a;return clamp(dot(p-a,e)/max(dot(e,e),1e-5),0.,1.);}
 float sb(vec3 p,vec3 a,vec3 b,vec2 r,float rr,float ea,float eb,vec3 X){vec3 d=b-a;float L=max(length(d),1e-4);d/=L;vec3 R=abs(dot(d,X))>.85?vec3(0,0,1)*TM:X;vec3 z=normalize(cross(R,d)),x=cross(d,z),q=p-a;return bx(vec3(dot(q,x),dot(q,d)-(L+eb-ea)*.5,dot(q,z)),vec3(r.x,(L+ea+eb)*.5,r.y),rr);}
 float cpT(vec3 p,vec3 a,vec3 b,float ra,float rb){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(ra,rb,h);}
 float elK(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/max(k1,1e-4);}
-// big toy head: the whole head (hair, hats, glasses) is built in a space scaled by HS, chin kept on the neck
-const float HS=1.24,HY=-.0258;
+// R6 Roblox proportions: standard toy head scale seated snugly on torso
+const float HS=1.08,HY=-.062;
 vec3 hK(vec3 p){return (HM*(p-J[2])-vec3(0,HY,0))/HS;}
 // sculpted (soft) hair for blocky heads: a puffy cap plus locks, kept off the face
 float tocMem(vec3 h,int k){
@@ -196,8 +197,8 @@ float tocMem(vec3 h,int k){
  if(k==21){t=elK(h-vec3(0,.085,-.03),vec3(.27,.215,.27));t=sm(t,elK(h-vec3(0,.21,-.02),vec3(.22,.10,.24)),.06);}
  if(k!=24)t=min(t,shell);t=max(t,-max(.105-h.z,h.y-.10));t=max(t,min(h.z-.232,.16-h.y));if(k!=15&&k!=20)t=max(t,cut-h.y);else t=max(t,-.36-h.y);
  return t;}
-// Classic R6 cylindrical-squircle head: round horizontally with softly bevelled top & bottom caps
-float headR6(vec3 h){vec2 d=vec2(length(h.xz)-.155,abs(h.y)-.135);return length(max(d,0.))+min(max(d.x,d.y),0.)-.068;}
+// Classic Roblox R6 cylindrical head: round horizontally with softly bevelled top & bottom caps
+float headR6(vec3 h){vec2 d=vec2(length(h.xz)-.145,abs(h.y)-.118);return length(max(d,0.))+min(max(d.x,d.y),0.)-.058;}
 vec2 mapKhoi(vec3 p){
  vec2 r=vec2(9.,0.);
  vec3 h=hK(p);float hb=length(h)-.62;
@@ -235,40 +236,43 @@ vec2 mapKhoi(vec3 p){
   }
  }
  r.x*=HS;
- // R6-style blocky plastic proportions: crisp 2:2:1 torso, thick rectangular arms & legs, flat painted-sole feet
- vec3 b=TM*(p-J[0]);float w=.205+BL*.30,dz=.118+BL*.45;
- float bb=length(b-vec3(0,.25,0))-.62;
+ // Classic Roblox R6 6-part rig: sharp 2:2:1 box torso, straight single-block rectangular arms & legs with crisp seams
+ vec3 b=TM*(p-J[0]);float w=.225+BL*.18,dz=.115+BL*.22;
+ float bb=length(b-vec3(0,.25,0))-.64;
  if(bb>.12)r=u(r,bb,2.);else{
-  r=u(r,bx(b-vec3(0,.25,BL*.15),vec3(w,.285,dz),.016),2.);
-  r=u(r,bx(b-vec3(0,.575,0),vec3(.076,.055,.074),.024),1.);
-  r=u(r,bx(b-vec3(0,-.045,BL*.08),vec3(.202,.075,.118+BL*.18),.016),3.);
-  if((VK&16)!=0){vec3 cq=vec3(abs(b.x),b.yz)-vec3(.058,.512,dz+BL*.15+.006);cq.xy=mat2(.8,-.6,.6,.8)*cq.xy;r=u(r,bx(cq,vec3(.056,.03,.012),.008),8.);}
-  if(AP>.5){float zf=dz+BL*.15,ap=bx(b-vec3(0,.355,zf+.004),vec3(.115,.11,.014),.010);ap=min(ap,bx(b-vec3(0,.04,max(zf,.10+BL*.28)+.004),vec3(.165,.205,.014),.018));ap=min(ap,bx(b-vec3(0,.235,BL*.15),vec3(w+.010,.022,dz+.010),.006));vec3 ba=vec3(abs(b.x),b.yz);ap=min(ap,bx(ba-vec3(.082,.50,zf-.004),vec3(.016,.05,.014),.006));r=u(r,ap,11.);}
-  if(BP>.5||(PK&64)!=0){float mb=(PK&64)!=0?14.:6.;vec3 bb=b-vec3(0,.29,-dz-.075);r=u(r,bx(bb,vec3(.135,.175,.07),.030),mb);r=u(r,bx(bb-vec3(0,-.07,-.075),vec3(.10,.07,.025),.018),mb);vec3 ba=vec3(abs(b.x),b.yz);r=u(r,bx(ba-vec3(.085,.33,BL*.15),vec3(.022,.205,dz+.012),.008),15.);}
-  if((PK&128)!=0){r=u(r,bx(b-vec3(0,.525,BL*.1),vec3(w+.008,.035,dz+.02),.025),14.);r=u(r,bx(b-vec3(.075,.39,dz+BL*.15+.025),vec3(.038,.11,.014),.010),14.);}
-  if((PK&256)!=0){vec2 q=mat2(.85,.52,-.52,.85)*(b.xy-vec2(0,.29));r=u(r,bx(vec3(q.x,q.y,b.z-BL*.15),vec3(.02,.34,dz+.012),.008),15.);r=u(r,bx(b-vec3(.10,.0,max(dz+BL*.15,.10+BL*.28)+.035),vec3(.075,.06,.032),.018),14.);}
-  if(VY>.01){float y1=VY-J[0].y,hh=max(.02,(.07-y1)*.5);r=u(r,bx(b-vec3(0,.07-hh,0),vec3(.225,hh,.145),.022),2.);}
+  r=u(r,bx(b-vec3(0,.265,0.),vec3(w,.275,dz),.008),2.);
+  r=u(r,bx(b-vec3(0,.575,0),vec3(.078,.085,.078),.020),1.);
+  if((VK&16)!=0){vec3 cq=vec3(abs(b.x),b.yz)-vec3(.062,.515,dz+.006);cq.xy=mat2(.8,-.6,.6,.8)*cq.xy;r=u(r,bx(cq,vec3(.056,.03,.010),.005),8.);}
+  if(AP>.5){float ap=bx(b-vec3(0,.355,dz+.005),vec3(.12,.11,.008),.005);ap=min(ap,bx(b-vec3(0,.06,dz+.005),vec3(.175,.195,.008),.006));ap=min(ap,bx(b-vec3(0,.235,0.),vec3(w+.008,.020,dz+.008),.004));r=u(r,ap,11.);}
+  if(BP>.5||(PK&64)!=0){float mb=(PK&64)!=0?14.:6.;vec3 bb=b-vec3(0,.29,-dz-.075);r=u(r,bx(bb,vec3(.145,.185,.07),.014),mb);r=u(r,bx(bb-vec3(0,-.07,-.075),vec3(.105,.07,.025),.010),mb);vec3 ba=vec3(abs(b.x),b.yz);r=u(r,bx(ba-vec3(.09,.33,0.),vec3(.022,.205,dz+.010),.005),15.);}
+  if((PK&128)!=0){r=u(r,bx(b-vec3(0,.525,0.),vec3(w+.008,.035,dz+.018),.012),14.);r=u(r,bx(b-vec3(.08,.39,dz+.022),vec3(.038,.11,.010),.006),14.);}
+  if((PK&256)!=0){vec2 q=mat2(.85,.52,-.52,.85)*(b.xy-vec2(0,.29));r=u(r,bx(vec3(q.x,q.y,b.z),vec3(.02,.34,dz+.010),.005),15.);r=u(r,bx(b-vec3(.11,.0,dz+.032),vec3(.075,.06,.030),.010),14.);}
+  if(VY>.01){float y1=VY-J[0].y,hh=max(.02,(.07-y1)*.5);r=u(r,bx(b-vec3(0,.07-hh,0),vec3(.232,hh,.135),.008),2.);}
  }
- float ba=min(length(p-J[4]),length(p-J[7]))-.45;if(HC>3.5)ba=min(ba,length(p-BW-vec3(0,.05,0))-.24);
+ float ba=min(length(p-J[4]),length(p-J[7]))-.52;if(HC>3.5)ba=min(ba,length(p-BW-vec3(0,.05,0))-.24);
  if(ba>.10){if(ba<r.x)r=vec2(ba,1.);}else{
-  vec3 X=vec3(1,0,0)*TM,dT=normalize(J[5]-J[4]),dP=normalize(J[8]-J[7]);
-  // thick bevelled rectangular arms with flat block ends (no separate sculpted hands/fingers)
-  r=u(r,min(sb(p,J[3],J[4],vec2(.092,.094),.014,.078,.03,X),sb(p,J[6],J[7],vec2(.092,.094),.014,.078,.03,X)),2.);
-  r=u(r,min(sb(p,J[4],J[5]+dT*.09,vec2(.090,.092),.014,.02,0.,X),sb(p,J[7],J[8]+dP*.09,vec2(.090,.092),.014,.02,0.,X)),TD>.5?2.:1.);
+  vec3 X=vec3(1,0,0)*TM,dT=normalize(J[5]-J[3]),dP=normalize(J[8]-J[6]);
+  // Rigid single-block rectangular R6 arms (1:2:1 ratio: half torso width, full torso depth)
+  vec3 aT0=J[3]-dT*.075,aT1=J[3]+dT*.49,aP0=J[6]-dP*.075,aP1=J[6]+dP*.49;
+  float armL=sb(p,aT0,aT1,vec2(.112,.115),.008,0.,0.,X),armR=sb(p,aP0,aP1,vec2(.112,.115),.008,0.,0.,X);
+  float tL=segT(p,aT0,aT1),tR=segT(p,aP0,aP1);
+  float mL=(TD>.5||tL<.44)?2.:1.,mR=(TD>.5||tR<.44)?2.:1.;
+  r=u(r,armL,mL);r=u(r,armR,mR);
   r=camDo(p,r);
  }
  float bq=p.y-J[0].y-.16;if(bq>.10){if(bq<r.x)r=vec2(bq,3.);}else{
   vec3 X=vec3(1,0,0)*TM;float lm=VY>.01?1.:3.;
-  // thick side-by-side rectangular legs terminating in flat bevelled blocks with a thin painted shoe/slipper sole
-  r=u(r,min(sb(p,J[9],J[10],vec2(.095,.102),.014,.05,.03,X),sb(p,J[12],J[13],vec2(.095,.102),.014,.05,.03,X)),VY>.01?1.:3.);
-  r=u(r,min(sb(p,J[10],J[11]+vec3(0,-.04,0),vec2(.094,.100),.014,.02,0.,X),sb(p,J[13],J[14]+vec3(0,-.04,0),vec2(.094,.100),.014,.02,0.,X)),lm);
-  r=u(r,min(sb(p,J[11]+vec3(0,-.095,0),J[11]+vec3(0,-.042,0),vec2(.096,.102),.012,0.,0.,X),sb(p,J[14]+vec3(0,-.095,0),J[14]+vec3(0,-.042,0),vec2(.096,.102),.012,0.,0.,X)),4.);
+  // Rigid single-block rectangular R6 legs (1:2:1 ratio matching torso width & depth, crisp center seam)
+  vec3 dLT=normalize(J[11]-J[9]),dLP=normalize(J[14]-J[12]);
+  vec3 lT0=J[9]-dLT*.02,lT1=J[11]+vec3(0,-.085,0),lP0=J[12]-dLP*.02,lP1=J[14]+vec3(0,-.085,0);
+  float legL=sb(p,lT0,lT1,vec2(.110,.115),.008,0.,0.,X),legR=sb(p,lP0,lP1,vec2(.110,.115),.008,0.,0.,X);
+  float sL=segT(p,lT0,lT1),sR=segT(p,lP0,lP1);
+  r=u(r,legL,sL>.88?4.:lm);r=u(r,legR,sR>.88?4.:lm);
   r=ghe(p,r);
  }
  return r;}
 vec3 nor(vec3 p,float E){vec2 e=vec2(E,-E);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
 float lnK(float d,float w){return 1.-smoothstep(w*.45,w,abs(d));}
-float segT(vec3 p,vec3 a,vec3 b){vec3 e=b-a;return clamp(dot(p-a,e)/dot(e,e),0.,1.);}
 float segD(vec3 p,vec3 a,vec3 b){return length(p-a-(b-a)*segT(p,a,b));}
 // Clean plastic toy cloth patterns (R6 style: vivid flat prints, no dark sketchy ink folds)
 vec3 vanK(vec3 col,vec3 p,vec3 n,int mi,vec3 bp,float li,vec3 a,vec3 sh){

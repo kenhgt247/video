@@ -81,7 +81,7 @@ function tuThe(P,t){const g=dung(t,P.s),CT=P.vat?P.vat(t):null,K_=CT&&CT.tay||{}
 // feelings show in the whole body, and big actions get an anticipation crouch. Pure function of t (dien() samples it 3x).
 const TAY_RANH=new Set(['nói','gật đầu','lắc đầu','thở dài']),CU_LON=new Set(['bay vút','nhảy','nhảy mừng','té ngửa','ngã','đấm','cú đá','đạp','trèo','ném lên','chặt','bay','đẩy','tát','giơ tay','lăn','hắt hơi','vỗ tay']);
 const xung=(x,a=.1,b=4)=>x<0?0:x<a?Math.sin(1.5708*x/a):Math.exp(-(x-a)*b); // fast rise, smooth decay
-function dienKhoi(P,t,d,hc,V){d.vx=.268;d.cx=.1;/* broad toy-block shoulders and hips (the body shader is wider too) */const s=P.s||0,R1=i=>{const z=Math.sin(i*127.1+s*311.7)*43758.5453;return z-Math.floor(z);},tay=(a,dy,dz,dx)=>{a[0]+=dx;a[1]+=dy;a[2]+=dz;};
+function dienKhoi(P,t,d,hc,V){d.vx=.345;d.cx=.116;/* classic R6 1:2:1 shoulder & leg block spacing with visible seams */const s=P.s||0,R1=i=>{const z=Math.sin(i*127.1+s*311.7)*43758.5453;return z-Math.floor(z);},tay=(a,dy,dz,dx)=>{a[0]+=dx;a[1]+=dy;a[2]+=dz;};
  let cur=null;for(const e of P.ev){if(e.t>t)break;cur=e.cu;}
  const ranh=!hc&&!d.gh&&!(P.vat&&P.vat(t))&&(!cur||!cur.length||cur.every(k=>TAY_RANH.has(k)))&&!(V&&V.w>.05);
  // idle: weight shift, sway and glances, each person on their own seed so nobody moves in sync

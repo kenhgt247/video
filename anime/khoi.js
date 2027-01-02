@@ -111,15 +111,15 @@ function matKhoi(g,e,o){
  K('khoi_em_gai','Em gái (khối)',['em gái khối','em gái (khối)','bé khối'],
   {tocK:20,nu:1,pk:256,pkA:mk('#ffd23a','#c0841a'),pkB:mk('#b0386a'),toc_:mk('#7a4226','#3a1c14'),khan:mk('#ff6f9e','#b0386a'),ao:mk('#a77ae0','#5c3c9c'),co:mk('#fff4f8'),vanK:3,vay:.40,giay:mk('#ff8ab0','#b04a7a'),giong:'Quỳnh Anh',sc:.78,mat:{nu:1}});
  K('khoi_ban_than','Bạn thân (khối)',['bạn thân khối','bạn thân (khối)'],
-  {tocK:17,pk:32,pkA:mk('#ffd23a','#c0841a'),pkB:mk('#e8b020','#9a6a14'),toc_:mk('#2a2026','#100a0e'),da:['#eab084','#a06248'],khan:mk('#ffd23a','#c0841a'),ao:mk('#3a8ae8','#1f4c9e'),co:mk('#ffffff','#a8b0d8'),vanK:1,quan:mk('#c9a86e','#806844'),giay:mk('#e8453a','#8a2030'),giong:'Quốc Tuấn',sc:1.02});
+  {tocK:2,pk:32,pkA:mk('#ffd23a','#c0841a'),pkB:mk('#e8b020','#9a6a14'),toc_:mk('#2a2026','#100a0e'),da:['#eab084','#a06248'],khan:mk('#ffd23a','#c0841a'),ao:mk('#3a8ae8','#1f4c9e'),co:mk('#ffffff','#a8b0d8'),vanK:1,quan:mk('#c9a86e','#806844'),giay:mk('#e8453a','#8a2030'),giong:'Quốc Tuấn',sc:1.02});
  K('khoi_me','Mẹ (khối)',['mẹ khối','mẹ (khối)'],
-  {tocK:18,nu:1,toc_:mk('#3a2626','#1a1012'),ao:mk('#e8604a','#a23a3a'),aoK:'hoa',co:mk('#f8e8d8'),vanK:16,tapde:1,tap:mk('#f6ecd2','#b0a07c'),quan:mk('#3a3a5a','#1e1e34'),giay:mk('#6a4a3a'),giong:'Đoan Trang',sc:.96,mat:{nu:1}});
+  {tocK:5,nu:1,toc_:mk('#281c1e','#120b0d'),ao:mk('#e8604a','#a23a3a'),aoK:'hoa',co:mk('#f8e8d8'),vanK:16,tapde:1,tap:mk('#f6ecd2','#b0a07c'),quan:mk('#3a3a5a','#1e1e34'),giay:mk('#6a4a3a'),giong:'Đoan Trang',sc:.96,mat:{nu:1}});
  K('khoi_ke_xau','Kẻ xấu (khối)',['kẻ xấu khối','kẻ xấu (khối)','trùm khối'],
   {tocK:21,toc_:mk('#1a1a22','#060608'),da:['#f0c8a0','#a87866'],ao:mk('#2c2c38','#101018'),aoK:'ca_vat',co:mk('#8a8aa0','#4a4a60'),vanK:4,taydai:1,quan:mk('#24242e','#0e0e16'),giay:mk('#1a1a22','#060608'),giong:'Adam bựa',sc:1.06,pk:18,pkA:mk('#3a3a48','#16161e'),pkB:mk('#15131c'),mat:{seo:1}});
  K('khoi_ong_chu','Ông chủ (khối)',['ông chủ khối','ông chủ (khối)','sếp khối'],
   {tocK:21,toc_:mk('#b4b2bf','#6a687e'),bung:.16,ao:mk('#4a5a8a','#24305a'),aoK:'vest',co:mk('#fbfbff'),taydai:1,quan:mk('#2e3550','#161a30'),giay:mk('#3a2a2a','#1a1010'),giong:'Phạm Tuyên',sc:1.06,pk:1,pkB:mk('#d8b04a','#8a6a2a'),mat:{ria:2,gia:1}});
  K('khoi_ba','Bà (khối)',['bà khối','bà (khối)'],
-  {tocK:23,nu:1,toc_:mk('#e4e2ec','#9a98ae'),da:['#f6cfa0','#b8806a'],ao:mk('#5a8a6a','#2c5040'),aoK:'khoi_tui',co:mk('#f4e6c0','#b0a070'),vanK:2|16,taydai:1,quan:mk('#3a3448','#1c1826'),giay:mk('#8a4a3a','#4a2420'),giong:'Đoan Trang',sc:.88,pk:1,pkB:mk('#c89a3a','#7a5a1a'),mat:{nu:1,gia:1,mauMat:'#4a5a7a'}});
+  {tocK:5,nu:1,toc_:mk('#e4e2ec','#9a98ae'),da:['#f6cfa0','#b8806a'],ao:mk('#5a8a6a','#2c5040'),aoK:'khoi_tui',co:mk('#f4e6c0','#b0a070'),vanK:2|16,taydai:1,quan:mk('#3a3448','#1c1826'),giay:mk('#8a4a3a','#4a2420'),giong:'Đoan Trang',sc:.88,pk:1,pkB:mk('#c89a3a','#7a5a1a'),mat:{nu:1,gia:1,mauMat:'#4a5a7a'}});
  K('khoi_ong','Ông (khối)',['ông khối','ông (khối)'],
   {tocK:8,toc_:mk('#dcdae6','#8e8ca4'),da:['#f0c096','#a8745e'],ao:mk('#c8904a','#7a5228'),aoK:'khoi_tui',co:mk('#f4ecd8'),vanK:16,quan:mk('#4a4a40','#24241c'),giay:mk('#3a2a22','#1a1010'),giong:'Phạm Tuyên',sc:.98,pk:0,mat:{gia:1,rau:2,ria:2,mauRau:'#d4d2de'}});
 }
@@ -133,7 +133,7 @@ const PK_TU=[[/nón lá/,512],[/mũ bảo hiểm|nón bảo hiểm/,1024],[/băn
 function pkTu(s){s=(s||'').normalize('NFC').toLowerCase();let p=0,hat=0;for(const[r,b]of PK_TU)if(r.test(s)){if(b===1&&p&2)continue;if(b&MU_KHOI){if(hat)continue;hat=1;}p|=b;s=s.replace(r,' ');}return p;}
 function khoiHoa(id,mo){
  const pt=pkTu(mo),k='khoi_'+id+(pt?'_'+pt:'');if(VAI[k])return k;const v=VAI[id]||VAI.nam,nu=!!v.nu,h=[...id].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
- const mo_=((mo||'')+' '+(v.ten||'')).normalize('NFC').toLowerCase(),gia=/ông|bà|cụ|già|lão|bạc/.test(mo_),T=nu?(gia?[23,18,5,23]:[15,16,18,20,22,17,3,11]):(gia?[8,21,9,23,0]:[13,14,17,19,21,22,24,9,10]),tk=T[h%T.length],khan=v.khan||(tk===6?['#e8453a','#8a2030']:['#ff6f9e','#b0386a']),m=v.mat||{};
+ const mo_=((mo||'')+' '+(v.ten||'')).normalize('NFC').toLowerCase(),gia=/ông|bà|cụ|già|lão|bạc/.test(mo_),T=nu?(gia?[5,11,3]:[3,4,5,10,11,15,20]):(gia?[8,1,9,0]:[1,2,7,9,10,13,14,22]),tk=T[h%T.length],khan=v.khan||(tk===6?['#e8453a','#8a2030']:['#ff6f9e','#b0386a']),m=v.mat||{};
  let pk=pt||((m.kinh?1:0)|(m.kinhDen?2:0)|(v.mu&&tk!==6?4:0));if(pk&MU_KHOI&&tk===6)pk&=~4;if(!pk){const P=[0,0,1,32,64,128,256,2048];pk=P[(h>>>3)%P.length];}
  const MAU=[['#e8453a','#8a2030'],['#3a8ae8','#1f4c9e'],['#ffd23a','#c0841a'],['#3cc46a','#1c7448'],['#a77ae0','#5c3c9c']];
  // no hat unless the description names one. Face hair for grown men: from the description, else older ones more often; colour follows the hair
