@@ -1,0 +1,20 @@
+{"ten":"Trượt visa du học Đài Loan, mất bao nhiêu tiền?",
+"giong":{"me":"Đoan Trang","tv":"Hải Đăng","nam":"Adam bựa"},
+"loi":[
+{"id":"n1","ai":"nam","vi":"Mẹ ơi… con trượt visa rồi!","doc":"Mẹ ơi, con trượt visa rồi!"},
+{"id":"m1","ai":"me","vi":"Trời ơi! Thế mất toi 47 triệu à?","doc":"Trời ơi! Thế mất toi bốn mươi bảy triệu à?"},
+{"id":"t1","ai":"tv","vi":"Không chị ơi. Chị mới cọc 10 triệu thôi mà.","doc":"Không chị ơi. Chị mới cọc mười triệu thôi mà."},
+{"id":"m2","ai":"me","vi":"Thế là mất 10 triệu à?","doc":"Thế là mất mười triệu à?"},
+{"id":"t2","ai":"tv","vi":"Cũng không. Để em tính cho chị xem."},
+{"id":"c1","ai":"tv","vi":"Tiền cọc là 10 triệu.","doc":"Tiền cọc là mười triệu."},
+{"id":"c2","ai":"tv","vi":"Trừ tiền dịch thuật, hồ sơ, tem xanh: 3 triệu rưỡi.","doc":"Trừ tiền dịch thuật, hồ sơ, tem xanh, ba triệu rưỡi."},
+{"id":"c3","ai":"tv","vi":"Trừ phí xin visa, khoảng 1 triệu 3.","doc":"Trừ phí xin visa, khoảng một triệu ba."},
+{"id":"c4","ai":"tv","vi":"Còn khoảng 5 triệu 2, bên em trả lại chị.","doc":"Còn khoảng năm triệu hai, bên em trả lại chị."},
+{"id":"m3","ai":"me","vi":"Chỉ trừ hai khoản đấy thôi à?"},
+{"id":"t3","ai":"tv","vi":"Vâng. Tiền đó đã nộp đi rồi, không lấy lại được."},
+{"id":"n2","ai":"nam","vi":"Thế chú có mất gì không ạ?"},
+{"id":"t4","ai":"tv","vi":"Chú mất công! Nên chú phải cố làm cho cháu đỗ chứ."},
+{"id":"m4","ai":"me","vi":"Các chị nhớ nhé! Cọc ở đâu cũng phải hỏi: trượt visa thì trả lại bao nhiêu?","doc":"Các chị nhớ nhé! Cọc ở đâu cũng phải hỏi, trượt visa thì trả lại bao nhiêu?"},
+{"id":"t5","ai":"tv","vi":"Và phải ghi rõ vào hợp đồng."},
+{"id":"h1","ai":"tv","vi":"Cần bảng phí từng dòng, anh chị nhắn cho Du Học Hải Dương hai chữ: bảng phí.","doc":"Cần bảng phí từng dòng, anh chị nhắn cho Du Học Hải Dương hai chữ, bảng phí."}
+]}
