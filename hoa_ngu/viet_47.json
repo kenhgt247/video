@@ -1,24 +1,136 @@
-{"ten":"Du học Đài Loan 47 triệu: đắt hay rẻ?",
-"giong":{"me":"Đoan Trang","tv":"Hải Đăng","nam":"Adam bựa","kia":"Quỳnh Anh"},
-"loi":[
-{"id":"m1","ai":"me","vi":"47 triệu? Sao đắt thế chú!","doc":"Bốn mươi bảy triệu? Sao đắt thế chú!"},
-{"id":"m2","ai":"me","vi":"Chỗ khác người ta báo có 20 triệu thôi!","doc":"Chỗ khác người ta báo có hai mươi triệu thôi!"},
-{"id":"t1","ai":"tv","vi":"Khoan đã chị. Chị hỏi họ hai câu này chưa?"},
-{"id":"t2","ai":"tv","vi":"Câu một: trong đó có gì?","doc":"Câu một, trong đó có gì?"},
-{"id":"c1","ai":"tv","vi":"Bên em gồm vé máy bay, tối đa 7 triệu.","doc":"Bên em gồm vé máy bay, tối đa bảy triệu."},
-{"id":"c2","ai":"tv","vi":"Phí báo danh lần một."},
-{"id":"c3","ai":"tv","vi":"Hồ sơ giấy tờ, tem xanh, tem vàng."},
-{"id":"c4","ai":"tv","vi":"Và lệ phí xin visa."},
-{"id":"m3","ai":"me","vi":"Ừ, nghe được đấy. Thế câu hai?"},
-{"id":"t3","ai":"tv","vi":"Câu hai: chưa có gì?","doc":"Câu hai, chưa có gì?"},
-{"id":"k1","ai":"tv","vi":"Chưa gồm khám sức khỏe, thi chứng chỉ, và chứng minh tài chính."},
-{"id":"k2","ai":"tv","vi":"Học phí với ăn ở bên đó cũng tính riêng."},
-{"id":"n1","ai":"nam","vi":"Ơ, sao chú khai hết ra thế ạ?"},
-{"id":"t4","ai":"tv","vi":"Nói trước, để sau này không ai bảo chú thu thêm."},
-{"id":"m4","ai":"me","vi":"A lô! 20 triệu của em có vé máy bay chưa?","doc":"A lô! Hai mươi triệu của em, có vé máy bay chưa?"},
-{"id":"q1","ai":"kia","vi":"Dạ… vé tính riêng chị ạ.","doc":"Dạ, vé tính riêng chị ạ."},
-{"id":"m5","ai":"me","vi":"Thế lệ phí visa?"},
-{"id":"q2","ai":"kia","vi":"Dạ… cũng tính riêng ạ.","doc":"Dạ, cũng tính riêng ạ."},
-{"id":"m6","ai":"me","vi":"Thôi, chú cho chị xem bảng phí!"},
-{"id":"h1","ai":"tv","vi":"Anh chị cần bảng phí từng dòng, nhắn cho Du Học Hải Dương hai chữ: bảng phí.","doc":"Anh chị cần bảng phí từng dòng, nhắn cho Du Học Hải Dương hai chữ, bảng phí."}
-]}
+{
+"ten": "Du học Đài Loan 47 triệu: đắt hay rẻ?",
+"giong": {
+"me": "Đoan Trang",
+"tv": "Hải Đăng",
+"nam": "Adam bựa",
+"kia": "Quỳnh Anh"
+},
+"loi": [
+{
+"id": "m1",
+"ai": "me",
+"vi": "47 triệu? Sao đắt thế chú!",
+"doc": "Bốn mươi bảy triệu? Sao đắt thế chú!"
+},
+{
+"id": "m2",
+"ai": "me",
+"vi": "Chỗ khác người ta báo có 20 triệu thôi!",
+"doc": "Chỗ khác người ta báo có hai mươi triệu thôi!"
+},
+{
+"id": "t1",
+"ai": "tv",
+"vi": "Khoan đã chị. Chị hỏi họ hai câu này chưa?"
+},
+{
+"id": "t2",
+"ai": "tv",
+"vi": "Câu một: trong đó có gì?",
+"doc": "Câu một, trong đó có gì?"
+},
+{
+"id": "c1",
+"ai": "tv",
+"vi": "Bên em gồm vé máy bay, tối đa 7 triệu.",
+"doc": "Bên em gồm vé máy bay, tối đa bảy triệu."
+},
+{
+"id": "c2",
+"ai": "tv",
+"vi": "Phí báo danh lần một."
+},
+{
+"id": "c3",
+"ai": "tv",
+"vi": "Hồ sơ giấy tờ, tem xanh, tem vàng."
+},
+{
+"id": "c4",
+"ai": "tv",
+"vi": "Và lệ phí xin visa."
+},
+{
+"id": "m3",
+"ai": "me",
+"vi": "Ừ. Thế câu hai?"
+},
+{
+"id": "t3",
+"ai": "tv",
+"vi": "Câu hai: chưa có gì?",
+"doc": "Câu hai, chưa có gì?"
+},
+{
+"id": "k1",
+"ai": "tv",
+"vi": "Chưa gồm khám sức khỏe, thi chứng chỉ, và chứng minh tài chính."
+},
+{
+"id": "k2",
+"ai": "tv",
+"vi": "Học phí với ăn ở bên đó cũng tính riêng."
+},
+{
+"id": "n1",
+"ai": "nam",
+"vi": "Ơ, sao chú khai hết ra thế ạ?"
+},
+{
+"id": "t4",
+"ai": "tv",
+"vi": "Nói trước, để sau này không ai bảo chú thu thêm."
+},
+{
+"id": "m4",
+"ai": "me",
+"vi": "A lô! 20 triệu của em có vé máy bay chưa?",
+"doc": "A lô! Hai mươi triệu của em, có vé máy bay chưa?"
+},
+{
+"id": "q1",
+"ai": "kia",
+"vi": "Dạ… vé tính riêng chị ạ.",
+"doc": "Dạ, vé tính riêng chị ạ."
+},
+{
+"id": "m5",
+"ai": "me",
+"vi": "Thế lệ phí visa?"
+},
+{
+"id": "q2",
+"ai": "kia",
+"vi": "Dạ… cũng tính riêng ạ.",
+"doc": "Dạ, cũng tính riêng ạ."
+},
+{
+"id": "m7",
+"ai": "me",
+"vi": "Thế nhỡ cháu trượt visa thì sao?"
+},
+{
+"id": "v1",
+"ai": "tv",
+"vi": "Chị chỉ cọc 10 triệu. Có visa rồi mới đóng nốt.",
+"doc": "Chị chỉ cọc mười triệu. Có visa rồi mới đóng nốt."
+},
+{
+"id": "v2",
+"ai": "tv",
+"vi": "Còn nếu trượt, bên em hoàn cọc, trừ chi phí đã làm cho cháu."
+},
+{
+"id": "m6",
+"ai": "me",
+"vi": "Thôi, chú cho chị xem bảng phí!"
+},
+{
+"id": "h1",
+"ai": "tv",
+"vi": "Anh chị cần bảng phí từng dòng, nhắn cho Du Học Hải Dương hai chữ: bảng phí.",
+"doc": "Anh chị cần bảng phí từng dòng, nhắn cho Du Học Hải Dương hai chữ, bảng phí."
+}
+]
+}
