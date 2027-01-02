@@ -55,6 +55,59 @@ function b64utf8(s) {
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin);
 }
+// OpenAI JSON helper (uses env.OPENAI_KEY when configured on the Worker)
+async function goiOpenAI(env, system, user) {
+  if (!env.OPENAI_KEY) return { loi: 'Chưa cấu hình OPENAI_KEY' };
+  const r = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENAI_KEY}` },
+    body: JSON.stringify({
+      model: env.OPENAI_MODEL || 'gpt-4o-mini',
+      temperature: 0.1,
+      response_format: { type: 'json_object' },
+      messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
+    }),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) return { loi: String(d.error?.message || r.status).slice(0, 160) };
+  const t = String(d.choices?.[0]?.message?.content || '').normalize('NFC');
+  return t ? { t } : { loi: 'OpenAI trả về rỗng' };
+}
+// Validate & filter LLM prop labels strictly against the available prop catalog and cast list
+function locNhanAI(raw, propIds, cast) {
+  let obj = null;
+  try {
+    const clean = String(raw || '').replace(/```json|```/gi, '').trim();
+    const s = clean.indexOf('{'), e = clean.lastIndexOf('}');
+    obj = JSON.parse(s >= 0 && e > s ? clean.slice(s, e + 1) : clean);
+  } catch { return null; }
+  const arr = Array.isArray(obj) ? obj : Array.isArray(obj?.nhan) ? obj.nhan : null;
+  if (!arr) return null;
+  const allow = new Set(propIds);
+  const castMap = new Map(cast.map(n => [String(n).normalize('NFC').toLowerCase().trim(), n]));
+  const matchAi = x => castMap.get(String(x || '').normalize('NFC').toLowerCase().trim()) || null;
+  const out = [];
+  for (const item of arr) {
+    const idx = Number(item?.i);
+    if (!Number.isInteger(idx) || idx < 0) continue;
+    const cam = (Array.isArray(item.cam) ? item.cam : [])
+      .map(c => ({ ai: matchAi(c?.ai), id: String(c?.id || '') }))
+      .filter(c => c.ai && allow.has(c.id));
+    const bay = (Array.isArray(item.bay) ? item.bay : [])
+      .map(b => ({
+        id: String(b?.id || ''),
+        ai: matchAi(b?.ai),
+        k: ['bay', 'roi', 'de'].includes(b?.k) ? b.k : 'bay',
+        sz: Math.max(0.12, Math.min(6, Number(b?.sz) || 0.4)),
+        so: Math.max(1, Math.min(4, Math.round(Number(b?.so) || 1))),
+        tu: ['cuaso', 'duoi', 'ben'].includes(b?.tu) ? b.tu : 'ben',
+        nem: matchAi(b?.nem),
+      }))
+      .filter(b => b.ai && allow.has(b.id));
+    if (cam.length || bay.length) out.push({ i: idx, cam, bay });
+  }
+  return out;
+}
 // AI miễn phí của Cloudflare: thử lần lượt từng mô hình, chỉ nhận câu trả lời đúng dạng
 async function goiAI(env, lenh, dung) {
   let loi = '';
@@ -537,6 +590,32 @@ export default {
       }
       am = p.match(/^\/am\/x\/([a-z0-9]+)$/);
       if (am) return videoProxy(req, env, am[1], 'bia', 'axt');
+      // AI prop labeling for blocky mode: prefers OpenAI (OPENAI_KEY) and falls back to Cloudflare Workers AI (env.AI)
+      if (p === '/api/am/nhan' && req.method === 'POST') {
+        const d = await req.json();
+        const lines = Array.isArray(d.lines) ? d.lines.slice(0, 120) : [];
+        const cast = Array.isArray(d.cast) ? d.cast.slice(0, 20).map(x => String(x || '').trim()).filter(Boolean) : [];
+        const props = Array.isArray(d.props) ? d.props.slice(0, 200).filter(x => x && x.id) : [];
+        if (!lines.length || !props.length) return json({ ok: true, source: 'none', nhan: [] });
+        const propIds = props.map(x => String(x.id));
+        const catalogTxt = props.map(x => `${x.id}:${x.ten}`).join(', ');
+        const scriptTxt = lines.map(l => `[${l.i}] ${l.ai ? l.ai + ': ' : ''}${l.hien}`).join('\n');
+        const sys = 'You tag Vietnamese animation script lines with held and flying/falling props. Return ONLY valid JSON: {"nhan":[{"i":number,"cam":[{"ai":string,"id":string}],"bay":[{"id":string,"ai":string,"k":"bay"|"roi"|"de","sz":number,"so":number,"tu":"ben"|"cuaso"|"duoi","nem":string|null}]}]}. Rules: 1) ONLY use prop ids from the provided catalog; never invent ids. 2) ONLY use character names from the cast list. 3) Skip negated lines ("không", "chưa", "chẳng") or lines with no clear held/flying prop. 4) sz is size in meters (small fruit/slipper ~0.25, durian/pot ~0.45, shark ~1.5, whale ~5.0). 5) k="roi" for falling from above, k="de" for giant crushing fall, k="bay" for flying/thrown.';
+        const usr = `Cast: ${cast.join(', ')}\nCatalog (id:name): ${catalogTxt}\nScript lines:\n${scriptTxt}`;
+        let nhan = null, source = 'none', loi = '';
+        if (env.OPENAI_KEY) {
+          const r = await goiOpenAI(env, sys, usr);
+          if (r.t) { nhan = locNhanAI(r.t, propIds, cast); if (nhan) source = 'openai'; }
+          else loi = r.loi || '';
+        }
+        if (!nhan && env.AI) {
+          const r = await goiAI(env, sys + '\n\n' + usr, t => !!locNhanAI(t, propIds, cast));
+          if (r.t) { nhan = locNhanAI(r.t, propIds, cast); if (nhan) source = 'cf_ai'; }
+          else loi = r.loi || loi;
+        }
+        if (!nhan) return err('Chưa gắn được nhãn đạo cụ (' + (loi || 'không có AI khả dụng') + ').', 503);
+        return json({ ok: true, source, nhan });
+      }
       // máy tự vẽ thứ còn thiếu: AI chỉ trả về danh sách khối hình (dữ liệu), trang web kiểm tra rồi mới dùng
       if (p === '/api/am/ve' && req.method === 'POST') {
         const lenh = String((await req.json()).lenh || '');

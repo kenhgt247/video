@@ -16,11 +16,22 @@ const DOAN_E=[['khoc',/khóc|nước mắt|nức nở|òa lên/],['ngac',/giật
 const DOAN_C=[['ngủ gật',/ngủ gật|gục ngủ|ngủ quên/],['trèo',/trèo cây|trèo tường|trèo lên|leo cây|leo tường|leo lên cây/],['ném lên',/ném\s+[^,.!?]{0,18}lên(?:\s+cây|\s+trời|\s+cao)?|chọi\s+[^,.!?]{0,18}lên/],['đạp',/giơ chân đạp|đạp vào|đạp mạnh|đạp gốc|đá vào gốc/],['đẩy',/đẩy |đẩy$|xô đổ/],['té ngửa',/té ngửa|ngã ngửa|ngã chổng vó/],['lăn',/lăn lộn|lộn nhào|lăn tròn/],['bay',/bay lên|bay vút|cất cánh/],['nhảy',/nhảy lên|bật nhảy|nhảy cẫng/],['hắt hơi',/hắt hơi|hắt xì|nhảy mũi/],['ngã',/ngã |ngã$|ngã,|té ngửa|té nhào|trượt chân/],['gọi điện',/gọi điện|gọi về|điện thoại reo|nghe máy|a ?lô|alo|mẹ gọi/],['xem điện thoại',/nhắn tin|tin nhắn|điện thoại|mở máy|zalo|facebook/],['lắc đầu',/tôi lắc đầu/],['ăn',/bát mì|ăn mì|ăn cơm|bữa tối|gói mì|bát cơm|húp/],['cầm hộ chiếu',/hộ chiếu|visa|vé máy bay|tấm vé|cầm vé/],['quỳ',/quỳ/],['chắp tay',/van xin|cầu xin|khấn|lạy/],['cúi chào',/cúi đầu|xin lỗi|cảm ơn|dạ thưa|xin chào|chào /],['ôm',/ôm chầm|ôm lấy|ôm mẹ|ôm con/],['nhảy mừng',/reo lên|nhảy lên|sung sướng/],['lau mồ hôi',/mồ hôi|mệt lả|kiệt sức/],['làm việc',/làm thêm|rửa bát|dọn dẹp|lau bàn|đi làm|cấy lúa|quét nhà|nấu cơm|tan ca|ca làm/],['suy nghĩ',/nghĩ|tính toán|tự hỏi|phân vân|học bài|đếm lại/],['chạy',/chạy|đuổi theo|(?<![A-Za-zÀ-ỹđĐ])rượt/],['đi',/bước đi|lên đường|đi bộ|đi mãi|bước xuống|bước ra|cuốc bộ/],['chỉ tay',/chỉ tay|chỉ vào|kia kìa/],['vẫy tay',/vẫy|tạm biệt/],['lau nước mắt',/khóc|nước mắt/],['ngồi',/ngồi/],['lắc đầu',/không được|lắc đầu|không phải/],['gật đầu',/gật đầu|đồng ý|vâng/]];
 const doanE=s=>{s=bo(s);const m=DOAN_E.find(([,r])=>r.test(s));return m&&m[0];},doanC=s=>{s=bo(s);const m=DOAN_C.find(([,r])=>r.test(s));return m&&m[0];};
 const G_NAM=['Hải Đăng','Quốc Tuấn','Minh Đức','Thiện Minh','Xuân Vĩnh','Phạm Tuyên','Thanh Bình','Adam bựa'],G_NU=['Trúc Ly','Ngọc Huyền','Mai Anh','Quỳnh Anh','Ngọc Linh','Đoan Trang'];
-const LENH=/^\s*(TÊN|KIỂU|KHUNG|NHẠC|VAI|NGƯỜI KỂ|CẢNH|KỂ|VÀO|RA|CHỮ|XOÁY|KẾT|BẢNG|NGUỒN|DẤU|NGHĨ|BÀI ĐĂNG|THẾ GIỚI|SIÊU NĂNG LỰC|PHẦN\s*\d+|DỪNG HÌNH|TUA NHANH)\s*(\([^)]*\))?\s*:/i;
+const LENH=/^\s*(TÊN|KIỂU|KHUNG|NHẠC|VAI|NGƯỜI KỂ|CẢNH|KỂ|VÀO|RA|CHỮ|XOÁY|KẾT|BẢNG|NGUỒN|DẤU|NGHĨ|BÀI ĐĂNG|THẾ GIỚI|SIÊU NĂNG LỰC|PHẦN\s*\d+|DỪNG HÌNH|TUA NHANH|NHÃN ĐẠO CỤ)\s*(\([^)]*\))?\s*:/i;
 let CHU_TAT=0,DAU_={},TMP_=null,TMPk='',MO_IN=0,BIA_=0,ZC_=null,DUNG_AI=null;
 
 function docKB(s,o={}){
- s=s.normalize('NFC').replace(/`{3}\w*|`|\*\*|__/g,'').replace(/[“”]/g,'"');const V_=docVe(s),kb={khoi:!!o.khoi||/^\s*THẾ GIỚI\s*:\s*khối/im.test(s),thieu:[],tuVe:V_.ten,ten:'',kieu:null,khung:[],nhac:'tram_lang',nguon:'',canh:[],loi:[],bao:[],bai:'',vai:{},doan:0};
+ s=s.normalize('NFC').replace(/`{3}\w*|`|\*\*|__/g,'').replace(/[“”]/g,'"');
+ // Extract optional AI prop-label block ("NHÃN ĐẠO CỤ: {...}") before parsing script lines
+ let nhanRaw=o.nhan||null;
+ const ni=s.search(/^\s*NHÃN ĐẠO CỤ\s*:/im);
+ if(ni>=0){const txt=s.slice(ni).replace(/^\s*NHÃN ĐẠO CỤ\s*:\s*/i,'').trim();s=s.slice(0,ni).trim();
+  if(!nhanRaw){try{const parsed=JSON.parse(txt);nhanRaw=Array.isArray(parsed)?parsed:(Array.isArray(parsed.nhan)?parsed.nhan:null);}catch(e){}}}
+ const V_=docVe(s),kb={khoi:!!o.khoi||/^\s*THẾ GIỚI\s*:\s*khối/im.test(s),thieu:[],tuVe:V_.ten,ten:'',kieu:null,khung:[],nhac:'tram_lang',nguon:'',canh:[],loi:[],bao:[],bai:'',vai:{},doan:0,nhan:null};
+ if(Array.isArray(nhanRaw)&&nhanRaw.length){kb.nhan={};for(const item of nhanRaw){if(!item||typeof item.i!=='number')continue;
+  const cam=Array.isArray(item.cam)?item.cam.filter(c=>c&&c.id&&VAT[c.id]&&c.ai):[];
+  const bay=Array.isArray(item.bay)?item.bay.filter(b=>b&&b.id&&VAT[b.id]&&b.ai):[];
+  if(cam.length||bay.length)kb.nhan[item.i]={cam,bay};}
+  if(!Object.keys(kb.nhan).length)kb.nhan=null;}
  s=V_.con;kb.bao.push(...V_.loi);const bd=s.search(/^\s*BÀI ĐĂNG\s*:/im);if(bd>=0){kb.bai=s.slice(bd).replace(/^\s*BÀI ĐĂNG\s*:\s*/i,'').trim();s=s.slice(0,bd);}
  const coCanh=/^\s*CẢNH\s*(\d+)?\s*[:.]/im.test(s);if(!coCanh)s=tuChia(s,kb);
  const vai=kb.vai,giong={};let c=null,cho=null,ke=null,gKe=o.giongKe||null,n=0;const bao=(x)=>kb.bao.push(`Dòng ${n+1}: ${x}`);
@@ -371,14 +382,35 @@ function doBay(w){let r=null;for(const m of w.matchAll(LOAI_)){const ws=[];for(c
 function goiTen(t,n,P){const k=bo(n);if(coTu(t,k))return true;const w=k.split(/\s+/)[0];if(w===k||w.length<2)return false;return coTu(t,w)&&Object.keys(P).filter(m=>P[m].cho&&bo(m).split(/\s+/)[0]===w).length===1;}   /* a short call: "bác" for Bác Hai, "cô" for Cô Út */
 function insT(A,x,k){let i=A.length;const tv=q=>k?q[k]:q[0];while(i>0&&tv(A[i-1])>tv(x))i--;A.splice(i,0,x);return x;}
 function matLuc(p,t){let e='n';for(const[a,x]of p.mat){if(a>t)break;e=x;}return e;}
+// Export catalog of valid prop IDs for AI prop-labeling (excludes internal/structural meshes)
+function dsDaoCuAI(){const skip=/(_vo$|^tau_|^tien_cay$|^tuong_gach$|^cua_pha$|^kinh_pha$|^ban_pha$|^cay_)/;
+ return Object.entries(VAT).filter(([id,v])=>v&&!v.tu&&!skip.test(id)).map(([id,v])=>({id,ten:v.ten,cam:v.cam}));}
 function vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo0){if(!tl.bay)tl.bay=[];
  // person names never count as things ("Cô bán cá" is not a fish)
  let lo=lo0;for(const n of Object.keys(P)){const k=bo(n);if(k.length<2)continue;let i=lo.indexOf(k);while(i>=0){lo=lo.slice(0,i)+' '.repeat(k.length)+lo.slice(i+k.length);i=lo.indexOf(k,i+1);}}
  const rd=k=>{const z=Math.sin((tl.bay.length+1)*71.3+k*19.7+ci*5.1+v*3.3)*43758.5;return z-Math.floor(z);},cau=i=>{const a=Math.max(lo.lastIndexOf('.',i-1),lo.lastIndexOf('!',i-1),lo.lastIndexOf('?',i-1))+1;let b=lo.slice(i).search(/[.!?]/);b=b<0?lo.length:i+b;return[a,b];};
  const moi=tl._ci!==ci;if(moi){tl._ci=ci;tl._t0=v;for(const[n,p]of Object.entries(P))if(p.cho&&/bán cá/.test(bo(n))&&!p.vat.some(q=>q[1]))insT(p.vat,[v,'me_ca',0,1]);}   /* a fish seller carries her tray of fish */
  const sP=ai&&P[ai]&&P[ai].cho?ai:null;
- // 1. a thing flies (or falls) into someone's face
- let last=-99;for(const m of lo.matchAll(VB_HIT)){const i=m.index;if(i-last<16)continue;const[a,b]=cau(i),win=lo.slice(Math.max(a,i-80),i);let best=null;for(const o of VBAY)for(const q of win.matchAll(o.re)){const j=q.index+q[0].length;if(!best||j>best.j||(j===best.j&&q[0].length>best.n))best={...o,j,n:q[0].length};}
+ // 0. Apply AI prop labels for this line when present (overrides keyword matching for held/flying props on this line)
+ const nAI=KB_&&KB_.nhan&&x.i!==undefined?KB_.nhan[x.i]:null;
+ const matchCast=name=>{if(!name)return null;const k=bo(String(name));return Object.keys(P).find(n=>P[n].cho&&(bo(n)===k||goiTen(k,n,P)))||null;};
+ let aiBay=false,aiCam=false;
+ if(nAI){
+  for(const c of nAI.cam||[]){const o=matchCast(c.ai);if(o&&VAT[c.id]){aiCam=true;if(!P[o].vat.some(q=>q[1]===c.id&&q[0]<=v+.15))insT(P[o].vat,[v+.05,c.id]);}}
+  for(const b of nAI.bay||[]){const tg=matchCast(b.ai)||sP;if(!tg||!VAT[b.id])continue;aiBay=true;
+   const defSz=(VBAY.find(q=>q.id===b.id)||{}).sz||({mot:.32,hai:.48,xach:.45,dai:.85,dat:.9}[VAT[b.id].cam]||.4);
+   const sz=kep(Number(b.sz)||defSz,.12,6),k=['bay','roi','de'].includes(b.k)?b.k:(sz>=3?'de':'bay'),so=Math.max(1,Math.min(4,Math.round(Number(b.so)||1)));
+   const nem=b.nem?matchCast(b.nem):null,sL=nem&&P[nem].cho&&P[tg].cho&&Math.abs(P[nem].cho.x-P[tg].cho.x)>.05?Math.sign(P[tg].cho.x-P[nem].cho.x):(rd(1)<.5?-1:1);
+   const tu=nem?'nem':(['cuaso','duoi','ben'].includes(b.tu)?b.tu:'ben'),TF=k==='de'?.75:sz<.3?.42:sz<1?.5:.58,t=v+Math.max(.18,Math.min(d-.15,d*.55));
+   tl.bay.push({k,ci,t,id:b.id,sz,ai:tg,tu,sL,TF,nem,so,aiLabel:1});const p=P[tg];
+   if(nem){const q=P[nem];insT(q.ev,{t:t-TF-.3,cu:['ném']},'t');insT(q.ev,{t:t-TF+.8,cu:[]},'t');}
+   am(t-TF,'vut',.8);if(tu==='cuaso')am(t-TF+.04,'kinh_vo',.6);
+   if(k==='de'){am(t,'gach_do',.95);am(t+.02,'dam',1);insT(p.ev,{t:t-.02,cu:['ngã']},'t');insT(p.ev,{t:t+1.9,cu:[]},'t');const pe=matLuc(p,t+2.2);insT(p.mat,[t,'dau2']);insT(p.mat,[t+1.0,'chong']);insT(p.mat,[t+2.2,pe]);tl.dam.push({t,a:.22});}
+   else{insT(p.ev,{t:t-.03,cu:[sL>0?'bị tát':'bị tát trái']},'t');insT(p.ev,{t:t+.9,cu:[]},'t');const pe=matLuc(p,t+1.1);insT(p.mat,[t,sL>0?'dau2':'dau']);insT(p.mat,[t+1.1,pe]);}
+   tl.dam.sort((a,b)=>a.t-b.t);}
+ }
+ // 1. a thing flies (or falls) into someone's face (keyword fallback when AI did not label flying props)
+ let last=-99;if(!aiBay)for(const m of lo.matchAll(VB_HIT)){const i=m.index;if(i-last<16)continue;const[a,b]=cau(i),win=lo.slice(Math.max(a,i-80),i);let best=null;for(const o of VBAY)for(const q of win.matchAll(o.re)){const j=q.index+q[0].length;if(!best||j>best.j||(j===best.j&&q[0].length>best.n))best={...o,j,n:q[0].length};}
   if(!best){const r=doBay(win);if(r&&r.id)best={id:r.id,sz:r.sz,j:r.j,n:r.n};}   /* anything in the catalog (or drawn for this script) can fly */
   if(!best)continue;if(/^vào /.test(m[0])&&!VB_NEM.test(lo.slice(a,i)))continue;   /* "bay vào mặt" on its own is a threat, "ném … vào mặt" is a hit */
   if(/(?<![\p{L}])(chưa|không|chẳng|chả|đừng|chưa hề|không hề)(?![\p{L}])/u.test(lo.slice(Math.max(a,best.j-best.n-24),i)))continue;   /* negated: nothing flies */
@@ -407,7 +439,7 @@ function vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo0){if(!tl.bay)tl.bay=[];
    if(!p.vat.some(q=>q[0]<=td&&q[1]===id))insT(p.vat,[tc,id,0,1]);p.vat=p.vat.filter(q=>!(q[0]>tc&&q[0]<td));insT(p.vat,[td,null]);
    tl.bay.push({k:'tuot',ci,t:td,id,ai:sP,x:p.cho.x+(rd(3)<.5?-.28:.28),z:p.cho.z-.3,sz:.42});am(td+.42,'te_nga',.7);am(td+.44,'tach',.85);am(td+.6,'ting',.5);}}}
  /* "cầm đèn ra bến" in a narration line: the person it names holds it from here to the end of the scene */
- {if(x.k!=='noi'){const id=doanDo(lo0);let o=null;if(id){const mv=[...lo0.matchAll(CAU_CAM)][0],iv=mv?mv.index+1:lo0.length;let bi=-1;for(const n of Object.keys(P)){if(!P[n].cho)continue;const re=new RegExp('(?<![\\p{L}])'+bo(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','gu');for(const q of lo0.matchAll(re))if(q.index<iv&&q.index>bi){bi=q.index;o=n;}}}o=o||sP;if(id&&o&&VAT[id]&&!P[o].vat.some(q=>q[1]===id&&q[0]<=v+.1))insT(P[o].vat,[v+.1,id]);}}
+ {if(x.k!=='noi'&&!aiCam){const id=doanDo(lo0);let o=null;if(id){const mv=[...lo0.matchAll(CAU_CAM)][0],iv=mv?mv.index+1:lo0.length;let bi=-1;for(const n of Object.keys(P)){if(!P[n].cho)continue;const re=new RegExp('(?<![\\p{L}])'+bo(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','gu');for(const q of lo0.matchAll(re))if(q.index<iv&&q.index>bi){bi=q.index;o=n;}}}o=o||sP;if(id&&o&&VAT[id]&&!P[o].vat.some(q=>q[1]===id&&q[0]<=v+.1))insT(P[o].vat,[v+.1,id]);}}
  {if(/(?<![\p{L}])mẹt(?![\p{L}])/u.test(lo0)&&sP&&!P[sP].vat.some(q=>q[1]==='me_ca'))insT(P[sP].vat,[tl._t0??v,'me_ca',0,1]);}
  tauKB(tl,x,v,d,ci,P,at,lo0,lo,sP,am);}
 // ---- a sailboat comes in from the horizon ("một cánh buồm xuất hiện", "thuyền cập bến", "thuyền về"); "X đứng trên thuyền vẫy tay"
