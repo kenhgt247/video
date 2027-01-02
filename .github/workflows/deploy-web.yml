@@ -34,7 +34,8 @@ jobs:
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
           CLAUDE_KEY: ${{ secrets.CLAUDE_KEY }}
           SUPADATA_KEY: ${{ secrets.SUPADATA_KEY }}
+          OPENAI_KEY: ${{ secrets.OPENAI_KEY }}
         run: |
-          node -e 'const e=process.env,o={GH_TOKEN:e.GH_TOKEN,APP_PASSWORD:e.APP_PASSWORD};for(const k of ["CLAUDE_KEY","SUPADATA_KEY"])if(e[k])o[k]=e[k];process.stdout.write(JSON.stringify(o))' > /tmp/s.json
+          node -e 'const e=process.env,o={GH_TOKEN:e.GH_TOKEN,APP_PASSWORD:e.APP_PASSWORD};for(const k of ["CLAUDE_KEY","SUPADATA_KEY","OPENAI_KEY"])if(e[k])o[k]=e[k];process.stdout.write(JSON.stringify(o))' > /tmp/s.json
           npx --yes wrangler@4 secret bulk /tmp/s.json
           rm /tmp/s.json
