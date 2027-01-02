@@ -2,7 +2,7 @@ name: Giong hoat hinh day tieng Trung
 on:
   push:
     branches: [hoa-ngu]
-    paths: ["hoa_ngu/*.json", "hoa_ngu/doc.py", ".github/workflows/hoa-ngu.yml"]
+    paths: ["hoa_ngu/*.json", "hoa_ngu/doc_tap.txt", "hoa_ngu/doc_viet.py", "hoa_ngu/doc.py", ".github/workflows/hoa-ngu.yml"]
 permissions:
   contents: write
 jobs:
@@ -35,12 +35,16 @@ jobs:
           path: ~/kokoro
           key: kokoro-v1_0
       - run: |
-          ~/venv/bin/pip install -q sherpa-onnx
-          [ -d ~/kokoro/kokoro-multi-lang-v1_0 ] || { mkdir -p ~/kokoro; curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C ~/kokoro; }
-          KOKORO=~/kokoro/kokoro-multi-lang-v1_0 SO_LUOT=2 ~/venv/bin/python -u hoa_ngu/doc.py hoa_ngu/tap_01.json out
+          TAP=$(cat hoa_ngu/doc_tap.txt); echo "TAP=$TAP" >> $GITHUB_ENV
+          case "$TAP" in
+            viet_*) SO_LUOT=3 ~/venv/bin/python -u hoa_ngu/doc_viet.py hoa_ngu/$TAP.json out ;;
+            *) ~/venv/bin/pip install -q sherpa-onnx
+               [ -d ~/kokoro/kokoro-multi-lang-v1_0 ] || { mkdir -p ~/kokoro; curl -fsSL --retry 3 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 | tar xj -C ~/kokoro; }
+               KOKORO=~/kokoro/kokoro-multi-lang-v1_0 SO_LUOT=2 ~/venv/bin/python -u hoa_ngu/doc.py hoa_ngu/$TAP.json out ;;
+          esac
           rm -f out/g0*.wav; tar czf giong.tgz -C out .
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete hn-giong-01 -y --cleanup-tag || true
-          gh release create hn-giong-01 giong.tgz --target hoa-ngu --prerelease -t "Giọng tập 1" -n "xong"
+          gh release delete hn-giong-$TAP -y --cleanup-tag || true
+          gh release create hn-giong-$TAP giong.tgz --target hoa-ngu --prerelease -t "Giọng $TAP" -n "xong"
