@@ -24,8 +24,12 @@ function matKhoi(g,e,o){
    g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=8;for(let i=0;i<9;i++){const x=200+i*78;g.beginPath();g.moveTo(x,900+Math.abs(x-512)*-.2);g.lineTo(x+(x<512?-14:14),960+Math.abs(x-512)*-.25);g.stroke();}}
   else{p.moveTo(430,868);p.quadraticCurveTo(512,850,594,868);p.quadraticCurveTo(600,960,512,1004);p.quadraticCurveTo(424,960,430,868);g.fill(p);}
  }
+ // Group 12: close-up facial emotion accents (gloom forehead gradient, anger temple vein, cheering cheek stars)
+ if(E0==='uam'||e==='khoc'){const gr=g.createLinearGradient(0,160,0,560);gr.addColorStop(0,'rgba(32,18,64,.42)');gr.addColorStop(1,'rgba(32,18,64,0)');g.fillStyle=gr;g.fillRect(0,160,1024,400);}
+ if(angry||E0==='dien'){g.save();g.translate(778,285);g.strokeStyle='#ff2e43';g.lineWidth=14;g.lineCap='round';for(let i=0;i<4;i++){g.save();g.rotate(i*1.5708+.32);g.beginPath();g.moveTo(14,14);g.quadraticCurveTo(32,32,50,14);g.stroke();g.restore();}g.restore();}
  // cheeks
  g.globalAlpha=o.nu?.40:.20;g.fillStyle='#ff7a6a';for(const s of[-1,1]){g.beginPath();g.ellipse(512+s*286,706,70,32,0,0,7);g.fill();}g.globalAlpha=1;
+ if(cheer){g.fillStyle='#ffd43b';g.strokeStyle=INK;g.lineWidth=6;for(const s of[-1,1]){const sx=512+s*296,sy=690;g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?14:32;i?g.lineTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r):g.moveTo(sx+Math.cos(a)*r,sy+Math.sin(a)*r);}g.closePath();g.fill();g.stroke();}}
  for(const s of[-1,1]){
   const x=512+s*DX;
   // brows: offsets of the inner and outer end, plus how much the middle arches up
