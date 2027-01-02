@@ -89,6 +89,20 @@ function docKB(s,o={}){
   for(const m of lo.matchAll(VB_HIT)){const i=m.index,a=Math.max(lo.lastIndexOf('.',i-1),lo.lastIndexOf('!',i-1),lo.lastIndexOf('?',i-1))+1,win=lo.slice(Math.max(a,i-80),i);if(VBAY.some(o=>win.search(o.re)>=0))continue;if(/^vào /.test(m[0])&&!VB_NEM.test(win))continue;if(/(?<![\p{L}])(chưa|không|chẳng|chả|đừng)(?![\p{L}])/u.test(win))continue;const r=doBay(win);if(r&&!r.id)thieu('do',r.ten);}
   for(const m of lo.matchAll(/(?<![\p{L}])(cầm|bê|bưng|ôm|xách|vác|giơ|cắp)\s+((?:cả\s+)?(?:cái|chiếc|con|quả|cuốn|quyển|bó|thùng|bao|tấm)\s+[^,.;:!?]{2,30})/gu)){const r=doBay(m[2]+' .');if(r&&!r.id&&!timDo(m[2]))thieu('do',r.ten);}}   /* "một con vịt bay tới tát bốp", "bê cái bánh kem": not in the catalog -> drawn for this script */
  if(kb.khoi){
+  // Auto-split outdoor scenes when a narration line signals a time-of-day change ("Sáng ra...", "Tối đó...", "Chiều hôm sau...")
+  const buoiMoi=(s,id)=>{const B=(KHO[id]||{}).buoi||[];if(B.length<2)return null;const lo=bo(s||'');
+   const w=/(^|[.!?]\s*)(sáng ra|sáng hôm sau|hôm sau|trời sáng|bình minh|buổi sáng)(?![\p{L}])/u.test(lo)?'sang':/(^|[.!?]\s*)(chiều đến|chiều hôm đó|chiều hôm sau|hoàng hôn|buổi chiều)(?![\p{L}])/u.test(lo)?'chieu':/(^|[.!?]\s*)(tối đó|tối hôm đó|đêm đó|đêm hôm đó|trời tối|buổi tối)(?![\p{L}])/u.test(lo)?'dem':null;
+   return w&&B.includes(w)?w:null;};
+  const splitCanh=[];
+  for(const c of kb.canh){
+   let cur={...c,muc:[],ds:[...c.ds],dat:c.dat?[...c.dat]:undefined};splitCanh.push(cur);
+   for(const x of c.muc){
+    const bm=cur.muc.length&&x.k==='ke'?buoiMoi(x.hien,cur.id):null;
+    if(bm&&bm!==cur.b){cur={...c,b:bm,muc:[x],ds:[...c.ds],dat:c.dat?[...c.dat]:undefined};splitCanh.push(cur);}
+    else cur.muc.push(x);
+   }
+  }
+  kb.canh=splitCanh;
   // Detect fruit trees named in the script or each outdoor scene and place them into the scene
   const allTxt=bo([kb.ten,...kb.khung,...kb.loi.map(x=>x.hien||'')].join(' '));
   const cayChinh=CAY_TRAI.find(o=>o.re.test(allTxt))||null;
@@ -252,6 +266,12 @@ const GIU_CHO=new Set(['ngồi','ngủ gật','quỳ','gọi điện','xem đi�
 function dienCanhKB(kb,c,P,tl,dai,haiNoi,ke){const L=Object.values(P),ci=tl.canh.length,G=[...tl.su.filter(e=>e.ci===ci&&e.k==='tuong').map(e=>e.t),...(tl.pha||[]).filter(e=>e.ci===ci).map(e=>e.t)].sort((a,b)=>a-b);
  for(const p of L)p.giat=G;
  for(const p of L){p.nghe=[];for(const o of L)if(o!==p&&o.ben===p.ben)for(const n of o.noi)p.nghe.push([n[0],n[1],/!/.test(n[2]||'')?1:0]);p.nghe.sort((a,b)=>a[0]-b[0]);}
+ // Clear stale shock/fear/hit expressions on listeners when another character delivers a warm or calm line
+ const STALE_E=new Set(['ngac','so','chong','dau','dau2']);
+ for(const o of L){if(o.phu)continue;for(const n of o.noi){const[a]=n,se=matLuc(o,a+.1);if(!['cuoi','het','n'].includes(se))continue;
+  for(const p of L){if(p===o||p.phu||p.ben!==o.ben)continue;const pe=matLuc(p,a-.05);if(!STALE_E.has(pe))continue;
+   const lastT=[...p.mat].reverse().find(m=>m[0]<=a-.05);
+   if(lastT&&a-lastT[0]>1.2&&!p.mat.some(m=>m[0]>=a-.05&&m[0]<=a+.6))insT(p.mat,[a+.12,se==='cuoi'||se==='het'?'cuoi':'n']);}}}
  const K=kb.ke&&P[kb.ke];if(K){K.keL=[];for(const x of c.muc)if(x.i!==undefined&&x.k!=='noi'){const n=tl.noi.find(q=>q.i===x.i);if(n)K.keL.push([n.t,n.t+dai[x.i],x.hien,.7]);}}
  if(ke||haiNoi)return;const ox=(p,t)=>{const q=dien_(p,t);return q.van?q.van(t).x:q.x;},co=(p,t)=>p.cho&&p.hien.some(([a,b])=>a<=t&&b>t);
  // candidate lines: the person's own dialogue, and narration lines where they are the first person named
@@ -430,7 +450,7 @@ function vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo0){if(!tl.bay)tl.bay=[];
   const id=coTu(S,'dép')?'dep_bay':coTu(S,'gối')?'goi_bay':coTu(S,'sầu riêng')?'sau_rieng':coTu(S,'xoài')?'xoai':coTu(S,'dừa')?'qua_dua':coTu(S,'mít')?'qua_mit':(coTu(S,'cam')||coTu(S,'bưởi'))?'qua_cam':(coTu(S,'táo')||coTu(S,'ổi'))?'qua_tao':/quả|trái/.test(m[0])&&cQua?cQua:'ca_com';
   tl.bay.push({k:'mua',ci,t:t0,t1:Math.max(t0+1.2,v+d+.3),id,id2:id==='ca_com'?'ca_to':id});
   for(let j=0;j<6;j++)am(t0+.15+j*.32,j%2?'tach':'buoc',.35);
-  const ng=Object.values(P).filter(p=>p.cho),zc=ng.length?ng.reduce((a,p)=>a+p.cho.z,0)/ng.length:0;if(id==='ca_com'||/sau_rieng|xoai|qua_/.test(id))for(let j=0;j<8;j++)tl.dan.push({ci,id:id==='ca_com'?'ca':id,t:t0+.3+j*(Math.max(.8,v+d-t0)/8),x:(rd(10+j)*2-1)*2.1,z:zc-(.25+rd(20+j)*1.2),se:rd(30+j),f:rd(40+j)<.5?-1:1,puf:0});}}
+  const ng=Object.values(P).filter(p=>p.cho&&!p.phu),zc=ng.length?ng.reduce((a,p)=>a+p.cho.z,0)/ng.length:0;if(id==='ca_com'||/sau_rieng|xoai|qua_/.test(id))for(let j=0;j<8;j++){let gx=(rd(10+j)*2-1)*2.1,gz=zc-(.35+rd(20+j)*1.2);for(let tr_=0;tr_<12&&ng.some(p=>Math.hypot(gx-p.cho.x,gz-p.cho.z)<.88);tr_++){gx=(rd(50+j*13+tr_)*2-1)*2.6;gz=zc-(.45+rd(80+j*13+tr_)*1.3);}if(ng.some(p=>Math.hypot(gx-p.cho.x,gz-p.cho.z)<.88))gx=gx<0?-2.35:2.35;tl.dan.push({ci,id:id==='ca_com'?'ca':id,t:t0+.3+j*(Math.max(.8,v+d-t0)/8),x:gx,z:gz,se:rd(30+j),f:rd(40+j)<.5?-1:1,puf:0});}}}
  // 3. eyes shut for the line (or nodding off to sleep)
  {const m=lo.match(/nhắm (nghiền |tịt |chặt )?mắt|ngủ gật|gục ngủ/);if(m&&sP){const p=P[sP],pe=matLuc(p,v+d+.05);insT(p.mat,[at(m.index),'nham']);insT(p.mat,[v+d+.05,pe]);}}
  // 4. props from the words: "X trên tay Y", "đánh rơi X", "cầm đèn", fish on a tray
@@ -608,12 +628,15 @@ function veBienKB(g,cam,c,L,S){const V=KN.V||(KN.V=new VeVat(KN.N)),ng=Object.va
  c.bien.slice(0,2).forEach((id,i)=>{const x=i%2?1.0:-1.0,z=zc+.95,q=i%2?-.3:.3,cs=Math.cos(q),sn=Math.sin(q),R=p=>[p[0]*cs+p[2]*sn,p[1],-p[0]*sn+p[2]*cs],v=V.luoi(id),f=p=>{const r=R(p);return[x+r[0],y0+r[1],z+r[2]];};
   const o=V.ve(cam,v,f,R,{nguoi:KN.N.tN,phong:S&&S.P?S.P.tN:null,B:{},vien:4});if(o)g.drawImage(o,0,0);});}
 
-// người đang "đẩy" thì đứng sát món đồ to gần nhất trong cảnh, quay lưng về máy quay mà đẩy
-function dayKhoi(L,c,t){const V=(KHO[c.id]||{}).vt;if(!V||!V.length)return;for(const n of L){let e=null;for(const x of n.p.ev){if(x.t>t)break;if(x.cu.length||x.cat)e=x;}if(!e||!e.cu.includes('đẩy'))continue;
- const xv=n.d.vt,q=V.filter(Boolean).sort((a,b)=>Math.abs(a[1]-xv[0])-Math.abs(b[1]-xv[0]))[0];if(!q)continue;const r=q[0]==='tang_da'?1.1:.75,k=(VAT[q[0]]||{}).co||1;n.d.vt=[q[1]-(q[1]>0?.12:-.12),xv[1],q[2]-r*k];n.d.yaw=q[1]>0?.25:-.25;n.d.YAW=cv(qy(n.d.yaw));}}
+// Align characters with scene props/trees for push, tree-kick, and dozing-under-tree poses
+function dayKhoi(L,c,t){const D=KHO[c.id]||{},V=D.vt,cay=D.cay;if((!V||!V.length)&&!cay)return;for(const n of L){let e=null;for(const x of n.p.ev){if(x.t>t)break;if(x.cu.length||x.cat)e=x;}if(!e)continue;
+ if(e.cu.includes('đẩy')&&V&&V.length){const xv=n.d.vt,q=V.filter(Boolean).sort((a,b)=>Math.abs(a[1]-xv[0])-Math.abs(b[1]-xv[0]))[0];if(!q)continue;const r=q[0]==='tang_da'?1.1:.75,k=(VAT[q[0]]||{}).co||1;n.d.vt=[q[1]-(q[1]>0?.12:-.12),xv[1],q[2]-r*k];n.d.yaw=q[1]>0?.25:-.25;n.d.YAW=cv(qy(n.d.yaw));}
+ else if(cay&&e.cu.includes('đạp')){const[,tx,tz]=cay,sd=tx>0?1:-1;n.d.vt=[tx-sd*.62,n.d.vt[1],tz-.28];n.d.yaw=sd*.65;n.d.YAW=cv(qy(n.d.yaw));}
+ else if(cay&&e.cu.includes('ngủ gật')){const[,tx,tz]=cay,sd=tx>0?1:-1;n.d.vt=[tx-sd*.52,n.d.vt[1],tz-.45];}}
+}
 
-// máy rung theo cú ngã, cú tiếp đất, cú cất cánh (Thế giới khối)
-const RUNG_K={'té ngửa':[[.32,26]],'ngã':[[.3,20]],'nhảy':[[.75,12],[1.5,12]],'lăn':[[.15,7],[.55,7],[.95,7],[1.35,9]],'bay':[[0,15]],'đẩy':[[.15,6]],'run':[[0,4],[.4,4],[.8,4],[1.2,4]]};
+// máy rung theo cú ngã, cú tiếp đất, cú cất cánh, cú đạp (Thế giới khối)
+const RUNG_K={'té ngửa':[[.32,26]],'ngã':[[.3,20]],'đạp':[[.24,14]],'nhảy':[[.75,12],[1.5,12]],'lăn':[[.15,7],[.55,7],[.95,7],[1.35,9]],'bay':[[0,15]],'đẩy':[[.15,6]],'run':[[0,4],[.4,4],[.8,4],[1.2,4]]};
 function rungKB(c,t,PH){let a=0;for(const e of PH||[]){const v=t-e.t;if(v>=0&&v<.6)a=Math.max(a,(e.k==='kinh'?18:28)*Math.exp(-v*9));}for(const p of Object.values(c.P||{}))for(const e of p.ev||[]){const u=t-e.t;if(u<0||u>2.5)continue;for(const k of e.cu||[]){const I=RUNG_K[k];if(I)for(const[ti,A]of I){const v=u-ti;if(v>=0&&v<.6)a=Math.max(a,A*Math.exp(-v*9));}}}return a;}
 
 // Lip sync: split a spoken line into syllables (one Vietnamese word = one syllable), spread them over
