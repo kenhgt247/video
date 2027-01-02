@@ -353,8 +353,8 @@ vec3 vanK(vec3 col,vec3 p,vec3 n,int mi,vec3 bp,float li,vec3 a,vec3 sh){
  }
  if(mi==3){
   if(bx(bp-vec3(0,-.045,BL*.08),vec3(.15,.075,.10+BL*.2),.03)<.006){
-   if(bp.y>-.066){col=mix(a,vec3(.16,.11,.10),.78)*mix(.55,1.,li);col=mix(col,vec3(.05,.03,.05),lnK(bp.y+.066,.008));
-    if(nb.z>.5&&ax<.034){bool h=ax<.018&&bp.y>-.053&&bp.y<-.035;col=h?col:vec3(.97,.80,.38)*mix(.6,1.,li);col=mix(col,vec3(.35,.22,.08),lnK(max(ax-.034,abs(bp.y+.044)-.02),.006));}
+   if(bp.y>-.066){col=mix(a,vec3(.13,.09,.08),.84)*mix(.58,1.,li);col=mix(col,vec3(.04,.02,.04),lnK(bp.y+.066,.009));
+    if(nb.z>.5&&ax<.038){bool h=ax<.018&&bp.y>-.052&&bp.y<-.034;col=h?col:vec3(1.,.84,.36)*mix(.68,1.08,li);col=mix(col,vec3(.24,.14,.05),lnK(max(ax-.038,abs(bp.y+.043)-.022),.007));}
     col=mix(col,dk*.7,lnK(ax-.095,.012)*fr);}
    else{col=mix(col,dk,lnK(bp.x,.008)*step(-.115,bp.y)*step(.4,nb.z)*.8);col=mix(col,dk,lnK(bp.y+.066+1.1*(ax-.085),.010)*step(.085,ax)*fr*.75);}
   }else{
@@ -462,7 +462,7 @@ void main(){vec2 f=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);
  // vien sang nguoc troi chieu
  float rim=1.-max(0.,dot(n,-rd));float side=dot(n,normalize(YAW*RD));col=mix(col,RIM,smoothstep(.62,.68,rim)*smoothstep(.35,.45,side)*.85);
  // blocky: back light opposite the key light (crisp toon band) plus a soft fresnel lift, so toys separate from the set
- if(KH>.5){vec3 lb=normalize(YAW*vec3(-L.x,.3,-L.z));float bk=smoothstep(-.15,.35,dot(n,lb));col+=RIM*(smoothstep(.56,.64,rim)*bk*.42+pow(rim,3.)*(.10+.12*bk));}
+ if(KH>.5){vec3 lb=normalize(YAW*vec3(-L.x,.3,-L.z));float bk=smoothstep(-.15,.35,dot(n,lb));col+=RIM*(smoothstep(.54,.63,rim)*bk*.52+pow(rim,2.6)*(.14+.16*bk));}
  col=mix(col,ink.rgb/max(ink.a,.001)*mix(vec3(.74,.70,.86)*mix(MB,vec3(1),.35),mix(MS,vec3(1),.4),li),ink.a);
  oC=vec4(col,1.);oN=vec4(n*.5+.5,t*SC+m*20.);}
 #endif`.replace(/ if\(m<1\.5&&length\(hp\)<\.42\)\{vec3 fn[^\n]*\n/,'').replace(/ if\(m>8\.5\)\{vec2 q[^\n]*\n/,'');

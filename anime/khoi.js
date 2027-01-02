@@ -71,7 +71,7 @@ function matKhoi(g,e,o){
  if(o.kinhDen){
   for(const s of[-1,1]){const x=512+s*DX;g.fillStyle='#15131c';g.beginPath();g.roundRect(x-116,Y-76,232,152,36);g.fill();g.save();g.globalAlpha=.42;g.fillStyle='#ffffff';g.beginPath();g.moveTo(x-70,Y-76);g.lineTo(x-30,Y-76);g.lineTo(x-88,Y+76);g.lineTo(x-116,Y+76);g.lineTo(x-116,Y+12);g.fill();g.restore();}
   g.strokeStyle='#15131c';g.lineWidth=20;g.beginPath();g.moveTo(512-55,Y-20);g.lineTo(512+55,Y-20);g.stroke();
- }else if(o.kinh){g.strokeStyle=INK;g.lineWidth=13;for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,100,0,7);g.stroke();}g.beginPath();g.moveTo(512-82,Y-12);g.lineTo(512+82,Y-12);g.stroke();}
+ }else if(o.kinh){g.fillStyle='rgba(220,245,255,.16)';for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,100,0,7);g.fill();}g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=8;g.lineCap='round';for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,76,-2.5,-1.75);g.stroke();}g.strokeStyle=INK;g.lineWidth=17;for(const s of[-1,1]){g.beginPath();g.arc(512+s*DX,Y,100,0,7);g.stroke();}g.beginPath();g.moveTo(512-82,Y-12);g.lineTo(512+82,Y-12);g.stroke();}
  if(o.seo){g.strokeStyle='#8a3a3a';g.lineWidth=10;g.beginPath();g.moveTo(700,600);g.lineTo(800,730);g.stroke();for(const k of[0,1,2]){g.beginPath();g.moveTo(710+k*32,680-k*8);g.lineTo(755+k*32,648-k*8);g.stroke();}}
  // mouth: one filled shape (top edge, corners, bottom curve) with teeth and tongue clipped inside
  const my=818;g.strokeStyle=INK;
@@ -138,8 +138,9 @@ function khoiHoa(id,mo){
  // no hat unless the description names one. Face hair for grown men: from the description, else older ones more often; colour follows the hair
  const RAU=gia?[{ria:1},{rau:2},{ria:2},{rau:3,ria:1},{}]:[{},{},{},{rau:1},{ria:2},{rau:3}],mt=nu||(v.sc||1)<.9?{}:/râu dê/.test(mo_)?{rau:3,ria:1}:/lún phún|lởm chởm/.test(mo_)?{rau:1}:/râu/.test(mo_)&&!/không râu/.test(mo_)?{rau:2,ria:2}:/ria/.test(mo_)?{ria:2}:m.ria?{}:RAU[(h>>>11)%RAU.length],tc=v.toc_||['#2a2230'];
  // plain tops get one of our prints and a pattern; special outfits (suit, apron, uniform) keep theirs
- const tron=!v.aoK||/^(tron|nam|nam_balo|nu)$/.test(v.aoK),IN=['khoi_sao','khoi_boong','khoi_nui','khoi_tui','khoi_meo','khoi_set',''],vk=tron?[0,1,2,3,5,0,4][(h>>>14)%7]|((h>>>17)%3===0?16:0):0;
- VAI[k]={...v,id:k,ten:(v.ten||id)+' (khối)',goi:[],tu:1,khoi:1,toc:9,tocK:tk,khan,pk,pkA:pk&512?['#eadba0','#a8925a']:MAU[(h>>>6)%MAU.length],pkB:['#2a2630','#0e0c12'],vanK:vk,...(tron&&IN[(h>>>20)%IN.length]?{aoK:IN[(h>>>20)%IN.length]}:{}),mat:{...m,...mt,mauRau:gia?'#d8d6e2':tc[0],kinh:0,kinhDen:0,khoi:1,nu:nu?1:0}};return k;}
+ const tron=!v.aoK||/^(tron|nam|nam_balo|nu)$/.test(v.aoK),IN=['khoi_sao','khoi_boong','khoi_nui','khoi_tui','khoi_meo','khoi_set','khoi_cavat','khoi_hoc_sinh','khoi_ao_khoac',''],vk=tron?[0,1,2,3,5,0,4][(h>>>14)%7]|((h>>>17)%3===0?16:0):0;
+ const tenL=(v.ten||id).toLowerCase(),aoAuto=/học sinh|cậu bé|sinh viên|thầy|cô giáo|sơ mi|cà vạt|nhân viên/.test(tenL)?(/học sinh|cậu bé/.test(tenL)?'khoi_hoc_sinh':'khoi_cavat'):(tron&&IN[(h>>>20)%IN.length]||null);
+ VAI[k]={...v,id:k,ten:(v.ten||id)+' (khối)',goi:[],tu:1,khoi:1,toc:9,tocK:tk,khan,pk,pkA:pk&512?['#eadba0','#a8925a']:MAU[(h>>>6)%MAU.length],pkB:['#2a2630','#0e0c12'],vanK:vk,...(aoAuto?{aoK:aoAuto}:{}),mat:{...m,...mt,mauRau:gia?'#d8d6e2':tc[0],kinh:0,kinhDen:0,khoi:1,nu:nu?1:0}};return k;}
 function khoiVai(kb){
  kb.thieu=kb.thieu.filter(x=>x.loai!=='nguoi'); // vai nào cũng đổi sang khối được, không cần vẽ thêm người
  const da=new Set(Object.values(kb.vai).filter(id=>VAI[id]&&VAI[id].khoi));
@@ -167,6 +168,22 @@ const AO_KHOI={
   g.fillStyle='rgba(29,26,36,.85)';g.beginPath();g.moveTo(580,280);g.lineTo(620,340);g.lineTo(590,330);g.lineTo(560,350);g.lineTo(545,330);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.9)';g.fillRect(320,530,384,16);},
  khoi_tui(g){const D='rgba(29,26,36,.55)';g.fillStyle=D;for(let y=240;y<860;y+=120){g.beginPath();g.arc(512,y,13,0,7);g.fill();}g.fillRect(508,120,8,800);g.strokeStyle=D;g.lineWidth=9;g.strokeRect(300,300,130,140);g.beginPath();g.moveTo(300,340);g.lineTo(430,340);g.stroke();g.fillStyle='#3a8ae8';g.fillRect(330,262,14,70);g.fillStyle='#e8453a';g.fillRect(360,270,14,62);},
  khoi_meo(g){g.fillStyle='#fffaf0';g.strokeStyle='#1d1a24';g.lineWidth=12;g.beginPath();g.moveTo(400,300);g.lineTo(420,220);g.lineTo(470,280);g.lineTo(554,280);g.lineTo(604,220);g.lineTo(624,300);g.quadraticCurveTo(650,480,512,500);g.quadraticCurveTo(374,480,400,300);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#1d1a24';for(const x of[462,562]){g.beginPath();g.ellipse(x,370,16,24,0,0,7);g.fill();}g.beginPath();g.moveTo(498,410);g.lineTo(526,410);g.lineTo(512,426);g.fill();g.lineWidth=6;for(const s of[-1,1])for(const k of[-1,1]){g.beginPath();g.moveTo(512+s*40,430+k*6);g.lineTo(512+s*110,420+k*22);g.stroke();}}};
+  g.fillStyle='#1d1a24';for(const x of[462,562]){g.beginPath();g.ellipse(x,370,16,24,0,0,7);g.fill();}g.beginPath();g.moveTo(498,410);g.lineTo(526,410);g.lineTo(512,426);g.fill();g.lineWidth=6;for(const s of[-1,1])for(const k of[-1,1]){g.beginPath();g.moveTo(512+s*40,430+k*6);g.lineTo(512+s*110,420+k*22);g.stroke();}},
+ // crisp shirt collar + bold red tie + chest pocket + buttons (high readability on vertical video)
+ khoi_cavat(g){const INK='#1d1a24';g.fillStyle='#ffffff';g.strokeStyle=INK;g.lineWidth=10;
+  for(const s of[-1,1]){g.beginPath();g.moveTo(512,115);g.lineTo(512+s*135,145);g.lineTo(512+s*92,265);g.lineTo(512,195);g.closePath();g.fill();g.stroke();}
+  g.fillStyle='#d92b3a';g.beginPath();g.moveTo(486,195);g.lineTo(538,195);g.lineTo(558,645);g.lineTo(512,730);g.lineTo(466,645);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#b01c2a';g.beginPath();g.roundRect(478,162,68,54,14);g.fill();g.stroke();
+  g.strokeStyle='rgba(29,26,36,.45)';g.lineWidth=8;g.strokeRect(275,305,120,130);g.beginPath();g.moveTo(275,342);g.lineTo(395,342);g.stroke();},
+ // student uniform: crisp collar + red neckerchief / tie + name badge
+ khoi_hoc_sinh(g){const INK='#1d1a24';g.fillStyle='#ffffff';g.strokeStyle=INK;g.lineWidth=9;
+  for(const s of[-1,1]){g.beginPath();g.moveTo(512,118);g.lineTo(512+s*148,150);g.lineTo(512+s*102,268);g.lineTo(512,202);g.closePath();g.fill();g.stroke();}
+  g.fillStyle='#e53935';g.beginPath();g.moveTo(476,196);g.lineTo(548,196);g.lineTo(574,520);g.lineTo(512,595);g.lineTo(450,520);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#c62828';g.beginPath();g.roundRect(476,172,72,48,12);g.fill();g.stroke();
+  g.fillStyle='#fffaf0';g.strokeStyle=INK;g.lineWidth=7;g.beginPath();g.roundRect(270,310,126,62,10);g.fill();g.stroke();g.fillStyle='#2b59c3';g.fillRect(288,334,90,14);},
+ // open zip jacket with crisp lapels, inner tee stripe, and side pockets
+ khoi_ao_khoac(g){const INK='#1d1a24';g.fillStyle='#f4f6fb';g.fillRect(422,120,180,790);g.fillStyle='#ffd23a';g.fillRect(422,360,180,58);
+  g.strokeStyle=INK;g.lineWidth=11;for(const x of[422,602]){g.beginPath();g.moveTo(x,120);g.lineTo(x,910);g.stroke();}
+  g.strokeStyle='rgba(29,26,36,.5)';g.lineWidth=9;for(const x of[248,662]){g.strokeRect(x,640,114,135);}}};
 {const cu=aoCua;aoCua=id=>{const k=(VAI[id]||{}).aoK;if(!AO_KHOI[k])return cu(id);if(_AO[k])return _AO[k];const c=cvs(2048,1024),g=c.getContext('2d');AO_KHOI[k](g);return _AO[k]=c;};}
 VAI.khoi_toi.aoK='khoi_set';VAI.khoi_em_gai.aoK='khoi_tim';VAI.khoi_ban_than.aoK='khoi_soc';
