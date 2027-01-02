@@ -73,7 +73,10 @@ async function goiOpenAI(env, system, user) {
   const t = String(d.choices?.[0]?.message?.content || '').normalize('NFC');
   return t ? { t } : { loi: 'OpenAI trả về rỗng' };
 }
-// Validate & filter LLM prop labels strictly against the available prop catalog and cast list
+const ALLOW_CU_AI = new Set(['chỉ tay','che miệng','đưa tay','khoanh tay','chống nạnh','giơ tay','vẫy tay','ôm đầu','cúi chào','quỳ','ngồi','run','té ngửa','nhảy','gọi điện','xem điện thoại','bê bát','ăn','gật đầu','lắc đầu','nhảy mừng','suy nghĩ','lau nước mắt','lau mồ hôi','vỗ tay','làm việc','ôm','chắp tay','ném','ném lên','trèo','đạp','ngủ gật','tát','thở dài','quay lưng','đấm','đẩy','ngã','chạy','đi']);
+const ALLOW_E_AI = new Set(['cuoi','gian','ngac','buon','khoc','het','vua','lanh','n','chong','tim','ngai','ngu','dien','uam']);
+const ALLOW_GOC_AI = new Set(['rong','trung','can']);
+// Validate & filter LLM director/prop labels strictly against the available prop catalog, poses, expressions, and cast list
 function locNhanAI(raw, propIds, cast) {
   let obj = null;
   try {
@@ -104,7 +107,22 @@ function locNhanAI(raw, propIds, cast) {
         nem: matchAi(b?.nem),
       }))
       .filter(b => b.ai && allow.has(b.id));
-    if (cam.length || bay.length) out.push({ i: idx, cam, bay });
+    const dien = (Array.isArray(item.dien) ? item.dien : [])
+      .map(d => {
+        const ai = matchAi(d?.ai);
+        const cu = String(d?.cu || '').normalize('NFC').toLowerCase().trim();
+        const e = String(d?.e || '').trim();
+        const nhin = matchAi(d?.nhin);
+        return { ai, cu: ALLOW_CU_AI.has(cu) ? cu : null, e: ALLOW_E_AI.has(e) ? e : null, nhin };
+      })
+      .filter(d => d.ai && (d.cu || d.e || d.nhin));
+    const goc = ALLOW_GOC_AI.has(String(item?.goc || '').trim()) ? String(item.goc).trim() : null;
+    if (cam.length || bay.length || dien.length || goc) {
+      const rec = { i: idx, cam, bay };
+      if (dien.length) rec.dien = dien;
+      if (goc) rec.goc = goc;
+      out.push(rec);
+    }
   }
   return out;
 }
@@ -600,7 +618,7 @@ export default {
         const propIds = props.map(x => String(x.id));
         const catalogTxt = props.map(x => `${x.id}:${x.ten}`).join(', ');
         const scriptTxt = lines.map(l => `[${l.i}] ${l.ai ? l.ai + ': ' : ''}${l.hien}`).join('\n');
-        const sys = 'You tag Vietnamese animation script lines with held and flying/falling props. Return ONLY valid JSON: {"nhan":[{"i":number,"cam":[{"ai":string,"id":string}],"bay":[{"id":string,"ai":string,"k":"bay"|"roi"|"de","sz":number,"so":number,"tu":"ben"|"cuaso"|"duoi","nem":string|null}]}]}. Rules: 1) ONLY use prop ids from the provided catalog; never invent ids. 2) ONLY use character names from the cast list. 3) Skip negated lines ("không", "chưa", "chẳng") or lines with no clear held/flying prop. 4) sz is size in meters (small fruit/slipper ~0.25, durian/pot ~0.45, shark ~1.5, whale ~5.0). 5) k="roi" for falling from above, k="de" for giant crushing fall, k="bay" for flying/thrown.';
+        const sys = 'You are an animation director tagging Vietnamese script lines with props, character actions, expressions, and camera framing. Return ONLY valid JSON: {"nhan":[{"i":number,"cam":[{"ai":string,"id":string}],"bay":[{"id":string,"ai":string,"k":"bay"|"roi"|"de","sz":number,"so":number,"tu":"ben"|"cuaso"|"duoi","nem":string|null}],"dien":[{"ai":string,"cu":string|null,"e":string|null,"nhin":string|null}],"goc":"rong"|"trung"|"can"|null}]}. Rules: 1) ONLY use prop ids from the catalog and names from cast. 2) Allowed cu (poses): chỉ tay, che miệng, đưa tay, khoanh tay, chống nạnh, giơ tay, vẫy tay, ôm đầu, cúi chào, quỳ, ngồi, run, té ngửa, nhảy, gọi điện, xem điện thoại, bê bát, ăn, gật đầu, lắc đầu, nhảy mừng, suy nghĩ, lau nước mắt, lau mồ hôi, vỗ tay, làm việc, ôm, chắp tay, ném, ném lên, trèo, đạp, ngủ gật, tát, thở dài, quay lưng, đấm, đẩy, ngã, chạy, đi. 3) Allowed e (faces): cuoi, gian, ngac, buon, khoc, het, vua, lanh, n, chong, tim, ngai, ngu, dien, uam. 4) Use goc="rong" for physical/group actions (climb, kick, run, crowd), "can" for strong emotion/punchlines, "trung" for normal dialogue. 5) Skip negated props ("không", "chưa", "chẳng"). 6) sz is meters (fruit/slipper ~0.25, durian/pot ~0.45, shark ~1.5, whale ~5.0).';
         const usr = `Cast: ${cast.join(', ')}\nCatalog (id:name): ${catalogTxt}\nScript lines:\n${scriptTxt}`;
         let nhan = null, source = 'none', loi = '';
         if (env.OPENAI_KEY) {

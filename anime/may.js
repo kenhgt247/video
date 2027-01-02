@@ -30,7 +30,9 @@ function docKB(s,o={}){
  if(Array.isArray(nhanRaw)&&nhanRaw.length){kb.nhan={};for(const item of nhanRaw){if(!item||typeof item.i!=='number')continue;
   const cam=Array.isArray(item.cam)?item.cam.filter(c=>c&&c.id&&VAT[c.id]&&c.ai):[];
   const bay=Array.isArray(item.bay)?item.bay.filter(b=>b&&b.id&&VAT[b.id]&&b.ai):[];
-  if(cam.length||bay.length)kb.nhan[item.i]={cam,bay};}
+  const dien=Array.isArray(item.dien)?item.dien.filter(d=>d&&d.ai&&(d.cu&&CUCHI[d.cu]||d.e||d.nhin)):[];
+  const goc=['rong','trung','can'].includes(item.goc)?item.goc:null;
+  if(cam.length||bay.length||dien.length||goc)kb.nhan[item.i]={cam,bay,dien,goc};}
   if(!Object.keys(kb.nhan).length)kb.nhan=null;}
  s=V_.con;kb.bao.push(...V_.loi);const bd=s.search(/^\s*BÀI ĐĂNG\s*:/im);if(bd>=0){kb.bai=s.slice(bd).replace(/^\s*BÀI ĐĂNG\s*:\s*/i,'').trim();s=s.slice(0,bd);}
  const coCanh=/^\s*CẢNH\s*(\d+)?\s*[:.]/im.test(s);if(!coCanh)s=tuChia(s,kb);
@@ -451,6 +453,13 @@ function vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo0){if(!tl.bay)tl.bay=[];
  let aiBay=false,aiCam=false;
  if(nAI){
   for(const c of nAI.cam||[]){const o=matchCast(c.ai);if(o&&VAT[c.id]){aiCam=true;if(!P[o].vat.some(q=>q[1]===c.id&&q[0]<=v+.15))insT(P[o].vat,[v+.05,c.id]);}}
+  // Apply AI-directed acting (pose, expression, gaze direction) when script has no explicit override
+  for(const d_ of nAI.dien||[]){const o=matchCast(d_.ai);if(!o||!P[o])continue;
+   const hasExplicit=x.k==='noi'&&x.ai===o&&x.cu&&x.cu.length&&!x.cu.every(k=>k==='nói');
+   const g={};if(d_.cu&&CUCHI[d_.cu]&&!hasExplicit)g.cu=[d_.cu];if(d_.e)g.e=d_.e;
+   if(g.cu||g.e){cu(o,v-.04,g);if(g.cu&&!['ngồi','ngủ gật','quỳ','khoanh tay','gọi điện','xem điện thoại','bê bát','làm việc'].includes(g.cu[0]))P[o].ev.push({t:v+d+.15,cu:[]});}
+   if(d_.nhin){const tg=matchCast(d_.nhin);if(tg&&tg!==o&&P[o].cho&&P[tg].cho){const dx=P[tg].cho.x-P[o].cho.x;if(Math.abs(dx)>.15)P[o].huong=(dx>0?-1:1)*.26;}}}
+  if(nAI.goc){const ls=tl.shots[tl.shots.length-1];if(ls&&ls.ci===ci&&!ls.mayTu&&['rong','trung','can','nhom'].includes(ls.k)){ls.k=nAI.goc;ls.aiGoc=nAI.goc;}}
   for(const b of nAI.bay||[]){const tg=matchCast(b.ai)||sP;if(!tg||!VAT[b.id])continue;aiBay=true;
    const defSz=(VBAY.find(q=>q.id===b.id)||{}).sz||({mot:.32,hai:.48,xach:.45,dai:.85,dat:.9}[VAT[b.id].cam]||.4);
    const sz=kep(Number(b.sz)||defSz,.12,6),k=['bay','roi','de'].includes(b.k)?b.k:(sz>=3?'de':'bay'),so=Math.max(1,Math.min(4,Math.round(Number(b.so)||1)));
