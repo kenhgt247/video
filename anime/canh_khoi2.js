@@ -257,4 +257,83 @@ KHO.bai_bien={ten:'Bãi biển làng chài',goi:['bãi biển','bờ biển','bi
   {const x0=-7.6,x1=-4.9,z0=6.6,z1=8.6,y=.7;for(const x of[x0+.1,x1-.2])for(const z of[z0+.1,z1-.2])L.hop(x,-.2,z,x+.12,y,z+.12,'#6a4a30',3);L.hop(x0,y,z0,x1,y+.1,z1,'#a8743f',3);L.hop(x0+.1,y+.1,z0+.1,x1-.1,y+1.5,z1-.1,'#c9a070',3);
    L.hop(x0+.9,y+.1,z0+.08,x0+1.6,y+1.2,z0+.1,'#5a3a28');L.hop(x1-1.0,y+.6,z0+.08,x1-.4,y+1.1,z0+.1,T?'#ffd88a':'#8fc0dc',T?6:0);
    L.mai([x0-.3,y+1.5,z0-.4],[x1+.3,y+1.5,z0-.4],[x1+.3,y+2.4,(z0+z1)/2],[x0-.3,y+2.4,(z0+z1)/2],'#c9a45a',11);L.mai([x1+.3,y+1.5,z1+.4],[x0-.3,y+1.5,z1+.4],[x0-.3,y+2.4,(z0+z1)/2],[x1+.3,y+2.4,(z0+z1)/2],'#c9a45a',11);}}};
+
+// ---------------- VƯỜN CÂY ĂN TRÁI ----------------
+KHO.vuon_cay={ten:'Vườn cây ăn trái',goi:['vườn cây','vườn cây ăn trái','trong vườn','khu vườn','vườn nhà','vườn trái cây','vườn sầu riêng','vườn xoài','vườn quả'],kenh:'khoi',buoi:['sang','chieu','dem'],
+ ngoaiTroi:1,troi:1,dx:240,cam:{y:1.42,z:-1.4,hor:970},thu:['nam',0,2.7,0],den:[0,3.2,3.8],sang:{dem:1.6},hat:{sang:['canh'],chieu:['canh'],dem:['dom']},
+ quang:{dem:[[0,2.1,6.4,1.1,'255,215,130',.5]]},
+ dung(L,b){const T=b==='dem';
+  // lush blocky grass lawn with central stepping-stone garden path
+  datNen(L,'#5aa84c',14,-2,16,13);
+  for(let z=-.4;z<7.5;z+=.75)L.hop(-.78,.005,z,.78,.045,z+.52,'#d8ccb4',12);
+  // wooden garden fences along left & right edges
+  for(const sx of[-1,1]){const fx=sx*4.8;for(let z=.5;z<10.5;z+=1.2)L.hop(fx-.08,0,z-.08,fx+.08,1.15,z+.08,'#8a5a36',3);
+   L.hop(fx-.04,.42,.5,fx+.04,.52,10.5,'#a87446',3);L.hop(fx-.04,.86,.5,fx+.04,.96,10.5,'#a87446',3);}
+  // blocky fruit trees framing the orchard (middle stays open for characters & script trees)
+  const cBlock=(x,z,h,fCol)=>{L.hop(x-.2,0,z-.2,x+.2,h,z+.2,'#6f4a32',3,{b:1});
+   const G=['#2f7a44','#3f964e','#58b25a'];
+   [[0,h+.55,0,1.05,.52,.95,1],[-.68,h+.32,-.1,.62,.42,.58,0],[.70,h+.36,-.08,.60,.40,.56,2],[0,h+.98,0,.72,.38,.66,2]].forEach(([dx,dy,dz,rx,ry,rz,gi])=>L.hop(x+dx-rx,dy-ry,z+dz-rz,x+dx+rx,dy+ry,z+dz+rz,G[gi],1));
+   for(const[dx,dy,dz]of[[-.55,h+.12,-.55],[.12,h+.08,-.68],[.62,h+.18,-.48],[-.25,h+.45,-.72]])L.hop(x+dx-.11,dy-.11,z+dz-.11,x+dx+.11,dy+.11,z+dz+.11,fCol,1);};
+  cBlock(-3.2,5.6,2.1,'#f5b82e');cBlock(3.3,5.8,2.2,'#9ab842');cBlock(-4.0,9.2,2.4,'#f58a24');cBlock(3.9,9.4,2.3,'#e23e36');
+  // small wooden garden bench & woven harvest baskets
+  L.hop(-2.6,.36,4.0,-1.4,.44,4.45,'#c98c50',3,{b:1});for(const x of[-2.5,-1.52])L.hop(x,0,4.05,x+.1,.36,4.4,'#7a4a2c',3);
+  L.hop(1.85,0,4.55,2.45,.42,5.15,'#c99c58',4,{b:1});L.hop(1.92,.42,4.62,2.38,.54,5.08,'#f5b82e',1);
+  // small thatched garden hut in the far background
+  L.hop(-1.8,0,8.2,1.8,2.1,10.2,'#e8d4a8',1,{b:1});L.hop(-.45,0,8.16,.45,1.55,8.22,'#7a4a2c',3);
+  L.mai([-2.1,2.1,7.8],[2.1,2.1,7.8],[2.0,3.1,9.2],[-2.0,3.1,9.2],'#c9a45a',11);
+  L.hop(-.12,1.95,7.95,.12,2.18,8.15,T?'#ffe29a':'#e8e0c8',T?6:0);}};
+
+// ---------------- NGÕ XÓM ----------------
+KHO.ngo_xom={ten:'Ngõ xóm',goi:['ngõ xóm','con ngõ','đầu ngõ','trong ngõ','ngõ nhỏ','hẻm nhỏ','con hẻm','đường xóm'],kenh:'khoi',buoi:['sang','chieu','dem'],
+ ngoaiTroi:1,troi:1,dx:180,cam:{y:1.42,z:-1.4,hor:975},thu:['nam',0,2.7,0],den:[0,3.2,4.2],sang:{dem:1.65},hat:{sang:['canh'],chieu:['canh']},
+ quang:{dem:[[-2.35,3.3,4.8,1.2,'255,215,135',.6],[2.35,3.3,8.6,1.1,'255,215,135',.5]]},
+ anh(g){nhan(g,0,0,900,260,'#2f6fb0','NGÕ 12 · KHU PHỐ VUI','#fff',74);o_(g,0,240,900,20,'#ffd84a');},
+ dung(L,b){const T=b==='dem';
+  // clean paved village alley with brick borders
+  datNen(L,'#d8d2c6',10,-2,15,12);
+  for(const sx of[-1,1])L.hop(sx*2.65,0,-1.5,sx*2.9,.08,14,'#b8ae9e',12);
+  // warm cream/yellow compound walls on both sides with red tile coping and gates
+  for(const sx of[-1,1]){const wx=sx*2.9;
+   L.hop(wx-(sx<0?.3:0),0,-.5,wx+(sx>0?.3:0),2.05,12.5,sx<0?'#f2dfb4':'#ebd3a4',1,{b:1});
+   L.hop(wx-(sx<0?.36:.06),2.05,-.55,wx+(sx>0?.36:.06),2.22,12.55,'#c8553a',10);
+   // house behind the wall
+   L.hop(wx+(sx>0?.3:-3.2),0,3.5,wx+(sx>0?3.2:-.3),4.2,11.5,sx<0?'#f7ebd0':'#e6efe8',1);
+   L.hop(wx+(sx>0?.28:-.32),2.5,5.2,wx+(sx>0?.32:-.28),3.4,6.4,T?'#ffe090':'#8fc0dc',T?6:0);
+   // gate cutout painted along wall
+   L.hop(wx-(sx<0?.04:.02),0,6.2,wx+(sx>0?.04:.02),1.92,7.8,'#3f6f8a',3);}
+  // bright blocky bougainvillea trellis arching over the left wall
+  for(const[x,y,z,r,c]of[[-2.65,2.25,3.2,.42,'#e84a8a'],[-2.55,2.55,3.7,.48,'#ff6aa8'],[-2.7,2.15,4.3,.44,'#d83a7a'],[-2.5,2.45,4.8,.40,'#4da64c'],[-2.65,2.35,5.3,.44,'#ff6aa8']]){
+   L.hop(x-r,y-r,z-r,x+r,y+r,z+r,c,1);}
+  // alley sign, utility pole + street lamp, potted plants by wall
+  L.hop(-2.58,0,4.6,-2.42,3.6,4.76,'#5a6270',0,{b:1});L.hop(-2.52,3.42,4.62,-1.95,3.52,4.74,'#5a6270');L.hop(-2.08,3.28,4.58,-1.84,3.42,4.78,T?'#fff0b0':'#e6e2d4',T?6:0);
+  L.hop(-2.88,2.18,2.6,-2.82,2.58,3.8,'#2f6fb0');bienX(L,-2.815,2.2,2.62,2.56,3.78,U(0,0,900,260),0);
+  chauK(L,2.45,3.6,.95);chauK(L,-2.45,6.0,.9);
+  // far end-of-alley house wall so depth feels cozy
+  L.hop(-3.2,0,12.5,3.2,4.5,14,'#f0d8a8',1);L.hop(-1.2,1.6,12.46,1.2,2.8,12.5,T?'#ffe090':'#8fc0dc',T?6:0);}};
+
+// ---------------- SÂN BÓNG ----------------
+KHO.san_bong={ten:'Sân bóng',goi:['sân bóng','sân bóng đá','sân cỏ','sân đá bóng','sân banh','sân vận động'],kenh:'khoi',buoi:['sang','chieu','dem'],
+ ngoaiTroi:1,troi:1,dx:260,cam:{y:1.45,z:-1.6,hor:985},thu:['nam',0,2.7,0],den:[0,3.8,4.5],sang:{dem:1.75},hat:{sang:['tia'],chieu:['tia']},
+ quang:{dem:[[-4.5,5.0,8.2,1.6,'235,245,255',.65],[4.5,5.0,8.2,1.6,'235,245,255',.65]]},
+ anh(g){nhan(g,0,0,900,260,'#1a2232','ĐỘI A  2 - 1  ĐỘI B','#7dff9a',76);o_(g,0,242,900,18,'#ffd84a');},
+ dung(L,b){const T=b==='dem';
+  // mowed two-tone blocky turf stripes
+  for(let i=0;i<10;i++){const z0=-2+i*1.8;L.hop(-14,-.1,z0,14,0,z0+1.8,i%2?'#4da64c':'#3f9442',13);}
+  // crisp white pitch lines
+  L.hop(-4.2,.005,7.4,4.2,.02,7.55,'#ffffff');L.hop(-2.8,.005,4.6,2.8,.02,4.72,'#ffffff');
+  L.hop(-2.8,.005,4.6,-2.68,.02,7.55,'#ffffff');L.hop(2.68,.005,4.6,2.8,.02,7.55,'#ffffff');
+  L.hop(-10,.005,1.2,10,.02,1.32,'#ffffff');
+  // blocky soccer goal + net at z=7.5
+  const gw=2.2,gh=2.05,gz=7.5;
+  L.hop(-gw,0,gz-.08,-gw+.12,gh,gz+.08,'#ffffff',0,{b:1});L.hop(gw-.12,0,gz-.08,gw,gh,gz+.08,'#ffffff',0,{b:1});
+  L.hop(-gw,gh-.12,gz-.08,gw,gh,gz+.08,'#ffffff');L.hop(-gw,0,gz+1.0,-gw+.08,gh-.2,gz+1.08,'#dfe6ec');L.hop(gw-.08,0,gz+1.0,gw,gh-.2,gz+1.08,'#dfe6ec');
+  for(let x=-gw+.25;x<gw;x+=.35)L.hop(x,0,gz+1.02,x+.03,gh-.15,gz+1.06,'#e8f0f4');
+  for(let y=.25;y<gh;y+=.35)L.hop(-gw,y,gz+1.02,gw,y+.03,gz+1.06,'#e8f0f4');
+  // perimeter mesh fence & scoreboard
+  for(let x=-10;x<=10;x+=2.0)L.hop(x-.05,0,10.2,x+.05,2.4,10.3,'#3a5a4a');
+  L.hop(-10,2.3,10.2,10,2.4,10.3,'#3a5a4a');L.hop(-10,1.15,10.2,10,1.22,10.3,'#3a5a4a');
+  L.hop(-1.5,2.6,10.1,1.5,3.55,10.35,'#1a2232');bien(L,-1.45,2.65,10.09,1.45,3.5,U(0,0,900,260),1);
+  // stadium floodlight towers left & right
+  for(const sx of[-1,1]){const fx=sx*4.6;L.hop(fx-.12,0,8.2,fx+.12,5.2,8.44,'#7a8694',0,{b:1});
+   L.hop(fx-.55,4.85,8.05,fx+.55,5.35,8.35,'#3a4250');L.hop(fx-.48,4.92,8.02,fx+.48,5.28,8.06,T?'#ffffff':'#dce8f4',T?6:0);}}};
 }
