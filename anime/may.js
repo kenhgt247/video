@@ -157,7 +157,7 @@ const PHAN=(s,max=NGANG?40:24,mot=0)=>{const w=s.split(/\s+/),D=[];let l='';for(
 // ai là người đeo kính trong câu kể: người được nhắc gần nhất trước chữ "đeo kính"
 function aiDeo(s,T,ke){const f=x=>x.normalize('NFC').toLowerCase().replace(/[^\p{L}\d]+/gu,' ').trim(),m=(' '+f(s)).match(/^(.*?) (đeo|mang) (cặp )?kính( |$)/);if(!m)return null;let r=null,i=-1;for(const t of T)for(const q of t===ke?['tôi','mình',f(t)]:[f(t),f(t).split(' ')[0]]){const k=(m[1]+' ').lastIndexOf(' '+q+' ');if(k>i){i=k;r=t;}}return r;}
 const LAY=x=>{const o={};for(const k of['do','doc','kinh','non'])if(x[k]!==undefined)o[k]=x[k];return o;};
-function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],noi:[],am:[],phude:[],nguoi:[],su:[],dan:[],dam:[],bay:[],tt:[]};let t=0;const am=(t,ten,to=1)=>tl.am.push({t:Math.max(0,t),ten,to}),ke=kb.kieu==='ke';
+function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],noi:[],am:[],phude:[],nguoi:[],su:[],dan:[],dam:[],bay:[],tt:[],ic:[],the:[]};let t=0;const am=(t,ten,to=1)=>tl.am.push({t:Math.max(0,t),ten,to}),ke=kb.kieu==='ke';
  kb.canh.forEach((c,ci)=>{const t0=t,P={},D=KHO[c.id];NGOAI_KB=!!D.ngoaiTroi;const nhom=ke?null:c.ds.slice(0,4),QUE=/^(me|bo|ba|ong|me_ngheo)$/,maXa=c.ds.find(a=>{const n=NHA[vaiGoc(kb.vai[a])];return n&&n!==c.id&&!QUE.test(vaiGoc(kb.vai[a]))&&c.muc.some(x=>(x.ten===a||x.ai===a)&&DTHOAI(x));}),goi=c.muc.some(x=>(x.cu||[]).includes('gọi điện')||(x.nguoi||[]).some(p=>p.cu.includes('gọi điện')))||c.muc.some(x=>x.hien&&/gọi điện|a ?lô|gọi video/i.test(x.hien)),coQ=c.ds.some(a=>QUE.test(vaiGoc(kb.vai[a]))),haiNoi=c.hai&&c.hai.id!==c.id?c.hai:goi&&coQ&&c.ds.some(a=>!QUE.test(vaiGoc(kb.vai[a])))&&!/que|dong|nha_tranh/.test(c.id)?{id:'nha_que_trong'}:!ke&&maXa&&c.ds.length>1?{id:NHA[vaiGoc(kb.vai[maXa])]}:null,benB=a=>!!haiNoi&&(c.hai&&c.hai.id!==c.id?(coQ?QUE.test(vaiGoc(kb.vai[a])):a!==c.ds[0]):maXa&&haiNoi.id!=='nha_que_trong'?a===maXa:QUE.test(vaiGoc(kb.vai[a])));const them=(a,x)=>P[a]=P[a]||{ten:a,vat:[],kinhT:[[-1,kinh[a]||0]],nonT:[[-1,non[a]||0]],ben:benB(a)?1:0,vai:kb.vai[a]||'nam',s:(a.length*7+a.charCodeAt(0)*3+ci)%19,ev:[],mat:[],hien:[],di:[],noi:[],...x};
   const xepNhom=L=>{if(haiNoi&&L.length>1&&L.some(a=>benB(a))&&L.some(a=>!benB(a))){xepNhom(L.filter(benB));xepNhom(L.filter(a=>!benB(a)));return;}const n=Math.min(4,L.length),Q=choCua(L.length&&benB(L[0])?haiNoi.id:c.id,n);L.slice(0,4).forEach((a,i)=>{them(a);P[a].cho={...Q[i]};});L.slice(0,4).forEach((a,i)=>{P[a].huong=n===1?((Q[i].x>0?1:-1)*.16):Q[i].x<Q.reduce((s,q)=>s+q.x,0)/n-.05?-(kb.khoi?.2:.52):Q[i].x>Q.reduce((s,q)=>s+q.x,0)/n+.05?(kb.khoi?.2:.52):0;});};
   const vaoSau=new Set(c.muc.filter(x=>x.k==='vao').map(x=>x.ten));if(!ke){xepNhom(nhom);nhom.forEach(a=>{if(!vaoSau.has(a))P[a].hien.push([t0,1e9]);});}
@@ -328,6 +328,7 @@ function veKB(t){let g=G0;const tl=TL_;if(KN&&KN.N.g.isContextLost())throw Error
  if(!CHU_TAT&&KB_.khoi)qualKB(NGANG?CO:C,t);   // motion blur + anti-aliasing of the picture (text comes after, stays crisp)
  if(!CHU_TAT&&KB_.khoi)try{liaKB(NGANG?CO:C,t);}catch(e){}   // whip smear before any text, so captions and titles stay sharp
  if(CHU_TAT)return NGANG?CO:C;
+ if(KB_.khoi&&!BIA_&&s.k!=='ket'){if(tl.ic&&tl.ic.length)veIconKB(g,s,t);if(tl.the&&tl.the.length)veTheKB(g,s,t);}
  const LY=NGANG?{ket:540,nguon:1010,chu:770,khung:62,khungD:62,khungC:50,ph:968,phC:56,rong:1400}:{ket:820,nguon:1700,chu:1500,khung:150,khungD:76,khungC:58,ph:1560,phC:66,rong:W};
  if(s.k==='sieu'){const k=1-Math.exp(-u*9)*Math.cos(u*15),bw=Math.min(LY.rong-40,NGANG?1360:1000);g.save();g.translate(W/2,NGANG?800:1400);g.scale(k,k);const A=goiDong(g,s.txt||'',NGANG?78:84,bw-80).slice(0,2),hh=120+A.length*96;g.fillStyle='rgba(10,20,70,.8)';g.beginPath();g.roundRect(-bw/2,-hh/2,bw,hh,36);g.fill();g.strokeStyle='#5ad0ff';g.lineWidth=6;g.stroke();chuVien(g,'SIÊU NĂNG LỰC',0,-hh/2+52,50,'#5ad0ff');A.forEach((x,i)=>chuVien(g,x,0,-hh/2+130+i*96,84,'#fff3c8'));g.restore();}
  if(s.k==='phan'){const k=1-Math.exp(-u*8)*Math.cos(u*14);g.save();g.translate(W/2,NGANG?480:840);g.scale(k,k);chuVien(g,'PHẦN '+s.so,0,-60,170,'#ffd24a');goiDong(g,s.txt||'',72,LY.rong-160).slice(0,2).forEach((x,i)=>chuVien(g,x,0,100+i*88,72,'#fff'));g.restore();}
@@ -395,7 +396,84 @@ function suKB(tl,x,v,d,ci,P,cu,am,ai){const s=(x.hien||'').normalize('NFC'),lo=s
  if(KB_.khoi){if(!tl.tt)tl.tt=[];const addTT=k=>{const t0=Math.max(0,v-.15),t1=v+Math.max(d,1.4)+1.4,prev=tl.tt.find(w=>w.ci===ci&&w.k===k&&t0<=w.t1+.35);if(prev)prev.t1=Math.max(prev.t1,t1);else tl.tt.push({k,ci,t0,t1});};
   if(/gió\s*(thổi|lùa|cuốn|mạnh|lớn|to|lạnh|rít|giật|nhẹ|mát|ùa)|cơn gió|lốc xoáy|bão tố/.test(lo)){addTT('gio');am(v,'vut_nhe',.55);}
   if((/trời mưa|đổ mưa|mưa to|mưa rào|mưa phùn|mưa rơi|mưa tầm tã|mưa xối xả|cơn mưa|dầm mưa|ướt mưa|mưa gió/.test(lo))&&!/mưa\s+(cá|dép|gối|quả|trái|sầu riêng|xoài|dừa|mít|cam|táo|tiền|hoa)/.test(lo))addTT('mua_troi');
-  if(/nắng\s*(gắt|chói|vàng|ấm|sáng|rực|đẹp|nhẹ|lên|chiếu|xuyên)|ánh nắng|nắng mai|bình minh|hoàng hôn/.test(lo)){addTT('nang');am(v,'ting_ting',.45);}}}
+  if(/nắng\s*(gắt|chói|vàng|ấm|sáng|rực|đẹp|nhẹ|lên|chiếu|xuyên)|ánh nắng|nắng mai|bình minh|hoàng hôn/.test(lo)){addTT('nang');am(v,'ting_ting',.45);}
+  // Step 8B: cartoon emotion/thought icons beside character heads
+  if(!tl.ic)tl.ic=[];
+  {const icAi=ai&&P[ai]?ai:Object.keys(P).find(n=>P[n].cho);
+   const e0=((x.nguoi||[]).find(p=>p.ten===icAi)||{}).e||(x.k==='noi'&&x.e)||doanE(s)||'';
+   let ik=null;
+   if(/nảy ra ý|sáng kiến|chợt nhớ|nghĩ ra/.test(lo))ik='y_tuong';
+   else if(/suy nghĩ|đang nghĩ|trầm ngâm|thắc mắc/.test(lo))ik='nghi';
+   else if(/tức điên|giận dữ|quát|đạp mạnh|cáu|bực mình/.test(lo)||e0==='gian'||e0==='dien')ik='gian';
+   else if(/giật mình|hốt hoảng|hoảng hồn|bất ngờ|sốc/.test(lo)||(e0==='ngac'&&/!/.test(s)))ik='cham';
+   else if(/là sao|cái gì|tại sao|ai đấy|chuyện gì/.test(lo)||(/\?/.test(s)&&(e0==='ngac'||e0==='buon')))ik='hoi';
+   else if(/mồ hôi|hồi hộp|lo lắng|run rẩy|chối|lén|sợ/.test(lo)||e0==='buon')ik='mohoi';
+   else if(/yêu thương|ấm áp|cảm ơn|ngọt|hạnh phúc/.test(lo)||e0==='tim')ik='tim';
+   if(ik&&icAi){const t0=v+.05,t1=v+Math.min(Math.max(d,1.1),2.4);if(!tl.ic.some(q=>q.ci===ci&&q.ai===icAi&&t0<q.t1+.2))tl.ic.push({ci,ai:icAi,k:ik,t0,t1});}}
+  // Step 8B: readable comic insert cards for story-critical text props (exam paper, phone message, notice, wallet/money)
+  if(!tl.the)tl.the=[];
+  {const qm=s.match(/["“”]([^"“”]{2,36})["“”]/);let card=null;
+   const dm=lo.match(/(bài kiểm tra|bảng điểm|giấy kiểm tra|điểm số|bài thi)(?:\s+[^\d,.!?]{0,14})?(0|10|một|hai|ba|mười|không|kém|cao)?/);
+   if(dm){const sc=/10|mười|cao/.test(dm[2]||lo)?'10 ĐIỂM':/0|không|kém|một|hai/.test(dm[2]||lo)?'0 ĐIỂM':'BẢNG ĐIỂM';card={k:'diem',tieu:'BÀI KIỂM TRA',chu:sc};}
+   else if(/tin nhắn|nhắn tin|màn hình điện thoại|thông báo trên điện thoại/.test(lo)){card={k:'dt',tieu:'TIN NHẮN MỚI',chu:(qm&&qm[1])||s.replace(/^[^:]+:\s*/,'').slice(0,32)};}
+   else if(/tờ thông báo|giấy báo|hóa đơn|bảng giá|biển báo/.test(lo)){card={k:'giay',tieu:/hóa đơn|bảng giá/.test(lo)?'HÓA ĐƠN':'THÔNG BÁO',chu:(qm&&qm[1])||s.slice(0,32)};}
+   else if(/ví rỗng|hết tiền|trống rỗng|túi tiền|cọc tiền|tiền thưởng/.test(lo)){const rong=/rỗng|hết tiền/.test(lo);card={k:'vi',tieu:rong?'VÍ RỖNG TUẾCH':'TIỀN THƯỞNG',chu:rong?'0 ĐỒNG':'+++',rong};}
+   if(card){const t0=v+.08,t1=v+Math.max(Math.min(d,2.2),1.45);if(!tl.the.some(q=>q.ci===ci&&t0<q.t1+.3)){tl.the.push({ci,t0,t1,...card});am(t0,'giay',.55);}}}}}
+// Step 8B: draw crisp comic emotion/thought icons next to character heads
+function veIconKB(g,s,t){const L=(TL_.ic||[]).filter(q=>q.ci===s.ci&&t>=q.t0&&t<=q.t1);if(!L.length)return;
+ g.save();g.setTransform(1,0,0,1,0,0);
+ for(const q of L){const dau=DAU_[q.ai];if(!dau)continue;const u=t-q.t0,rem=q.t1-t,pop=1-Math.exp(-u*15)*Math.cos(u*20),fade=kep(rem/.22,0,1),sc=pop*fade;if(sc<.05)continue;
+  const r=kep(dau[2]||75,45,110),x=kep(dau[0]+r*1.12,86,W-86),y=kep(dau[1]-r*1.02+Math.sin(t*7)*6,175,KH*.66);
+  g.save();g.translate(x,y);g.scale(sc,sc);
+  if(q.k==='hoi'||q.k==='cham'){
+   g.fillStyle=q.k==='cham'?'#ff3b30':'#ffb703';g.strokeStyle='#1d1324';g.lineWidth=7;g.beginPath();g.arc(0,0,42,0,6.283);g.fill();g.stroke();
+   chuVien(g,q.k==='cham'?'!':'?',0,18,56,'#ffffff');
+  }else if(q.k==='gian'){
+   g.strokeStyle='#ff2e43';g.lineWidth=9;g.lineCap='round';
+   for(let i=0;i<4;i++){g.save();g.rotate(i*1.5708+.35);g.beginPath();g.moveTo(10,10);g.quadraticCurveTo(22,22,34,10);g.stroke();g.restore();}
+  }else if(q.k==='mohoi'){
+   g.fillStyle='#56ccf2';g.strokeStyle='#1b3b5c';g.lineWidth=5;g.beginPath();g.moveTo(0,-38);g.bezierCurveTo(26,-2,28,32,0,34);g.bezierCurveTo(-28,32,-26,-2,0,-38);g.closePath();g.fill();g.stroke();
+   g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(-8,4,5,11,-.25,0,6.283);g.fill();
+  }else if(q.k==='tim'){
+   g.fillStyle='#ff4d6d';g.strokeStyle='#3d1020';g.lineWidth=5;g.beginPath();g.moveTo(0,26);g.bezierCurveTo(-40,-2,-36,-34,-12,-34);g.bezierCurveTo(0,-34,0,-18,0,-18);g.bezierCurveTo(0,-18,0,-34,12,-34);g.bezierCurveTo(36,-34,40,-2,0,26);g.fill();g.stroke();
+  }else if(q.k==='nghi'||q.k==='y_tuong'){
+   g.fillStyle='#ffffff';g.strokeStyle='#241c32';g.lineWidth=5;
+   for(const[cx,cy,cr]of[[-24,28,8],[-12,18,12],[0,-6,30],[-24,-2,22],[24,-2,22],[0,-22,22]]){g.beginPath();g.arc(cx,cy,cr,0,6.283);g.fill();g.stroke();}
+   g.fillStyle='#ffffff';g.beginPath();g.ellipse(0,-6,30,22,0,0,6.283);g.fill();
+   if(q.k==='y_tuong'){g.fillStyle='#ffd43b';g.strokeStyle='#3b2a00';g.lineWidth=3.5;g.beginPath();g.arc(0,-10,14,0,6.283);g.fill();g.stroke();g.fillStyle='#7a7f8c';g.fillRect(-7,4,14,9);}
+   else{g.fillStyle='#3b334f';for(const dx of[-14,0,14]){g.beginPath();g.arc(dx,-6,4.5,0,6.283);g.fill();}}
+  }
+  g.restore();}
+ g.restore();}
+// Step 8B: draw readable story-critical inset cards (exam paper, phone chat, notice, wallet) in upper safe zone
+function veTheKB(g,s,t){const c=(TL_.the||[]).find(q=>q.ci===s.ci&&t>=q.t0&&t<=q.t1);if(!c)return;
+ const u=t-c.t0,rem=c.t1-t,pop=1-Math.exp(-u*13)*Math.cos(u*16),fade=kep(rem/.22,0,1),sc=pop*fade;if(sc<.05)return;
+ g.save();g.setTransform(1,0,0,1,0,0);
+ const bw=NGANG?420:480,bh=c.k==='dt'?220:240,x=W-bw/2-46,y=(NGANG?210:340)+Math.sin(t*4)*5;
+ g.translate(x,y);g.rotate(-.04);g.scale(sc,sc);
+ g.fillStyle='rgba(12,8,24,.34)';g.beginPath();g.roundRect(-bw/2+10,-bh/2+12,bw,bh,24);g.fill();
+ if(c.k==='diem'){
+  g.fillStyle='#fffdf7';g.strokeStyle='#221a2e';g.lineWidth=6;g.beginPath();g.roundRect(-bw/2,-bh/2,bw,bh,20);g.fill();g.stroke();
+  g.strokeStyle='#d6e4f0';g.lineWidth=2;for(let ly=-bh/2+64;ly<bh/2-18;ly+=28){g.beginPath();g.moveTo(-bw/2+20,ly);g.lineTo(bw/2-20,ly);g.stroke();}
+  chuVien(g,c.tieu,0,-bh/2+44,32,'#26344a');
+  const red=/^0/.test(c.chu);g.strokeStyle=red?'#e53935':'#1e8e3e';g.lineWidth=7;g.beginPath();g.ellipse(0,26,118,52,-.08,0,6.283);g.stroke();
+  chuVien(g,c.chu,0,46,62,red?'#ff3b30':'#22c55e');
+ }else if(c.k==='dt'){
+  g.fillStyle='#181c28';g.strokeStyle='#4c5870';g.lineWidth=6;g.beginPath();g.roundRect(-bw/2,-bh/2,bw,bh,28);g.fill();g.stroke();
+  g.fillStyle='#25d366';g.beginPath();g.roundRect(-bw/2+22,-bh/2+58,bw-44,bh-80,18);g.fill();
+  chuVien(g,c.tieu,0,-bh/2+40,26,'#9be7ff');
+  goiDong(g,c.chu,32,bw-76).slice(0,2).forEach((ln,i)=>chuVien(g,ln,0,-bh/2+108+i*42,32,'#ffffff'));
+ }else if(c.k==='vi'){
+  g.fillStyle=c.rong?'#5d4037':'#2b2118';g.strokeStyle='#1d130e';g.lineWidth=6;g.beginPath();g.roundRect(-bw/2,-bh/2,bw,bh,24);g.fill();g.stroke();
+  g.fillStyle=c.rong?'#8d6e63':'#f4b400';g.beginPath();g.roundRect(-bw/2+24,-bh/2+70,bw-48,bh-94,16);g.fill();
+  chuVien(g,c.tieu,0,-bh/2+48,32,'#ffe082');chuVien(g,c.chu,0,36,56,c.rong?'#ffd6d6':'#fff8dc');
+ }else{
+  g.fillStyle='#fff6d6';g.strokeStyle='#3a2812';g.lineWidth=6;g.beginPath();g.roundRect(-bw/2,-bh/2,bw,bh,20);g.fill();g.stroke();
+  g.fillStyle='#e53935';g.beginPath();g.roundRect(-bw/2,-bh/2,bw,58,[20,20,0,0]);g.fill();
+  chuVien(g,c.tieu,0,-bh/2+42,30,'#ffffff');
+  goiDong(g,c.chu,32,bw-56).slice(0,3).forEach((ln,i)=>chuVien(g,ln,0,-bh/2+102+i*42,32,'#261c12'));
+ }
+ g.restore();}
 // Blocky weather overlays: wind+leaves (gio), angled rain (mua_troi), warm sunbeams (nang)
 function veThoiTietKB(g,s,t){const L=(TL_.tt||[]).filter(w=>w.ci===s.ci&&t>=w.t0&&t<=w.t1);if(!L.length)return;
  const h0=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
