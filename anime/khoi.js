@@ -24,39 +24,40 @@ function matKhoi(g,e,o){
    g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=8;for(let i=0;i<9;i++){const x=200+i*78;g.beginPath();g.moveTo(x,900+Math.abs(x-512)*-.2);g.lineTo(x+(x<512?-14:14),960+Math.abs(x-512)*-.25);g.stroke();}}
   else{p.moveTo(430,868);p.quadraticCurveTo(512,850,594,868);p.quadraticCurveTo(600,960,512,1004);p.quadraticCurveTo(424,960,430,868);g.fill(p);}
  }
- // cheeks
- g.globalAlpha=o.nu?.40:.20;g.fillStyle='#ff7a6a';for(const s of[-1,1]){g.beginPath();g.ellipse(512+s*286,706,70,32,0,0,7);g.fill();}g.globalAlpha=1;
+ // clean flat peach/tan face (minimal blush, only faint tint on female characters)
+ if(o.nu){g.globalAlpha=.14;g.fillStyle='#ff8a7a';for(const s of[-1,1]){g.beginPath();g.ellipse(512+s*270,704,54,22,0,0,7);g.fill();}g.globalAlpha=1;}
  for(const s of[-1,1]){
   const x=512+s*DX;
-  // brows: offsets of the inner and outer end, plus how much the middle arches up
-  let bi=0,bo=0,ar=12;
-  if(angry){bi=56;bo=-30;ar=-6;}else if(sad){bi=-48;bo=22;ar=4;}else if(shock){bi=bo=-56;ar=26;}else if(happy){bi=bo=-16;ar=18;}
-  else if(smug){if(s>0){bi=bo=-40;ar=22;}else{bi=12;bo=8;ar=2;}}else if(cold){bi=14;bo=8;ar=0;}
-  if(sad&&o.may)bi-=20*o.may;if(nh){bi-=32*nh;bo-=22*nh;ar+=8*nh;}
-  const by=Y-RY-78+ny*.3,xi=512+s*(DX-84),xo=512+s*(DX+86),yi=by+bi,yo=by+bo,xm=(xi+xo)/2,ym=(yi+yo)/2-ar*1.6;
-  g.fillStyle=o.mauRau&&!o.gia?rau:INK;g.beginPath();g.moveTo(xi,yi-24);g.quadraticCurveTo(xm,ym-20,xo,yo-10);g.quadraticCurveTo(xo+s*16,yo+2,xo-s*4,yo+9);g.quadraticCurveTo(xm,ym+22,xi,yi+24);g.quadraticCurveTo(xi-s*14,yi,xi,yi-24);g.fill();
+  // clean thin curved eyebrows (Roblox decal style)
+  let bi=0,bo=0,ar=16;
+  if(angry){bi=52;bo=-28;ar=-8;}else if(sad){bi=-46;bo=24;ar=6;}else if(shock){bi=bo=-54;ar=28;}else if(happy){bi=bo=-18;ar=20;}
+  else if(smug){if(s>0){bi=bo=-38;ar=22;}else{bi=12;bo=8;ar=2;}}else if(cold){bi=14;bo=8;ar=0;}
+  if(sad&&o.may)bi-=20*o.may;if(nh){bi-=28*nh;bo-=20*nh;ar+=8*nh;}
+  const by=Y-RY-74+ny*.3,xi=512+s*(DX-76),xo=512+s*(DX+78),yi=by+bi,yo=by+bo,xm=(xi+xo)/2,ym=(yi+yo)/2-ar*1.6;
+  g.strokeStyle=o.mauRau&&!o.gia?rau:INK;g.lineWidth=18;g.beginPath();g.moveTo(xi,yi);g.quadraticCurveTo(xm,ym,xo,yo);g.stroke();
   if(o.kinhDen||E0==='chong'||E0==='tim'||E0==='dau'||E0==='dau2')continue;
   g.fillStyle=INK;g.strokeStyle=INK;
-  if(happy&&bl>.4&&(m<.5||cheer)){g.lineWidth=30;g.beginPath();g.moveTo(x-56,Y+24);g.quadraticCurveTo(x,Y-78,x+56,Y+24);g.stroke();if(o.nu){g.lineWidth=12;g.beginPath();g.moveTo(x+s*50,Y-4);g.lineTo(x+s*82,Y-26);g.stroke();}}
-  else if(bl<.28){g.lineWidth=24;g.beginPath();g.moveTo(x-50,Y+8);g.quadraticCurveTo(x,Y+28,x+50,Y+8);g.stroke();}
-  else if(shock){const ry=(RY+16)*bl;g.fillStyle='#fffaf2';g.beginPath();g.ellipse(x,Y,RX+18,ry,0,0,7);g.fill();g.lineWidth=13;g.stroke();
-   g.fillStyle=INK;g.beginPath();g.arc(x+nx*.6,Y+ny*.6,26,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+nx*.6-9,Y+ny*.6-10,8,0,7);g.fill();}
+  if(happy&&bl>.4&&(m<.5||cheer)){g.lineWidth=24;g.beginPath();g.moveTo(x-52,Y+22);g.quadraticCurveTo(x,Y-68,x+52,Y+22);g.stroke();if(o.nu){g.lineWidth=10;g.beginPath();g.moveTo(x+s*46,Y-4);g.lineTo(x+s*76,Y-24);g.stroke();}}
+  else if(bl<.28){g.lineWidth=20;g.beginPath();g.moveTo(x-48,Y+8);g.quadraticCurveTo(x,Y+24,x+48,Y+8);g.stroke();}
+  else if(shock){const ry=(RY+16)*bl;g.fillStyle='#ffffff';g.beginPath();g.ellipse(x,Y,RX+16,ry,0,0,7);g.fill();g.lineWidth=11;g.stroke();
+   g.fillStyle=INK;g.beginPath();g.arc(x+nx*.6,Y+ny*.6,24,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+nx*.6-8,Y+ny*.6-9,7,0,7);g.fill();}
   else{
-   // lid line (inner / outer height) clips the top of the eye: angry slants in, sad slants out, smug and cold half closed
+   // classic 2D oval eyes: crisp white sclera, thin dark outline, dark pupil dot
    const top=Y-RY-20;let li=top,lo=top;
-   if(angry){li=Y-RY*.28;lo=Y-RY*.86;}else if(sad){li=Y-RY*.82;lo=Y-RY*.30;}else if(smug||cold){li=lo=Y-RY*.12;}
+   if(angry){li=Y-RY*.22;lo=Y-RY*.86;}else if(sad){li=Y-RY*.82;lo=Y-RY*.26;}else if(smug||cold){li=lo=Y-RY*.12;}
    if(nh&&angry){li-=RY*.2*nh;}
    const ry=RY*bl,cy=Y+(RY-ry)*.55,ex=x+nx*.25,ox=x+s*(RX+26);
    g.save();g.beginPath();g.moveTo(x-s*(RX+26),li);g.lineTo(ox,lo);g.lineTo(ox,Y+RY+40);g.lineTo(x-s*(RX+26),Y+RY+40);g.closePath();g.clip();
-   const eye=new Path2D();eye.ellipse(ex,cy,RX,ry,0,0,7);g.fillStyle='#231b2b';g.fill(eye);
+   const eye=new Path2D();eye.ellipse(ex,cy,RX,ry,0,0,7);
+   g.fillStyle='#ffffff';g.fill(eye);
    g.save();g.clip(eye);
-   g.fillStyle=o.mauMat||'#6a4430';g.beginPath();g.ellipse(ex+nx*.5,cy+ry*.34+ny*.5,RX*.86,ry*.62,0,0,7);g.fill();
-   g.fillStyle='#160f1c';g.beginPath();g.ellipse(ex+nx*.6,cy+ry*.16+ny*.6,RX*.46,ry*.46,0,0,7);g.fill();
-   g.fillStyle='#fffdf6';g.beginPath();g.ellipse(ex-20+nx*.4,cy-ry*.40+ny*.4,22,24*Math.min(1,bl*1.4),0,0,7);g.fill();g.beginPath();g.arc(ex+24+nx*.4,cy+ry*.46+ny*.4,10,0,7);g.fill();
+   g.fillStyle='#14111a';g.beginPath();g.ellipse(ex+nx*.65,cy+ry*.08+ny*.55,RX*.44,ry*.38,0,0,7);g.fill();
+   g.fillStyle='#ffffff';g.beginPath();g.arc(ex-12+nx*.5,cy-ry*.14+ny*.4,11,0,7);g.fill();
    g.restore();
-   if(li>top||lo>top){g.lineWidth=16;g.beginPath();g.moveTo(x-s*(RX+14),li+(lo-li)*.1);g.lineTo(x+s*(RX+14),lo-(lo-li)*.1);g.stroke();}
+   g.strokeStyle=INK;g.lineWidth=11;g.stroke(eye);
+   if(li>top||lo>top){g.lineWidth=13;g.beginPath();g.moveTo(x-s*(RX+12),li+(lo-li)*.1);g.lineTo(x+s*(RX+12),lo-(lo-li)*.1);g.stroke();}
    g.restore();
-   if(o.nu&&lo<=top+1){g.lineWidth=11;for(const k of[0,1]){g.beginPath();g.moveTo(x+s*(RX*.62+k*16),cy-ry*.78+k*18);g.lineTo(x+s*(RX+18+k*14),cy-ry*.98+k*20);g.stroke();}}
+   if(o.nu&&lo<=top+1){g.lineWidth=9;for(const k of[0,1,2]){g.beginPath();g.moveTo(x+s*(RX*.65+k*12),cy-ry*.72+k*16);g.lineTo(x+s*(RX+22+k*10),cy-ry*.90+k*18);g.stroke();}}
   }
  }
  if(E0==='chong'&&!o.kinhDen){g.strokeStyle=INK;g.lineWidth=14;for(const s of[-1,1]){const x=512+s*DX;g.beginPath();for(let a=0;a<15;a+=.2){const r=6+a*5.6;g.lineTo(x+Math.cos(a*s)*r,Y+Math.sin(a*s)*r);}g.stroke();}}
