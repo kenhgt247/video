@@ -176,25 +176,79 @@ float elK(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1
 // big toy head: the whole head (hair, hats, glasses) is built in a space scaled by HS, chin kept on the neck
 const float HS=1.24,HY=-.0258;
 vec3 hK(vec3 p){return (HM*(p-J[2])-vec3(0,HY,0))/HS;}
-// sculpted (soft) hair for blocky heads: a puffy cap plus locks, kept off the face
+// Sculpted 3D hair for Boong's rounded-cube head: smooth fitted cap, real 3D tapered bangs (never sliced flat), attached braids/buns, face kept clear
 float tocMem(vec3 h,int k){
- float c=k==15||k==20?-.30:k==16||k==18?-.12:-.03;float cut=mix(-.02,c,smoothstep(.02,-.16,h.z));
- vec3 cr=k==17?vec3(.30,.25,.29):vec3(.285,.235,.275);float t=elK(h-vec3(0,.095,-.012),cr);float shell=max(bx(h-vec3(0,.025,-.006),vec3(.228,.212,.214),.045),.03-h.y);
- if(k==13){t=sm(t,cpT(h,vec3(-.07,.29,.13),vec3(.24,.15,.27),.075,.035),.05);t=sm(t,cpT(h,vec3(-.02,.27,.18),vec3(.17,.10,.285),.06,.03),.04);t=sm(t,cpT(h,vec3(-.10,.26,.10),vec3(-.27,.14,.20),.06,.03),.04);t=sm(t,cpT(h,vec3(.05,.12,-.22),vec3(.0,-.06,-.28),.07,.03),.05);t=max(t,-cpT(h,vec3(-.075,.36,.20),vec3(-.075,.36,-.25),.012,.012));}
- if(k==14){for(int i=0;i<7;i++){float a=float(i)*.9-2.7,e=.55+.25*float(i%2);vec3 d=normalize(vec3(sin(a)*.8,1.1-.35*float(i%3),cos(a)*.7-.35));t=sm(t,cpT(h,vec3(0,.16,-.03)+d*.14,vec3(0,.16,-.03)+d*(.30+.08*e),.075,.008),.035);}t=sm(t,cpT(h,vec3(.02,.24,.17),vec3(.18,.10,.27),.06,.01),.03);t=sm(t,cpT(h,vec3(-.04,.24,.17),vec3(-.16,.09,.27),.055,.01),.03);}
- if(k==15){t=sm(t,elK(h-vec3(0,-.13,-.12),vec3(.26,.34,.14)),.06);for(int s=-1;s<=1;s+=2){float x=float(s);t=sm(t,cpT(h,vec3(x*.22,.12,.06),vec3(x*.25,-.34,.11),.06,.035),.05);}t=sm(t,cpT(h,vec3(.0,.28,.15),vec3(.16,.09,.27),.065,.03),.04);t=sm(t,cpT(h,vec3(-.02,.28,.15),vec3(-.15,.10,.27),.06,.03),.04);}
- if(k==16){for(int i=0;i<6;i++){float f=float(i)/5.;vec3 q=vec3(.02*sin(f*3.),.25-f*.48,-.25-.12*sin(f*2.6));t=sm(t,length(h-q)-mix(.09,.035,f),.05);}t=sm(t,cpT(h,vec3(.02,.27,.16),vec3(.17,.10,.27),.06,.03),.04);}
- if(k==17||k==23){float rr=k==17?.086:.064,R0=k==17?.29:.252;t=elK(h-vec3(0,.10,-.02),k==17?vec3(.30,.27,.30):vec3(.262,.238,.262));
-  for(int i=0;i<10;i++){float a=float(i)*.6283+.31;vec2 cs=vec2(sin(a),cos(a));if(cs.y>.55)continue;t=sm(t,length(h-vec3(cs.x*R0,.10,cs.y*R0-.02))-rr,.02);}
-  for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 cs=vec2(sin(a),cos(a));t=sm(t,length(h-vec3(cs.x*R0*.78,.25,cs.y*R0*.78-.02))-rr,.02);}
-  for(int i=0;i<3;i++){float a=float(i)*2.094;t=sm(t,length(h-vec3(sin(a)*.08,k==17?.36:.32,cos(a)*.08-.02))-rr*1.1,.02);}}
- if(k==22){t=max(elK(h-vec3(0,.07,-.012),vec3(.30,.25,.29)),h.y-.255);t=sm(t,cpT(h,vec3(.03,.24,.19),vec3(.23,.10,.25),.06,.03),.03);t=sm(t,cpT(h,vec3(-.03,.24,.19),vec3(-.23,.10,.25),.06,.03),.03);t=max(t,-cpT(h,vec3(0,.38,.26),vec3(0,.33,-.08),.014,.014));}
- if(k==24){t=max(bx(h-vec3(0,.02,-.005),vec3(.224,.206,.212),.035),.10-h.y);for(int i=0;i<5;i++){float f=float(i)/4.;vec3 b=vec3(0,.21+.03*sin(f*3.),.17-f*.40);t=sm(t,cpT(h,b,b+vec3(0,.17-.05*f,-.07),.068,.01),.03);}}
- if(k==18){t=sm(t,length(h-vec3(0,.33,-.12))-.11,.05);t=sm(t,cpT(h,vec3(-.06,.28,.15),vec3(.20,.12,.27),.07,.03),.05);t=max(t,-cpT(h,vec3(-.06,.36,.22),vec3(-.06,.36,-.2),.01,.01));}
- if(k==19){for(int i=0;i<8;i++){float a=float(i)*2.1+.4;vec3 d=normalize(vec3(sin(a),.9+.3*float(i%2),cos(a)*.8+.2));t=sm(t,cpT(h,vec3(0,.2,0)+d*.12,vec3(0,.2,0)+d*.27,.06,.012),.035);}}
- if(k==20){for(int s=-1;s<=1;s+=2)for(int i=0;i<4;i++){float f=float(i)/3.;t=sm(t,length(h-vec3(float(s)*(.235+.03*f),.11-f*.24,-.04))-mix(.078,.042,f),.048);}t=sm(t,cpT(h,vec3(.0,.28,.15),vec3(.13,.11,.27),.06,.03),.04);t=sm(t,cpT(h,vec3(-.02,.28,.15),vec3(-.13,.11,.27),.06,.03),.04);}
- if(k==21){t=elK(h-vec3(0,.085,-.03),vec3(.27,.215,.27));t=sm(t,elK(h-vec3(0,.21,-.02),vec3(.22,.10,.24)),.06);}
- if(k!=24)t=sm(t,shell,.032);t=max(t,-max(.105-h.z,h.y-.10));t=max(t,min(h.z-.232,.16-h.y));if(k!=15&&k!=20)t=max(t,cut-h.y);else t=max(t,-.36-h.y);
+ // smooth rounded-cube cap matching the Boong head silhouette (no helmet lip)
+ float cap=bx(h-vec3(0,.032,-.010),vec3(.238,.224,.232),.095);
+ float cut=k==15||k==20?-.28:k==16||k==18?-.11:-.06;
+ // cut only the base cap off the face so 3D bangs can drape cleanly across the forehead
+ float back=max(cap,max(h.z-.02,cut-h.y));
+ float side=max(cap,max(.172-abs(h.x),max(-.06-h.y,h.z-.13)));
+ float top=max(cap,.125-h.y);
+ float t=sm(top,min(back,side),.025);
+ vec3 ah=vec3(abs(h.x),h.yz);
+ // soft tapered sideburns hugging both sides of the head
+ t=sm(t,cpT(ah,vec3(.210,.11,.08),vec3(.212,-.03,.11),.032,.012),.020);
+ if(k==13){
+  // swept side-parted 3D bangs + gentle volume on top
+  t=sm(t,elK(h-vec3(.02,.185,.02),vec3(.225,.085,.210)),.04);
+  t=sm(t,cpT(h,vec3(-.06,.21,.15),vec3(.19,.105,.220),.044,.012),.025);
+  t=sm(t,cpT(h,vec3(-.02,.20,.16),vec3(.11,.095,.225),.040,.010),.022);
+  t=sm(t,cpT(h,vec3(-.10,.20,.14),vec3(-.20,.105,.208),.038,.012),.022);
+  t=sm(t,cpT(h,vec3(.08,.20,.14),vec3(.21,.115,.198),.034,.010),.020);
+ }else if(k==14){
+  // energetic swept-up 3D locks + neat bangs
+  for(int i=0;i<5;i++){float a=float(i)*.75-1.5;vec3 d=normalize(vec3(sin(a)*.85,1.05,.25+cos(a)*.4));t=sm(t,cpT(h,vec3(0,.16,0)+d*.10,vec3(0,.16,0)+d*.26,.052,.010),.030);}
+  t=sm(t,cpT(h,vec3(-.05,.20,.15),vec3(-.14,.10,.218),.036,.010),.020);
+  t=sm(t,cpT(h,vec3(.04,.20,.15),vec3(.14,.10,.218),.036,.010),.020);
+ }else if(k==15){
+  // long straight 3D hair draping smoothly down the back and sides
+  t=sm(t,elK(h-vec3(0,-.12,-.11),vec3(.245,.30,.12)),.045);
+  t=sm(t,cpT(ah,vec3(.215,.10,.06),vec3(.230,-.28,.09),.048,.024),.030);
+  t=sm(t,cpT(h,vec3(-.02,.21,.15),vec3(-.17,.10,.215),.038,.010),.022);
+  t=sm(t,cpT(h,vec3(.02,.21,.15),vec3(.17,.10,.215),.038,.010),.022);
+ }else if(k==16){
+  // flowing high ponytail + soft parted bangs
+  t=sm(t,cpT(h,vec3(0,.16,-.19),vec3(0,.02,-.28),.058,.044),.030);
+  t=sm(t,cpT(h,vec3(0,.02,-.28),vec3(0,-.20,-.24),.044,.018),.028);
+  t=sm(t,cpT(h,vec3(-.04,.21,.15),vec3(.14,.10,.220),.040,.010),.022);
+  t=sm(t,cpT(h,vec3(-.08,.20,.15),vec3(-.17,.105,.212),.034,.010),.020);
+ }else if(k==17||k==23){
+  // tidy curly puffs hugging the head (compact & light)
+  float rr=k==17?.072:.056,R0=k==17?.248:.232;
+  t=sm(t,elK(h-vec3(0,.12,-.01),vec3(R0,k==17?.19:.165,R0)),.035);
+  for(int i=0;i<7;i++){float a=float(i)*.8976+.2;vec2 cs=vec2(sin(a),cos(a));t=sm(t,length(h-vec3(cs.x*R0*.92,.14,cs.y*R0*.92-.01))-rr,.025);}
+  for(int i=0;i<4;i++){float a=float(i)*1.5708+.4;vec2 cs=vec2(sin(a),cos(a));t=sm(t,length(h-vec3(cs.x*R0*.52,k==17?.25:.225,cs.y*R0*.52-.01))-rr,.025);}
+ }else if(k==18){
+  // neat round top bun + soft framing bangs
+  t=sm(t,elK(h-vec3(0,.285,-.045),vec3(.105,.088,.105)),.035);
+  t=sm(t,cpT(h,vec3(-.04,.21,.15),vec3(.17,.105,.216),.040,.012),.022);
+  t=sm(t,cpT(h,vec3(-.08,.20,.15),vec3(-.18,.11,.210),.036,.012),.022);
+ }else if(k==20){
+  // cute twin pigtails seamlessly attached to the sides + soft 3D fringe
+  t=sm(t,cpT(ah,vec3(.215,.11,-.02),vec3(.265,-.04,-.03),.054,.042),.035);
+  t=sm(t,cpT(ah,vec3(.265,-.04,-.03),vec3(.250,-.19,-.01),.042,.020),.030);
+  t=sm(t,cpT(h,vec3(-.12,.20,.14),vec3(-.15,.10,.214),.034,.010),.020);
+  t=sm(t,cpT(h,vec3(-.03,.21,.15),vec3(-.04,.095,.222),.036,.010),.020);
+  t=sm(t,cpT(h,vec3(.05,.21,.15),vec3(.07,.098,.220),.036,.010),.020);
+  t=sm(t,cpT(h,vec3(.13,.20,.14),vec3(.16,.105,.212),.034,.010),.020);
+ }else if(k==21){
+  // sleek swept-back volume
+  t=sm(t,elK(h-vec3(0,.165,-.02),vec3(.232,.115,.225)),.04);
+  t=sm(t,cpT(h,vec3(-.06,.21,.15),vec3(.12,.14,.210),.042,.018),.025);
+ }else if(k==22){
+  // clean center-parted curtain bangs
+  t=sm(t,cpT(h,vec3(-.02,.21,.15),vec3(-.19,.10,.212),.044,.012),.024);
+  t=sm(t,cpT(h,vec3(.02,.21,.15),vec3(.19,.10,.212),.044,.012),.024);
+  t=max(t,-cpT(h,vec3(0,.30,.20),vec3(0,.26,-.08),.012,.012));
+ }else if(k==19||k==24){
+  // tousled / mohawk-styled 3D locks
+  for(int i=0;i<5;i++){float f=float(i)/4.;vec3 b=vec3(0,.20,.14-f*.30);t=sm(t,cpT(h,b,b+vec3(0,.13-.03*f,-.04),.055,.012),.028);}
+  t=sm(t,cpT(h,vec3(-.05,.20,.15),vec3(-.13,.10,.218),.036,.010),.020);
+  t=sm(t,cpT(h,vec3(.05,.20,.15),vec3(.13,.10,.218),.036,.010),.020);
+ }
+ // safety cut well below the bangs so hair never intrudes on the eyes or face
+ t=max(t,-max(.155-h.z,h.y-.078));
  return t;}
 vec2 mapKhoi(vec3 p){
  vec2 r=vec2(9.,0.);
@@ -318,8 +372,14 @@ vec3 vanK(vec3 col,vec3 p,vec3 n,int mi,vec3 bp,float li,vec3 a,vec3 sh){
   for(int j=0;j<3;j++){float z0=.042+float(j)*.022;lace=max(lace,max(lnK(zz-z0-xx*.55,.007),lnK(zz-z0+xx*.55,.007)));}
   col=mix(col,lum<.45?vec3(.92,.90,.86):vec3(.22,.20,.28),lace*top*.9);
  }
- if(mi==5&&TK>=13){vec3 hh=hK(p);if(TK==17||TK==23){float cu=length(fract(hh*13.)-.5);col=mix(col,sh*.7,smoothstep(.32,.18,cu)*.22);}else{float st=fract(atan(hh.x,hh.z+.05)*5.73+hh.y*2.);col=mix(col,sh*.55,lnK(st-.5,.2)*.3);}float gl=smoothstep(.80,.95,dot(n,normalize(vec3(-.35,.78,.52))));col=mix(col,mix(a,vec3(1),.45),gl*li*.55);}
- if(mi==5&&TK==9){vec3 hh=hK(p);float st=n.y>.45?fract((hh.x-.075)*24.):fract((hh.x+hh.y*.9)*22.),on=max(step(.45,n.y),step(.5,n.z)*step(.2,hh.z));col=mix(col,sh*.6,lnK(st-.5,.12)*.28*on);col=mix(col,vec3(.62,.66,.78)*MS,smoothstep(.55,.85,n.y)*lnK(hh.z-.06,.07)*li*.45);}
+ if(mi==5){
+  // clean soft top-to-bottom hair shading with a subtle animated-style sheen halo (no harsh dark stripes or dots)
+  vec3 hh=hK(p);
+  float topGrad=smoothstep(-.05,.26,hh.y);
+  col=mix(col*.88,col*1.06,topGrad);
+  float halo=exp(-pow((hh.y-.18-.05*hh.z)/.055,2.))*smoothstep(.25,.85,n.y+.35*n.z);
+  col=mix(col,mix(a,vec3(1.),.38),halo*li*.32);
+ }
  if(mi==11&&bp.y<.62){
   float sk=bp.y<.213?1.:0.,bi=bp.y>.257?1.:0.;float e=sk>.5?min(.152-ax,bp.y+.16):min(.105-ax,.46-bp.y);
   float along=sk>.5?(abs(.152-ax)<abs(bp.y+.16)?bp.y:bp.x):(abs(.105-ax)<abs(.46-bp.y)?bp.y:bp.x);
