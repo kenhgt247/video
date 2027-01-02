@@ -16,6 +16,17 @@ function matKhoi(g,e,o){
  const nx=cl(o.nx||0,-1,1)*20,ny=cl(o.ny||0,-1,1)*16,Y=525,DX=134,RX=78,RY=88,m=cl(o.m||0,0,1),nh=o.nhan&&m>.15?o.nhan:0;
  const rau=o.mauRau||(o.gia?'#a8a6b4':'#3a2a2a');
  g.lineCap='round';g.lineJoin='round';
+ // Crisp, flat 2D Roblox-style sharp tapered bangs painted cleanly across the forehead
+ if(o.tocK>0&&o.tocK!==8&&o.mauToc){
+  g.fillStyle=o.mauToc;
+  const p=new Path2D();p.moveTo(0,0);p.lineTo(1024,0);p.lineTo(1024,250);
+  // sharp triangular anime/Roblox fringe points (straight-edged tips, never wavy scallops)
+  const pts=o.nu
+   ?[[950,240],[915,325],[865,225],[815,345],[755,215],[685,355],[615,210],[540,360],[465,210],[395,355],[325,215],[255,345],[195,225],[135,325],[85,235],[0,255]]
+   :[[960,230],[910,330],[860,215],[805,350],[745,210],[675,365],[605,205],[525,375],[455,205],[385,360],[315,210],[245,345],[185,215],[125,325],[70,225],[0,245]];
+  for(const[px,py]of pts)p.lineTo(px,py);
+  p.closePath();g.fill(p);
+ }
  // painted beard sits under everything else (toy-figure style)
  if(o.rau){g.fillStyle=rau;const p=new Path2D();
   if(o.rau===1){g.globalAlpha=.26;p.moveTo(110,640);p.lineTo(120,830);p.quadraticCurveTo(170,1010,512,1020);p.quadraticCurveTo(854,1010,904,830);p.lineTo(914,640);p.quadraticCurveTo(880,740,760,760);p.quadraticCurveTo(512,700,264,760);p.quadraticCurveTo(144,740,110,640);g.fill(p);g.globalAlpha=.5;
