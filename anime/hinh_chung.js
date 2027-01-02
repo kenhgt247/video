@@ -853,7 +853,7 @@ vat('banh_mi','bánh mì',['ổ bánh mì','cái bánh mì','bánh bao','bánh m
 vat('kem','cây kem',['kem','que kem','kem ốc quế'],'mot',L=>{L.tien(0,-.12,0,[[.004,0],[.055,.19]],'#d8a050',4,{n:18});L.mem(0,.12,0,.070,.066,.070,'#ffb8cc',0,1);L.mem(0,.21,0,.055,.052,.055,'#fff6e0',0,1);L.mem(.01,.275,0,.022,.022,.022,'#e2362c',0,1);});
 vat('pizza','bánh pizza',['pizza','bánh xèo','đĩa bánh'],'hai',L=>{L.tien(0,-.03,0,[[.21,0],[.24,.02],[.235,.045],[.20,.05],[0,.045]],['#d8984a','#d8984a','#d8984a','#ffd060','#ffd060'],0,{n:32});for(let i=0;i<9;i++){const a=i*2.4,r=.04+.016*i;L.mem(Math.cos(a)*r,.022,Math.sin(a)*r,.034,.010,.034,i%3?'#d8433a':'#5fa04a',0,1);}});
 vat('dia_do_an','đĩa đồ ăn',['đĩa thức ăn','khay thức ăn','khay cơm','đĩa cơm','đĩa rau','đĩa thịt','khay','cơm rang','cơm tấm','món ăn','mâm','đĩa'],'hai',L=>{L.tien(0,-.03,0,[[.12,0],[.23,.03],[.22,.035],[.13,.015],[0,.015]],'#ffffff',0,{n:32});L.mem(-.05,.025,0,.085,.055,.08,'#fff8e8',0,1);L.mem(.08,.015,-.04,.05,.026,.045,'#c8703a',0,.8);L.mem(.07,.020,.05,.045,.030,.04,'#6fb04a',0,1);L.mem(.02,.022,-.10,.028,.018,.028,'#ff8a4a',0,1);L.mem(.13,.018,.0,.026,.018,.026,'#e2453a',0,1);});
-vat('dua_hau','quả dưa hấu',['dưa hấu','miếng dưa','quả dừa','quả mít','quả dưa'],'hai',L=>{L.mem(0,.05,0,.19,.155,.15,'#3f9a4a',0,1);for(let i=-2;i<3;i++)L.mem(i*.065,.05,-.004,.014,.150-.012*i*i,.152-.010*i*i,'#2a6a34',0,1);L.ong([0,.20,0],[.02,.25,0],.010,.007,'#6a7a3a',0,6);});
+vat('dua_hau','quả dưa hấu',['dưa hấu','miếng dưa','quả dưa'],'hai',L=>{L.mem(0,.05,0,.19,.155,.15,'#3f9a4a',0,1);for(let i=-2;i<3;i++)L.mem(i*.065,.05,-.004,.014,.150-.012*i*i,.152-.010*i*i,'#2a6a34',0,1);L.ong([0,.20,0],[.02,.25,0],.010,.007,'#6a7a3a',0,6);});
 vat('chuoi','nải chuối',['chuối','quả chuối','buồng chuối'],'mot',L=>{for(let j=0;j<4;j++)for(let i=0;i<5;i++){const f=k=>[-.09+j*.030+Math.sin(k*.42)*.10,.20-k*.062,-.02*j+Math.cos(k*.5)*.03];L.ong(f(i),f(i+1),.026-Math.abs(i-2)*.004,.026-Math.abs(i-1)*.004,'#ffd23a',0,8);}L.mem(-.05,.215,0,.05,.025,.035,'#8a7a3a',0,1);});
 vat('ngo','bắp ngô',['ngô','ngô luộc','củ cà rốt','cà rốt'],'mot',L=>{L.mem(0,.12,0,.055,.17,.055,'#ffd23a',4,.9);for(const s of[-1,1])L.mat([[s*.02,-.08,-.03],[s*.09,.02,-.03],[s*.07,.17,-.05],[s*.01,.04,-.055]],'#6fb04a');L.ong([0,-.13,0],[0,-.03,0],.018,.030,'#6fb04a',0,9);});
 vat('chai','chai rượu',['chai','chai bia','chai dầu gội','chai nước mắm','lọ','chai sữa','rượu','bia','chai nước hoa','nước hoa'],'mot',L=>{L.tien(0,-.12,0,[[.052,0],[.056,.02],[.056,.22],[.020,.30],[.020,.37],[0,.37]],'#3a8a5a',0,{n:20});L.tien(0,-.05,0,[[.058,0],[.058,.10]],'#fff4dc',0,{n:20});L.tien(0,.24,0,[[.024,0],[.024,.03],[0,.03]],'#d8a83a',0,{n:14});});
@@ -1006,6 +1006,65 @@ vat('tau_than','thuyền buồm khối (thân)',[],'dat',L=>{TAU_NEO(L);
 vat('tau_buom','thuyền buồm khối (buồm)',[],'dat',L=>{TAU_NEO(L);L.hop(.42,.3,-.05,.52,2.62,.05,'#7a5a3a',3);L.hop(.52,.72,-.03,1.55,.78,.03,'#7a5a3a',3);
  for(let i=0;i<8;i++){const y=.8+i*.22,w=1.0*(1-i/8.4)+.05;L.hop(.52,y,-.025,.52+w,y+.21,.025,i===3||i===4?'#e2553a':i%2?'#fff6e2':'#f2e4c4');}
  L.hop(.52,2.42,-.02,.86,2.6,.02,'#e2453a');});
+
+// ---- Blocky fruits & fruit trees (Thế giới khối) ----
+// Chunky toy-block fruits with distinct silhouettes and clear visibility when falling or hanging.
+const traiSauRieng=(L,x,y,z,s=1)=>{const c1='#9ab842',c2='#6d8c28',st='#6a4630';
+ L.hop(x-.14*s,y-.16*s,z-.14*s,x+.14*s,y+.16*s,z+.14*s,c1,1);
+ L.hop(x-.17*s,y-.11*s,z-.11*s,x+.17*s,y+.11*s,z+.11*s,c1,1);
+ L.hop(x-.11*s,y-.11*s,z-.17*s,x+.11*s,y+.11*s,z+.17*s,c1,1);
+ // chunky pyramidal spikes around the shell
+ for(let i=0;i<24;i++){const u=(i+.5)/24,th=Math.acos(1-2*u),ph=i*2.39996,dx=Math.sin(th)*Math.cos(ph),dy=Math.cos(th),dz=Math.sin(th)*Math.sin(ph);
+  L.ong([x+dx*.14*s,y+dy*.16*s,z+dz*.14*s],[x+dx*.235*s,y+dy*.255*s,z+dz*.235*s],.034*s,.005*s,i%3?c2:'#b4cc54',0,4);}
+ L.hop(x-.02*s,y+.16*s,z-.02*s,x+.02*s,y+.25*s,z+.02*s,st,3);};
+const traiXoai=(L,x,y,z,s=1)=>{L.hop(x-.09*s,y-.13*s,z-.08*s,x+.09*s,y+.11*s,z+.08*s,'#f5b82e',1);L.hop(x-.07*s,y-.17*s,z-.06*s,x+.05*s,y-.11*s,z+.06*s,'#f09024',1);L.hop(x-.015*s,y+.11*s,z-.015*s,x+.015*s,y+.17*s,z+.015*s,'#6a4630');L.hop(x+.01*s,y+.14*s,z-.02*s,x+.09*s,y+.17*s,z+.02*s,'#4d9a4c');};
+const traiDua=(L,x,y,z,s=1)=>{L.hop(x-.13*s,y-.14*s,z-.13*s,x+.13*s,y+.14*s,z+.13*s,'#3f8f3c',1);L.hop(x-.15*s,y-.09*s,z-.10*s,x+.15*s,y+.09*s,z+.10*s,'#4da648',1);L.hop(x-.06*s,y+.13*s,z-.06*s,x+.06*s,y+.18*s,z+.06*s,'#9a7a42',1);};
+const traiMit=(L,x,y,z,s=1)=>{L.hop(x-.15*s,y-.21*s,z-.15*s,x+.15*s,y+.21*s,z+.15*s,'#84a63a',1);
+ for(let i=0;i<22;i++){const u=(i+.5)/22,th=Math.acos(1-2*u),ph=i*2.39996,dx=Math.sin(th)*Math.cos(ph),dy=Math.cos(th),dz=Math.sin(th)*Math.sin(ph);
+  L.hop(x+dx*.15*s-.02*s,y+dy*.21*s-.02*s,z+dz*.15*s-.02*s,x+dx*.15*s+.02*s,y+dy*.21*s+.02*s,z+dz*.15*s+.02*s,i%2?'#65842a':'#9ec04c');}
+ L.hop(x-.025*s,y+.21*s,z-.025*s,x+.025*s,y+.30*s,z+.025*s,'#6a4630',3);};
+const traiCam=(L,x,y,z,s=1)=>{L.hop(x-.10*s,y-.10*s,z-.10*s,x+.10*s,y+.10*s,z+.10*s,'#f58a24',1);L.hop(x-.015*s,y+.10*s,z-.015*s,x+.015*s,y+.14*s,z+.015*s,'#5a3f28');L.hop(x+.01*s,y+.11*s,z-.02*s,x+.08*s,y+.14*s,z+.02*s,'#4d9a4c');};
+const traiTao=(L,x,y,z,s=1)=>{L.hop(x-.10*s,y-.10*s,z-.10*s,x+.10*s,y+.10*s,z+.10*s,'#e23e36',1);L.hop(x-.015*s,y+.10*s,z-.015*s,x+.015*s,y+.15*s,z+.015*s,'#6a4630');L.hop(x+.01*s,y+.12*s,z-.02*s,x+.08*s,y+.15*s,z+.02*s,'#4d9a4c');};
+
+vat('sau_rieng','quả sầu riêng',['sầu riêng','trái sầu riêng'],'hai',L=>traiSauRieng(L,0,.10,0,1.05));
+vat('xoai','quả xoài',['xoài','trái xoài'],'mot',L=>traiXoai(L,0,.08,0,1));
+vat('qua_dua','quả dừa',['dừa','trái dừa','dừa tươi','dừa khô'],'hai',L=>traiDua(L,0,.08,0,1.05));
+vat('qua_mit','quả mít',['mít','trái mít'],'hai',L=>traiMit(L,0,.12,0,1));
+vat('qua_cam','quả cam',['cam','trái cam','quả quýt','quả bưởi','trái bưởi'],'mot',L=>traiCam(L,0,.06,0,1));
+vat('qua_tao','quả táo',['táo','trái táo','quả ổi','trái ổi'],'mot',L=>traiTao(L,0,.06,0,1));
+
+// Blocky fruit trees: chunky layered brick canopy with hanging fruits clearly visible on the front (-z) side.
+const cayTraiKhoi=(L,o)=>{const h=o.h||2.35,w=o.w||.24,tr=o.tr||'#6f4a32',tr2=mix(tr,'#2a1810',.25),G=o.la||['#2f7a44','#3f964e','#58b25a','#236038'];
+ // roots & stepped trunk
+ L.hop(-w*1.5,0,-w*1.3,w*1.5,.24,w*1.3,tr2,3);
+ L.hop(-w,0,-w,w,h,w,tr,3);
+ L.hop(-w*1.12,.35,-w*.85,w*1.12,.52,w*.85,tr2,3);
+ // main branches
+ for(const[sx,by,bx,bz]of[[-1,h*.78,-.95,-.2],[1,h*.82,.95,-.15],[-1,h*.9,-.65,.55],[1,h*.88,.65,.45]]){
+  L.ong([0,by,0],[bx,h+.25,bz],.10,.07,tr,3,6);}
+ // layered blocky foliage clusters
+ const clusters=[[0,h+.72,0,1.25,.62,1.05,1],[-.88,h+.42,-.18,.78,.52,.72,0],[.92,h+.48,-.12,.76,.50,.70,2],[0,h+1.22,.05,.88,.48,.78,2],[-.55,h+.95,.42,.66,.44,.62,3],[.58,h+.92,.38,.66,.44,.62,0],[0,h+.35,-.52,.74,.38,.48,1]];
+ clusters.forEach(([cx,cy,cz,rx,ry,rz,gi])=>L.hop(cx-rx,cy-ry,cz-rz,cx+rx,cy+ry,cz+rz,G[gi%G.length],1));
+ // hanging fruits clearly visible beneath and along the front of the canopy
+ for(const[fx,fy,fz,sc]of o.qua){
+  L.hop(fx-.015,fy+.12*sc,fz-.015,fx+.015,fy+.42*sc,fz+.015,'#5a3f28');
+  o.veQua(L,fx,fy,fz,sc);}};
+
+vat('cay_sau_rieng','cây sầu riêng',['cây sầu riêng'],'dat',L=>cayTraiKhoi(L,{h:2.35,w:.26,veQua:traiSauRieng,qua:[[-.82,2.18,-.58,1.05],[-.28,2.12,-.74,1.15],[.38,2.20,-.70,1.1],[.92,2.28,-.52,1.05],[-1.12,2.55,-.35,1.0],[.12,2.58,-.86,1.1],[.78,2.62,-.42,1.0],[-.52,2.66,-.68,1.05],[.55,2.08,-.28,1.0]]}));
+vat('cay_xoai','cây xoài',['cây xoài'],'dat',L=>cayTraiKhoi(L,{h:2.25,w:.24,la:['#2c7a42','#469e50','#62bd5e','#1e5e34'],veQua:traiXoai,qua:[[-.85,2.12,-.55,1.2],[-.40,2.05,-.75,1.25],[.15,2.15,-.80,1.2],[.68,2.10,-.64,1.25],[1.02,2.30,-.42,1.15],[-.62,2.52,-.68,1.2],[.42,2.56,-.72,1.2],[-.12,2.48,-.86,1.15],[.88,2.58,-.35,1.15]]}));
+vat('cay_mit','cây mít',['cây mít'],'dat',L=>cayTraiKhoi(L,{h:2.25,w:.28,veQua:traiMit,qua:[[-.24,1.35,-.32,.95],[.26,1.62,-.30,1.0],[-.18,1.88,-.34,.92],[-.72,2.16,-.56,1.05],[.45,2.18,-.64,1.08],[.88,2.32,-.44,1.0],[-.38,2.46,-.74,1.02]]}));
+vat('cay_cam','cây cam',['cây cam','cây quýt','cây bưởi'],'dat',L=>cayTraiKhoi(L,{h:2.05,w:.20,la:['#246e3c','#368c48','#52ab56','#1a542e'],veQua:traiCam,qua:[[-.88,2.02,-.55,1.2],[-.45,1.95,-.72,1.25],[.05,2.00,-.82,1.2],[.52,1.96,-.70,1.25],[.90,2.12,-.48,1.2],[-.68,2.42,-.66,1.2],[-.15,2.48,-.86,1.2],[.38,2.44,-.76,1.2],[.76,2.48,-.46,1.15],[0,2.85,-.65,1.15]]}));
+vat('cay_tao','cây táo',['cây táo','cây ổi'],'dat',L=>cayTraiKhoi(L,{h:2.10,w:.22,la:['#2e8044','#4aa352','#6ac466','#216336'],veQua:traiTao,qua:[[-.82,2.05,-.58,1.2],[-.35,1.98,-.76,1.25],[.18,2.06,-.80,1.2],[.66,2.02,-.62,1.25],[.96,2.20,-.44,1.15],[-.58,2.46,-.68,1.2],[.02,2.52,-.84,1.2],[.52,2.48,-.70,1.2],[-.20,2.86,-.62,1.15]]}));
+vat('cay_dua','cây dừa',['cây dừa'],'dat',L=>{const tr='#8c6a4a',tr2='#725438',G=['#2f8240','#439c4c','#5bb858'];
+ // curved segmented blocky palm trunk
+ for(let i=0;i<9;i++){const x=Math.sin(i*.22)*.26,y=i*.36,w=.20-i*.008;L.hop(x-w,y,-w,x+w,y+.35,w,i%2?tr:tr2,3);}
+ const tx=Math.sin(8*.22)*.26,ty=3.24;
+ // palm fronds radiating out in blocky segments
+ for(let i=0;i<7;i++){const a=i/7*6.2832+.25,ca=Math.cos(a),sa=Math.sin(a);
+  for(let j=0;j<5;j++){const r=.22+j*.30,fx=tx+ca*r,fz=sa*r,fy=ty+.18+Math.sin((j+1)*.45)*.38-j*j*.07;
+   L.hop(fx-.16,fy-.05,fz-.16,fx+.16,fy+.06,fz+.16,G[j%3],1);}}
+ // cluster of coconuts right under the crown
+ for(const[dx,dy,dz]of[[-.22,-.18,-.22],[.20,-.20,-.20],[0,-.28,-.26],[-.14,-.30,.12],[.18,-.26,.14]])traiDua(L,tx+dx,ty+dy,dz,1.05);});
 
 // Boong Studio • asset foundation v1. New procedural assets; no external images/audio.
 // Loaded before may.js so the engine automatically discovers scenes and cast.

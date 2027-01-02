@@ -25,7 +25,7 @@ KỂ: Sáng nay, Bé Na hắt xì một cái. | Tôi (cười)
 KỂ: Bé Na ném chiếc dép trúng bốp đầu tôi. | Tôi (sợ)
 KỂ: Ai trêu em sẽ bị dép bay vào mặt. | Tôi (sợ)
 KỂ: Một con mèo lao tới, tát bốp vào mặt tôi. | Tôi (sợ)
-KỂ: Một quả sầu riêng từ trên trời rơi xuống, trúng bốp đầu tôi. | Tôi (sợ)
+KỂ: Một quả thanh long từ trên trời rơi xuống, trúng bốp đầu tôi. | Tôi (sợ)
 KỂ: Tôi ăn một cái tát bốp vào mặt. | Tôi (sợ)
 CẢNH: Trong nhà, tối | Bác Hai, Tôi
 Bác Hai (cười): Bác bỏ rượu từ năm ngoái rồi.
@@ -76,7 +76,7 @@ ok = [
     ('"bị dép bay vào mặt" with no throw is only a threat', r['nem'] and r['nem'][4] == 1),
     ('"chai rượu trên tay bác" cuts to Bác Hai holding it', ['Bác Hai', 'chai', True] in r['lo']),
     ('"một con mèo lao tới, tát bốp": anything in the catalog can fly', r['tu'][0]),
-    ('"quả sầu riêng" (not in the catalog) goes to the auto-draw list; "một cái tát" is not a thing', r['tu'][1] == ['quả sầu riêng']),
+    ('"quả thanh long" (not in the catalog) goes to the auto-draw list; "một cái tát" is not a thing', r['tu'][1] == ['quả thanh long']),
     ('"không" stays a negation when a cast member is called "Ông" (no "quả dừa" to draw)', r['tu'][2] == 0),
     ('"bà bê nồi cơm, xới cho tôi": the pot goes to Bà, not Tôi', r['noi'] and r['noi'][0] == 'noi_' and r['noi'][1] != 'noi_'),
 ]
