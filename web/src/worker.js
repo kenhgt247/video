@@ -76,6 +76,41 @@ async function goiOpenAI(env, system, user) {
 const ALLOW_CU_AI = new Set(['chỉ tay','che miệng','đưa tay','khoanh tay','chống nạnh','giơ tay','vẫy tay','ôm đầu','cúi chào','quỳ','ngồi','run','té ngửa','nhảy','gọi điện','xem điện thoại','bê bát','ăn','gật đầu','lắc đầu','nhảy mừng','suy nghĩ','lau nước mắt','lau mồ hôi','vỗ tay','làm việc','ôm','chắp tay','ném','ném lên','trèo','đạp','ngủ gật','tát','thở dài','quay lưng','đấm','đẩy','ngã','chạy','đi']);
 const ALLOW_E_AI = new Set(['cuoi','gian','ngac','buon','khoc','het','vua','lanh','n','chong','tim','ngai','ngu','dien','uam']);
 const ALLOW_GOC_AI = new Set(['rong','trung','can']);
+
+// Validate the whole-script story plan strictly: only known cast / pets / catalog ids / poses / faces / line and scene indexes survive
+const KH_MU_AI = [0, 4, 8, 16, 512, 1024];
+function locKeHoach(raw, ctx) {
+  let o = null;
+  try { const c = String(raw || '').replace(/```json|```/gi, '').trim(), a = c.indexOf('{'), b = c.lastIndexOf('}'); o = JSON.parse(a >= 0 && b > a ? c.slice(a, b + 1) : c); } catch { return null; }
+  if (!o || typeof o !== 'object') return null;
+  const k = x => String(x || '').normalize('NFC').toLowerCase().trim(), arr = x => Array.isArray(x) ? x : [];
+  const castMap = new Map(ctx.cast.map(n => [k(n), n])), ten = x => castMap.get(k(x)) || null;
+  const mau = x => /^#[0-9a-f]{6}$/i.test(String(x || '')) ? String(x).toLowerCase() : undefined;
+  const props = new Set(ctx.props), dung = new Set(ctx.dung), kh = { vai: {}, thu: [], do: [], canh: [], dong: [] };
+  for (const [n0, v] of Object.entries(o.vai && typeof o.vai === 'object' ? o.vai : {})) {
+    const n = ten(n0); if (!n || !v) continue; const q = {};
+    if (v.mu !== undefined && KH_MU_AI.includes(+v.mu)) q.mu = +v.mu; if (mau(v.mau)) q.mau = mau(v.mau); if ([0, 1, 2].includes(+v.kinh) && v.kinh !== undefined) q.kinh = +v.kinh;
+    if (Object.keys(q).length) kh.vai[n] = q;
+  }
+  for (const t of arr(o.thu).slice(0, 3)) { const nm = String(t?.ten || '').trim().slice(0, 30); if (nm && !ten(nm) && !kh.thu.some(x => k(x.ten) === k(nm))) kh.thu.push({ ten: nm, loai: t.loai === 'meo' ? 'meo' : 'cho', chu: ten(t.chu) }); }
+  const petMap = new Map(kh.thu.map(t => [k(t.ten), t.ten])), ai = x => ten(x) || petMap.get(k(x)) || null;
+  const ma = new Set();
+  for (const d of arr(o.do).slice(0, 12)) {
+    const m = String(d?.ma || '').trim().slice(0, 30); if (!m || ma.has(m)) continue; const q = { ma: m, ten: String(d.ten || m).slice(0, 40), chu: ai(d.chu) };
+    if (+d.mu && KH_MU_AI.includes(+d.mu)) q.mu = +d.mu; else if (props.has(String(d.id))) q.id = String(d.id); else continue;
+    if (mau(d.mau)) q.mau = mau(d.mau); ma.add(m); kh.do.push(q);
+  }
+  for (const c of arr(o.canh)) { const ci = Math.round(+c?.c); if (!(ci >= 0 && ci < ctx.nCanh)) continue; const dat = arr(c.dat).map(String).filter(id => dung.has(id)).slice(0, 4); if (dat.length) kh.canh.push({ c: ci, dat }); }
+  for (const l of arr(o.dong)) {
+    const i = Math.round(+l?.i); if (!(i >= 0 && i < ctx.nLoi)) continue; const q = { i };
+    const khung = [...new Set(arr(l.khung).map(ten).filter(Boolean))].slice(0, 3); if (khung.length) q.khung = khung;
+    const dien = arr(l.dien).map(d => ({ ai: ten(d?.ai), cu: ALLOW_CU_AI.has(d?.cu) ? d.cu : null, e: ALLOW_E_AI.has(d?.e) ? d.e : null })).filter(d => d.ai && (d.cu || d.e)); if (dien.length) q.dien = dien;
+    if (['mua', 'gio', 'nang', 'khong'].includes(l.troi)) q.troi = l.troi; if (l.the === 0 || l.the === false) q.the = 0;
+    const d2 = arr(l.do).map(x => ({ ma: String(x?.ma || ''), o: ['dau', 'tay', 'bay', 'dat'].includes(x?.o) ? x.o : null, ai: ai(x?.ai), ...(x?.tam ? { tam: 1 } : {}) })).filter(x => ma.has(x.ma) && x.o && (x.o === 'dat' || x.ai));
+    if (d2.length) q.do = d2; if (Object.keys(q).length > 1) kh.dong.push(q);
+  }
+  return kh;
+}
 // Validate & filter LLM director/prop labels strictly against the available prop catalog, poses, expressions, and cast list
 function locNhanAI(raw, propIds, cast) {
   let obj = null;
@@ -582,7 +617,7 @@ export default {
       if (p === '/api/am/tao' && req.method === 'POST') {
         const d = await req.json(), script = String(d.script || '');
         if (script.trim().length < 20) return err('Kịch bản quá ngắn.');
-        if (script.length > 40000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
+        if (script.length > 60000 || script.split(/^VẼ (?:ĐỒ|CẢNH|NGƯỜI)/m)[0].replace(/^\s*(?:KẾ HOẠCH|NHÃN ĐẠO CỤ)\s*:.*$/gm, '').length > 16000) return err('Kịch bản quá dài. Kiểu này dựng tối đa khoảng 8 phút, hãy chia thành nhiều phần.');
         const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
         const job = JSON.stringify({ id, script, che: ['ke', 'duhoc', 'cotich', 'khoi'].includes(d.che) ? d.che : 'ke', nhac: String(d.nhac || '').replace(/[^a-z0-9_]/g, '').slice(0, 50), nhac_vol: Math.max(0, Math.min(100, Number(d.nhac_vol ?? 50) || 0)), giong_ke: String(d.giong_ke || '').slice(0, 30), khung: d.khung === 'ngang' ? 'ngang' : 'doc', ...(d.tu_dang ? { dang: tuDang(d.tu_dang) } : {}) });
         const r = await gh(env, `/actions/workflows/${AM_WF}/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { job_id: id, job } }) });
@@ -608,6 +643,40 @@ export default {
       }
       am = p.match(/^\/am\/x\/([a-z0-9]+)$/);
       if (am) return videoProxy(req, env, am[1], 'bia', 'axt');
+      // Whole-script story plan for blocky mode: one OpenAI call reads the whole script; the web page shows it for editing before render
+      if (p === '/api/am/kehoach' && req.method === 'POST') {
+        const d = await req.json();
+        const lines = (Array.isArray(d.lines) ? d.lines : []).slice(0, 160);
+        const cast = (Array.isArray(d.cast) ? d.cast : []).slice(0, 20).map(x => ({ ten: String(x?.ten || '').trim().slice(0, 40), mo: String(x?.mo || '').slice(0, 160) })).filter(x => x.ten);
+        const scenes = (Array.isArray(d.scenes) ? d.scenes : []).slice(0, 40).map(x => ({ c: +x.c, ten: String(x?.ten || '').slice(0, 60), ds: (Array.isArray(x?.ds) ? x.ds : []).slice(0, 8).map(String) }));
+        const props = (Array.isArray(d.props) ? d.props : []).slice(0, 200).filter(x => x && x.id), dung = (Array.isArray(d.dung) ? d.dung : []).slice(0, 60).filter(x => x && x.id);
+        if (!lines.length || !cast.length) return err('Kịch bản trống hoặc chưa có VAI.');
+        if (!env.OPENAI_KEY) return err('Chưa cấu hình OPENAI_KEY nên chưa lập được kế hoạch.', 503);
+        const sys = 'You are the director of a Vietnamese blocky-toy comedy cartoon. Read the WHOLE script and return ONLY JSON, a plan the renderer follows: '
+          + '{"vai":{"<cast name>":{"mu":0|4|8|16|512|1024,"mau":"#rrggbb","kinh":0|1|2}},"thu":[{"ten":"<pet name>","loai":"cho"|"meo","chu":"<cast>"}],'
+          + '"do":[{"ma":"<short key>","ten":"<Vietnamese name>","mu":<hat bit>,"mau":"#rrggbb","chu":"<owner>"} or {"ma":"...","ten":"...","id":"<catalog id>","chu":"<owner>"}],'
+          + '"canh":[{"c":<scene index>,"dat":["<set-dressing id>"]}],'
+          + '"dong":[{"i":<line index>,"khung":["<cast>"],"dien":[{"ai":"<cast>","cu":"<pose>","e":"<face>"}],"troi":"mua"|"gio"|"nang"|"khong","the":0,"do":[{"ma":"<prop key>","o":"dau"|"tay"|"bay"|"dat","ai":"<cast or pet>","tam":1}]}]}. '
+          + 'Rules: 1) vai: each cast look from its description; hat bits: 0 none, 4 mũ lưỡi trai, 8 mũ len, 16 mũ phớt, 512 nón lá, 1024 mũ bảo hiểm; kinh 1 kính cận, 2 kính râm. '
+          + '2) thu: animals that act in the story but are not in the cast (e.g. "chú chó Con Mực"). '
+          + '3) do: the main story props that change hands or heads (hats as "mu" bits, other things only from the catalog), each with its owner. Declare every hat the story moves, and give each its own colour. '
+          + '4) dong.do: the prop state FROM that line on: "dau" on the head of ai (a cast member or a pet), "tay" in the hand of ai, "bay" flies to ai and lands on the head, "dat" on the ground/off. Add "tam":1 when the line is a flashback or example ("Hôm trước...") so it lasts that line only. Imagined or planned actions ("nghĩ bụng", "định", "sẽ") do not change state. When everyone gets their own things back, say so for each prop. '
+          + '5) dong.dien: poses only from: ' + [...ALLOW_CU_AI].join(', ') + '. Faces only from: ' + [...ALLOW_E_AI].join(', ') + '. "ngồi ngủ gật" = cu "ngủ gật". Give the pose to whoever does the action the line describes. '
+          + '6) dong.khung: who must be on screen for the line: the speaker of a dialogue line; for narration the character doing the main action; for crowd lines ("cả làng", "cả lớp") the main reacting character. Never frame someone the line is not about. '
+          + '7) dong.troi on lines where weather starts (rain, wind, sun); "khong" if a word sounds like weather but is not. dong.the:0 when the line has no paper/phone/notice/wallet to show as an inset card. '
+          + '8) canh.dat: up to 4 set-dressing ids per scene, only from the set-dressing list, fitting the place (fruit trees in a garden, etc.). '
+          + '9) Use names exactly as in the cast list and ids exactly as listed. Only include lines that need something.';
+        const usr = 'Cast: ' + cast.map(c => c.ten + (c.mo ? ' = ' + c.mo : '')).join('; ')
+          + '\nScenes: ' + scenes.map(s => `[${s.c}] ${s.ten} (${s.ds.join(', ')})`).join('; ')
+          + '\nProp catalog (id:name): ' + props.map(x => `${x.id}:${x.ten}`).join(', ')
+          + '\nSet-dressing (id:name): ' + dung.map(x => `${x.id}:${x.ten}`).join(', ')
+          + '\nScript lines:\n' + lines.map(l => `[${+l.i}] (scene ${+l.c}) ${l.ai ? l.ai + ': ' : ''}${String(l.hien || '').slice(0, 300)}${l.nguoi ? ' | ' + String(l.nguoi).slice(0, 80) : ''}`).join('\n');
+        const r = await goiOpenAI(env, sys, usr);
+        if (!r.t) return err('Chưa lập được kế hoạch (' + (r.loi || 'OpenAI lỗi') + ').', 503);
+        const kh = locKeHoach(r.t, { cast: cast.map(c => c.ten), props: props.map(x => String(x.id)), dung: dung.map(x => String(x.id)), nCanh: scenes.length, nLoi: lines.length });
+        if (!kh) return err('AI trả về kế hoạch không đọc được, hãy bấm lại.', 502);
+        return json({ ok: true, source: 'openai', kh });
+      }
       // AI prop labeling for blocky mode: prefers OpenAI (OPENAI_KEY) and falls back to Cloudflare Workers AI (env.AI)
       if (p === '/api/am/nhan' && req.method === 'POST') {
         const d = await req.json();

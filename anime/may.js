@@ -16,13 +16,15 @@ const DOAN_E=[['khoc',/khóc|nước mắt|nức nở|òa lên/],['ngac',/giật
 const DOAN_C=[['ngủ gật',/ngủ gật|gục ngủ|ngủ quên/],['trèo',/trèo cây|trèo tường|trèo lên|leo cây|leo tường|leo lên cây/],['ném lên',/ném\s+[^,.!?]{0,18}lên(?:\s+cây|\s+trời|\s+cao)?|chọi\s+[^,.!?]{0,18}lên/],['đạp',/giơ chân đạp|đạp vào|đạp mạnh|đạp gốc|đá vào gốc/],['đẩy',/đẩy |đẩy$|xô đổ/],['té ngửa',/té ngửa|ngã ngửa|ngã chổng vó/],['lăn',/lăn lộn|lộn nhào|lăn tròn/],['bay',/bay lên|bay vút|cất cánh/],['nhảy',/nhảy lên|bật nhảy|nhảy cẫng/],['hắt hơi',/hắt hơi|hắt xì|nhảy mũi/],['ngã',/ngã |ngã$|ngã,|té ngửa|té nhào|trượt chân/],['gọi điện',/gọi điện|gọi về|điện thoại reo|nghe máy|a ?lô|alo|mẹ gọi/],['xem điện thoại',/nhắn tin|tin nhắn|điện thoại|mở máy|zalo|facebook/],['lắc đầu',/tôi lắc đầu/],['ăn',/bát mì|ăn mì|ăn cơm|bữa tối|gói mì|bát cơm|húp/],['cầm hộ chiếu',/hộ chiếu|visa|vé máy bay|tấm vé|cầm vé/],['quỳ',/quỳ/],['chắp tay',/van xin|cầu xin|khấn|lạy/],['cúi chào',/cúi đầu|xin lỗi|cảm ơn|dạ thưa|xin chào|chào /],['ôm',/ôm chầm|ôm lấy|ôm mẹ|ôm con/],['nhảy mừng',/reo lên|nhảy lên|sung sướng/],['lau mồ hôi',/mồ hôi|mệt lả|kiệt sức/],['làm việc',/làm thêm|rửa bát|dọn dẹp|lau bàn|đi làm|cấy lúa|quét nhà|nấu cơm|tan ca|ca làm/],['suy nghĩ',/nghĩ|tính toán|tự hỏi|phân vân|học bài|đếm lại/],['chạy',/chạy|đuổi theo|(?<![A-Za-zÀ-ỹđĐ])rượt/],['đi',/bước đi|lên đường|đi bộ|đi mãi|bước xuống|bước ra|cuốc bộ/],['chỉ tay',/chỉ tay|chỉ vào|kia kìa/],['vẫy tay',/vẫy|tạm biệt/],['lau nước mắt',/khóc|nước mắt/],['ngồi',/ngồi/],['lắc đầu',/không được|lắc đầu|không phải/],['gật đầu',/gật đầu|đồng ý|vâng/]];
 const doanE=s=>{s=bo(s);const m=DOAN_E.find(([,r])=>r.test(s));return m&&m[0];},doanC=s=>{s=bo(s);const m=DOAN_C.find(([,r])=>r.test(s));return m&&m[0];};
 const G_NAM=['Hải Đăng','Quốc Tuấn','Minh Đức','Thiện Minh','Xuân Vĩnh','Phạm Tuyên','Thanh Bình','Adam bựa'],G_NU=['Trúc Ly','Ngọc Huyền','Mai Anh','Quỳnh Anh','Ngọc Linh','Đoan Trang'];
-const LENH=/^\s*(TÊN|KIỂU|KHUNG|NHẠC|VAI|NGƯỜI KỂ|CẢNH|KỂ|VÀO|RA|CHỮ|XOÁY|KẾT|BẢNG|NGUỒN|DẤU|NGHĨ|BÀI ĐĂNG|THẾ GIỚI|SIÊU NĂNG LỰC|PHẦN\s*\d+|DỪNG HÌNH|TUA NHANH|NHÃN ĐẠO CỤ)\s*(\([^)]*\))?\s*:/i;
+const LENH=/^\s*(TÊN|KIỂU|KHUNG|NHẠC|VAI|NGƯỜI KỂ|CẢNH|KỂ|VÀO|RA|CHỮ|XOÁY|KẾT|BẢNG|NGUỒN|DẤU|NGHĨ|BÀI ĐĂNG|THẾ GIỚI|SIÊU NĂNG LỰC|PHẦN\s*\d+|DỪNG HÌNH|TUA NHANH|NHÃN ĐẠO CỤ|KẾ HOẠCH)\s*(\([^)]*\))?\s*:/i;
 let CHU_TAT=0,DAU_={},TMP_=null,TMPk='',MO_IN=0,BIA_=0,ZC_=null,DUNG_AI=null;
 
 function docKB(s,o={}){
  s=s.normalize('NFC').replace(/`{3}\w*|`|\*\*|__/g,'').replace(/[“”]/g,'"');
  // Extract optional AI prop-label block ("NHÃN ĐẠO CỤ: {...}") before parsing script lines
- let nhanRaw=o.nhan||null;
+ let nhanRaw=o.nhan||null,khRaw=o.keHoach||null;
+ // Whole-script story plan ("KẾ HOẠCH: {...}" on one line), written by AI and edited by the user on the web page
+ {const m=s.match(/^\s*KẾ HOẠCH\s*:\s*(.*)$/im);if(m){s=s.replace(m[0],'');if(!khRaw){try{khRaw=JSON.parse(m[1]);}catch(e){}}}}
  const ni=s.search(/^\s*NHÃN ĐẠO CỤ\s*:/im);
  if(ni>=0){const txt=s.slice(ni).replace(/^\s*NHÃN ĐẠO CỤ\s*:\s*/i,'').trim();s=s.slice(0,ni).trim();
   if(!nhanRaw){try{const parsed=JSON.parse(txt);nhanRaw=Array.isArray(parsed)?parsed:(Array.isArray(parsed.nhan)?parsed.nhan:null);}catch(e){}}}
@@ -105,6 +107,7 @@ function docKB(s,o={}){
    }
   }
   kb.canh=splitCanh;
+  if(khRaw)kb.kh=chuanKH(khRaw,kb);if(kb.kh)khTruocKB(kb);   /* plan scene indexes are the scenes after the time-of-day split, as the web page sees them */
   // Detect fruit trees named in the script or each outdoor scene and place them into the scene
   const allTxt=bo([kb.ten,...kb.khung,...kb.loi.map(x=>x.hien||'')].join(' '));
   const cayChinh=CAY_TRAI.find(o=>o.re.test(allTxt))||null;
@@ -189,7 +192,7 @@ function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],n
      const giu=['gọi điện','quỳ','ngồi','bê bát','ăn','xem điện thoại','làm việc','khoanh tay'];const hienTai=[...p.ev].reverse().find(q=>q.cu.length);if(!hienTai||!giu.includes(hienTai.cu[0]))p.ev.push({t:v+d+.15,cu:[]});
      const sl=co_().length;let k=sl>1?(dem===0?'rong':['nhom','can','trung','can'][dem%4]):['trung','can'][dem%2];if(['khoc','ngac','gian'].includes(e)&&dem>0)k='can';if(k==='can'&&truoc==='can'+x.ai)k='trung';truoc=k+x.ai;
      if(d>4.6&&k!=='can'){const m=v+d*.52;shot(y0,m,{k,ai:[x.ai]});shot(m,het,{k:'can',ai:[x.ai]});truoc='can'+x.ai;}else shot(y0,het,{k,ai:[x.ai]});dem++;t=het;
-     if(e==='ngac')am(y0,'dau',.6);else if(kb.khoi){if(e==='gian')am(y0,'dau',.55);else if(e==='cuoi'&&/[!]/.test(x.hien))am(y0,'ting',.45);else if(/[?]/.test(x.hien))am(y0,'bup',.45);}if(kb.khoi){suKB(tl,x,v,d,ci,P,cu,am,x.ai);muKB(kb,tl,x,v,d,ci,P,het);}return;}
+     if(e==='ngac')am(y0,'dau',.6);else if(kb.khoi){if(e==='gian')am(y0,'dau',.55);else if(e==='cuoi'&&/[!]/.test(x.hien))am(y0,'ting',.45);else if(/[?]/.test(x.hien))am(y0,'bup',.45);}if(kb.khoi){suKB(tl,x,v,d,ci,P,cu,am,x.ai);if(!(kb.kh&&kb.kh.mu))muKB(kb,tl,x,v,d,ci,P,het);}return;}
    // lời kể
    if(bang&&!x.nguoi&&!x.hinh){shot(y0,het,{k:'bang',b:bang});t=het;return;}bang=null;
    if(x.xoay){shot(y0,Math.min(het,y0+1.5),{k:'xoay',chu:x.xoay});am(y0,'vut',1);if(het>y0+1.6)shot(y0+1.5,het,{k:'rong'});t=het;return;}
@@ -220,7 +223,7 @@ function dungKB(kb,dai){KB_=kb;const kinh={},non={};const tl={canh:[],shots:[],n
  if(kb.khoi){const R=[],CAT=new Set(['rong','trung','can','nhom']);let j=0,pr=0,lr=-9;const nghe_=(s,t)=>{const c=tl.canh[s.ci];if(!c||c.hai||!s.ai||s.ai.length!==1)return null;const me=c.P[s.ai[0]];if(!me||!me.noi.some(([a,b])=>a<t+.4&&b>t+.2)||me.ev.some(e=>e.t>t-.5&&e.t<t+1.2&&e.cu.some(k=>!BUOC_OK.has(k))))return null;const O=Object.values(c.P).filter(p=>p!==me&&!p.phu&&p.cho&&p.hien.some(([a,b])=>a<=t&&b>t+.3));if(!O.length)return null;const n_=me.noi.find(([a,b])=>a<t+.4&&b>t+.2),nm=n_&&tenDau(n_[2],O.map(p=>p.ten));if(nm)return nm;const x=me&&me.cho?me.cho.x:0;return O.sort((a,b)=>Math.abs(a.cho.x-x)-Math.abs(b.cho.x-x))[(pr>>1)%O.length].ten;};
   for(const s of tl.shots){const L=s.t1-s.t0;if(CAT.has(s.k)&&!s.chu&&!s.goc&&L>=1.6&&L<2.2&&s.t0-lr>2.8){const m=s.t0+L*.62,o=nghe_(s,m);if(o){lr=s.t0;pr++;const q={...s,t0:m,zoom:0,k:'can',ai:[o],phan:1};delete q.mayTu;R.push({...s,t1:m},q);continue;}}
    if(!CAT.has(s.k)||s.chu||s.goc||L<2.2){R.push(s);continue;}const n=Math.max(2,Math.round(L/1.65)),d=L/n,a=s.ai&&s.ai.length?s.ai:null,rm=n>=3?n-2:pr%2?1:-1;pr++;for(let m=0;m<n;m++){const q={...s,t0:s.t0+m*d,t1:s.t0+(m+1)*d},ch=s.k==='rong'&&tl.su.some(e=>e.k==='chay'&&e.ci===s.ci&&e.t0<q.t1&&e.t1>q.t0);if(m){q.zoom=0;delete q.mayTu;q.k=ch?'rong':m%2?(s.k==='can'?'trung':'can'):s.k;if(q.k==='can'&&a)q.ai=[a[((m-1)>>1)%a.length]];q.goc=ch?null:['sat',null,'nghieng',null][(j++)%4];if(m===rm&&!ch){const o=nghe_(s,q.t0);if(o){q.k='can';q.ai=[o];q.phan=1;q.goc=null;}}}R.push(q);}}tl.shots=R;let o=0;for(const s of R){const P=(tl.canh[s.ci]||{}).P||{};if(!kb.khoi&&!s.goc&&!s.zoom&&(s.k==='trung'||s.k==='can')&&s.ai&&s.ai.length===1&&Object.values(P).filter(p=>p.cho).length>1&&(o++)%3===1)s.goc='quavai';}if(kb.khoi){daoDienKB(tl);sauDaoDienKB(tl);}}
- tl.shots.forEach((s,i)=>{s.i=i;s.co=s.k==='ket'||s.k==='phan'?'chu':s.k;s.x0=s.k!=='rong'&&s.k!=='xoay'?0:(i%2?-1:1);});tl.T=Math.round(t*1000)/1000;if(kb.khoi)moKB(tl);return TL_=tl;}
+ tl.shots.forEach((s,i)=>{s.i=i;s.co=s.k==='ket'||s.k==='phan'?'chu':s.k;s.x0=s.k!=='rong'&&s.k!=='xoay'?0:(i%2?-1:1);});tl.T=Math.round(t*1000)/1000;if(kb.khoi&&kb.kh)keHoachKB(kb,tl);if(kb.khoi)moKB(tl);return TL_=tl;}
 // Blocky acting data for one scene: who listens to whom, the storyteller-character's narration beats, and short
 // steps toward (or away from) the listener on some dialogue lines, so people move around instead of standing still.
 // the character named first in a text (whole-word match); "tôi"/"mình" never counts, it is the speaker there
@@ -472,6 +475,9 @@ function suKB(tl,x,v,d,ci,P,cu,am,ai){const s=(x.hien||'').normalize('NFC'),lo=s
      const ow=ai&&P[ai]&&P[ai].cho?ai:Object.keys(P).find(n=>P[n].cho);
      if(ow){const f=P[ow].cho.x>0?-1:1;tl.dan.push({ci,id:pid,t:Math.max(0,v-.05),x:P[ow].cho.x+f*.58,z:P[ow].cho.z+.14,se:.35,f,puf:0,pet:1,ai:ow});}
     }
+    // "úp/đội cái mũ của Chú Tư lên đầu (con chó)": the pet wears that person's hat for the rest of the scene
+    const um=lo.match(/(?:úp|đội|chụp)[^.!?]{0,30}?(?:mũ|nón)[^.!?]{0,12}?của\s+([^,.!?]+?)\s+(?:lên|vào)/u),pe=tl.dan.find(o=>o.ci===ci&&o.pet&&o.id===pid);
+    if(um&&pe&&!(KB_.kh&&KB_.kh.do.some(d=>d.mu))){const own=Object.keys(KB_.vai).find(n=>bo(um[1]).startsWith(bo(n)));if(own)pe.mu=[[v+.2,muChu(KB_,own)]];}
    }
   }}}
 // Step 8B: draw crisp comic emotion/thought icons next to character heads
@@ -621,7 +627,7 @@ function vatBayKB(tl,x,v,d,ci,P,cu,am,ai,at,lo0){if(!tl.bay)tl.bay=[];
   for(const c of nAI.cam||[]){const o=matchCast(c.ai);if(o&&VAT[c.id]){aiCam=true;if(!P[o].vat.some(q=>q[1]===c.id&&q[0]<=v+.15))insT(P[o].vat,[v+.05,c.id]);}}
   // Apply AI-directed acting (pose, expression, gaze direction) when script has no explicit override
   for(const d_ of nAI.dien||[]){const o=matchCast(d_.ai);if(!o||!P[o])continue;
-   const hasExplicit=x.k==='noi'&&x.ai===o&&x.cu&&x.cu.length&&!x.cu.every(k=>k==='nói');
+   const hasExplicit=(x.k==='noi'&&x.ai===o&&x.cu&&x.cu.length&&!x.cu.every(k=>k==='nói'))||(x.nguoi||[]).some(q=>q.ten===o&&q.cu&&q.cu.length);   /* "Bé Na (ngủ gật)" on a narration line beats an AI label */
    const g={};if(d_.cu&&CUCHI[d_.cu]&&!hasExplicit)g.cu=[d_.cu];if(d_.e)g.e=d_.e;
    if(g.cu||g.e){cu(o,v-.04,g);if(g.cu&&!['ngồi','ngủ gật','quỳ','khoanh tay','gọi điện','xem điện thoại','bê bát','làm việc'].includes(g.cu[0]))P[o].ev.push({t:v+d+.15,cu:[]});}
    if(d_.nhin){const tg=matchCast(d_.nhin);if(tg&&tg!==o&&P[o].cho&&P[tg].cho){const dx=P[tg].cho.x-P[o].cho.x;if(Math.abs(dx)>.15)P[o].huong=(dx>0?-1:1)*.26;}}}
@@ -777,7 +783,9 @@ function veDan(g,cam,s,t,L){const tl=TL_,D=tl.dan.filter(o=>o.ci===s.ci&&t>=o.t-
   if(o.puf&&a<.5){const e=kep((a+.15)/.65);g.save();g.globalAlpha=1-e*e;for(let j=0;j<6;j++){const an=j*1.047+o.se*3,r=sz*(.12+.32*e);g.beginPath();g.arc(p[0]+Math.cos(an)*r*.8,p[1]-sz*.3+Math.sin(an)*r*.45,sz*(.13+.07*(1-e)),0,7);g.fillStyle='rgba(248,246,255,.92)';g.fill();g.lineWidth=Math.max(1.5,sz*.012);g.strokeStyle='rgba(42,33,64,.55)';g.stroke();}g.restore();}
   if(a<0)continue;const pop=a<.22?1.25*Math.sin(Math.min(1,a/.22)*1.9):1,ph=(t*(R?3.4:1.7)+o.se*7)%1,hop=ph<.4?Math.sin(ph/.4*Math.PI)*(R?.22:.1):0,rot=!R&&ph>.6?Math.sin((ph-.6)*Math.PI*5)*.22:0,fl=R?(R.d.vt[0]>x?1:-1):(Math.floor(t*.4+o.se*5)%2?o.f:-o.f);
   g.save();g.globalAlpha=.22;g.fillStyle='#000';g.beginPath();g.ellipse(p[0],p[1],sz*.28*(1-hop),sz*.07,0,0,7);g.fill();g.restore();
-  g.save();g.translate(p[0],p[1]-hop*sz);g.rotate(rot*fl);g.scale(fl*pop,pop);const off=S.hb/2/S.s*sz;g.drawImage(S.c,-sz/2,-sz/2-off,sz,sz);g.restore();}}
+  g.save();g.translate(p[0],p[1]-hop*sz);g.rotate(rot*fl);g.scale(fl*pop,pop);const off=S.hb/2/S.s*sz;g.drawImage(S.c,-sz/2,-sz/2-off,sz,sz);
+  if(o.mu){let h=null;for(const q of o.mu){if(q[0]>t)break;h=q[1];}if(h){const H=sprDan(vatMuBay(h)),hs=sz*.62;g.drawImage(H.c,-hs/2,-2*off-hs*.36,hs,hs);}}   /* a pet wearing someone's hat */
+  g.restore();}}
 // chữ tượng thanh kiểu truyện tranh, bật to rồi tắt sau gần một giây
 function veTuong(g,t,s,LY){if(s.k==='ket'||s.k==='phan'||s.k==='sieu')return;for(const e of TL_.su){if(e.k!=='tuong')continue;const a=t-e.t;if(a<0||a>.95)continue;if(KB_.khoi&&((e.ci!==undefined&&e.ci!==s.ci)||(e.t<s.t0-.02&&a>.45)))continue;/* a label never rides across a cut */
  const sc=a<.12?a/.12*1.25:a<.24?1.25-(a-.12)/.12*.25:1,al=a>.8?(.95-a)/.15:1,sd=e.i%2?1:-1,j=a<.3?(1-a/.3)*8:0,q=NGANG?104:112;g.font=`900 ${q}px T`;const w=g.measureText(e.s).width,r1=w*.58+22,r2=r1*.74,mx=Math.max(0,LY.rong/2-r1*1.25-24);
@@ -1099,3 +1107,83 @@ function muKB(kb,tl,x,v,d,ci,P,het){const S=tl.mu||(tl.mu={deo:{},vua:null,truoc
  E.sort((a,b)=>a.t-b.t);for(const e of E){e.f();dat(e.t);}
  if(tam){S.deo=luu;S.vua=vua0;dat(Math.max(v,het-.08));}
  S.truoc={v,ci};}
+
+// ---------------- STORY PLAN (KẾ HOẠCH) ----------------
+// One AI call reads the whole script and writes a plan that the user can edit on the web page before rendering; the director
+// follows it, and the keyword rules stay the fallback for anything the plan leaves out. Every field is optional:
+// {vai:{Name:{mu:0|4|8|16|512|1024, mau:'#rrggbb', kinh:0|1|2}},            cast looks picked from the library (hat bit, hat colour, glasses)
+//  thu:[{ten:'Con Mực', loai:'cho'|'meo', chu:Name}],                       pets
+//  do:[{ma, ten, mu:bit, chu} | {ma, ten, id:VAT id, chu}],                 main story props (hats by bit, others from the catalog) and owner
+//  canh:[{c:scene index, dat:[VAT ids]}],                                   set dressing per scene (trees, stalls)
+//  dong:[{i:line, khung:[names], dien:[{ai, cu, e}], troi:'mua'|'gio'|'nang'|'khong', the:0,
+//         do:[{ma, o:'dau'|'tay'|'bay'|'dat', ai, tam:1}]}]}                 per line: who is framed, acting, weather, cards, prop state
+// A prop state holds from its line on ("bay" = flies to ai and lands on the head); tam:1 makes it last for that line only (a flashback).
+const KH_MU=[0,4,8,16,512,1024],KH_TROI={mua:'mua_troi',gio:'gio',nang:'nang'},KH_E=new Set(['cuoi','gian','ngac','buon','khoc','het','vua','lanh','n','chong','tim','ngai','ngu','dien','uam']);
+const KH_MAU={4:['#3a8ae8','#1f4c9e'],8:['#ff6f9e','#b0386a'],16:['#6a4a3a','#2a1a14'],512:['#eadba0','#a8925a'],1024:['#f4f4f4','#e53935']};
+const khToi=c=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*.62).toString(16).padStart(2,'0')).join('');
+function chuanKH(r,kb){if(!r||typeof r!=='object')return null;const names=Object.keys(kb.vai),N=kb.loi.length;
+ const ten=x=>{const k=bo(String(x||''));return k?names.find(n=>bo(n)===k)||null:null;},mau=x=>/^#[0-9a-f]{6}$/i.test(String(x||''))?String(x).toLowerCase():null;
+ const kh={vai:{},thu:[],do:[],canh:[],dong:{},mu:false};
+ for(const[k,v]of Object.entries(r.vai&&typeof r.vai==='object'?r.vai:{})){const n=ten(k);if(!n||!v)continue;const q={};if(v.mu!==undefined&&v.mu!==null&&KH_MU.includes(+v.mu))q.mu=+v.mu;const m=mau(v.mau);if(m)q.mau=m;if(v.kinh!==undefined&&[0,1,2].includes(+v.kinh))q.kinh=+v.kinh;if(Object.keys(q).length)kh.vai[n]=q;}
+ for(const t of(Array.isArray(r.thu)?r.thu:[]).slice(0,3)){const nm=String(t&&t.ten||'').trim().slice(0,30);if(!nm||ten(nm)||kh.thu.some(q=>bo(q.ten)===bo(nm)))continue;kh.thu.push({ten:nm,loai:t.loai==='meo'?'meo':'cho',chu:ten(t.chu)});}
+ const thuTen=x=>{const k=bo(String(x||''));const t=kh.thu.find(q=>bo(q.ten)===k);return t?t.ten:null;},ai=x=>ten(x)||thuTen(x);
+ const ma=new Set();for(const d of(Array.isArray(r.do)?r.do:[]).slice(0,12)){const m=String(d&&d.ma||'').trim().slice(0,30);if(!m||ma.has(m))continue;const q={ma:m,ten:String(d.ten||m).slice(0,40),chu:ai(d.chu)};
+  if(+d.mu&&KH_MU.includes(+d.mu))q.mu=+d.mu;else if(d.id&&VAT[d.id])q.id=d.id;else continue;const c=mau(d.mau);if(c)q.mau=c;ma.add(m);kh.do.push(q);if(q.mu)kh.mu=true;}
+ for(const c of(Array.isArray(r.canh)?r.canh:[])){const ci=Math.round(+(c&&c.c));if(!(ci>=0&&ci<kb.canh.length))continue;const ok=new Set(dsDungCanhAI().map(x=>x.id)),dat=(Array.isArray(c.dat)?c.dat:[]).filter(id=>ok.has(id)).slice(0,4);if(dat.length)kh.canh.push({c:ci,dat});}
+ for(const l of(Array.isArray(r.dong)?r.dong:[])){const i=Math.round(+(l&&l.i));if(!(i>=0&&i<N))continue;const q={};
+  const kk=(Array.isArray(l.khung)?l.khung:[]).map(ten).filter(Boolean);if(kk.length)q.khung=[...new Set(kk)].slice(0,3);
+  const di=(Array.isArray(l.dien)?l.dien:[]).map(d=>({ai:ten(d&&d.ai),cu:d&&CUCHI[d.cu]?d.cu:null,e:d&&KH_E.has(d.e)?d.e:null})).filter(d=>d.ai&&(d.cu||d.e));if(di.length)q.dien=di;
+  if(KH_TROI[l.troi]||l.troi==='khong')q.troi=l.troi;if(l.the===0||l.the===false)q.the=0;
+  const dd=(Array.isArray(l.do)?l.do:[]).map(x=>({ma:String(x&&x.ma||''),o:['dau','tay','bay','dat'].includes(x&&x.o)?x.o:null,ai:ai(x&&x.ai),tam:x&&x.tam?1:0})).filter(x=>ma.has(x.ma)&&x.o&&(x.o==='dat'||x.ai));if(dd.length)q.do=dd;
+  if(Object.keys(q).length)kh.dong[i]=q;}
+ return kh;}
+// set dressing the plan may place: fruit trees and standing props, never the internal break-apart meshes
+function dsDungCanhAI(){return Object.entries(VAT).filter(([k,v])=>(k.startsWith('cay_')||v.cam==='dat')&&!/(_vo$|^tau_|^tien_cay$|^tuong_|_pha$|^tu_xich$)/.test(k)).map(([id,v])=>({id,ten:v.ten}));}
+// before the timeline: cast looks and set dressing (scene indexes count scenes after the time-of-day split)
+function khTruocKB(kb){const kh=kb.kh;
+ for(const[n,q]of Object.entries(kh.vai)){const B=VAI[kb.vai[n]];if(!B)continue;const id=kb.vai[n]+'~kh'+(q.mu??'x')+(q.mau||'')+(q.kinh??'x');
+  if(!VAI[id]){let pk=B.pk||0;if(q.mu!==undefined)pk=(pk&~MU_KHOI)|q.mu;if(q.kinh!==undefined)pk=(pk&~3)|q.kinh;
+   VAI[id]={...B,id,goi:[],tu:1,pk,tocK:q.mu!==undefined&&q.mu!==4&&B.tocK===6?13:B.tocK,pkA:q.mau?[q.mau,khToi(q.mau)]:B.pkA};}kb.vai[n]=id;}
+ for(const c of kh.canh){const C=kb.canh[c.c];if(C)C.dat=[...new Set([...(C.dat||[]),...c.dat])].slice(0,4);}}
+// after the keyword timeline is built: the plan wins on the lines it covers
+function keHoachKB(kb,tl){const kh=kb.kh,N=[...tl.noi].sort((a,b)=>a.t-b.t),W_={};
+ N.forEach((n,k)=>{const ci=tl.canh.findIndex(c=>n.t>=c.t0-1e-6&&n.t<c.t1);if(ci<0||W_[n.i])return;const t1=k+1<N.length?N[k+1].t:tl.T;W_[n.i]={t0:n.t,t1:Math.min(t1,tl.canh[ci].t1),ci};});
+ const evAt=(p,t)=>{let e=null;for(const x of p.ev){if(x.t>t)break;e=x;}return e;};
+ for(const[i,l]of Object.entries(kh.dong)){const w=W_[i];if(!w)continue;const P=tl.canh[w.ci].P;
+  // acting: the planned pose holds for the whole line (nothing else overrides it), then whatever was going on comes back
+  for(const d of l.dien||[]){const p=P[d.ai];if(!p||!p.cho)continue;
+   if(d.cu){p.ev.sort((a,b)=>a.t-b.t);const af=evAt(p,w.t1);p.ev=p.ev.filter(e=>!(e.t>=w.t0-.08&&e.t<w.t1));insT(p.ev,{t:w.t0-.03,cu:[d.cu],kh:1},'t');
+    if(!p.ev.some(e=>e.t>=w.t1&&e.t<w.t1+.06))insT(p.ev,{t:w.t1,cu:af?[...af.cu]:[],cat:af&&af.cat},'t');}
+   if(d.e){p.mat.sort((a,b)=>a[0]-b[0]);const pe=matLuc(p,w.t1);p.mat=p.mat.filter(q=>!(q[0]>=w.t0-.06&&q[0]<w.t1));insT(p.mat,[w.t0-.02,d.e]);insT(p.mat,[w.t1,pe]);}}
+  // framing: every shot that mostly sits in this line shows the planned people
+  if(l.khung)for(const s of tl.shots){if(s.ci!==w.ci||s.vb||['ket','phan','sieu','dung'].includes(s.k))continue;const ov=Math.min(s.t1,w.t1)-Math.max(s.t0,w.t0);if(ov<=(s.t1-s.t0)*.5)continue;if(!(s.ai||[]).some(n=>l.khung.includes(n))){s.ai=[...l.khung];s.khKhung=1;}}
+  if(l.troi){tl.tt=tl.tt||[];if(l.troi==='khong')tl.tt=tl.tt.filter(q=>!(q.ci===w.ci&&q.t0>=w.t0-.3&&q.t0<w.t1));
+   else{const k=KH_TROI[l.troi],t0=Math.max(0,w.t0-.15),t1=w.t1+1.4,pv=tl.tt.find(q=>q.ci===w.ci&&q.k===k&&t0<=q.t1+.35);if(pv)pv.t1=Math.max(pv.t1,t1);else tl.tt.push({k,ci:w.ci,t0,t1});}}
+  if(l.the===0&&tl.the)tl.the=tl.the.filter(q=>!(q.ci===w.ci&&q.t0>=w.t0-.1&&q.t0<w.t1));}
+ if(kh.do.length)khDoKB(kb,tl,W_);}
+// story props: walk the lines, keep each prop's state, then write hats (muT tracks, pet hats), held props and flights
+function khDoKB(kb,tl,W_){const kh=kb.kh,ord=Object.keys(W_).map(Number).sort((a,b)=>a-b),D={};
+ for(const d of kh.do){D[d.ma]=d;if(d.mu){const V=d.chu&&VAI[kb.vai[d.chu]];d.h={bit:d.mu,c:d.mau?[d.mau,khToi(d.mau)]:V&&((V.pk||0)&MU_KHOI)===d.mu?muChu(kb,d.chu).c:KH_MAU[d.mu]};}}
+ const thu=n=>kh.thu.find(q=>q.ten===n),dat=(st,ma,q)=>{if(q.o==='dau'&&q.ai)for(const[m,x]of Object.entries(st))if(m!==ma&&x.o==='dau'&&x.ai===q.ai&&D[m].mu)st[m]={o:'dat',ai:null};st[ma]=q;};
+ let st={};for(const d of kh.do)st[d.ma]=d.chu&&d.mu&&!thu(d.chu)?{o:'dau',ai:d.chu}:{o:'dat',ai:null};
+ const SN={},fly=[];
+ for(const i of ord){const l=kh.dong[i],ln={...st},pm={...st};
+  for(const x of(l&&l.do)||[]){const q={o:x.o==='bay'?'dau':x.o,ai:x.o==='dat'?null:x.ai};if(x.o==='bay')fly.push({i,ma:x.ma,tu:st[x.ma]&&st[x.ma].ai,ai:x.ai});dat(ln,x.ma,q);if(!x.tam)dat(pm,x.ma,q);}
+  const h={},t={};for(const[m,q]of Object.entries(ln)){if(!q.ai)continue;if(q.o==='dau'&&D[m].mu)h[q.ai]=m;if(q.o==='tay')(t[q.ai]=t[q.ai]||[]).push(m);}SN[i]={h,t};st=pm;}
+ const chuMu=new Set(kh.do.filter(d=>d.mu&&d.chu).map(d=>d.chu)),dung=new Set(chuMu);for(const i of ord)for(const n of Object.keys(SN[i].h))dung.add(n);
+ // flights first: they set when a hat changes heads
+ const flyT={};for(const f of fly){const w=W_[f.i],d=D[f.ma],P=tl.canh[w.ci].P,L=w.t1-w.t0,t=w.t0+Math.max(.18,Math.min(L-.15,L*.55)),id=d.mu?vatMuBay(d.h):d.id;if(!id||!VAT[id])continue;
+  tl.bay=(tl.bay||[]).filter(b=>!(b.ci===w.ci&&b.t>=w.t0&&b.t<w.t1&&(String(b.id).startsWith('mu_bay_')||b.id===id)));
+  flyT[f.i+'|'+f.ai]=t;if(!P[f.ai]||!P[f.ai].cho)continue;const src=f.tu&&P[f.tu]&&P[f.tu].cho?f.tu:null,sL=src&&Math.abs(P[src].cho.x-P[f.ai].cho.x)>.05?Math.sign(P[f.ai].cho.x-P[src].cho.x):1;
+  tl.bay.push({k:'bay',ci:w.ci,t,id,sz:d.mu?.34:.4,ai:f.ai,tu:'ben',sL,TF:.5,so:1,kh:1});}
+ tl.bay&&tl.bay.sort((a,b)=>a.t-b.t);
+ tl.canh.forEach((C,ci)=>{const L=ord.filter(i=>W_[i].ci===ci);if(!L.length)return;
+  for(const[n,p]of Object.entries(C.P)){if(!p.cho)continue;
+   if(dung.has(n)){p.muT=[];let last;L.forEach((i,k)=>{const m=SN[i].h[n]||null;if(m===last)return;const t=k===0?C.t0-.01:flyT[i+'|'+n]??W_[i].t0-.02;last=m;
+     insT(p.muT,[t,m?muVaiId(p.vai,D[m].h):chuMu.has(n)?muVaiId(p.vai,null):p.vai]);});}
+   let had=[];L.forEach((i,k)=>{const now=(SN[i].t[n]||[]).map(m=>D[m].mu?vatMuBay(D[m].h):D[m].id).filter(id=>id&&VAT[id]),t=k===0?C.t0:W_[i].t0;
+    if(now[0]!==had[0])insT(p.vat,[t+(now[0]?.05:0),now[0]||null]);had=now;});}
+  // pets: a pet that wears a hat in this scene is on set, and its hat follows the plan line by line
+  for(const pt of kh.thu){const id=pt.loai,wear=L.filter(i=>SN[i].h[pt.ten]);let o=tl.dan.find(q=>q.ci===ci&&q.pet&&q.id===id);
+   if(!o&&wear.length&&VAT[id]){const ow=pt.chu&&C.P[pt.chu]&&C.P[pt.chu].cho?pt.chu:Object.keys(C.P).find(n=>C.P[n].cho);if(ow){const f=C.P[ow].cho.x>0?-1:1;o={ci,id,t:Math.max(C.t0,W_[wear[0]].t0-.05),x:C.P[ow].cho.x+f*.58,z:C.P[ow].cho.z+.14,se:.35,f,puf:0,pet:1,ai:ow};tl.dan.push(o);}}
+   if(!o)continue;o.mu=[];let last;L.forEach((i,k)=>{const m=SN[i].h[pt.ten]||null;if(m===last)return;last=m;o.mu.push([k===0?C.t0:flyT[i+'|'+pt.ten]??W_[i].t0-.02,m?D[m].h:null]);});}});}
