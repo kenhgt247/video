@@ -179,19 +179,64 @@ const float HS=1.14,HY=-.095;
 vec3 hK(vec3 p){return (HM*(p-J[2])-vec3(0,HY,0))/HS;}
 // Classic Roblox R6 cylindrical head: round horizontally with softly bevelled top & bottom caps
 float headR6(vec3 h){vec2 d=vec2(length(h.xz)-.142,abs(h.y)-.122);return length(max(d,0.))+min(max(d.x,d.y),0.)-.056;}
-// Fitted low-profile Roblox hairpieces hugging the cylindrical head (never puffy clay blobs)
+// Smooth, flowing Roblox-style 3D hairpieces hugging the R6 head with tapered locks (no blocky helmets or clay blobs)
 float tocMem(vec3 h,int k){
- float cap=max(headR6(h/1.07)*1.07,.06-h.y);
- // back & side hair wrap hugging the cylinder
- float back=max(headR6(h/1.07)*1.07,max(h.z+.04,k==15||k==20?-.32-h.y:-.12-h.y));
+ // soft domed cap hugging the R6 cylinder without protruding excessively
+ float crown=elK(h-vec3(0,.075,-.012),vec3(.215,.185,.212));
+ float wrap=headR6(h/1.06)*1.06;
+ float cut=k==15||k==3||k==20?-.30:k==16||k==11?-.14:-.07;
+ float back=max(min(wrap,crown),max(h.z+.02,cut-h.y));
+ float cap=max(min(wrap,crown),.075-h.y);
  float t=min(cap,back);
- // jagged bangs across the forehead (classic anime/Roblox fringe)
- float bangY=.115-.038*abs(sin(h.x*42.));
- float bangs=max(headR6(h/1.08)*1.08,max(bangY-h.y,max(.02-h.z,abs(h.x)-.19)));
- t=min(t,bangs);
- if(k==18||k==5)t=min(t,length(h-vec3(0,.22,-.04))-.085); // tidy top bun
- if(k==16||k==11)t=min(t,cpT(h,vec3(0,.10,-.19),vec3(0,-.14,-.25),.055,.035)); // ponytail
- if(k==20||k==4)for(int s=-1;s<=1;s+=2)t=min(t,cpT(h,vec3(float(s)*.21,.05,-.04),vec3(float(s)*.24,-.16,-.06),.048,.032)); // pigtails
+ // soft tapered sideburns hugging both sides of the face
+ vec3 ah=vec3(abs(h.x),h.yz);
+ t=sm(t,cpT(ah,vec3(.195,.09,.06),vec3(.198,-.05,.09),.032,.010),.018);
+ if(k==8){
+  // older/receding hairline: smooth side & back hair, open forehead
+  t=max(min(wrap,crown),max(max(-.09-h.y,h.y-.09),min(.155-abs(h.x),h.z+.06)));
+  return t;
+ }
+ // soft layered bangs tailored by hairstyle
+ if(k==2||k==7||k==14||k==21){
+  // swept-up energetic locks (softly tapered spikes)
+  t=sm(t,cpT(h,vec3(-.09,.17,.08),vec3(-.15,.26,.16),.046,.010),.026);
+  t=sm(t,cpT(h,vec3(.00,.18,.10),vec3(.03,.28,.18),.050,.010),.026);
+  t=sm(t,cpT(h,vec3(.09,.17,.08),vec3(.16,.25,.15),.044,.010),.026);
+  t=sm(t,cpT(h,vec3(-.06,.16,.15),vec3(-.11,.08,.215),.034,.008),.020);
+  t=sm(t,cpT(h,vec3(.05,.16,.15),vec3(.11,.08,.215),.034,.008),.020);
+ }else if(k==22||k==9){
+  // soft parted curtain bangs framing the forehead
+  t=sm(t,cpT(h,vec3(-.02,.18,.14),vec3(-.17,.07,.205),.044,.010),.024);
+  t=sm(t,cpT(h,vec3(.02,.18,.14),vec3(.17,.07,.205),.044,.010),.024);
+  t=sm(t,cpT(h,vec3(-.06,.17,.16),vec3(-.13,.09,.218),.032,.008),.020);
+  t=sm(t,cpT(h,vec3(.06,.17,.16),vec3(.13,.09,.218),.032,.008),.020);
+ }else{
+  // natural soft anime/Roblox fringe: 5 smooth tapered locks across the forehead
+  t=sm(t,cpT(h,vec3(-.14,.17,.13),vec3(-.16,.075,.202),.036,.008),.020);
+  t=sm(t,cpT(h,vec3(-.07,.18,.15),vec3(-.085,.068,.216),.038,.008),.020);
+  t=sm(t,cpT(h,vec3(.00,.185,.155),vec3(-.01,.065,.220),.040,.008),.020);
+  t=sm(t,cpT(h,vec3(.07,.18,.15),vec3(.085,.070,.216),.038,.008),.020);
+  t=sm(t,cpT(h,vec3(.14,.17,.13),vec3(.16,.078,.202),.036,.008),.020);
+ }
+ // back/side silhouettes for female & long hairstyles
+ if(k==15||k==3){
+  // silky long hair draping smoothly behind and framing shoulders
+  t=sm(t,elK(h-vec3(0,-.12,-.11),vec3(.225,.28,.12)),.04);
+  t=sm(t,cpT(ah,vec3(.195,.08,.04),vec3(.215,-.26,.08),.046,.024),.03);
+ }else if(k==18||k==5){
+  // neat smooth top bun
+  t=sm(t,elK(h-vec3(0,.245,-.045),vec3(.095,.082,.095)),.028);
+ }else if(k==16||k==11){
+  // flowing curved ponytail
+  t=sm(t,cpT(h,vec3(0,.12,-.18),vec3(0,-.02,-.26),.052,.044),.025);
+  t=sm(t,cpT(h,vec3(0,-.02,-.26),vec3(0,-.22,-.22),.044,.018),.025);
+ }else if(k==20||k==4){
+  // cute twin pigtails curving smoothly down
+  t=sm(t,cpT(ah,vec3(.20,.08,-.04),vec3(.25,-.05,-.05),.046,.038),.024);
+  t=sm(t,cpT(ah,vec3(.25,-.05,-.05),vec3(.23,-.20,-.03),.038,.016),.024);
+ }
+ // keep front face completely clear of clipping
+ t=max(t,-max(.09-h.z,h.y-.055));
  return t;}
 vec2 mapKhoi(vec3 p){
  vec2 r=vec2(9.,0.);
@@ -272,6 +317,14 @@ vec3 vanK(vec3 col,vec3 p,vec3 n,int mi,vec3 bp,float li,vec3 a,vec3 sh){
  if(mi==3&&bx(bp-vec3(0,-.045,BL*.08),vec3(.202,.075,.118+BL*.18),.025)<.008){
   if(bp.y>-.066){col=mix(a,vec3(.20,.14,.12),.68)*mix(.65,1.,li);
    if(nb.z>.5&&ax<.034){bool h=ax<.018&&bp.y>-.053&&bp.y<-.035;col=h?col:vec3(.98,.82,.34)*mix(.7,1.,li);}}
+ }
+ if(mi==5){
+  // silky anisotropic-style hair sheen + subtle strand flow for smooth Roblox hair
+  vec3 hh=hK(p);
+  float strand=sin(atan(hh.x,hh.z+.04)*28.+hh.y*6.)*.5+.5;
+  col=mix(col,mix(col,sh,.45),strand*.12);
+  float band=exp(-pow((hh.y-.165-.06*hh.z)/.055,2.))*smoothstep(.15,.75,n.y+.45*n.z);
+  col=mix(col,mix(a,vec3(1.),.48),band*li*.38);
  }
  if(mi==11&&bp.y<.62){
   // cheerful gingham check pattern on aprons
